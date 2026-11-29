@@ -1,0 +1,24 @@
+# BanglaAI Marketplace — Demo Websites
+
+Business promotion আর client showcase-এর জন্য demo landing page-এর সংগ্রহ। প্রতিটা demo একটা single-file `index.html` — কোনো build লাগে না, সরাসরি browser-এ খোলা যায় বা যেকোনো static hosting-এ (GitHub Pages, Netlify) চলে।
+
+> ⚠️ এগুলো **demo only**। Form-এর data কোথাও জমা হয় না — submit করলে শুধু ধন্যবাদ popup দেখায়। Client পছন্দ করলে real-use version আলাদা করে বানানো হবে।
+
+## Demos
+
+| Demo | Path |
+|---|---|
+| Claude মাস্টারক্লাস — BanglaAI course | [`demos/claude-masterclass/`](demos/claude-masterclass/index.html) |
+| FixFlow Plumbing — home service | [`demos/fixflow-plumbing/`](demos/fixflow-plumbing/index.html) |
+| TripNest Travel — travel agency | [`demos/tripnest-travel/`](demos/tripnest-travel/index.html) |
+
+Root-এর `index.html` হলো সব demo-র একটা gallery page।
+
+## GitHub Pages-এ দেখাতে
+
+Settings → Pages → Source: `main` branch, `/ (root)` → Save। তারপর gallery পাওয়া যাবে:
+`https://nahidhashik.github.io/BanglaAI-Marketplace-Demo-Website/`
+
+## নিয়ম ও শেখা
+
+নতুন demo বানানোর নিয়ম, bug থেকে শেখা আর change log: [`LEARNINGS.md`](LEARNINGS.md)

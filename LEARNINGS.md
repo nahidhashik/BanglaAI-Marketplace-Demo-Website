@@ -1,0 +1,60 @@
+# LEARNINGS — BanglaAI Marketplace Demo Websites
+
+এই file-টা প্রতিটা কাজের পরে update হয়: কী শিখলাম, কী নিয়ম মানতে হবে, আর কী বদলানো হলো।
+নতুন demo বানানোর আগে এটা পড়ে নিতে হবে।
+
+---
+
+## 1. Project-এর উদ্দেশ্য
+
+- এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
+- Client পছন্দ করলে তখন আলাদা করে **real-use version** বানানো হবে (আসল form backend, payment, আসল link, ছবি)।
+- User reference design (screenshot) দেয় → একই ধরনের, কিন্তু **নিজস্ব brand নাম ও আলাদা রঙে** page বানাতে হবে।
+
+## 2. প্রতিটা demo-র নিয়ম (Checklist)
+
+- [ ] Single-file `index.html` (HTML + CSS + JS এক file-এ), কোনো build step নেই।
+- [ ] Reference-এর layout ও section-এর ধরন মানা, কিন্তু brand নাম বানানো (যেমন FixFlow, TripNest) — আসল কোম্পানির নাম/logo কপি নয়।
+- [ ] **রঙ reference থেকে আলাদা** রাখতে হবে, আর আগের demo-গুলোর থেকেও আলাদা।
+- [ ] Hero, services/features, pricing বা destinations, steps, FAQ, CTA, footer।
+- [ ] Footer-এ social media **icon only** (নাম নয়), brand রঙের গোল circle-এ।
+- [ ] Responsive: phone (390px) ও desktop দুটোতেই ঠিক — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
+- [ ] Form/popup **demo only**: submit করলে কোনো data পাঠানো হয় না, সরাসরি "Thank you, [নাম]!" popup।
+- [ ] বানানো review/testimonial দেওয়া যাবে না। অজানা সংখ্যা/দাম `[ ]` placeholder বা "sample" লেখা।
+- [ ] Photo না থাকলে SVG illustration দিয়ে hero/card বানানো।
+- [ ] Publish করার আগে browser-এ test (desktop, mobile, sandboxed preview-তে popup)।
+
+## 3. Bug থেকে শেখা (অবশ্যই মানতে হবে)
+
+| সমস্যা | কারণ | সমাধান |
+|---|---|---|
+| Submit-এর পরে popup আসছিল না (preview window-তে) | Sandboxed iframe (`allow-forms` ছাড়া) form submit ব্লক করে | Submit button `type="button"` + `click` handler; form-এর `submit` শুধু `preventDefault` |
+| ধন্যবাদ message form-এর নিচে সবসময় দেখাচ্ছিল | `.done{display:flex}` CSS `hidden` attribute-কে override করছিল | CSS-এ `[hidden]{display:none!important}` রাখতে হবে |
+| "ধন্যবাদ, !" — নাম খালি | `form.name` input না, form-এর নিজের `name` attribute ফেরত দেয় | Input সবসময় `getElementById` দিয়ে পড়া |
+| Popup আসছিল না যখন phone-এ "ddd" লেখা | Demo-তে strict validation submit আটকে দিচ্ছিল, error স্ক্রিনের বাইরে ছিল | Demo-তে validation নেই — সবসময় popup |
+| Logo-তে "Fix Flow" / "Trip Nest" ফাঁক | `display:flex; gap` text node আর `<b>`-কে আলাদা item বানায় | Logo text `<span>`-এ wrap করা বা flex সরানো |
+| কিছু heading serif font-এ দেখাচ্ছিল | `font-family:'Plus Jakarta Sans'` fallback ছাড়া | সবসময় fallback: `'Font',Inter,sans-serif` |
+| Demo-তে WhatsApp button দেখে user বিভ্রান্ত | Real-use flow demo-তে ঢুকিয়ে দেওয়া হয়েছিল | Demo-তে শুধু simple thank-you, extra step নয় |
+
+## 4. User-এর পছন্দ
+
+- উত্তর Banglish-এ (technical শব্দ English-এ)।
+- প্রতিবার user-এর English grammar আগে ঠিক করে দেখানো।
+- রঙ বদলাতে বললে পুরনো version backup রাখা (যেমন `index-blue.html`)।
+- প্রতিটা পরিবর্তন এই repo-তে push করা + এই file update করা।
+
+## 5. Demo তালিকা
+
+| Demo | Folder | Reference | রঙ | অবস্থা |
+|---|---|---|---|---|
+| Claude মাস্টারক্লাস (BanglaAI course) | `demos/claude-masterclass/` | নিজস্ব design (Design canvas থেকে) | Navy + orange (BanglaAI brand) | ✅ Approved ("Perfect") |
+| FixFlow Plumbing | `demos/fixflow-plumbing/` | Plumbing service template | Teal + amber (blue backup: `index-blue.html`) | ✅ Approved ("perfect") |
+| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | 🕓 Review-এর অপেক্ষায় |
+
+## 6. Change log
+
+### 2026-11-29
+- Repo set up: তিনটা demo, gallery `index.html`, `README.md`, এই `LEARNINGS.md`।
+- Claude মাস্টারক্লাস: footer-এ brand রঙের social icon; Enroll popup form (demo only); popup bug fix (sandbox, hidden, নাম)।
+- FixFlow Plumbing: প্রথম version blue → user-এর অনুরোধে teal + amber; font fallback fix।
+- TripNest Travel: প্রথম version — hero, services, ৬ destination, steps, FAQ, subscribe, booking + Play Demo popup।
