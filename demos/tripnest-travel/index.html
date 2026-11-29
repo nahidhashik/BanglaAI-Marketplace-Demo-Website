@@ -61,7 +61,10 @@ header.scrolled{box-shadow:0 10px 30px rgba(42,20,70,.08)}
 .stats b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;color:var(--plum);line-height:1.1}
 .stats small{color:var(--muted)}
 
-.art{position:relative;width:100%;max-width:520px;aspect-ratio:1/1.02}
+.art{position:relative;width:100%;max-width:520px;height:600px}
+.art .blob{position:absolute;left:8%;right:4%;bottom:0;top:16%;border-radius:48% 52% 40% 60%/55% 50% 50% 45%;background:linear-gradient(160deg,#FFE6CC,#FFD3A8)}
+.art .person{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-46%);filter:drop-shadow(0 30px 30px rgba(42,20,70,.18))}
+.art .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .art svg.main{position:absolute;inset:0;width:100%;height:100%}
 .chip{position:absolute;background:#fff;border-radius:18px;box-shadow:0 24px 50px rgba(42,20,70,.14);padding:14px 16px;font-size:14px;animation:bob 6s ease-in-out infinite}
 .chip b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--plum)}
@@ -87,7 +90,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(42,20,70,.08)}
 .dest{border-radius:26px;background:#fff;box-shadow:0 20px 50px rgba(42,20,70,.08);overflow:hidden;transition:transform .25s}
 .dest:hover{transform:translateY(-8px)}
 .dest .pic{height:230px;position:relative;overflow:hidden}
-.dest .pic svg{width:100%;height:100%;display:block}
+.dest .pic svg,.dest .pic img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}
+.dest:hover .pic img{transform:scale(1.06)}
 .dest .tagp{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);color:var(--plum);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
 .dest .bd{padding:20px 22px 24px}
 .dest .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
@@ -105,7 +109,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(42,20,70,.08)}
 .step h3{margin:0;font-family:Poppins,sans-serif;font-size:17px;font-weight:600;color:var(--plum)}
 .step p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .trip{position:relative;width:100%;max-width:380px;background:#fff;border-radius:26px;padding:20px;box-shadow:0 40px 80px rgba(42,20,70,.14)}
-.trip .pic{height:170px;border-radius:20px;overflow:hidden}
+.trip .pic{height:170px;border-radius:20px;overflow:hidden}.trip .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .trip h3{margin:16px 0 4px;font-size:20px;color:var(--plum)}
 .trip .icons{display:flex;gap:10px;margin:12px 0}
 .trip .icons span{width:38px;height:38px;border-radius:50%;background:var(--sand);color:var(--plum);display:flex;align-items:center;justify-content:center}
@@ -189,7 +193,7 @@ dialog.mod[open]{animation:pop .25s ease}
   .mbar .btn{flex:1;min-height:48px}
   body{padding-bottom:70px}
 }
-@media (max-width:560px){.fgrid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.c1{left:0;width:200px}.c2{right:0}}
+@media (max-width:560px){.art{height:470px}.art .c1{top:auto;bottom:1%;left:0;width:180px;padding:10px 12px}.art .c2{top:auto;bottom:24%;right:0}.fgrid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.c1{left:0;width:200px}.c2{right:0}}
 </style>
 </head>
 <body>
@@ -222,34 +226,16 @@ dialog.mod[open]{animation:pop .25s ease}
     </div>
   </div>
   <div class="hero-r">
-    <div class="art" aria-hidden="true">
-      <svg class="main" viewBox="0 0 500 510" fill="none">
-        <circle cx="250" cy="250" r="190" fill="#FFE6CC"/>
-        <!-- globe -->
-        <circle cx="250" cy="240" r="150" fill="#4A2A73"/>
-        <path d="M160 170c30 10 40-10 70 0s20 40 50 40 40-30 60-10-10 50-40 60-40 30-70 20-30-50-60-50-30-40-10-60z" fill="#FF8E5E"/>
-        <path d="M290 300c20-10 50 0 60 20s-10 40-30 40-50-40-30-60z" fill="#FF8E5E"/>
-        <path d="M180 320c15 0 20 20 10 30s-30 0-25-15 5-15 15-15z" fill="#FFB547"/>
-        <ellipse cx="250" cy="240" rx="150" ry="58" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
-        <ellipse cx="250" cy="240" rx="62" ry="150" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
-        <!-- suitcase -->
-        <g transform="translate(300 300)">
-          <rect x="30" y="-12" width="60" height="26" rx="10" stroke="#2A1446" stroke-width="8"/>
-          <rect x="0" y="10" width="120" height="150" rx="22" fill="#FF6B4A"/>
-          <path d="M30 22v126M60 22v126M90 22v126" stroke="#2A1446" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="24" cy="172" r="10" fill="#2A1446"/><circle cx="96" cy="172" r="10" fill="#2A1446"/>
-        </g>
-        <!-- flight path -->
-        <path d="M40 140 C120 40 300 20 440 90" stroke="#2A1446" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round"/>
-        <g class="plane" transform="translate(420 70) rotate(18)">
-          <path d="M0 0 l40 10 -40 10 6-10z" fill="#FF6B4A"/><path d="M10 10 l-6-18 10 0 14 18z" fill="#2A1446"/><path d="M10 10 l-6 18 10 0 14-18z" fill="#2A1446"/>
-        </g>
-        <g transform="translate(30 150) rotate(-35)"><path d="M0 0 l28 7 -28 7 4-7z" fill="#4A2A73"/></g>
-        <!-- pin -->
-        <g transform="translate(215 130)"><path d="M20 0a20 20 0 0 1 20 20c0 15-20 36-20 36S0 35 0 20A20 20 0 0 1 20 0z" fill="#FFB547"/><circle cx="20" cy="20" r="7" fill="#2A1446"/></g>
+    <div class="art">
+      <div class="blob" aria-hidden="true"></div>
+      <svg class="deco" viewBox="0 0 520 600" fill="none" aria-hidden="true">
+        <path d="M10 170 C120 60 330 40 500 120" stroke="#2A1446" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round"/>
+        <g class="plane" transform="translate(470 92) rotate(20)"><path d="M0 0 l40 10 -40 10 6-10z" fill="#FF6B4A"/><path d="M10 10 l-6-18 10 0 14 18z" fill="#2A1446"/><path d="M10 10 l-6 18 10 0 14-18z" fill="#2A1446"/></g>
+        <g transform="translate(18 180) rotate(-35)"><path d="M0 0 l28 7 -28 7 4-7z" fill="#4A2A73"/></g>
       </svg>
+      <img class="person" src="img/hero.webp" width="792" height="1293" alt="Happy traveller sitting on a suitcase holding her passport and boarding pass">
       <div class="chip c1"><span class="muted" style="font-size:13px">Ongoing</span><b>Trip to Bali</b><span class="muted" style="font-size:13px">40% completed</span><div class="bar"><i></i></div></div>
-      <div class="chip c2"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-20-6 4 6z"/></svg></span><span><b>Flight booked</b><span class="muted" style="font-size:13px">DAC → DPS</span></span></div>
+      <div class="chip c2"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg></span><span><b>Flight booked</b><span class="muted" style="font-size:13px">DAC → DPS</span></span></div>
     </div>
   </div>
 </div></section>
@@ -267,12 +253,12 @@ dialog.mod[open]{animation:pop .25s ease}
 <section id="destinations" class="sec" style="background:#FBF8FD"><div class="wrap">
   <div class="center reveal"><span class="eyebrow">Top Selling</span><h2 class="h2">Top Destinations</h2></div>
   <div class="dest-grid">
-    <article class="dest reveal"><div class="pic"><span class="tagp">Bangladesh</span><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#FFD3A8"/><circle cx="300" cy="90" r="44" fill="#FF8E5E"/><rect y="140" width="400" height="90" fill="#3BA7B8"/><path d="M0 150 Q100 135 200 150 T400 150 V230 H0z" fill="#2D8FA0"/><path d="M0 195 Q120 180 260 195 T400 190 V230 H0z" fill="#F7DDB0"/><path d="M70 195 L70 120 M70 120 q-30 0-40 15 M70 120 q30 0 40 15 M70 120 q-20-15-35-12 M70 120 q20-15 35-12" stroke="#2A1446" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><div class="bd"><div class="top"><h3>Cox's Bazar</h3><span class="pr">৳[12,500]</span></div><div class="meta"><span>3 Days · Beach</span><button type="button" data-book data-dest="Cox's Bazar">Book now →</button></div></div></article>
-    <article class="dest reveal"><div class="pic"><span class="tagp">Indonesia</span><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#FFE6CC"/><path d="M0 170 L90 80 L170 150 L250 60 L400 170 V230 H0z" fill="#4A2A73"/><path d="M0 200 Q200 150 400 200 V230 H0z" fill="#2E6B4F"/><g fill="#FF6B4A"><path d="M180 200 l30-60 30 60z"/><rect x="195" y="200" width="30" height="20"/></g><path d="M170 140 l40-30 40 30" stroke="#2A1446" stroke-width="5" fill="none"/></svg></div><div class="bd"><div class="top"><h3>Bali</h3><span class="pr">৳[85,000]</span></div><div class="meta"><span>6 Days · Island</span><button type="button" data-book data-dest="Bali">Book now →</button></div></div></article>
-    <article class="dest reveal"><div class="pic"><span class="tagp">Maldives</span><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#BDEBF0"/><rect y="120" width="400" height="110" fill="#38BDC9"/><path d="M0 160 Q200 140 400 160 V230 H0z" fill="#22A3B3"/><g fill="#FFF3E6" stroke="#2A1446" stroke-width="4"><path d="M60 120 h60 l-30-25z"/><path d="M160 125 h60 l-30-25z"/><path d="M260 130 h60 l-30-25z"/></g><path d="M50 135 H340" stroke="#2A1446" stroke-width="5"/><path d="M90 135v30M190 135v30M290 135v30" stroke="#2A1446" stroke-width="4"/><circle cx="340" cy="50" r="26" fill="#FFB547"/></svg></div><div class="bd"><div class="top"><h3>Maldives</h3><span class="pr">৳[1,20,000]</span></div><div class="meta"><span>5 Days · Resort</span><button type="button" data-book data-dest="Maldives">Book now →</button></div></div></article>
-    <article class="dest reveal"><div class="pic"><span class="tagp">Bangladesh</span><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#E4F1FF"/><g fill="#fff"><ellipse cx="110" cy="120" rx="80" ry="16"/><ellipse cx="290" cy="135" rx="90" ry="16"/></g><path d="M0 230 L0 160 L80 100 L150 150 L230 80 L320 140 L400 110 V230z" fill="#2E8B57"/><path d="M0 230 L0 190 L100 150 L200 190 L300 160 L400 190 V230z" fill="#1F6B42"/><rect x="215" y="66" width="30" height="20" fill="#FF6B4A"/><path d="M210 66 l20-14 20 14" fill="#2A1446"/></svg></div><div class="bd"><div class="top"><h3>Sajek Valley</h3><span class="pr">৳[9,800]</span></div><div class="meta"><span>2 Days · Hills</span><button type="button" data-book data-dest="Sajek Valley">Book now →</button></div></div></article>
-    <article class="dest reveal"><div class="pic"><span class="tagp">Türkiye</span><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#FFC9A3"/><circle cx="90" cy="70" r="34" fill="#FFE6CC"/><g fill="#4A2A73"><rect x="120" y="150" width="160" height="80"/><path d="M140 150 a60 60 0 0 1 120 0z"/><rect x="90" y="80" width="12" height="150"/><path d="M90 80 l6-24 6 24z"/><rect x="298" y="80" width="12" height="150"/><path d="M298 80 l6-24 6 24z"/></g><path d="M0 210 H400 V230 H0z" fill="#2A1446"/></svg></div><div class="bd"><div class="top"><h3>Istanbul</h3><span class="pr">৳[1,10,000]</span></div><div class="meta"><span>7 Days · City</span><button type="button" data-book data-dest="Istanbul">Book now →</button></div></div></article>
-    <article class="dest reveal"><div class="pic"><span class="tagp">Thailand</span><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#FFE1B8"/><path d="M60 230 V110 Q60 40 120 30 Q90 70 110 110 V230z" fill="#2E6B4F"/><path d="M300 230 V90 Q300 30 350 20 Q320 60 340 100 V230z" fill="#2E6B4F"/><rect y="150" width="400" height="80" fill="#2BB5C9"/><path d="M150 175 h110 l-15 20 h-80z" fill="#FF6B4A"/><path d="M205 175 v-40" stroke="#2A1446" stroke-width="4"/><path d="M205 140 l30 25 h-30z" fill="#FFF3E6"/></svg></div><div class="bd"><div class="top"><h3>Phuket</h3><span class="pr">৳[65,000]</span></div><div class="meta"><span>5 Days · Beach</span><button type="button" data-book data-dest="Phuket">Book now →</button></div></div></article>
+    <article class="dest reveal"><div class="pic"><span class="tagp">Bangladesh</span><img src="img/cox-bazar.webp" alt="Cox's Bazar beach at sunset with fishing boats" loading="lazy" width="1200" height="750"></div><div class="bd"><div class="top"><h3>Cox's Bazar</h3><span class="pr">৳[12,500]</span></div><div class="meta"><span>3 Days · Beach</span><button type="button" data-book data-dest="Cox's Bazar">Book now →</button></div></div></article>
+    <article class="dest reveal"><div class="pic"><span class="tagp">Indonesia</span><img src="img/bali.webp" alt="Bali rice terraces and temple gate at sunrise" loading="lazy" width="1200" height="750"></div><div class="bd"><div class="top"><h3>Bali</h3><span class="pr">৳[85,000]</span></div><div class="meta"><span>6 Days · Island</span><button type="button" data-book data-dest="Bali">Book now →</button></div></div></article>
+    <article class="dest reveal"><div class="pic"><span class="tagp">Maldives</span><img src="img/maldives.webp" alt="Overwater villas in a turquoise Maldives lagoon" loading="lazy" width="1200" height="750"></div><div class="bd"><div class="top"><h3>Maldives</h3><span class="pr">৳[1,20,000]</span></div><div class="meta"><span>5 Days · Resort</span><button type="button" data-book data-dest="Maldives">Book now →</button></div></div></article>
+    <article class="dest reveal"><div class="pic"><span class="tagp">Bangladesh</span><img src="img/sajek.webp" alt="Sajek Valley hills above the clouds at sunrise" loading="lazy" width="1200" height="750"></div><div class="bd"><div class="top"><h3>Sajek Valley</h3><span class="pr">৳[9,800]</span></div><div class="meta"><span>2 Days · Hills</span><button type="button" data-book data-dest="Sajek Valley">Book now →</button></div></div></article>
+    <article class="dest reveal"><div class="pic"><span class="tagp">Türkiye</span><img src="img/istanbul.webp" alt="Istanbul mosque skyline and ferry at sunset" loading="lazy" width="1200" height="750"></div><div class="bd"><div class="top"><h3>Istanbul</h3><span class="pr">৳[1,10,000]</span></div><div class="meta"><span>7 Days · City</span><button type="button" data-book data-dest="Istanbul">Book now →</button></div></div></article>
+    <article class="dest reveal"><div class="pic"><span class="tagp">Thailand</span><img src="img/phuket.webp" alt="Long-tail boat in a Phi Phi island bay near Phuket" loading="lazy" width="1200" height="750"></div><div class="bd"><div class="top"><h3>Phuket</h3><span class="pr">৳[65,000]</span></div><div class="meta"><span>5 Days · Beach</span><button type="button" data-book data-dest="Phuket">Book now →</button></div></div></article>
   </div>
 </div></section>
 
@@ -286,7 +272,7 @@ dialog.mod[open]{animation:pop .25s ease}
   </div>
   <div class="steps-r reveal">
     <div class="trip">
-      <div class="pic"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="400" height="170" fill="#FFD3A8"/><circle cx="300" cy="60" r="34" fill="#FF8E5E"/><path d="M0 120 L90 60 L170 110 L250 50 L400 120 V170 H0z" fill="#4A2A73"/><path d="M0 145 Q200 115 400 145 V170 H0z" fill="#2E6B4F"/></svg></div>
+      <div class="pic"><img src="img/bali.webp" alt="Bali rice terraces" loading="lazy"></div>
       <h3>Trip to Bali</h3>
       <div class="muted" style="font-size:14px">14–20 June · by TripNest</div>
       <div class="icons"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18"/></svg></span></div>

@@ -13,7 +13,7 @@
 
 ## 2. প্রতিটা demo-র নিয়ম (Checklist)
 
-- [ ] Single-file `index.html` (HTML + CSS + JS এক file-এ), কোনো build step নেই।
+- [ ] Single-file `index.html` (HTML + CSS + JS এক file-এ), কোনো build step নেই। ছবি থাকলে পাশে `img/` folder-এ।
 - [ ] Reference-এর layout ও section-এর ধরন মানা, কিন্তু brand নাম বানানো (যেমন FixFlow, TripNest) — আসল কোম্পানির নাম/logo কপি নয়।
 - [ ] **রঙ reference থেকে আলাদা** রাখতে হবে, আর আগের demo-গুলোর থেকেও আলাদা।
 - [ ] Hero, services/features, pricing বা destinations, steps, FAQ, CTA, footer।
@@ -36,6 +36,13 @@
 | কিছু heading serif font-এ দেখাচ্ছিল | `font-family:'Plus Jakarta Sans'` fallback ছাড়া | সবসময় fallback: `'Font',Inter,sans-serif` |
 | Demo-তে WhatsApp button দেখে user বিভ্রান্ত | Real-use flow demo-তে ঢুকিয়ে দেওয়া হয়েছিল | Demo-তে শুধু simple thank-you, extra step নয় |
 
+### ছবি নিয়ে কাজ (workflow)
+1. User-কে page-এর palette মিলিয়ে image prompt দেওয়া (`IMAGE_PROMPTS.md`) — file নাম + ratio সহ।
+2. ছবি পেলে: `PIL` দিয়ে 1200px max, **WebP quality ~78** (প্রতিটা ~50–130 KB)।
+3. Hero-তে মানুষের ছবি: plain background-এ চাওয়া → `rembg` (`isnet-general-use` model) দিয়ে background কেটে transparent WebP, `getbbox()` দিয়ে crop।
+4. সব `<img>`-এ `alt`, `width/height`, card ছবিতে `loading="lazy"`।
+5. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
+
 ## 4. User-এর পছন্দ
 
 - উত্তর Banglish-এ (technical শব্দ English-এ)।
@@ -49,11 +56,12 @@
 |---|---|---|---|---|
 | Claude মাস্টারক্লাস (BanglaAI course) | `demos/claude-masterclass/` | নিজস্ব design (Design canvas থেকে) | Navy + orange (BanglaAI brand) | ✅ Approved ("Perfect") |
 | FixFlow Plumbing | `demos/fixflow-plumbing/` | Plumbing service template | Teal + amber (blue backup: `index-blue.html`) | ✅ Approved ("perfect") |
-| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | 🕓 User illustration পছন্দ করেননি — আসল ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`) |
+| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | 🕓 আসল ছবি বসানো হয়েছে — user review-এর অপেক্ষায় |
 
 ## 6. Change log
 
 ### 2026-11-29
+- TripNest: user-এর দেওয়া ৭টা Gemini ছবি বসানো — hero (background কাটা), ৬ destination, trip card; mobile-এ ভাসমান card মুখ ঢাকছিল → নিচে সরানো।
 - TripNest: user SVG ছবি পছন্দ করেননি → `demos/tripnest-travel/IMAGE_PROMPTS.md`-এ ৭টা image prompt (hero + ৬ destination) যোগ; ছবি পেলে বসানো হবে।
 - Repo set up: তিনটা demo, gallery `index.html`, `README.md`, এই `LEARNINGS.md`।
 - Claude মাস্টারক্লাস: footer-এ brand রঙের social icon; Enroll popup form (demo only); popup bug fix (sandbox, hidden, নাম)।
