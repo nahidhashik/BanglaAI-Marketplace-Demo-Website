@@ -83,11 +83,12 @@
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
-| Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৫টা poster বসানো; বাকি: `poster-sky` + ৬টা backdrop (এখন poster-ই hero-তে দেখায়) |
+| Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Reelora: Sky Riders poster যোগ (`titled:true`) — ৬টা poster সম্পূর্ণ।
 - **Responsive audit (সব ৭টা demo)**: ৯টা width-এ scan + tablet screenshot; glow overflow, 320px grid overflow, ৩+১ grid ঠিক করা; `tools/responsive_check.py` যোগ।
 - Reelora: ৫টা poster বসানো (station/ashen/shadow-এ নাম ছবিতেই — `titled:true`); backdrop না থাকায় hero-তে poster ডানে mask-fade দিয়ে fallback।
 - Reelora Streaming (নতুন): full-bleed hero, ৬টা fictional movie (JS array), poster rail-এ click করলে hero বদলায় + ৮ সেকেন্ডে auto-rotate (user click করলে বন্ধ), trailer popup, free-trial signup popup (plan preset), genres, top-5, plans, devices, FAQ। ছবি ছাড়া প্রতিটা movie নিজস্ব gradient poster দেখায়।
