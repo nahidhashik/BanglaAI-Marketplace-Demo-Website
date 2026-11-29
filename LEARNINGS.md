@@ -55,7 +55,9 @@
 6. People photo-তে uniform/রঙ page-এর palette মিলিয়ে prompt-এ লিখে দেওয়া (যেমন indigo apron + lemon gloves)।
 7. **Full-width background hero-তে মানুষ থাকলে mobile-এ ছবিটা লেখার পেছনে না রেখে লেখার নিচে আলাদা block হিসেবে** (`flex-direction:column-reverse`), না হলে overlay-তে মুখ ঝাপসা হয়।
 8. Gemini কখনো গোল frame-এর ছবি আগে থেকেই circle করে দেয় (কোণা সাদা) — তখন চারদিক থেকে ~3.5% crop করে বসানো, না হলে circle-এর কিনারায় সাদা রেখা আসে।
-9. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
+9. **যে ছবি এখনো আসেনি তার fallback chain**: backdrop না থাকলে poster ডানে (mask দিয়ে বামে মিলিয়ে), poster-ও না থাকলে gradient — `onerror`-এ একবার `src` বদলে (`data-f` flag), দ্বিতীয়বার fail হলে remove।
+10. Gemini অনেক সময় poster-এর উপর নাম লিখে দেয় — তখন সেই movie-তে `titled:true` রেখে page-এর নিজের title overlay বন্ধ, যাতে নাম দুবার না দেখায়।
+11. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
 
 ## 4. User-এর পছন্দ
 
@@ -74,11 +76,12 @@
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
-| Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | 🕓 Gradient poster placeholder সহ তৈরি — ১২টা ছবির অপেক্ষায় (৬ poster + ৬ backdrop) |
+| Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৫টা poster বসানো; বাকি: `poster-sky` + ৬টা backdrop (এখন poster-ই hero-তে দেখায়) |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Reelora: ৫টা poster বসানো (station/ashen/shadow-এ নাম ছবিতেই — `titled:true`); backdrop না থাকায় hero-তে poster ডানে mask-fade দিয়ে fallback।
 - Reelora Streaming (নতুন): full-bleed hero, ৬টা fictional movie (JS array), poster rail-এ click করলে hero বদলায় + ৮ সেকেন্ডে auto-rotate (user click করলে বন্ধ), trailer popup, free-trial signup popup (plan preset), genres, top-5, plans, devices, FAQ। ছবি ছাড়া প্রতিটা movie নিজস্ব gradient poster দেখায়।
 - Rydora: user-এর ছবি বসানো (৬ গাড়ি, about); hero-র লাল SUV আসেনি, তাই সাদা Axio rembg দিয়ে কেটে hero-তে; fleet card-এ `object-fit:cover` (ছবিতে নিজস্ব grey background)।
 - Rydora Car Rental (নতুন): dark-red hero panel + hero booking form card, ৩ feature, why-us numbered points, filter tab সহ ৬ গাড়ির fleet (Sedan/SUV/Microbus/Luxury), 3 steps, CTA, FAQ; "View Details" চাপলে popup-এ সেই গাড়ির নাম; ৮টা image prompt (সব গাড়ি একই angle ও background)।
