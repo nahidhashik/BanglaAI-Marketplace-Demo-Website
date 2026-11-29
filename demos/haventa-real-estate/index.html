@@ -50,7 +50,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(20,33,27,.08)}
 .burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 
 /* hero */
-.hero-card{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#DCEDE4 0%,#EEF4EE 45%,#FBE3D6 100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;padding:56px 0 56px 56px;min-height:520px}
+.hero-card{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#DCEDE4 0%,#EEF4EE 45%,#FBE3D6 100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch;gap:40px;padding:0 0 0 56px;min-height:540px}
+.hero-l{align-self:center;padding:56px 0}
 .hero-card::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(224,120,78,.28),transparent 65%)}
 .hero-l{position:relative;z-index:1}
 .hero-l small{display:inline-block;font-size:13px;color:var(--green);background:rgba(255,255,255,.7);padding:5px 12px;border-radius:999px;font-weight:500}
@@ -60,8 +61,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(20,33,27,.08)}
 .sub{display:flex;gap:8px;margin-top:28px;background:#fff;border-radius:999px;padding:6px;max-width:440px;box-shadow:0 14px 30px rgba(20,33,27,.08)}
 .sub input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;font:inherit;font-size:15px;background:transparent;min-height:44px}
 .hero-r{position:relative;z-index:1;height:100%;min-height:420px}
-.hero-r .ph{position:absolute;inset:0;background:none}
-.hero-r .ph img{object-fit:contain;object-position:center right;filter:drop-shadow(0 30px 30px rgba(20,33,27,.25))}
+.hero-r .ph{position:absolute;inset:0 0 0 0;background:none;border-radius:26px 0 0 26px}
+.hero-r .ph img{object-fit:cover;object-position:40% center;box-shadow:0 30px 60px rgba(20,33,27,.25)}
 .hero-r .pi{opacity:.35}
 .tag-f{position:absolute;z-index:2;left:6%;bottom:8%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px rgba(20,33,27,.15);display:flex;gap:10px;align-items:center;font-size:13px}
 .tag-f i{width:38px;height:38px;border-radius:10px;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;font-style:normal}
@@ -166,9 +167,10 @@ dialog.mod[open]{animation:pop .25s ease}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 
 @media (max-width:1020px){
-  .hero-card{grid-template-columns:minmax(0,1fr);padding:40px 28px 0;min-height:0}
+  .hero-card{grid-template-columns:minmax(0,1fr);padding:0 28px 28px;min-height:0;gap:0}
+  .hero-l{padding:40px 0 28px}
   .hero-r{min-height:340px}
-  .hero-r .ph img{object-position:center bottom}
+  .hero-r .ph{border-radius:20px}
   .track{grid-auto-columns:calc((100% - 24px)/2)}
   .about{grid-template-columns:minmax(0,1fr);gap:32px}
   .news{grid-template-columns:minmax(0,1fr);padding:36px 28px 0}
@@ -192,8 +194,9 @@ dialog.mod[open]{animation:pop .25s ease}
   .track{grid-auto-columns:86%}
   .fgrid{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:minmax(0,1fr)}
-  .hero-card{padding:32px 20px 0;border-radius:22px}
-  .hero-r{min-height:260px}
+  .hero-card{padding:0 16px 16px;border-radius:22px}
+  .hero-l{padding:30px 4px 22px}
+  .hero-r{min-height:240px}
   .news{padding:28px 20px 0;border-radius:22px}
   .tag-f{left:0;bottom:4%}
 }
@@ -225,7 +228,7 @@ dialog.mod[open]{animation:pop .25s ease}
       </form>
     </div>
     <div class="hero-r">
-      <div class="ph"><span class="pi"><svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></span><img src="img/hero-house.webp" alt="Modern two-storey villa with warm lights and a garden" onerror="this.remove()"></div>
+      <div class="ph"><span class="pi"><svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></span><img src="img/hero-house.webp" alt="Modern two-storey tropical villa with pool and garden" onerror="this.remove()"></div>
       <div class="tag-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><span><b>Verified documents</b>RAJUK-approved projects</span></div>
     </div>
   </div>

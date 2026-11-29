@@ -64,7 +64,9 @@
 8. Gemini কখনো গোল frame-এর ছবি আগে থেকেই circle করে দেয় (কোণা সাদা) — তখন চারদিক থেকে ~3.5% crop করে বসানো, না হলে circle-এর কিনারায় সাদা রেখা আসে।
 9. **যে ছবি এখনো আসেনি তার fallback chain**: backdrop না থাকলে poster ডানে (mask দিয়ে বামে মিলিয়ে), poster-ও না থাকলে gradient — `onerror`-এ একবার `src` বদলে (`data-f` flag), দ্বিতীয়বার fail হলে remove।
 10. Gemini অনেক সময় poster-এর উপর নাম লিখে দেয় — তখন সেই movie-তে `titled:true` রেখে page-এর নিজের title overlay বন্ধ, যাতে নাম দুবার না দেখায়।
-11. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
+11. User কখনো অনেকগুলো ছবি **একটা collage-এ** পাঠায় (সাদা gutter সহ grid) — numpy দিয়ে সাদা column/row খুঁজে প্রতিটা tile আলাদা করে কাটা।
+12. Cutout-এর জন্য চাওয়া ছবি যদি পুরো দৃশ্যসহ আসে, জোর করে background না কেটে layout বদলানো (যেমন hero-তে গোলাকার photo card) — দেখতে বেশি ভালো লাগে।
+13. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
 
 ## 4. User-এর পছন্দ
 
@@ -83,12 +85,13 @@
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
-| Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | 🕓 Placeholder সহ তৈরি — ৯টা ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`); শুরু থেকেই নতুন responsive নিয়মে বানানো, ৯ width scan পাস |
+| Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | ✅ hero, ৬ project (collage থেকে কাটা), about বসানো; শুধু `news-house` বাকি; ৯ width scan পাস |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Haventa: ছবি বসানো — ৬টা project একটা collage থেকে কেটে আলাদা; hero ছবি পুরো দৃশ্যসহ আসায় cutout না করে hero-তে ডানপাশে full-height photo card (mobile-এ লেখার নিচে)।
 - Haventa Real Estate (নতুন): gradient hero card + email CTA + cutout house, "Everything should be this easy" ৩ ধাপ, ৬ project carousel (JS array, arrow), brokerage + stats placeholder, FAQ, newsletter; site-visit popup-এ project নাম। Explicit grid breakpoint (1020/900/640/420) — auto-fit ব্যবহার করা হয়নি।
 - Reelora: Sky Riders poster যোগ (`titled:true`) — ৬টা poster সম্পূর্ণ।
 - **Responsive audit (সব ৭টা demo)**: ৯টা width-এ scan + tablet screenshot; glow overflow, 320px grid overflow, ৩+১ grid ঠিক করা; `tools/responsive_check.py` যোগ।
