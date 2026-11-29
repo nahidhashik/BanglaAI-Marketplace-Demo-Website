@@ -17,6 +17,7 @@
 - [ ] Reference-এর layout ও section-এর ধরন মানা, কিন্তু brand নাম বানানো (যেমন FixFlow, TripNest) — আসল কোম্পানির নাম/logo কপি নয়।
 - [ ] **রঙ reference থেকে আলাদা** রাখতে হবে, আর আগের demo-গুলোর থেকেও আলাদা।
 - [ ] Hero, services/features, pricing বা destinations, steps, FAQ, CTA, footer।
+- [ ] Footer-এর copyright line-এ **credit বাধ্যতামূলক**: `Designed & developed by www.banglaai.io` (link সহ, `target="_blank"`)।
 - [ ] Footer-এ social media **icon only** (নাম নয়), brand রঙের গোল circle-এ।
 - [ ] Responsive: phone (390px) ও desktop দুটোতেই ঠিক — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
 - [ ] Form/popup **demo only**: submit করলে কোনো data পাঠানো হয় না, সরাসরি "Thank you, [নাম]!" popup।
@@ -61,6 +62,7 @@
 ## 6. Change log
 
 ### 2026-11-29
+- তিনটা demo-র footer-এ (FixFlow-এর blue backup সহ) "Designed & developed by www.banglaai.io" credit link যোগ; এখন থেকে প্রতিটা demo-তে বাধ্যতামূলক।
 - TripNest: user-এর দেওয়া ৭টা Gemini ছবি বসানো — hero (background কাটা), ৬ destination, trip card; mobile-এ ভাসমান card মুখ ঢাকছিল → নিচে সরানো।
 - TripNest: user SVG ছবি পছন্দ করেননি → `demos/tripnest-travel/IMAGE_PROMPTS.md`-এ ৭টা image prompt (hero + ৬ destination) যোগ; ছবি পেলে বসানো হবে।
 - Repo set up: তিনটা demo, gallery `index.html`, `README.md`, এই `LEARNINGS.md`।
