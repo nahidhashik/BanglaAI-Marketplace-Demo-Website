@@ -42,7 +42,9 @@
 2. ছবি পেলে: `PIL` দিয়ে 1200px max, **WebP quality ~78** (প্রতিটা ~50–130 KB)।
 3. Hero-তে মানুষের ছবি: plain background-এ চাওয়া → `rembg` (`isnet-general-use` model) দিয়ে background কেটে transparent WebP, `getbbox()` দিয়ে crop।
 4. সব `<img>`-এ `alt`, `width/height`, card ছবিতে `loading="lazy"`।
-5. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
+5. **ছবির আগেই page বানানো যায়**: প্রতিটা ছবির জায়গা `.ph` container (branded gradient + icon) আর ভেতরে `<img src="img/x.webp" onerror="this.remove()">` — ছবি না থাকলে placeholder দেখায়, ছবি দিলে code না বদলেই বসে যায়।
+6. People photo-তে uniform/রঙ page-এর palette মিলিয়ে prompt-এ লিখে দেওয়া (যেমন indigo apron + lemon gloves)।
+7. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
 
 ## 4. User-এর পছন্দ
 
@@ -57,11 +59,13 @@
 |---|---|---|---|---|
 | Claude মাস্টারক্লাস (BanglaAI course) | `demos/claude-masterclass/` | নিজস্ব design (Design canvas থেকে) | Navy + orange (BanglaAI brand) | ✅ Approved ("Perfect") |
 | FixFlow Plumbing | `demos/fixflow-plumbing/` | Plumbing service template | Teal + amber (blue backup: `index-blue.html`) | ✅ Approved ("perfect") |
-| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | 🕓 আসল ছবি বসানো হয়েছে — user review-এর অপেক্ষায় |
+| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | ✅ আসল ছবি সহ, credit যোগ |
+| BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | 🕓 Placeholder সহ তৈরি — ৮টা ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`) |
 
 ## 6. Change log
 
 ### 2026-11-29
+- BrightNest Cleaning (নতুন): hero, service carousel (arrow button সহ), about, 3 steps, pricing, inline free-quote form + booking popup, FAQ; ছবির জন্য ৮টা prompt; ছবি ছাড়াই placeholder দিয়ে চলে। Floating button-এ WhatsApp icon না দিয়ে calendar icon, কারণ এটা booking খোলে।
 - তিনটা demo-র footer-এ (FixFlow-এর blue backup সহ) "Designed & developed by www.banglaai.io" credit link যোগ; এখন থেকে প্রতিটা demo-তে বাধ্যতামূলক।
 - TripNest: user-এর দেওয়া ৭টা Gemini ছবি বসানো — hero (background কাটা), ৬ destination, trip card; mobile-এ ভাসমান card মুখ ঢাকছিল → নিচে সরানো।
 - TripNest: user SVG ছবি পছন্দ করেননি → `demos/tripnest-travel/IMAGE_PROMPTS.md`-এ ৭টা image prompt (hero + ৬ destination) যোগ; ছবি পেলে বসানো হবে।
