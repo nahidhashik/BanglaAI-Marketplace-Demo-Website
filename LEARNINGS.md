@@ -48,7 +48,8 @@
 5. **ছবির আগেই page বানানো যায়**: প্রতিটা ছবির জায়গা `.ph` container (branded gradient + icon) আর ভেতরে `<img src="img/x.webp" onerror="this.remove()">` — ছবি না থাকলে placeholder দেখায়, ছবি দিলে code না বদলেই বসে যায়।
 6. People photo-তে uniform/রঙ page-এর palette মিলিয়ে prompt-এ লিখে দেওয়া (যেমন indigo apron + lemon gloves)।
 7. **Full-width background hero-তে মানুষ থাকলে mobile-এ ছবিটা লেখার পেছনে না রেখে লেখার নিচে আলাদা block হিসেবে** (`flex-direction:column-reverse`), না হলে overlay-তে মুখ ঝাপসা হয়।
-8. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
+8. Gemini কখনো গোল frame-এর ছবি আগে থেকেই circle করে দেয় (কোণা সাদা) — তখন চারদিক থেকে ~3.5% crop করে বসানো, না হলে circle-এর কিনারায় সাদা রেখা আসে।
+9. **Mobile-এ ভাসমান card যেন মুখ না ঢাকে** — 390px-এ screenshot নিয়ে check করে card-এর জায়গা বদলানো।
 
 ## 4. User-এর পছন্দ
 
@@ -65,11 +66,12 @@
 | FixFlow Plumbing | `demos/fixflow-plumbing/` | Plumbing service template | Teal + amber (blue backup: `index-blue.html`) | ✅ Approved ("perfect") |
 | TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | ✅ আসল ছবি সহ, credit যোগ |
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
-| Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | 🕓 Placeholder সহ তৈরি — ৪টা ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`) |
+| Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Nexora: user-এর ৪টা ছবি বসানো (hero circle — আগে থেকে গোল ছিল, তাই inner crop; ৩টা portfolio)।
 - Nexora Agency (নতুন): dark hero + circle photo + ঘুরন্ত dashed ring, fictional "Trusted by" brands, ৬ service card (hover-এ dark highlight), 4-step process, 3 portfolio card, pricing, FAQ, CTA, consultation popup; ৪টা image prompt।
 - BrightNest: user-এর ৭টা ছবি বসানো (hero, home, office, deep, kitchen, bathroom, about); mobile-এ hero ছবি লেখার নিচে আলাদা block। `move.jpg` এখনো আসেনি।
 - BrightNest Cleaning (নতুন): hero, service carousel (arrow button সহ), about, 3 steps, pricing, inline free-quote form + booking popup, FAQ; ছবির জন্য ৮টা prompt; ছবি ছাড়াই placeholder দিয়ে চলে। Floating button-এ WhatsApp icon না দিয়ে calendar icon, কারণ এটা booking খোলে।
