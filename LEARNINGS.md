@@ -21,6 +21,7 @@
 - [ ] Footer-এ social media **icon only** (নাম নয়), brand রঙের গোল circle-এ।
 - [ ] Responsive: phone (390px) ও desktop দুটোতেই ঠিক — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
 - [ ] Form/popup **demo only**: submit করলে কোনো data পাঠানো হয় না, সরাসরি "Thank you, [নাম]!" popup।
+- [ ] "Trusted by" brand logo দরকার হলে **বানানো নাম** (আসল কোম্পানির logo নয়) আর `IMAGE_PROMPTS.md`/notes-এ লিখে রাখা যে এগুলো sample।
 - [ ] বানানো review/testimonial দেওয়া যাবে না। অজানা সংখ্যা/দাম `[ ]` placeholder বা "sample" লেখা।
 - [ ] Photo না থাকলে SVG illustration দিয়ে hero/card বানানো — কিন্তু travel/lifestyle ধরনের page-এ illustration যথেষ্ট নয়; আগেই user-কে image prompt দেওয়ার প্রস্তাব করা।
 - [ ] Publish করার আগে browser-এ test (desktop, mobile, sandboxed preview-তে popup)।
@@ -35,6 +36,8 @@
 | Popup আসছিল না যখন phone-এ "ddd" লেখা | Demo-তে strict validation submit আটকে দিচ্ছিল, error স্ক্রিনের বাইরে ছিল | Demo-তে validation নেই — সবসময় popup |
 | Logo-তে "Fix Flow" / "Trip Nest" ফাঁক | `display:flex; gap` text node আর `<b>`-কে আলাদা item বানায় | Logo text `<span>`-এ wrap করা বা flex সরানো |
 | কিছু heading serif font-এ দেখাচ্ছিল | `font-family:'Plus Jakarta Sans'` fallback ছাড়া | সবসময় fallback: `'Font',Inter,sans-serif` |
+| Mobile-এ "Trusted by" logo row-এর উপরে বড় ফাঁক | `.hero .wrap` selector hero-র ভেতরের অন্য `.wrap`-কেও (brands strip) ধরে ফেলেছিল | Section-এর নিজের container-এ child selector: `.hero > .wrap` |
+| Mobile sticky bar-এর button-এর লেখা দুই লাইনে ভেঙে যাচ্ছিল | লম্বা label ("Free Consultation") | ছোট label ("Book a Call") + `white-space:nowrap` |
 | Demo-তে WhatsApp button দেখে user বিভ্রান্ত | Real-use flow demo-তে ঢুকিয়ে দেওয়া হয়েছিল | Demo-তে শুধু simple thank-you, extra step নয় |
 
 ### ছবি নিয়ে কাজ (workflow)
@@ -62,10 +65,12 @@
 | FixFlow Plumbing | `demos/fixflow-plumbing/` | Plumbing service template | Teal + amber (blue backup: `index-blue.html`) | ✅ Approved ("perfect") |
 | TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | ✅ আসল ছবি সহ, credit যোগ |
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
+| Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | 🕓 Placeholder সহ তৈরি — ৪টা ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`) |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Nexora Agency (নতুন): dark hero + circle photo + ঘুরন্ত dashed ring, fictional "Trusted by" brands, ৬ service card (hover-এ dark highlight), 4-step process, 3 portfolio card, pricing, FAQ, CTA, consultation popup; ৪টা image prompt।
 - BrightNest: user-এর ৭টা ছবি বসানো (hero, home, office, deep, kitchen, bathroom, about); mobile-এ hero ছবি লেখার নিচে আলাদা block। `move.jpg` এখনো আসেনি।
 - BrightNest Cleaning (নতুন): hero, service carousel (arrow button সহ), about, 3 steps, pricing, inline free-quote form + booking popup, FAQ; ছবির জন্য ৮টা prompt; ছবি ছাড়াই placeholder দিয়ে চলে। Floating button-এ WhatsApp icon না দিয়ে calendar icon, কারণ এটা booking খোলে।
 - তিনটা demo-র footer-এ (FixFlow-এর blue backup সহ) "Designed & developed by www.banglaai.io" credit link যোগ; এখন থেকে প্রতিটা demo-তে বাধ্যতামূলক।

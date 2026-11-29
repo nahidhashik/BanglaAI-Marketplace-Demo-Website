@@ -12,6 +12,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | FixFlow Plumbing — home service | [`demos/fixflow-plumbing/`](demos/fixflow-plumbing/index.html) |
 | TripNest Travel — travel agency | [`demos/tripnest-travel/`](demos/tripnest-travel/index.html) |
 | BrightNest Cleaning — cleaning service | [`demos/brightnest-cleaning/`](demos/brightnest-cleaning/index.html) |
+| Nexora Agency — digital marketing agency | [`demos/nexora-agency/`](demos/nexora-agency/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
