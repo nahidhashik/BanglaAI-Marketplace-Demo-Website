@@ -21,7 +21,7 @@
 - [ ] Responsive: phone (390px) ও desktop দুটোতেই ঠিক — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
 - [ ] Form/popup **demo only**: submit করলে কোনো data পাঠানো হয় না, সরাসরি "Thank you, [নাম]!" popup।
 - [ ] বানানো review/testimonial দেওয়া যাবে না। অজানা সংখ্যা/দাম `[ ]` placeholder বা "sample" লেখা।
-- [ ] Photo না থাকলে SVG illustration দিয়ে hero/card বানানো।
+- [ ] Photo না থাকলে SVG illustration দিয়ে hero/card বানানো — কিন্তু travel/lifestyle ধরনের page-এ illustration যথেষ্ট নয়; আগেই user-কে image prompt দেওয়ার প্রস্তাব করা।
 - [ ] Publish করার আগে browser-এ test (desktop, mobile, sandboxed preview-তে popup)।
 
 ## 3. Bug থেকে শেখা (অবশ্যই মানতে হবে)
@@ -49,11 +49,12 @@
 |---|---|---|---|---|
 | Claude মাস্টারক্লাস (BanglaAI course) | `demos/claude-masterclass/` | নিজস্ব design (Design canvas থেকে) | Navy + orange (BanglaAI brand) | ✅ Approved ("Perfect") |
 | FixFlow Plumbing | `demos/fixflow-plumbing/` | Plumbing service template | Teal + amber (blue backup: `index-blue.html`) | ✅ Approved ("perfect") |
-| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | 🕓 Review-এর অপেক্ষায় |
+| TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | 🕓 User illustration পছন্দ করেননি — আসল ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`) |
 
 ## 6. Change log
 
 ### 2026-11-29
+- TripNest: user SVG ছবি পছন্দ করেননি → `demos/tripnest-travel/IMAGE_PROMPTS.md`-এ ৭টা image prompt (hero + ৬ destination) যোগ; ছবি পেলে বসানো হবে।
 - Repo set up: তিনটা demo, gallery `index.html`, `README.md`, এই `LEARNINGS.md`।
 - Claude মাস্টারক্লাস: footer-এ brand রঙের social icon; Enroll popup form (demo only); popup bug fix (sandbox, hidden, নাম)।
 - FixFlow Plumbing: প্রথম version blue → user-এর অনুরোধে teal + amber; font fallback fix।
