@@ -19,7 +19,11 @@
 - [ ] Hero, services/features, pricing বা destinations, steps, FAQ, CTA, footer।
 - [ ] Footer-এর copyright line-এ **credit বাধ্যতামূলক**: `Designed & developed by www.banglaai.io` (link সহ, `target="_blank"`)।
 - [ ] Footer-এ social media **icon only** (নাম নয়), brand রঙের গোল circle-এ।
-- [ ] Responsive: phone (390px) ও desktop দুটোতেই ঠিক — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
+- [ ] Responsive: phone ও desktop — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
+- [ ] **Responsive check বাধ্যতামূলক — শুধু 390 আর 1366 নয়**: `python3 tools/responsive_check.py` চালিয়ে **320, 360, 390, 414, 768, 834, 1024, 1280, 1920** — ৯টা width-এ overflow scan (output খালি হতে হবে), তারপর 768 ও 1024-এ screenshot দেখে layout চোখে দেখা।
+- [ ] Grid-এ `minmax(Npx,1fr)` কখনো একা নয় → `minmax(min(Npx,100%),1fr)` (না হলে 320px-এ card বাইরে যায়)।
+- [ ] ৪টা item-এর grid-এ auto-fit নয় → নির্দিষ্ট `repeat(4)` → ≤980px `repeat(2)` → ≤520px ১টা (না হলে 768/1024-এ ৩+১ অনাথ card)। ৩টা item হলে `repeat(3)` → phone-এ ১টা।
+- [ ] Decorative glow/blob (`right:-120px` ইত্যাদি) যে section-এ, সেই container-এ `position:relative; overflow:hidden` — body-র `overflow-x:hidden` যথেষ্ট নয় (mobile Safari-তে page পাশে সরে)।
 - [ ] Form/popup **demo only**: submit করলে কোনো data পাঠানো হয় না, সরাসরি "Thank you, [নাম]!" popup।
 - [ ] "Trusted by" brand logo দরকার হলে **বানানো নাম** (আসল কোম্পানির logo নয়) আর `IMAGE_PROMPTS.md`/notes-এ লিখে রাখা যে এগুলো sample।
 - [ ] **Copyright**: reference-এ আসল সিনেমা/চরিত্র/brand (Marvel, Spider-Man, IMDb logo ইত্যাদি) থাকলে layout নেওয়া যাবে, কিন্তু content নিজের বানানো — fictional title, নিজের poster prompt, generic ★ rating badge।
@@ -44,6 +48,9 @@
 | Hero-র লেখা mobile-এ ডানে কেটে যাচ্ছিল, desktop-এ logo-র সাথে align হচ্ছিল না | `display:flex; flex-direction:column` parent-এ `.wrap{margin:0 auto}` child shrink-to-content হয়ে যায় (রেল/carousel যত চওড়া তত চওড়া) | Flex column-এর ভেতরের `.wrap`-এ `width:100%` |
 | Mobile-এ hero-র উপরের padding হারিয়ে লেখা fixed header-এর নিচে ঢুকে যাচ্ছিল | Media query-তে `.wrap{padding:0 18px}` shorthand আগের `padding-top`-কে মুছে দেয় | Media query-তে শুধু `padding-left/right` লেখা |
 | Spec label-এ emoji (⚙ 👤 ❄) | দ্রুত লিখতে গিয়ে | সবসময় ছোট inline SVG icon — emoji নয় |
+| Claude মাস্টারক্লাস সব width-এ ১২০px পাশে বাড়তি | Hero-র glow `right:-120px` main-এর বাইরে | `<main style="position:relative;overflow:hidden">` |
+| 320px-এ card ৪px বাইরে (Claude, FixFlow, TripNest), BrightNest quote form ১px বাইরে | `minmax(300px,1fr)` + padding; flex-basis 440px form-এর min-content | `minmax(min(300px,100%),1fr)`; form-এ `min-width:0` |
+| Tablet-এ ৩+১ অনাথ card (TripNest services, Claude "কাদের জন্য", Nexora process, Rydora features) | auto-fit width অনুযায়ী ৩ কলাম বানায় | নির্দিষ্ট 4→2→1 / 3→1 breakpoint |
 | Demo-তে WhatsApp button দেখে user বিভ্রান্ত | Real-use flow demo-তে ঢুকিয়ে দেওয়া হয়েছিল | Demo-তে শুধু simple thank-you, extra step নয় |
 
 ### ছবি নিয়ে কাজ (workflow)
@@ -81,6 +88,7 @@
 ## 6. Change log
 
 ### 2026-11-29
+- **Responsive audit (সব ৭টা demo)**: ৯টা width-এ scan + tablet screenshot; glow overflow, 320px grid overflow, ৩+১ grid ঠিক করা; `tools/responsive_check.py` যোগ।
 - Reelora: ৫টা poster বসানো (station/ashen/shadow-এ নাম ছবিতেই — `titled:true`); backdrop না থাকায় hero-তে poster ডানে mask-fade দিয়ে fallback।
 - Reelora Streaming (নতুন): full-bleed hero, ৬টা fictional movie (JS array), poster rail-এ click করলে hero বদলায় + ৮ সেকেন্ডে auto-rotate (user click করলে বন্ধ), trailer popup, free-trial signup popup (plan preset), genres, top-5, plans, devices, FAQ। ছবি ছাড়া প্রতিটা movie নিজস্ব gradient poster দেখায়।
 - Rydora: user-এর ছবি বসানো (৬ গাড়ি, about); hero-র লাল SUV আসেনি, তাই সাদা Axio rembg দিয়ে কেটে hero-তে; fleet card-এ `object-fit:cover` (ছবিতে নিজস্ব grey background)।
