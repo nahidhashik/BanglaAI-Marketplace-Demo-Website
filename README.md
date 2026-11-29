@@ -13,6 +13,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | TripNest Travel — travel agency | [`demos/tripnest-travel/`](demos/tripnest-travel/index.html) |
 | BrightNest Cleaning — cleaning service | [`demos/brightnest-cleaning/`](demos/brightnest-cleaning/index.html) |
 | Nexora Agency — digital marketing agency | [`demos/nexora-agency/`](demos/nexora-agency/index.html) |
+| Rydora Car Rental — car rental | [`demos/rydora-car-rental/`](demos/rydora-car-rental/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
