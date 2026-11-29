@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelora — Watch new movies &amp; series online</title>
+<meta name="description" content="Stream new movies, series and Bangla originals in HD on any device. Start your free trial today.">
+<meta name="theme-color" content="#08070D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08070D;--bg2:#12101C;--bg3:#1B1828;--mag:#FF2E88;--vio:#7C3AED;--text:#F4F2FA;--muted:#A6A1B8;--line:rgba(255,255,255,.1);--max:1280px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--mag)}
+.disp{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.sec{padding:84px 0}
+.h2{margin:0;font-size:clamp(34px,4.6vw,52px);line-height:1}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-mag{background:linear-gradient(135deg,var(--mag),var(--vio));color:#fff;box-shadow:0 12px 30px rgba(255,46,136,.35)}.btn-mag:hover{color:#fff}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}.btn-ghost:hover{color:#fff;background:rgba(255,255,255,.12)}
+.btn-sm{min-height:42px;padding:8px 16px;font-size:14px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
+header.scrolled{background:rgba(8,7,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;position:relative}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:18px}
+.logo b{background:linear-gradient(135deg,var(--mag),var(--vio));color:#fff;padding:3px 9px;border-radius:6px;font-size:14px;letter-spacing:.06em}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a{color:#D9D6E4;text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.on{color:#fff;border-color:var(--mag)}
+.icons{display:flex;align-items:center;gap:8px}
+.ibtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ibtn:hover{background:rgba(255,255,255,.16)}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;min-height:760px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;transition:opacity .6s ease}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right}
+.hero-bg .art{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,7,13,.96) 0%,rgba(8,7,13,.78) 34%,rgba(8,7,13,.1) 70%),linear-gradient(0deg,var(--bg) 2%,rgba(8,7,13,0) 42%)}
+.hero-in{width:100%;position:relative;z-index:2;padding-top:140px;padding-bottom:30px}
+.info{max-width:560px;min-height:330px;transition:opacity .35s}
+.info.fade{opacity:0}
+.badge-new{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mag)}
+.info h1{margin:10px 0 0;font-size:clamp(56px,8vw,96px);line-height:.92}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font-size:14px;color:#D9D6E4}
+.meta .rate{display:inline-flex;align-items:center;gap:5px;background:#FFC93C;color:#1A1200;font-weight:700;padding:2px 8px;border-radius:6px}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.meta .q{border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:0 6px;font-size:12px;font-weight:700}
+.info p{margin:16px 0 0;color:#CFCBDB;font-size:16px;max-width:520px}
+.info .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:34px}
+.rail-head h2{margin:0;font-size:15px;font-weight:600;color:#D9D6E4;font-family:Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(8,7,13,.4);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrows button:hover{background:var(--mag);border-color:var(--mag)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 22px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.poster{position:relative;flex:0 0 160px;aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:0;padding:0;cursor:pointer;scroll-snap-align:start;background:var(--bg3);transition:transform .25s,box-shadow .25s,outline-color .25s;outline:3px solid transparent;outline-offset:3px}
+.poster:hover{transform:translateY(-6px)}
+.poster[aria-current="true"]{outline-color:var(--mag);transform:translateY(-10px) scale(1.04);box-shadow:0 20px 40px rgba(255,46,136,.3)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .art,.poster .ttl{position:absolute;inset:0}
+.poster .ttl{display:flex;align-items:flex-end;padding:12px;font-size:26px;line-height:.95;color:#fff;text-align:left;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%)}
+.poster img ~ .ttl{display:none}
+
+/* generic placeholder art (until real images are added) */
+.art{background:var(--g)}
+.art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.22),transparent 45%)}
+.art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+
+/* genres */
+.genres{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:34px}
+.genre{position:relative;min-height:96px;border-radius:16px;padding:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.genre:hover{transform:translateY(-4px);border-color:var(--mag)}
+.genre b{position:relative;z-index:1;display:block;font-size:24px}
+.genre small{position:relative;z-index:1;color:var(--muted)}
+.genre::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.45;filter:blur(6px)}
+
+/* top list */
+.top{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:34px}
+.trow{display:flex;align-items:center;gap:16px;padding:12px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.trow .n{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1;width:44px;text-align:center;background:linear-gradient(180deg,#fff,rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.trow .mini{position:relative;flex:0 0 64px;aspect-ratio:2/3;border-radius:10px;overflow:hidden}
+.trow .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trow b{display:block}
+.trow small{color:var(--muted)}
+
+/* plans */
+.plans{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:40px}
+.plan{border-radius:22px;padding:30px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:linear-gradient(160deg,#2A0F2C,#1B1238);border-color:rgba(255,46,136,.6);box-shadow:0 30px 70px rgba(124,58,237,.25)}
+.plan .nm{font-weight:700;font-size:18px}
+.plan .pr{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:1}
+.plan .pr small{font-family:Inter,sans-serif;font-size:15px;color:var(--muted)}
+.plan ul{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:10px;flex:1;color:#D9D6E4}
+.plan li::before{content:"✓";color:var(--mag);font-weight:700;margin-right:10px}
+.plan .tag{align-self:flex-start;background:var(--mag);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan .btn{width:100%}
+
+/* devices */
+.devices{display:flex;flex-wrap:wrap;gap:40px;align-items:center;border-radius:28px;padding:48px;background:radial-gradient(circle at 85% 20%,rgba(124,58,237,.35),transparent 50%),var(--bg2);border:1px solid var(--line)}
+.devices .l{flex:1 1 420px}
+.devices .r{flex:1 1 360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dev{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-weight:600}
+.dev svg{color:var(--mag);flex:0 0 auto}
+
+/* faq */
+.faq{max-width:860px;margin:34px auto 0;display:flex;flex-direction:column;gap:10px}
+.faq details{border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--mag);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 22px 18px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:56px 0 26px;margin-top:84px}
+.fgrid{display:grid;gap:30px;grid-template-columns:1.8fr 1fr 1fr 1fr}
+footer h4{margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{width:42px;height:42px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.social a:hover{transform:translateY(-3px);color:#fff}
+.s-fb{background:#1877F2}.s-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}.s-yt{background:#FF0000}.s-x{background:#000;border:1px solid #333}
+.copy{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* modal */
+dialog.mod{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--text);box-shadow:0 40px 100px rgba(0,0,0,.7);overflow:auto}
+dialog.mod.wide{width:min(900px,calc(100% - 24px))}
+dialog.mod::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+dialog.mod[open]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.m-head{position:relative;padding:24px 24px 12px}
+.m-head h2{margin:0;font-size:34px;line-height:1}
+.m-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.m-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.08);font-size:24px;cursor:pointer;color:#fff}
+.m-body{padding:12px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:600}
+.fld input,.fld select{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:#fff;font:inherit;font-size:16px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--mag);box-shadow:0 0 0 3px rgba(255,46,136,.2)}
+.m-body .btn{width:100%;min-height:52px;font-size:16px}
+.done{padding:36px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.done .okc{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--mag),var(--vio));color:#fff;display:flex;align-items:center;justify-content:center}
+.done h3{margin:0;font-size:40px;line-height:1}
+.done p{margin:0;color:var(--muted)}
+.done .btn{width:100%;margin-top:8px}
+.player{position:relative;aspect-ratio:16/9;margin:0 24px 24px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center}
+.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.player .pb{position:relative;z-index:1;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.player small{position:relative;z-index:1;color:#E9E6F2}
+
+.mbar{display:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:960px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .burger{display:flex}
+  .menu{position:absolute;top:100%;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;padding:12px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);display:none}
+  .menu.open{display:flex}
+  .menu a{padding:12px 14px;border-radius:10px;border:0}
+  .hero{min-height:0}
+  .hero-in{padding-top:100px}
+  .info h1{font-size:clamp(44px,13vw,64px)}
+  .hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(8,7,13,.82) 50%,rgba(8,7,13,.35) 100%)}
+  .info{min-height:0}
+  .poster{flex-basis:128px}
+  .devices{padding:28px 20px}
+  .sec{padding:64px 0}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,7,13,.95);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;white-space:nowrap}
+  body{padding-bottom:70px}
+}
+@media (max-width:560px){.wrap{padding-left:18px;padding-right:18px}.fgrid{grid-template-columns:1fr}.devices .r{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="top"><div class="wrap nav">
+  <a class="logo" href="#top"><b>REEL</b>ORA</a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a class="on" href="#top">New Movie</a><a href="#genres">Genre</a><a href="#top10">Top 10</a><a href="#plans">Plans</a><a href="#faq">Help</a>
+  </nav>
+  <div class="icons">
+    <button class="ibtn" type="button" aria-label="Search" data-signup><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button class="btn btn-mag btn-sm" type="button" data-signup>Sign up</button>
+    <button class="ibtn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero" aria-label="Featured movie">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap hero-in">
+    <div class="info" id="info" aria-live="polite">
+      <span class="badge-new"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.7L6 22l1.5-7.2L2 10l7.1-1.1z"/></svg><span id="f-tag">New Release</span></span>
+      <h1 class="disp" id="f-title">Echoes of Neon</h1>
+      <div class="meta"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.7L6 22l1.5-7.2L2 10l7.1-1.1z"/></svg><span id="f-rate">8.4</span></span><span id="f-year">2026</span><i class="dot"></i><span id="f-time">2h 8m</span><i class="dot"></i><span id="f-genre">Sci-Fi</span><span class="q">HD</span></div>
+      <p id="f-desc"></p>
+      <div class="row">
+        <button class="btn btn-ghost" type="button" id="trailerBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Watch trailer</button>
+        <button class="btn btn-mag" type="button" data-signup><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch now</button>
+      </div>
+    </div>
+    <div class="rail-head"><h2>Now Streaming</h2><div class="arrows"><button type="button" id="prev" aria-label="Scroll left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Scroll right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="rail" id="rail" role="list"></div>
+  </div>
+</section>
+
+<section id="genres" class="sec" style="padding-top:40px"><div class="wrap">
+  <h2 class="h2 disp reveal">Browse by Genre</h2>
+  <div class="genres reveal">
+    <button class="genre" type="button" style="--c:#FF2E88" data-signup><b class="disp">Action</b><small>Explosive &amp; fast</small></button>
+    <button class="genre" type="button" style="--c:#7C3AED" data-signup><b class="disp">Sci-Fi</b><small>Future worlds</small></button>
+    <button class="genre" type="button" style="--c:#22D3EE" data-signup><b class="disp">Drama</b><small>Stories that stay</small></button>
+    <button class="genre" type="button" style="--c:#F59E0B" data-signup><b class="disp">Comedy</b><small>Laugh out loud</small></button>
+    <button class="genre" type="button" style="--c:#EF4444" data-signup><b class="disp">Horror</b><small>Lights off</small></button>
+    <button class="genre" type="button" style="--c:#10B981" data-signup><b class="disp">Animation</b><small>For the family</small></button>
+    <button class="genre" type="button" style="--c:#F472B6" data-signup><b class="disp">Romance</b><small>Love stories</small></button>
+    <button class="genre" type="button" style="--c:#A3E635" data-signup><b class="disp">Bangla Originals</b><small>Made at home</small></button>
+  </div>
+</div></section>
+
+<section id="top10" class="sec" style="padding-top:0"><div class="wrap">
+  <h2 class="h2 disp reveal">Top this week</h2>
+  <div class="top" id="topList"></div>
+</div></section>
+
+<section id="plans" class="sec" style="padding-top:0"><div class="wrap">
+  <div class="reveal" style="text-align:center"><h2 class="h2 disp">Choose your plan</h2><p class="muted" style="margin:10px 0 0">Sample pricing — cancel anytime. First 7 days free.</p></div>
+  <div class="plans">
+    <div class="plan reveal"><div class="nm">Mobile</div><div class="pr">৳149 <small>/ month</small></div><ul><li>1 phone or tablet</li><li>HD 720p</li><li>Download to watch offline</li></ul><button class="btn btn-ghost" type="button" data-signup data-plan="Mobile">Choose Mobile</button></div>
+    <div class="plan hot reveal"><span class="tag">Most Popular</span><div class="nm">Standard</div><div class="pr">৳299 <small>/ month</small></div><ul><li>2 screens at a time</li><li>Full HD 1080p</li><li>TV, laptop, phone</li><li>Bangla originals</li></ul><button class="btn btn-mag" type="button" data-signup data-plan="Standard">Choose Standard</button></div>
+    <div class="plan reveal"><div class="nm">Premium</div><div class="pr">৳499 <small>/ month</small></div><ul><li>4 screens at a time</li><li>4K Ultra HD + Dolby audio</li><li>Early access premieres</li><li>Family profiles</li></ul><button class="btn btn-ghost" type="button" data-signup data-plan="Premium">Choose Premium</button></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="devices reveal">
+    <div class="l"><h2 class="h2 disp">Watch anywhere, anytime</h2><p class="muted" style="margin:12px 0 22px;max-width:460px">Start on your TV, continue on your phone. Download favourites and watch offline on the go.</p><button class="btn btn-mag" type="button" data-signup>Start Free Trial</button></div>
+    <div class="r">
+      <div class="dev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>Smart TV</div>
+      <div class="dev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile</div>
+      <div class="dev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1 20h22"/></svg>Laptop</div>
+      <div class="dev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>Tablet</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="sec" style="padding-top:0"><div class="wrap">
+  <h2 class="h2 disp reveal" style="text-align:center">Questions?</h2>
+  <div class="faq">
+    <details class="reveal" open><summary>How does the free trial work?</summary><p>Enjoy 7 days free on any plan. Cancel before the trial ends and you won't be charged.</p></details>
+    <details class="reveal"><summary>How can I pay?</summary><p>Pay monthly with bKash, Nagad, debit/credit card or mobile balance.</p></details>
+    <details class="reveal"><summary>Can I download movies?</summary><p>Yes — download on phone or tablet and watch offline anywhere.</p></details>
+    <details class="reveal"><summary>Can I cancel anytime?</summary><p>Absolutely. No contracts and no cancellation fees.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><b>REEL</b>ORA</a><p class="muted" style="margin:12px 0 0;max-width:320px">Movies, series and Bangla originals — stream on any device.</p>
+      <div class="social" aria-label="Social media">
+        <a class="s-fb" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
+        <a class="s-ig" href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="s-yt" href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 7.8v8.4L16.8 12z"/></svg></a>
+        <a class="s-x" href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zM16.6 19.2h1.7L7.3 4.7H5.5z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Browse</h4><ul><li><a href="#top">New Movies</a></li><li><a href="#genres">Genres</a></li><li><a href="#top10">Top 10</a></li></ul></div>
+    <div><h4>Account</h4><ul><li><a href="#plans">Plans</a></li><li><a href="#" data-signup>Sign up</a></li><li><a href="#faq">Help Center</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>support@reelora.tv</li><li>+880 1XXX-XXXXXX</li></ul></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> Reelora. All movie titles and posters are fictional samples.</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
+</div></footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-ghost" href="#plans">Plans</a><button class="btn btn-mag" type="button" data-signup>Start Free Trial</button></div>
+
+<dialog class="mod" id="signup" aria-labelledby="su-title">
+  <div class="m-head"><h2 class="disp" id="su-title">Start your <span style="color:var(--mag)">free trial</span></h2><p id="su-sub">7 days free, then choose any plan. Cancel anytime.</p><button class="m-close" type="button" data-close aria-label="Close">×</button></div>
+  <form class="m-body" id="suForm" novalidate>
+    <div class="fld"><label for="s-name">Full name</label><input id="s-name" autocomplete="name" placeholder="Your name"></div>
+    <div class="fld"><label for="s-phone">Phone or email</label><input id="s-phone" autocomplete="email" placeholder="01XXXXXXXXX or you@email.com"></div>
+    <div class="fld"><label for="s-plan">Plan</label><select id="s-plan"><option>Mobile</option><option selected>Standard</option><option>Premium</option></select></div>
+    <button class="btn btn-mag" type="button" id="s-submit">Start Watching</button>
+  </form>
+  <div class="done" id="suDone" hidden>
+    <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 class="disp">Thank you<span id="d-name"></span>!</h3>
+    <p>Your free trial is ready. Enjoy unlimited movies for the next 7 days.</p>
+    <button class="btn btn-mag" type="button" data-close>Start Exploring</button>
+  </div>
+</dialog>
+
+<dialog class="mod wide" id="trailer" aria-labelledby="tr-title">
+  <div class="m-head"><h2 class="disp" id="tr-title">Trailer</h2><button class="m-close" type="button" data-close aria-label="Close">×</button></div>
+  <div class="player art" id="player"><span class="pb"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><small>Trailer plays here — add a YouTube / MP4 link in the real version</small></div>
+</dialog>
+
+<script>
+(function(){
+  const MOVIES = [
+    { id:"neon",    title:"Echoes of Neon",  tag:"New Release",   rate:"8.4", year:"2026", time:"2h 8m",  genre:"Sci-Fi · Thriller",     g:"linear-gradient(135deg,#0B1A3A,#3B0F5C 55%,#FF2E88)", desc:"In a rain-soaked megacity, a memory courier discovers that one of the memories she carries belongs to a crime that hasn't happened yet." },
+    { id:"monsoon", title:"The Last Monsoon",tag:"Bangla Original",rate:"8.1", year:"2025", time:"2h 15m", genre:"Drama · Romance",       g:"linear-gradient(135deg,#0F3B3A,#1E5F5A 50%,#F2B84B)", desc:"Two old friends reunite in their river village during the final monsoon before the land is lost to the water — and face the promise they never kept." },
+    { id:"shadow",  title:"Shadow Protocol", tag:"Trending #1",   rate:"7.8", year:"2026", time:"1h 58m", genre:"Action · Spy",          g:"linear-gradient(135deg,#120D0D,#4A0E0E 55%,#F97316)", desc:"A retired agent is pulled back for one last mission when a stolen code threatens to shut down every power grid in South Asia." },
+    { id:"ashen",   title:"Ashen Crown",     tag:"Epic Fantasy",  rate:"8.6", year:"2025", time:"2h 31m", genre:"Fantasy · Adventure",   g:"linear-gradient(135deg,#1A1208,#5A3A0C 55%,#FACC15)", desc:"A blacksmith's daughter forges a crown from dragon ash and must decide whether to wear it — or destroy the kingdom that demands it." },
+    { id:"station", title:"Station 9",       tag:"Midnight Pick", rate:"7.2", year:"2026", time:"1h 44m", genre:"Horror · Mystery",      g:"linear-gradient(135deg,#050807,#123026 55%,#4ADE80)", desc:"Night-shift workers at an abandoned railway station start receiving tickets for a train that stopped running fifty years ago." },
+    { id:"sky",     title:"Sky Riders",      tag:"Family Favourite",rate:"8.0",year:"2025", time:"1h 36m", genre:"Animation · Family",    g:"linear-gradient(135deg,#0B2A5A,#2563EB 50%,#FDE68A)", desc:"A shy kite-maker and her talking paper bird race across the skies of a floating city to save the winds that keep it aloft." }
+  ];
+  const $ = id => document.getElementById(id);
+  const imgTag = (src, alt) => `<img src="${src}" alt="${alt}" onerror="this.remove()">`;
+
+  // Hero
+  let current = 0, timer = null;
+  function show(i, user){
+    current = (i + MOVIES.length) % MOVIES.length;
+    const m = MOVIES[current], info = $("info");
+    info.classList.add("fade");
+    setTimeout(() => {
+      $("f-title").textContent = m.title; $("f-tag").textContent = m.tag; $("f-rate").textContent = m.rate;
+      $("f-year").textContent = m.year; $("f-time").textContent = m.time; $("f-genre").textContent = m.genre; $("f-desc").textContent = m.desc;
+      $("heroBg").innerHTML = `<div class="art" style="--g:${m.g}"></div>` + imgTag(`img/bd-${m.id}.webp`, "");
+      info.classList.remove("fade");
+    }, user === "init" ? 0 : 250);
+    document.querySelectorAll(".poster").forEach((p, k) => p.setAttribute("aria-current", k === current));
+    if (user === true) stopAuto();
+  }
+  const rail = $("rail");
+  rail.innerHTML = MOVIES.map((m, k) => `<button class="poster" type="button" role="listitem" aria-label="${m.title} — ${m.genre}"><span class="art" style="--g:${m.g}"></span>${imgTag(`img/poster-${m.id}.webp`, m.title + " poster")}<span class="ttl disp">${m.title}</span></button>`).join("");
+  rail.querySelectorAll(".poster").forEach((p, k) => p.addEventListener("click", () => show(k, true)));
+  const step = () => rail.querySelector(".poster").getBoundingClientRect().width + 18;
+  $("next").addEventListener("click", () => { rail.scrollBy({ left: step() * 2, behavior: "smooth" }); });
+  $("prev").addEventListener("click", () => { rail.scrollBy({ left: -step() * 2, behavior: "smooth" }); });
+  function stopAuto(){ clearInterval(timer); timer = null; }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show(current + 1), 8000);
+  show(0, "init");
+
+  // Top list
+  const order = [3, 0, 1, 5, 2];
+  $("topList").innerHTML = order.map((k, n) => { const m = MOVIES[k]; return `<div class="trow reveal"><span class="n">${n + 1}</span><span class="mini"><span class="art" style="position:absolute;inset:0;--g:${m.g}"></span>${imgTag(`img/poster-${m.id}.webp`, "")}</span><span><b>${m.title}</b><small>${m.genre} · ★ ${m.rate}</small></span></div>`; }).join("");
+
+  // Modals
+  const su = $("signup"), suForm = $("suForm"), suDone = $("suDone"), sBtn = $("s-submit"), tr = $("trailer");
+  const open = d => d.showModal ? d.showModal() : d.setAttribute("open","");
+  document.querySelectorAll("[data-signup]").forEach(el => el.addEventListener("click", e => {
+    e.preventDefault(); stopAuto();
+    suForm.hidden = false; suDone.hidden = true;
+    if (el.dataset.plan) $("s-plan").value = el.dataset.plan;
+    open(su); setTimeout(() => $("s-name").focus(), 50);
+  }));
+  $("trailerBtn").addEventListener("click", () => {
+    stopAuto(); const m = MOVIES[current];
+    $("tr-title").textContent = m.title + " — Trailer";
+    const pl = $("player"); pl.style.setProperty("--g", m.g);
+    pl.querySelectorAll("img").forEach(i => i.remove());
+    pl.insertAdjacentHTML("afterbegin", imgTag(`img/bd-${m.id}.webp`, ""));
+    open(tr);
+  });
+  [su, tr].forEach(d => {
+    d.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => d.close()));
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  });
+  suForm.addEventListener("submit", e => e.preventDefault());
+  // Demo only: nothing is sent anywhere — just shows the thank-you popup
+  sBtn.addEventListener("click", () => {
+    sBtn.disabled = true; sBtn.textContent = "Creating account…";
+    const name = $("s-name").value.trim();
+    setTimeout(() => { $("d-name").textContent = name ? ", " + name : ""; suForm.hidden = true; suDone.hidden = false; suForm.reset(); sBtn.disabled = false; sBtn.textContent = "Start Watching"; }, 700);
+  });
+
+  $("yr").textContent = new Date().getFullYear();
+  const burger = $("burger"), menu = $("menu");
+  burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }));
+  const header = $("top"), mbar = $("mbar");
+  const onScroll = () => { const y = window.scrollY; header.classList.toggle("scrolled", y > 20); mbar.classList.toggle("show", y > 700); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const ds = document.querySelectorAll(".faq details");
+  ds.forEach(d => d.addEventListener("toggle", () => { if (d.open) ds.forEach(o => o !== d && (o.open = false)); }));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+})();
+</script>
+</body>
+</html>

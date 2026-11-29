@@ -22,6 +22,7 @@
 - [ ] Responsive: phone (390px) ও desktop দুটোতেই ঠিক — horizontal scroll নেই; phone-এ hamburger menu + নিচে sticky CTA bar।
 - [ ] Form/popup **demo only**: submit করলে কোনো data পাঠানো হয় না, সরাসরি "Thank you, [নাম]!" popup।
 - [ ] "Trusted by" brand logo দরকার হলে **বানানো নাম** (আসল কোম্পানির logo নয়) আর `IMAGE_PROMPTS.md`/notes-এ লিখে রাখা যে এগুলো sample।
+- [ ] **Copyright**: reference-এ আসল সিনেমা/চরিত্র/brand (Marvel, Spider-Man, IMDb logo ইত্যাদি) থাকলে layout নেওয়া যাবে, কিন্তু content নিজের বানানো — fictional title, নিজের poster prompt, generic ★ rating badge।
 - [ ] বানানো review/testimonial দেওয়া যাবে না। অজানা সংখ্যা/দাম `[ ]` placeholder বা "sample" লেখা।
 - [ ] Photo না থাকলে SVG illustration দিয়ে hero/card বানানো — কিন্তু travel/lifestyle ধরনের page-এ illustration যথেষ্ট নয়; আগেই user-কে image prompt দেওয়ার প্রস্তাব করা।
 - [ ] Publish করার আগে browser-এ test (desktop, mobile, sandboxed preview-তে popup)।
@@ -40,6 +41,8 @@
 | Mobile sticky bar-এর button-এর লেখা দুই লাইনে ভেঙে যাচ্ছিল | লম্বা label ("Free Consultation") | ছোট label ("Book a Call") + `white-space:nowrap` |
 | Form card-এ পাশাপাশি দুটো date ঘর card-এর বাইরে বেরিয়ে যাচ্ছিল | `1fr 1fr` grid-এ date input-এর নিজস্ব min-width | `grid-template-columns:minmax(0,1fr) minmax(0,1fr)` + `input[type=date]{min-width:0}` |
 | Transparent (background কাটা) ছবির পেছনে placeholder-এর রেখা দেখা যাচ্ছিল | `.ph .pi` placeholder icon ছবির নিচে থেকেই যায়, transparent অংশ দিয়ে দেখা যায় | `.ph:has(img) .pi{display:none}` — ছবি থাকলে placeholder লুকানো |
+| Hero-র লেখা mobile-এ ডানে কেটে যাচ্ছিল, desktop-এ logo-র সাথে align হচ্ছিল না | `display:flex; flex-direction:column` parent-এ `.wrap{margin:0 auto}` child shrink-to-content হয়ে যায় (রেল/carousel যত চওড়া তত চওড়া) | Flex column-এর ভেতরের `.wrap`-এ `width:100%` |
+| Mobile-এ hero-র উপরের padding হারিয়ে লেখা fixed header-এর নিচে ঢুকে যাচ্ছিল | Media query-তে `.wrap{padding:0 18px}` shorthand আগের `padding-top`-কে মুছে দেয় | Media query-তে শুধু `padding-left/right` লেখা |
 | Spec label-এ emoji (⚙ 👤 ❄) | দ্রুত লিখতে গিয়ে | সবসময় ছোট inline SVG icon — emoji নয় |
 | Demo-তে WhatsApp button দেখে user বিভ্রান্ত | Real-use flow demo-তে ঢুকিয়ে দেওয়া হয়েছিল | Demo-তে শুধু simple thank-you, extra step নয় |
 
@@ -71,10 +74,12 @@
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
+| Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | 🕓 Gradient poster placeholder সহ তৈরি — ১২টা ছবির অপেক্ষায় (৬ poster + ৬ backdrop) |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Reelora Streaming (নতুন): full-bleed hero, ৬টা fictional movie (JS array), poster rail-এ click করলে hero বদলায় + ৮ সেকেন্ডে auto-rotate (user click করলে বন্ধ), trailer popup, free-trial signup popup (plan preset), genres, top-5, plans, devices, FAQ। ছবি ছাড়া প্রতিটা movie নিজস্ব gradient poster দেখায়।
 - Rydora: user-এর ছবি বসানো (৬ গাড়ি, about); hero-র লাল SUV আসেনি, তাই সাদা Axio rembg দিয়ে কেটে hero-তে; fleet card-এ `object-fit:cover` (ছবিতে নিজস্ব grey background)।
 - Rydora Car Rental (নতুন): dark-red hero panel + hero booking form card, ৩ feature, why-us numbered points, filter tab সহ ৬ গাড়ির fleet (Sedan/SUV/Microbus/Luxury), 3 steps, CTA, FAQ; "View Details" চাপলে popup-এ সেই গাড়ির নাম; ৮টা image prompt (সব গাড়ি একই angle ও background)।
 - Nexora: user-এর ৪টা ছবি বসানো (hero circle — আগে থেকে গোল ছিল, তাই inner crop; ৩টা portfolio)।
