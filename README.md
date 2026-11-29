@@ -15,6 +15,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | Nexora Agency — digital marketing agency | [`demos/nexora-agency/`](demos/nexora-agency/index.html) |
 | Rydora Car Rental — car rental | [`demos/rydora-car-rental/`](demos/rydora-car-rental/index.html) |
 | Reelora Streaming — movie streaming | [`demos/reelora-streaming/`](demos/reelora-streaming/index.html) |
+| Haventa Real Estate — property / builder | [`demos/haventa-real-estate/`](demos/haventa-real-estate/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
@@ -22,6 +23,13 @@ Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
 Settings → Pages → Source: `main` branch, `/ (root)` → Save। তারপর gallery পাওয়া যাবে:
 `https://nahidhashik.github.io/BanglaAI-Marketplace-Demo-Website/`
+
+## Responsive check
+
+```bash
+pip install playwright && playwright install chromium
+python3 tools/responsive_check.py   # কোনো output না এলে সব ঠিক
+```
 
 ## নিয়ম ও শেখা
 
