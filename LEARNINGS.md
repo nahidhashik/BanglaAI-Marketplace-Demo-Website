@@ -39,6 +39,7 @@
 | Mobile-এ "Trusted by" logo row-এর উপরে বড় ফাঁক | `.hero .wrap` selector hero-র ভেতরের অন্য `.wrap`-কেও (brands strip) ধরে ফেলেছিল | Section-এর নিজের container-এ child selector: `.hero > .wrap` |
 | Mobile sticky bar-এর button-এর লেখা দুই লাইনে ভেঙে যাচ্ছিল | লম্বা label ("Free Consultation") | ছোট label ("Book a Call") + `white-space:nowrap` |
 | Form card-এ পাশাপাশি দুটো date ঘর card-এর বাইরে বেরিয়ে যাচ্ছিল | `1fr 1fr` grid-এ date input-এর নিজস্ব min-width | `grid-template-columns:minmax(0,1fr) minmax(0,1fr)` + `input[type=date]{min-width:0}` |
+| Transparent (background কাটা) ছবির পেছনে placeholder-এর রেখা দেখা যাচ্ছিল | `.ph .pi` placeholder icon ছবির নিচে থেকেই যায়, transparent অংশ দিয়ে দেখা যায় | `.ph:has(img) .pi{display:none}` — ছবি থাকলে placeholder লুকানো |
 | Spec label-এ emoji (⚙ 👤 ❄) | দ্রুত লিখতে গিয়ে | সবসময় ছোট inline SVG icon — emoji নয় |
 | Demo-তে WhatsApp button দেখে user বিভ্রান্ত | Real-use flow demo-তে ঢুকিয়ে দেওয়া হয়েছিল | Demo-তে শুধু simple thank-you, extra step নয় |
 
@@ -69,11 +70,12 @@
 | TripNest Travel | `demos/tripnest-travel/` | Travel agency hero (Jadoo-style) | Plum + coral + sand | ✅ আসল ছবি সহ, credit যোগ |
 | BrightNest Cleaning | `demos/brightnest-cleaning/` | Cleaning service template (green) | Indigo + lemon | ✅ ৭টা আসল ছবি বসানো; শুধু `move.jpg` বাকি (placeholder) |
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
-| Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | 🕓 Placeholder সহ তৈরি — ৮টা ছবির অপেক্ষায় (`IMAGE_PROMPTS.md`) |
+| Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
 
 ## 6. Change log
 
 ### 2026-11-29
+- Rydora: user-এর ছবি বসানো (৬ গাড়ি, about); hero-র লাল SUV আসেনি, তাই সাদা Axio rembg দিয়ে কেটে hero-তে; fleet card-এ `object-fit:cover` (ছবিতে নিজস্ব grey background)।
 - Rydora Car Rental (নতুন): dark-red hero panel + hero booking form card, ৩ feature, why-us numbered points, filter tab সহ ৬ গাড়ির fleet (Sedan/SUV/Microbus/Luxury), 3 steps, CTA, FAQ; "View Details" চাপলে popup-এ সেই গাড়ির নাম; ৮টা image prompt (সব গাড়ি একই angle ও background)।
 - Nexora: user-এর ৪টা ছবি বসানো (hero circle — আগে থেকে গোল ছিল, তাই inner crop; ৩টা portfolio)।
 - Nexora Agency (নতুন): dark hero + circle photo + ঘুরন্ত dashed ring, fictional "Trusted by" brands, ৬ service card (hover-এ dark highlight), 4-step process, 3 portfolio card, pricing, FAQ, CTA, consultation popup; ৪টা image prompt।
