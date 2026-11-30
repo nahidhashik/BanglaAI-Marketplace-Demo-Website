@@ -116,3 +116,6 @@
 
 **F-commerce rule:** বাংলা order page-এ দাম, পরিমাণ সব বাংলা সংখ্যায়; "অর্ডার করতে কল করুন" + নম্বর hero, form ও footer-এ রাখতে হবে; COD কথাটা topbar ও summary-তে স্পষ্ট।
 - মধুবন: Gemini থেকে ৯টা ছবি এসেছিল (২ কেজির ছবি duplicate) — ৮টা WebP করে বসানো; hero/collect 1200px, বাকি 800px, মোট ~৩৬০KB।
+- মধুবন redesign (user: "concept okay, not looking good"): পুরো cream/flat ডিজাইন বাদ দিয়ে premium look — গাঢ় সবুজ hero + honeycomb hex pattern + honey glow, gold-ring গোল product ছবি, honey-drip SVG divider, trust card hero-র উপর overlap, hexagon icon, Noto Serif Bengali heading, dark package section, dark order summary card, honey CTA band। আগের version `/tmp`-এ ছিল, git history-তে আছে।
+
+**Design rule:** F-commerce/product page শুধু হালকা এক রঙে বানালে 'সস্তা' লাগে — dark brand-color hero + গ্লো, serif display heading, overlap card আর section-গুলোর মধ্যে light/dark alternation দরকার।
