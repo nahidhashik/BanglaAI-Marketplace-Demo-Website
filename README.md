@@ -60,10 +60,11 @@ flowchart TD
       F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
-      I --> I2[ThemeKit: themeify.py দিয়ে সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>add_themekit.py দিয়ে বসানো]
+      I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
+      I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
     end
 
-    I2 --> J
+    I3 --> J
 
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
@@ -95,7 +96,7 @@ flowchart TD
 ```
 
 1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
-2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো → ThemeKit config (৬ preset + নিজের রঙ)।
+2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো → ThemeKit config (৬ preset + নিজের রঙ + brand নাম) → `brand_assets.py` (logo, favicon) → `make_og.py` (share ছবি)।
 3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py --themes` (Lighthouse + প্রতিটা রঙে contrast) → screenshot + আসল ফোন।
 4. **Ship:** artifact → gallery/README row → **LEARNINGS + README + diagram update** → push।
 5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test, republish, docs, push → feedback loop।
@@ -110,6 +111,12 @@ Repo private, তাই GitHub Pages এখন বন্ধ। Demo দেখা
 
 ## রঙ বদলানোর toggle (ThemeKit)
 Demo-তে visitor নিজে রঙ বদলে দেখতে পারে (৬ preset + নিজের রঙ)। লাগানো: `demos/<নাম>/themekit.config.js` লিখে `python3 tools/add_themekit.py demos/<নাম>/index.html demos/<নাম>/themekit.config.js`। বিস্তারিত: `LEARNINGS.md` → 0.4। এখন আছে: **১১টা demo-তেই** + starter template। পুরনো page-এর রঙ variable-এ আনতে: `python3 tools/themeify.py demos/<নাম>/index.html --vars=--x,--y --dry`।
+
+## Branding kit
+- প্রতিটা demo-র উপরে **BanglaAI demo ribbon** (WhatsApp CTA, demo-র নাম সহ)।
+- **রঙ ও brand** বোতাম: রঙ বদলানো + visitor নিজের নাম ও logo দিয়ে page দেখতে পারে।
+- প্রতিটা demo-র `logo.svg`, `logo-mark.svg`, favicon (`tools/brand_assets.py`) আর share ছবি `og.jpg` (`tools/make_og.py`)।
+- বিস্তারিত: `LEARNINGS.md` → 0.5।
 
 ## Quality check
 ```bash

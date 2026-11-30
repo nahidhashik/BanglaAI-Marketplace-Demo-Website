@@ -5,12 +5,12 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.3)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.4)
 
 > **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
-**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`।
+**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`। **v2.4:** Branding kit — BanglaAI demo ribbon, "আপনার brand দিয়ে দেখুন", প্রতিটা demo-র logo + favicon, share ছবি (OG)।
 
 ```mermaid
 flowchart TD
@@ -30,10 +30,11 @@ flowchart TD
       F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
-      I --> I2[ThemeKit: themeify.py দিয়ে সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>add_themekit.py দিয়ে বসানো]
+      I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
+      I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
     end
 
-    I2 --> J
+    I3 --> J
 
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
@@ -66,7 +67,7 @@ flowchart TD
 
 ### সংক্ষেপে ধাপগুলো
 1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
-2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো → ThemeKit config (৬ preset + নিজের রঙ)।
+2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো → ThemeKit config (৬ preset + নিজের রঙ + brand নাম) → `brand_assets.py` (logo, favicon) → `make_og.py` (share ছবি)।
 3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py --themes` (Lighthouse + প্রতিটা রঙে contrast) → screenshot + আসল ফোন।
 4. **Ship:** artifact → gallery/README row → **LEARNINGS + README + diagram update** → push।
 5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test, republish, docs, push → feedback loop।
@@ -151,6 +152,9 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 | `tools/quality_check.py` | Lighthouse (mobile) + WCAG contrast। `python3 tools/quality_check.py demos/x` বা `--all`; `--themes` দিলে ThemeKit-এর প্রতিটা রঙেও। Lighthouse লাগবে: `npm i -g lighthouse`। |
 | `tools/add_themekit.py` | ThemeKit বসানো/update (0.4 দেখুন)। |
 | `tools/themeify.py` | পুরনো page-এর সরাসরি লেখা রঙকে variable/`color-mix`-এ আনা (0.4 দেখুন)। |
+| `tools/brand_assets.py` | প্রতিটা demo-র logo.svg, favicon, header mark, brand target (0.5)। |
+| `tools/make_og.py` | Share ছবি og.jpg + meta + gallery thumbnail (0.5)। |
+| `tools/fontshim.py` | Sandbox-এ আসল font দিয়ে screenshot (0.5)। |
 
 ## 0.3 Public showcase — এখন বন্ধ
 
@@ -196,6 +200,23 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 **মোবাইলে বোতামের জায়গা:** বাম দিকে নিচের mobile bar-এর ঠিক উপরে (ডানে WhatsApp/call FAB-এর সাথে এক লাইনে) — ১১টা demo-তে screenshot দিয়ে যাচাই করা।
 
 **শেখা:** `color-mix()`-এর computed রঙ `color(srgb r g b / a)` আকারে আসে — contrast tool আগে শুধু `rgb()` বুঝত, তাই false alarm দিচ্ছিল; এখন দুটোই বোঝে।
+
+## 0.5 Branding kit — demo থেকে সরাসরি client আনা
+
+| অংশ | কোথায় | কী করে |
+|---|---|---|
+| **BanglaAI demo ribbon** | ThemeKit v2 (`templates/themekit/themekit.html`) | প্রতিটা demo-র একদম উপরে পাতলা bar: "Demo by BanglaAI · এরকম website চান? · WhatsApp করুন · www.banglaai.io"। WhatsApp message-এ demo-র নাম আগে থেকে লেখা থাকে (config-এর `demo`) — কে কোন demo দেখে এসেছে বোঝা যায়। × চাপলে ওই session-এ বন্ধ থাকে। নম্বর: kit-এর `BAI.wa` (01400857305)। |
+| **আপনার brand দিয়ে দেখুন** | ThemeKit panel | Visitor নিজের ব্যবসার নাম লেখে + logo বাছে → header/footer-এর নাম, page-এর লেখায় brand-এর নাম, tab title আর logo বদলায়। Logo canvas দিয়ে ছোট (১৯২px) করে শুধু browser-এ রাখা হয়, কোথাও যায় না। "আগের মতো" সব ফিরিয়ে দেয়। |
+| **Target চিহ্ন** | প্রতিটা page | নামের element-এ `data-brand-name`, logo mark-এ `data-brand-logo`। Config-এ `brand: { names: [...] }` — page-এর লেখায় যেসব নাম বদলাবে (লম্বা নাম আগে)। `.mk` না থাকলে logo নামের আগে বসে। |
+| **Logo + favicon** | `tools/brand_assets.py` | প্রতিটা fictional brand-এর SVG mark (BRANDS dict) → `logo.svg`, `logo-mark.svg`, inline SVG favicon, header/footer `.mk`। নতুন demo-তে BRANDS-এ entry দিয়ে চালান। |
+| **Share ছবি (OG)** | `tools/make_og.py` | 1200×630 `og.jpg` — desktop + mobile screenshot, demo logo, "Demo website by BanglaAI", www.banglaai.io + WhatsApp। `<head>`-এ og/twitter meta (`OG:START/END` marker)। Gallery-র card thumbnail-ও এই ছবি। |
+| **Font shim** | `tools/fontshim.py` | Sandbox-এ Google Fonts block — screenshot/OG-তে ভুল font আসত। npm-এর `@fontsource` থেকে font দিয়ে Playwright-এ Google Fonts request পূরণ করে। Install কমান্ড file-এর উপরে। |
+
+**নিয়ম ও শেখা**
+- OG ছবিতে font ভুল হলে সেটা ছবিতে স্থায়ী হয়ে যায় — `make_og.py` সবসময় `fontshim` দিয়ে চালান।
+- Facebook-এ og:image-এর পুরো URL লাগে; এখন relative (`og.jpg`)। Hosting হলে `make_og.py`-র `OG_BASE` বসিয়ে আবার চালান (Real-use checklist-এ আছে)।
+- SVG logo-র লেখায় `&` থাকলে `&amp;` — না হলে পুরো SVG ভাঙে (Haventa, Reelora, TripNest-এ হয়েছিল)।
+- Brand নাম বদলানো text node-এ হয় (`textContent`), HTML হিসেবে না — visitor-এর লেখা নিরাপদ।
 
 ## 1. Project-এর উদ্দেশ্য
 
@@ -345,3 +366,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন tool `tools/themeify.py` (রঙ → variable); kit-এর `U.readable` এখন গাঢ় bg-তে হালকা করে।
 - নতুন variable: `--card2` (মাস্টারক্লাস), `--on-orange` (FixFlow), `--lime-text`/`--on-lime` (Nexora), `--on-lemon` (BrightNest), `--mag-deep` (Reelora), `--gold-text` (লাবণ্য)।
 - যাচাই: ৯ width scan, sandbox click test (১১/১১), Lighthouse Accessibility ১০০ (১১/১১), সব রঙে contrast ০, পুরনো version-এর সাথে pixel তুলনা।
+
+### 2026-11-30 — Branding kit (v2.4)
+- User-এর বাছাই: ১ (আপনার brand দিয়ে দেখুন), ২ (BanglaAI ribbon + WhatsApp CTA), ৩ (share ছবি), ৫ (logo + favicon), ৭ (Reels video — আগে একটা sample)।
+- ThemeKit v2: ribbon + brand preview; বোতামের নাম "রঙ ও brand"।
+- নতুন tool: `brand_assets.py`, `make_og.py`, `fontshim.py`; gallery thumbnail এখন og.jpg।
+- যাচাই: ৯ width scan, contrast ০ (১১/১১), sandbox-এ ribbon + brand test (১১/১১), Lighthouse Accessibility/SEO ১০০।
