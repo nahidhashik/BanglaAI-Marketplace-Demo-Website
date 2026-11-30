@@ -88,6 +88,7 @@
 | Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | ✅ hero, ৬ project (collage থেকে কাটা), about বসানো; শুধু `news-house` বাকি; ৯ width scan পাস |
 | মধুবন F-commerce | `demos/modhubon-fcommerce/` | নিজস্ব (market demand list-এর #১) | Forest green + honey + cream, Hind Siliguri | ✅ ৮টা ছবি বসানো (WebP), order calculator ও popup টেস্ট পাস; ৯ width scan পাস |
 | আরোগ্য ক্লিনিক | `demos/arogya-clinic/` | নিজস্ব (market demand list-এর #৩) | Royal navy + blue + coral, Anek Bangla heading + Hind Siliguri | ✅ ৭টা ছবি বসানো (WebP, মোট ~২৬০KB), booking popup টেস্ট পাস; ৯ width scan পাস |
+| লাবণ্য বিউটি লাউঞ্জ | `demos/labonno-beauty/` | নিজস্ব (market demand list) | Plum + rose + rose-gold, Tiro Bangla (serif, italic accent) + Hind Siliguri | ⏳ layout, cart ও booking টেস্ট পাস; ৯টা ছবি বাকি (`IMAGE_PROMPTS.md`) |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
@@ -124,3 +125,7 @@
 
 **Mobile rule:** ৪+ card-এর grid mobile-এ এক column-এ বড় ছবিসহ রাখলে page খুব লম্বা হয় — horizontal compact card বা ২ column ব্যবহার করুন।
 - আরোগ্য: ৭টা ছবি বসানো; ডাক্তার ছবিতে `object-position:50% 18%` আর hero-তে `50% 25%` — যাতে crop হলেও মুখ না কাটে।
+- লাবণ্য বিউটি (নতুন): plum hero + arch ছবি, offer ribbon (marquee, reduced-motion-এ বন্ধ), ৬ সার্ভিস photo card (click → সেই tab), ট্যাব করা দামের তালিকা (JS CATS array) প্রতিটিতে "+" — বাছাই করা সার্ভিস floating cart pill-এ আনুমানিক মোট দেখায়; ব্রাইডাল প্যাকেজ (একটাই রাখা হয়), কেন লাবণ্য, সময়সূচি, FAQ, CTA। Booking dialog-এ সার্ভিস chip (× দিয়ে বাদ), হোম সার্ভিস +৳৫০০, সময় slot। Mobile-এ cart দেখালে mbar ও FAB লুকায়।
+
+**Bug:** `.svc span{display:none}` mobile-এ পুরো text wrapper (`span.tx`) লুকিয়ে ফেলেছিল — wrapper আর ভেতরের element একই tag হলে child selector (`.tx > span`) দিন।
+**Bug:** translate দিয়ে লুকানো fixed element full-page screenshot-এ দেখা যায় — `:not(.show){visibility:hidden}` যোগ করুন।
