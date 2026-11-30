@@ -404,3 +404,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 ### 2026-11-30 — WORKFLOW.md (v2.9)
 - নতুন `WORKFLOW.md` = master playbook: Claude-কে দিয়ে শুরুর prompt, master diagram, ৫ phase, ধাপে ধাপে input/output, tool chain, repo map, decision chart, quality gate, কোন পরিবর্তনে কোন file update, brand নিয়ম, image prompt template, version history। লক্ষ্য: পরে এই repo অন্য Claude user-রা skill-এর মতো ব্যবহার করবে। প্রতি পরিবর্তনে update বাধ্যতামূলক।
 - Master diagram GitHub-এ ভাঙা ছিল (Mermaid label-এ `[ ]`) → `#91;` `#93;` দিয়ে ঠিক; `docs/workflow.png` যোগ।
+- User: WORKFLOW.md — "perfect" ✅

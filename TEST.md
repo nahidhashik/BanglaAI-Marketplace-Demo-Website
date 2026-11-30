@@ -23,6 +23,7 @@
 ### 2026-11-30 — WORKFLOW.md (v2.9)
 - WORKFLOW.md-এর ৫টা Mermaid diagram `mmdc` দিয়ে render test: প্রথমে master diagram **fail** (label-এ `[ ]` আর `[hidden]`) → `#91;` `#93;` দিয়ে ঠিক করার পরে ৫/৫ ✅। README আর LEARNINGS-এর diagram-ও ঠিক হয়েছে এবং তিনটা হুবহু এক।
 - `docs/workflow.png` render করে চোখে দেখা হয়েছে ✅
+- **User review:** WORKFLOW.md + diagram — "perfect" ✅
 
 ### 2026-11-30 — Export fix-এর পরে (v2.7)
 
