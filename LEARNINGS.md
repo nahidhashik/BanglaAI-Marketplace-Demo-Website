@@ -86,7 +86,7 @@
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
 | Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | ✅ hero, ৬ project (collage থেকে কাটা), about বসানো; শুধু `news-house` বাকি; ৯ width scan পাস |
-| মধুবন F-commerce | `demos/modhubon-fcommerce/` | নিজস্ব (market demand list-এর #১) | Forest green + honey + cream, Hind Siliguri | ⏳ layout ও order calculator টেস্ট পাস; ৮টা ছবি বাকি (`IMAGE_PROMPTS.md`) |
+| মধুবন F-commerce | `demos/modhubon-fcommerce/` | নিজস্ব (market demand list-এর #১) | Forest green + honey + cream, Hind Siliguri | ✅ ৮টা ছবি বসানো (WebP), order calculator ও popup টেস্ট পাস; ৯ width scan পাস |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
@@ -115,3 +115,4 @@
 
 
 **F-commerce rule:** বাংলা order page-এ দাম, পরিমাণ সব বাংলা সংখ্যায়; "অর্ডার করতে কল করুন" + নম্বর hero, form ও footer-এ রাখতে হবে; COD কথাটা topbar ও summary-তে স্পষ্ট।
+- মধুবন: Gemini থেকে ৯টা ছবি এসেছিল (২ কেজির ছবি duplicate) — ৮টা WebP করে বসানো; hero/collect 1200px, বাকি 800px, মোট ~৩৬০KB।
