@@ -5,12 +5,12 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.4)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.5)
 
 > **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
-**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`। **v2.4:** Branding kit — BanglaAI demo ribbon, "আপনার brand দিয়ে দেখুন", প্রতিটা demo-র logo + favicon, share ছবি (OG)।
+**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`। **v2.4:** Branding kit — BanglaAI demo ribbon, "আপনার brand দিয়ে দেখুন", প্রতিটা demo-র logo + favicon, share ছবি (OG)। **v2.5:** Demo শেষে promo Reel (`tools/reel/`)।
 
 ```mermaid
 flowchart TD
@@ -63,6 +63,7 @@ flowchart TD
     V -->|পরিবর্তন চাই| F
     V -->|perfect| W([Demo শেষ ✅])
     W -.->|Client কিনতে চাইলে| X[[Real-use checklist]]
+    W -.->|Marketing| Y[[Promo Reel 9:16 — tools/reel/<br/>phone recording + caption + music + VO]]
 ```
 
 ### সংক্ষেপে ধাপগুলো
@@ -218,6 +219,23 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - SVG logo-র লেখায় `&` থাকলে `&amp;` — না হলে পুরো SVG ভাঙে (Haventa, Reelora, TripNest-এ হয়েছিল)।
 - Brand নাম বদলানো text node-এ হয় (`textContent`), HTML হিসেবে না — visitor-এর লেখা নিরাপদ।
 
+## 0.6 Promo Reel — প্রতিটা demo-র Facebook Reel
+
+`tools/reel/` — 9:16, 1080×1920, ৩০ সেকেন্ড। প্রথমটা মধুবন দিয়ে sample (user-এর অনুমোদনের অপেক্ষায়), পছন্দ হলে বাকি ১০টা।
+
+| ধাপ | File | কী করে |
+|---|---|---|
+| ১ | `capture_phone.py <demo> screen.mp4` | আসল demo page 390×844 phone viewport-এ (2× ঘনত্ব), **প্রতিটা frame আলাদা screenshot** (15fps) — scroll, ThemeKit রঙ, "আপনার দোকান" brand সময় ধরে। |
+| ২ | `stage.py` | BanglaAI navy + কমলা glow background, phone bezel, hook card, ৪টা caption, end card (অর্ডার করতে কল করুন + 01400-857305 + WhatsApp + www.banglaai.io + social icon + BanglaAI)। |
+| ৩ | `music.py` | Code দিয়ে বানানো motivational music (C–G–Am–F, 120 BPM, kick/clap/hats, riser + impact end card-এ) — কোনো license ঝামেলা নেই। |
+| ৪ | `compose.sh out.mp4` | ffmpeg দিয়ে সব জোড়া: hook 0–3s, phone slide-in, caption fade+rise, end card 22.8s থেকে। |
+
+**শেখা**
+- Playwright-এর `record_video` phone viewport + device_scale_factor 2-তে page-এর অর্ধেকই রেকর্ড করেছিল → frame-by-frame screenshot পদ্ধতি নিখুঁত আর timing-ও deterministic।
+- সব screenshot `fontshim` দিয়ে, না হলে ভুল font ভিডিওতে থেকে যায়।
+- Voice-over user Google AI Studio-তে বানাবে; script-এর শেষ লাইন সবসময় website (ডাব্লিউ ডাব্লিউ ডাব্লিউ ডট বাংলা এআই ডট আইও)। Voice এলে music ০.৬ করে duck, voice ×১.১৫, end card voice শেষ হওয়া পর্যন্ত লম্বা।
+- Social icon এখন code-এ আঁকা; user আসল logo PNG দিলে সেগুলো বসানো হবে।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -372,3 +390,6 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - ThemeKit v2: ribbon + brand preview; বোতামের নাম "রঙ ও brand"।
 - নতুন tool: `brand_assets.py`, `make_og.py`, `fontshim.py`; gallery thumbnail এখন og.jpg।
 - যাচাই: ৯ width scan, contrast ০ (১১/১১), sandbox-এ ribbon + brand test (১১/১১), Lighthouse Accessibility/SEO ১০০।
+
+### 2026-11-30 — Promo Reel sample (v2.5)
+- মধুবন sample Reel (৩০s, music, voice ছাড়া) — `tools/reel/`; VO script user-কে দেওয়া হয়েছে।
