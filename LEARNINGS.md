@@ -119,13 +119,12 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 | `tools/responsive_check.py` | ৯টা width-এ overflow scan (output খালি = পাস)। |
 | `tools/quality_check.py` | Lighthouse (mobile) + WCAG contrast। `python3 tools/quality_check.py demos/x` বা `--all`। Lighthouse লাগবে: `npm i -g lighthouse`। |
 
-## 0.3 Public showcase (GitHub Pages)
+## 0.3 Public showcase — এখন বন্ধ
 
-Repo-র root `index.html` হলো সব demo-র gallery। GitHub Pages চালু করলে একটা public link হয়, যেটা client-কে পাঠানো যায়:
-`https://nahidhashik.github.io/BanglaAI-Marketplace-Demo-Website/`
-- চালু করা (একবারই): GitHub repo → **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**।
-- `.nojekyll` file রাখা আছে, যাতে সব file যেমন আছে তেমন serve হয়।
-- প্রতিটা push-এর ১–২ মিনিট পরে site নিজে থেকে update হয়।
+- Repo **private**, তাই GitHub free plan-এ Pages চালু হয় না ("Upgrade or make this repository public")।
+- User-এর সিদ্ধান্ত (2026-11-30): **এখন না** — client-কে আপাতত artifact link দিয়ে দেখানো হবে।
+- পরে লাগলে দুইটা free উপায়: (১) Netlify-তে deploy — repo private থাকে, user-এর Netlify connected; (২) repo public করে GitHub Pages (`.nojekyll` আগে থেকেই আছে)।
+- Workflow map-এ "GitHub Pages link" ধাপটা আপাতত বাদ — Ship ধাপ artifact publish + push পর্যন্ত।
 
 ## 1. Project-এর উদ্দেশ্য
 

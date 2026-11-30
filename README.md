@@ -39,8 +39,7 @@ python3 tools/responsive_check.py   # কোনো output না এলে স�
 নতুন demo বানানোর নিয়ম, bug থেকে শেখা আর change log: [`LEARNINGS.md`](LEARNINGS.md)
 
 ## Public showcase
-GitHub Pages চালু থাকলে সব demo এক link-এ: https://nahidhashik.github.io/BanglaAI-Marketplace-Demo-Website/
-(চালু করা: Settings → Pages → Deploy from a branch → `main` / root)
+Repo private, তাই GitHub Pages এখন বন্ধ। Demo দেখানো হয় artifact link দিয়ে। পরে লাগলে Netlify-তে deploy করা যাবে।
 
 ## নতুন demo শুরু করা
 `templates/starter/index.html` কপি করে `demos/<নাম>/index.html` বানান — palette, CONFIG, popup, footer credit সব আগে থেকেই আছে।
