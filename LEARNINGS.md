@@ -319,6 +319,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | লাবণ্য বিউটি লাউঞ্জ | `demos/labonno-beauty/` | নিজস্ব (market demand list) | Plum + rose + rose-gold, Tiro Bangla (serif, italic accent) + Hind Siliguri | ✅ ৯টা ছবি বসানো (WebP, মোট ~৬২০KB), cart ও booking টেস্ট পাস; ৯ width scan পাস |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
+| Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ live, ৭টা ছবি বসানো |
 
 ## 6. Change log
 
@@ -417,3 +418,10 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - BiteBari: শেষ ২টা ছবি (`combo`, `dine`) বসানো। Combo ছবির এক গ্লাসে "Cola" লেখা ছিল → গ্লাসের উপর নরম (feathered) blur, শক্ত চারকোনা blur নয় (চোখে পড়ে)।
 - **User-এর সিদ্ধান্ত:** BiteBari-র রঙ reference-এর মতো **লাল + হলুদ** (`--dark #7A0F0B`, `--accent #FFB81C`, highlight লেখা লাল `#B3170F`)। "Reference থেকে আলাদা রঙ" নিয়মের চেয়ে user-এর স্পষ্ট পছন্দ আগে। আগের cocoa + কমলা এখন ThemeKit-এর "কোকো" preset। ThemeKit map-এ highlight লেখা এখন brand রঙ থেকে (`readable(brand)`)।
 - User: BiteBari — "perfect" ✅
+
+### 2026-11-30 — Toastiwala Sandwich (১৩ নম্বর demo)
+- Reference: হলুদ sandwich landing page → fictional **Toastiwala**। BiteBari-তে user reference-এর রঙ চেয়েছিলেন, তাই এবার শুরু থেকেই reference-এর রঙ (হলুদ), font Atma + Hind Siliguri।
+- BiteBari থেকে আলাদা feature: **sandwich builder** (রুটি/ফিলিং/extra/সাইজ chip → live দাম, পরিমাণ), **WhatsApp অর্ডার preview popup** (message আগে থেকে লেখা, তারপর wa.me), সপ্তাহের অফার **countdown** (বৃহস্পতিবার রাত ১১:৫৯), subscribe → popup।
+- শেখা: হালকা brand রঙে (হলুদ) "dark-এর উপর brand রঙের লেখা" custom গাঢ় রঙে অদৃশ্য হয়ে যায় → আলাদা variable `--sun-text` = `readable(brand, dark)`; eyebrow-এর জন্য `--leaf-text` = `readable(accent, white)`। Hero-র সাদা highlight box-এর লেখা `--ink` (fixed গাঢ়)।
+- শেখা: ছবিতে আসল brand (scooter/jacket-এ লেখা, হেলমেটের logo) → feathered blur, কাছ থেকে crop করে চেক।
+- Duplicate ছবি `cmp` দিয়ে ধরা (chicken ছবি দুবার এসেছিল)।

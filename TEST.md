@@ -20,6 +20,16 @@
 
 ## Test result
 
+### 2026-11-30 — Toastiwala Sandwich (নতুন demo)
+| Gate | ফল |
+|---|---|
+| G1 Responsive (৯ width) | ✅ overflow ০ |
+| G2 Contrast (৯ রঙ × ২ width) | প্রথমে ❌ ৫৫+ সমস্যা — dark-এর উপর হলুদ লেখা custom গাঢ় রঙে অদৃশ্য, হালকা accent-এর eyebrow, "লাল" preset-এ সাদা লেখা ৪.৪৪, লুকানো label → `--sun-text`/`--leaf-text` + preset ঠিক করার পরে ✅ ১৮/১৮ |
+| G3 Lighthouse (mobile) | Performance 99 · Accessibility 100 (আগে 98 — footer h4 → h3) · Best Practices 96 (sandbox-এ font block) · SEO 100 |
+| G4 Click test (390px) | ✅ শুরু ৳২২০; ব্রিওশ + বিফ + চিজ + ফ্রাই + লার্জ × ২ = ৳১,০০০ (ঠিক হিসাব), WhatsApp message-এ "ডেলিভারি ফ্রি"; মেনু "অর্ডার" → message; countdown চলে; subscribe ফাঁকা → error, নম্বর → popup; hamburger; JS error ০ |
+| G5 Export-proof (`dist/`, খালি folder) | ✅ খালি placeholder ০ |
+| G6 চোখে দেখা | ✅ desktop + mobile; rider ছবির brand লেখা blur চেক |
+
 ### 2026-11-30 — BiteBari: রঙ লাল + হলুদ (user-এর অনুরোধ)
 - Contrast ১৮/১৮ ✅ (আসল + ৫ preset + ৩ custom × ২ width) · Lighthouse: Performance 94 · Accessibility 100 · Best Practices 100 · SEO 100 · Responsive ৯ width ✅ · `dist/` খালি placeholder ০ ✅ · screenshot চোখে দেখা ✅
 - **User review:** BiteBari — "perfect" ✅

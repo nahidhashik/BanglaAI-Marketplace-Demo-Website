@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toastiwala — গরম স্যান্ডউইচ, নিজের মতো বানিয়ে অর্ডার করুন (Demo)</title>
+<!-- OG:START -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toastiwala — গরম স্যান্ডউইচ, নিজের মতো বানিয়ে অর্ডার করুন (Demo)">
+<meta property="og:description" content="Toastiwala — ক্লাব, চিকেন টিক্কা, ভেজি আর ডিম-চিজ স্যান্ডউইচ। নিজের স্যান্ডউইচ বানিয়ে দাম দেখুন, WhatsApp-এ অর্ডার করুন, ৩০ মিনিটে ডেলিভারি।">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- OG:END -->
+
+<meta name="description" content="Toastiwala — ক্লাব, চিকেন টিক্কা, ভেজি আর ডিম-চিজ স্যান্ডউইচ। নিজের স্যান্ডউইচ বানিয়ে দাম দেখুন, WhatsApp-এ অর্ডার করুন, ৩০ মিনিটে ডেলিভারি।">
+<meta name="theme-color" content="#FFC21A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFC21A'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%232A2108' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19L12 5l8 14z'/%3E%3Cpath d='M6.5 15h11'/%3E%3Cpath d='M8.5 11.5h7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#FFC21A; --sun2:#FFD75E; --sun-soft:#FFF7DD; --sun-line:#F6E3A6;
+  --on-sun:#2A2108;
+  --dark:#2A2108; --dark2:#3D3110;
+  --leaf:#2F7D32; --on-leaf:#FFFFFF; --leaf-soft:#E5F3E2; --leaf-text:#2F7D32; --sun-text:#FFC21A; --sun-text2:#FFD75E;
+  --accent-text:#8A5200;
+  --ink:#2A2108; --muted:#665A3A; --line:#EFE4C4;
+  --max:1180px; --disp:'Atma','Hind Siliguri',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:17px}
+a{color:var(--accent-text)}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:20px;padding-right:20px}
+.sec{padding:92px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--leaf-text);font-size:15px}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:16px 0 0 -2px var(--sun)}
+.eyebrow::before{margin-right:14px}
+.h2{margin:8px 0 0;font-family:var(--disp);font-size:clamp(30px,4.2vw,48px);line-height:1.2;font-weight:700;color:var(--dark)}
+.h2 span{color:var(--accent-text)}
+.sub{margin:10px auto 0;color:var(--muted);max-width:620px}
+.center{text-align:center}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--dark);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--dark) 55%,var(--sun))}.btn-dark:hover{color:#fff}
+.btn-sun{background:var(--sun);color:var(--on-sun);box-shadow:0 6px 0 color-mix(in srgb,var(--sun) 60%,var(--dark))}.btn-sun:hover{color:var(--on-sun)}
+.btn-leaf{background:var(--leaf);color:var(--on-leaf);box-shadow:0 6px 0 color-mix(in srgb,var(--leaf) 60%,black)}.btn-leaf:hover{color:var(--on-leaf)}
+.btn-line{background:#fff;color:var(--dark);border:2px solid var(--dark)}.btn-line:hover{color:var(--dark)}
+
+.ph{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,var(--sun-soft))}
+.ph .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent-text);opacity:.45}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.ph:has(img) .pi{display:none}
+
+header{position:sticky;top:0;z-index:50;background:var(--sun);border-bottom:2px solid color-mix(in srgb,var(--sun) 80%,var(--dark))}
+header.scrolled{box-shadow:0 10px 30px rgba(42,33,8,.15)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--on-sun);font-family:var(--disp);font-weight:700;font-size:27px;line-height:1}
+.logo .mk{width:44px;height:44px;border-radius:14px;background:var(--dark);color:var(--sun-text);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.menu{display:flex;gap:26px}.menu a{color:var(--on-sun);text-decoration:none;font-weight:600}.menu a:hover{text-decoration:underline}
+.nr{display:flex;align-items:center;gap:10px}
+.nav .btn{min-height:46px;padding:8px 18px;font-size:16px}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--on-sun);background:transparent;color:var(--on-sun);align-items:center;justify-content:center;cursor:pointer}
+.mnav{display:none}
+
+.hero{background:var(--sun);color:var(--on-sun);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;right:-140px;top:-120px;border-radius:50%;background:var(--sun2);pointer-events:none}
+.hero > .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:50px;padding-bottom:80px}
+.tagp{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:var(--sun-text);font-weight:700;padding:5px 14px;border-radius:999px;font-size:15px}
+.hero h1{margin:16px 0 0;font-family:var(--disp);font-size:clamp(38px,5.8vw,66px);line-height:1.12;font-weight:700}
+.hero h1 span{background:#fff;color:var(--ink);padding:0 .18em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lead{margin:16px 0 0;font-size:18px;max-width:520px;color:var(--on-sun)}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.mini{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.mini div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.55);border-radius:16px;padding:8px 14px 8px 8px;font-weight:600;font-size:15px;line-height:1.3}
+.mini i{width:38px;height:38px;border-radius:12px;background:#fff;color:var(--leaf);display:flex;align-items:center;justify-content:center;font-style:normal}
+.mini small{display:block;font-weight:500}
+.hero-img{position:relative;justify-self:center;width:100%;max-width:500px}
+.hero-img .ph{aspect-ratio:1;border-radius:46% 54% 50% 50% / 50% 45% 55% 50%;border:10px solid #fff;box-shadow:0 30px 70px rgba(42,33,8,.28)}
+.stamp{position:absolute;z-index:2;left:-4%;bottom:10%;background:var(--leaf);color:var(--on-leaf);border-radius:20px;padding:12px 16px;font-family:var(--disp);line-height:1.15;box-shadow:0 16px 30px rgba(0,0,0,.2);transform:rotate(-6deg)}
+.stamp b{display:block;font-size:28px}
+.stamp span{font-size:15px}
+.rate{position:absolute;z-index:2;right:0;top:6%;background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 16px 30px rgba(42,33,8,.18)}
+.rate small{display:block;color:var(--muted);font-weight:500}
+
+/* menu */
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
+.mc{background:var(--sun-soft);border-radius:28px;padding:20px 18px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s;border:2px solid transparent}
+.mc:hover{transform:translateY(-6px);border-color:var(--sun);box-shadow:0 22px 40px rgba(42,33,8,.1)}
+.mc .ph{width:78%;aspect-ratio:1;border-radius:50%;border:6px solid #fff;box-shadow:0 14px 26px rgba(42,33,8,.14);margin-bottom:8px}
+.mc h3{margin:0;font-family:var(--disp);font-size:22px;line-height:1.25;color:var(--dark)}
+.mc p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.mc .pr{font-family:var(--disp);font-size:26px;font-weight:700;color:var(--dark)}
+.mc .btn{min-height:44px;padding:6px 16px;font-size:15px;border-radius:12px;margin-top:4px}
+
+/* banner */
+.banner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;background:var(--dark);color:#fff;border-radius:34px;padding:42px 46px;position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;width:360px;height:360px;right:-60px;top:-80px;border-radius:50%;background:color-mix(in srgb,var(--sun) 22%,transparent);pointer-events:none}
+.banner > *{position:relative;z-index:1}
+.banner h2{margin:6px 0 0;font-family:var(--disp);font-size:clamp(28px,3.6vw,42px);line-height:1.2;color:var(--sun-text)}
+.banner p{margin:10px 0 0;color:color-mix(in srgb,var(--dark) 18%,white);max-width:480px}
+.banner .eyebrow{color:var(--sun-text2)}
+.banner .ph{aspect-ratio:1;border-radius:50%;border:8px solid var(--sun);max-width:300px;width:100%;justify-self:center}
+.banner .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* delivery */
+.dv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.dv .ph{aspect-ratio:1;border-radius:36px;max-width:460px;width:100%;justify-self:center}
+.dsteps{display:grid;gap:16px;margin-top:26px}
+.ds{display:flex;gap:16px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px}
+.ds i{flex:0 0 56px;height:56px;border-radius:16px;background:var(--sun);color:var(--on-sun);display:flex;align-items:center;justify-content:center;font-style:normal}
+.ds b{display:block;font-family:var(--disp);font-size:21px;color:var(--dark);line-height:1.3}
+.ds span{color:var(--muted)}
+.soft{background:var(--sun-soft)}
+
+/* builder */
+.bld{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:26px;margin-top:44px;align-items:start}
+.opts{display:grid;gap:18px}
+.og{background:#fff;border:2px solid var(--line);border-radius:24px;padding:20px 22px}
+.og h3{margin:0 0 12px;font-family:var(--disp);font-size:21px;color:var(--dark);display:flex;align-items:center;gap:10px}
+.og h3 em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--sun-text);display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.og h3 small{font-family:'Hind Siliguri',sans-serif;font-weight:500;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:6px 16px;border-radius:14px;border:2px solid var(--line);background:var(--sun-soft);color:var(--ink);font:600 15px 'Hind Siliguri',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip small{color:var(--muted);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.chip[aria-pressed="true"] small{color:var(--sun-text2)}
+.sum{position:sticky;top:96px;background:var(--sun);color:var(--on-sun);border-radius:28px;padding:24px;display:grid;gap:12px}
+.sum h3{margin:0;font-family:var(--disp);font-size:24px}
+.sum ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.sum li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed color-mix(in srgb,var(--on-sun) 30%,transparent);padding-bottom:6px}
+.qtyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.qty{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:14px;padding:4px}
+.qty button{width:38px;height:38px;border-radius:10px;border:0;background:var(--sun-soft);color:var(--dark);font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.qty output{min-width:28px;text-align:center;font-weight:800;color:var(--dark)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--disp);font-size:20px}
+.total b{font-size:36px;line-height:1}
+.sum .btn{width:100%}
+.sum .hint{margin:0;font-size:14px;text-align:center;color:var(--on-sun)}
+
+/* special */
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
+.sp .ph{aspect-ratio:4/3;border-radius:34px;box-shadow:0 30px 60px rgba(42,33,8,.18)}
+.sp .imgw{position:relative}
+.sp .off{position:absolute;z-index:2;right:-10px;top:-14px;width:110px;height:110px;border-radius:50%;background:var(--leaf);color:var(--on-leaf);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);line-height:1.05;transform:rotate(10deg);box-shadow:0 14px 26px rgba(0,0,0,.2)}
+.sp .off b{font-size:32px}
+.price-big{display:flex;align-items:baseline;gap:12px;margin-top:16px;font-family:var(--disp)}
+.price-big b{font-size:44px;color:var(--dark);line-height:1}
+.price-big s{color:var(--muted);font-size:22px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:420px}
+.cd div{background:var(--dark);color:#fff;border-radius:18px;padding:12px 6px;text-align:center}
+.cd b{display:block;font-family:var(--disp);font-size:30px;line-height:1.1;color:var(--sun-text)}
+.cd span{font-size:13px;color:color-mix(in srgb,var(--dark) 18%,white)}
+
+/* subscribe */
+.subs{background:var(--sun);color:var(--on-sun);border-radius:34px;padding:44px;text-align:center;position:relative;overflow:hidden}
+.subs h2{margin:0;font-family:var(--disp);font-size:clamp(26px,3.4vw,40px);line-height:1.2}
+.subs p{margin:8px auto 0;max-width:520px}
+.sform{display:flex;gap:10px;max-width:540px;margin:22px auto 0;background:#fff;border-radius:18px;padding:6px}
+.sform input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:10px 14px;color:var(--ink)}
+.sform input:focus{outline:none}
+.sform .btn{min-height:48px;border-radius:14px;box-shadow:none}
+.err{color:#A11D12;font-weight:600;font-size:15px;margin:10px 0 0}
+
+footer{background:var(--dark);color:color-mix(in srgb,var(--dark) 22%,white);padding:56px 0 24px;margin-top:92px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h3{color:#fff;margin:0 0 12px;font-size:18px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+footer a{color:color-mix(in srgb,var(--dark) 22%,white);text-decoration:none}footer a:hover{color:#fff}
+footer .logo{color:#fff}
+footer .logo .mk{background:var(--sun);color:var(--dark)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{width:42px;height:42px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.s-fb{background:#1877F2}.s-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}.s-tt{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.s-wa{background:#25D366}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.fab{position:fixed;right:18px;z-index:60;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.fab.wa{bottom:18px;background:#25D366}.fab.call{bottom:84px;background:var(--dark)}.fab:hover{color:#fff}
+.mbar{display:none}
+
+dialog.mod{width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.4);overflow:auto}
+dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
+.ok{padding:30px 24px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ok .okc{width:78px;height:78px;border-radius:50%;background:var(--leaf-soft);color:var(--leaf);display:flex;align-items:center;justify-content:center}
+.ok h3{margin:4px 0 0;font-family:var(--disp);font-size:28px;color:var(--dark)}.ok p{margin:0;color:var(--muted)}
+.ok .btn{width:100%}
+.msg{width:100%;text-align:left;background:#E7F8EC;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;white-space:pre-line;color:#14361C;border:1px solid #C6EBD0}
+.demo-note{font-size:13px!important}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1080px){
+  .menu{display:none}.burger{display:flex}
+  .mnav{position:absolute;left:0;right:0;top:100%;background:var(--sun);border-bottom:2px solid var(--dark);box-shadow:0 20px 40px rgba(42,33,8,.18);padding:10px 20px 18px;flex-direction:column}
+  .mnav.open{display:flex}
+  .mnav a{padding:12px 4px;border-bottom:1px solid color-mix(in srgb,var(--on-sun) 18%,transparent);color:var(--on-sun);text-decoration:none;font-weight:600}
+}
+@media (max-width:980px){
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bld{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero > .wrap{grid-template-columns:minmax(0,1fr);padding-top:30px;padding-bottom:60px;gap:34px}
+  .hero-img{max-width:400px}
+  .banner{grid-template-columns:minmax(0,1fr);padding:32px 26px;text-align:center}
+  .banner p{margin-left:auto;margin-right:auto}.banner .row{justify-content:center}
+  .banner .ph{max-width:240px;grid-row:1}
+  .dv,.sp{grid-template-columns:minmax(0,1fr);gap:36px}
+  .dv .ph{max-width:380px}
+  .sec{padding:70px 0}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .mbar.show{transform:none}.mbar:not(.show){visibility:hidden}
+  .mbar .btn{flex:1;min-height:50px;font-size:16px;padding:10px 12px;box-shadow:none}
+  .fab.wa{bottom:86px}.fab.call{display:none}
+  body{padding-bottom:72px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .logo{font-size:24px}.logo .mk{width:40px;height:40px}
+  .mgrid{gap:12px}
+  .mc{padding:14px 10px;border-radius:22px}.mc h3{font-size:18px}.mc p{font-size:13px}.mc .pr{font-size:22px}
+  .mc .btn{padding:6px 10px;font-size:14px}
+  .hero .row .btn{flex:1 1 100%}
+  .stamp{left:0}.rate{right:0}
+  .og{padding:16px}
+  .chip{min-height:44px;padding:6px 12px;font-size:14px}
+  .cd b{font-size:24px}
+  .subs{padding:30px 18px}
+  .sform{flex-direction:column;background:transparent;padding:0}
+  .sform input{background:#fff;border-radius:14px;min-height:50px}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header id="top"><div class="wrap nav">
+  <a class="logo" href="#top"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/><path d="M8.5 11.5h7"/></svg></span><span data-brand-name>Toastiwala</span></a>
+  <nav class="menu" aria-label="মেনু"><a href="#menu">মেনু</a><a href="#build">নিজে বানান</a><a href="#delivery">ডেলিভারি</a><a href="#special">সপ্তাহের অফার</a><a href="#contact">যোগাযোগ</a></nav>
+  <div class="nr">
+    <a class="btn btn-dark" href="#build">অর্ডার করুন</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="মেনু খুলুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="মোবাইল মেনু"><a href="#menu">মেনু</a><a href="#build">নিজে বানান</a><a href="#delivery">ডেলিভারি</a><a href="#special">সপ্তাহের অফার</a><a href="#contact">যোগাযোগ</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="reveal in">
+    <span class="tagp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 16.8 5.9 20.2l1.5-6.7L2.3 8.9l6.8-.7z"/></svg>প্রতিদিন তাজা রুটি, গরম টোস্ট</span>
+    <h1>মজাদার <span>স্যান্ডউইচ</span> খুঁজছেন? চলে আসুন এখানে</h1>
+    <p class="lead">ক্লাব, চিকেন টিক্কা, ভেজি আর ডিম-চিজ — নাকি নিজের মতো বানাবেন? রুটি থেকে চিজ, সব আপনি বাছবেন, আমরা গরম গরম টোস্ট করে পাঠাব।</p>
+    <div class="row">
+      <a class="btn btn-dark" href="#build">নিজের স্যান্ডউইচ বানান</a>
+      <a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>অর্ডার করতে কল করুন</a>
+    </div>
+    <div class="mini">
+      <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>৩০ মিনিটে<small>ডেলিভারি</small></span></div>
+      <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 1 9.6A7 7 0 0 1 11 20z"/><path d="M2 21c0-3 1.9-5.4 5-6"/></svg></i><span>তাজা সবজি<small>প্রতিদিন সকালে</small></span></div>
+      <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><span>ক্যাশ অন<small>ডেলিভারি</small></span></div>
+    </div>
+  </div>
+  <div class="hero-img reveal in">
+    <div class="ph"><span class="pi"><svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/></svg></span><img src="img/hero.webp" alt="কাঠের বোর্ডে টোস্ট করা ক্লাব স্যান্ডউইচ" width="1200" height="1200" onerror="this.remove()"></div>
+    <div class="stamp"><b>৳১৯০</b><span>থেকে শুরু</span></div>
+    <div class="rate">১০+ রকম ফিলিং<small>নিজের মতো মিলিয়ে নিন</small></div>
+  </div>
+</div></section>
+
+<section class="sec" id="menu"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">আমাদের মেনু</span><h2 class="h2">সবার <span>প্রিয় স্যান্ডউইচ</span></h2><p class="sub">"অর্ডার" চাপলে WhatsApp message তৈরি হয়ে যাবে — শুধু পাঠিয়ে দিন।</p></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section style="padding:0 0 0"><div class="wrap"><div class="banner reveal">
+  <div>
+    <span class="eyebrow">আড্ডার কম্বো</span>
+    <h2>ভালো খাবার, ঠান্ডা পানীয় আর জমজমাট আড্ডা</h2>
+    <p>যেকোনো ২টা স্যান্ডউইচ + ২টা কোল্ড কফি নিলে ফ্রাই একদম ফ্রি। বন্ধুদের নিয়ে চলে আসুন, বা বাসায় বসেই অর্ডার করুন।</p>
+    <div class="row"><button class="btn btn-sun" type="button" data-order="আড্ডার কম্বো — ২টা স্যান্ডউইচ + ২টা কোল্ড কফি + ফ্রি ফ্রাই">কম্বো অর্ডার করুন</button></div>
+  </div>
+  <div class="ph"><span class="pi"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/></svg></span><img src="img/club.webp" alt="প্লেটে ক্লাব স্যান্ডউইচ" width="800" height="800" loading="lazy" onerror="this.remove()"></div>
+</div></div></section>
+
+<section class="sec" id="delivery"><div class="wrap dv">
+  <div class="ph reveal"><span class="pi"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h7l3-6h3M9 7h4l2 4"/></svg></span><img src="img/rider.webp" alt="খাবারের ব্যাগ হাতে স্কুটারে ডেলিভারি রাইডার" width="900" height="900" loading="lazy" onerror="this.remove()"></div>
+  <div class="reveal">
+    <span class="eyebrow">ডেলিভারি</span>
+    <h2 class="h2">অর্ডার করুন, <span>৩০ মিনিটেই</span> দরজায়</h2>
+    <div class="dsteps">
+      <div class="ds"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg></i><div><b>১. বাছুন বা নিজে বানান</b><span>মেনু থেকে নিন, অথবা রুটি-ফিলিং-চিজ নিজের মতো মিলিয়ে নিন।</span></div></div>
+      <div class="ds"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></i><div><b>২. WhatsApp বা কলে কনফার্ম</b><span>অর্ডারের message নিজে থেকে তৈরি হয় — শুধু ঠিকানাটা লিখে পাঠান।</span></div></div>
+      <div class="ds"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><div><b>৩. গরম গরম ডেলিভারি</b><span>অর্ডার পাওয়ার পরেই টোস্ট — ৩০ মিনিটের মধ্যে আপনার হাতে। টাকা দেবেন খাবার পেয়ে।</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec soft" id="build"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">নিজে বানান</span><h2 class="h2">আপনার মতো করে <span>স্যান্ডউইচ বানান</span></h2><p class="sub">রুটি, ফিলিং, extra আর সাইজ বাছুন — দাম সাথে সাথে হিসাব হবে।</p></div>
+  <div class="bld">
+    <div class="opts">
+      <div class="og reveal"><h3><em>১</em>রুটি বাছুন</h3><div class="chips" data-group="bread" role="group" aria-label="রুটি"></div></div>
+      <div class="og reveal"><h3><em>২</em>ফিলিং বাছুন</h3><div class="chips" data-group="fill" role="group" aria-label="ফিলিং"></div></div>
+      <div class="og reveal"><h3><em>৩</em>Extra যোগ করুন <small>(একাধিক নেওয়া যায়)</small></h3><div class="chips" data-group="extra" role="group" aria-label="Extra"></div></div>
+      <div class="og reveal"><h3><em>৪</em>সাইজ</h3><div class="chips" data-group="size" role="group" aria-label="সাইজ"></div></div>
+    </div>
+    <aside class="sum reveal" aria-live="polite">
+      <h3>আপনার স্যান্ডউইচ</h3>
+      <ul id="sumList"></ul>
+      <div class="qtyrow"><span>কয়টা?</span><div class="qty"><button type="button" id="qMinus" aria-label="একটা কমান">−</button><output id="qOut">১</output><button type="button" id="qPlus" aria-label="একটা বাড়ান">+</button></div></div>
+      <div class="total"><span>মোট</span><b id="tot">৳০</b></div>
+      <button class="btn btn-dark" type="button" id="bOrder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg>WhatsApp-এ অর্ডার করুন</button>
+      <p class="hint">ডেলিভারি চার্জ ৳৪০ · ৳৫০০+ অর্ডারে ফ্রি</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec" id="special"><div class="wrap sp">
+  <div class="imgw reveal">
+    <div class="ph"><span class="pi"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M3 14a9 4 0 0 0 18 0z"/><path d="M3 11h18"/></svg></span><img src="img/special.webp" alt="চিজ আর পেঁয়াজসহ বড় বিফ সাব স্যান্ডউইচ, সাথে ফ্রাই" width="1200" height="900" loading="lazy" onerror="this.remove()"></div>
+    <div class="off"><b>২১%</b>ছাড়</div>
+  </div>
+  <div class="reveal">
+    <span class="eyebrow">সপ্তাহের অফার</span>
+    <h2 class="h2">এই সপ্তাহের <span>স্পেশাল</span>: লোডেড বিফ সাব</h2>
+    <p style="margin:12px 0 0;color:var(--muted)">১২ ইঞ্চি সাব রোলে ধোঁয়াটে বিফ, গলানো চিজ, ক্যারামেলাইজড পেঁয়াজ আর ক্যাপসিকাম — সাথে ফ্রাই আর কোল্ড ড্রিংক।</p>
+    <div class="price-big"><b>৳৪৯০</b><s>৳৬২০</s></div>
+    <div class="cd" id="cd" aria-label="অফার শেষ হতে বাকি"><div><b id="cdD">০</b><span>দিন</span></div><div><b id="cdH">০</b><span>ঘণ্টা</span></div><div><b id="cdM">০</b><span>মিনিট</span></div><div><b id="cdS">০</b><span>সেকেন্ড</span></div></div>
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><button class="btn btn-leaf" type="button" data-order="সপ্তাহের স্পেশাল — লোডেড বিফ সাব + ফ্রাই + ড্রিংক (৳৪৯০)">অফারটা নিন</button><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="subs reveal">
+  <h2>নতুন অফার সবার আগে পেতে চান?</h2>
+  <p>মোবাইল নম্বর দিন — প্রতি সপ্তাহের স্পেশাল আর ছাড়ের খবর SMS-এ পাঠাব।</p>
+  <form class="sform" onsubmit="return false" aria-label="অফারের খবর পেতে নম্বর দিন">
+    <input id="subPhone" aria-label="মোবাইল নম্বর" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+    <button class="btn btn-dark" type="button" id="subBtn">যুক্ত হোন</button>
+  </form>
+  <p class="err" id="subErr" hidden>একটা মোবাইল নম্বর লিখুন।</p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/><path d="M8.5 11.5h7"/></svg></span><span data-brand-name>Toastiwala</span></a>
+      <p style="margin:12px 0 0;max-width:320px">গরম টোস্ট, তাজা ফিলিং — নিজের মতো স্যান্ডউইচ, ৩০ মিনিটে দরজায়।</p>
+      <div class="social" aria-label="Social media">
+        <a class="s-fb" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
+        <a class="s-ig" href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="s-tt" href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.3a2.8 2.8 0 1 0 2 2.7V3z"/></svg></a>
+        <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+      </div>
+    </div>
+    <div><h3>লিংক</h3><ul><li><a href="#menu">মেনু</a></li><li><a href="#build">নিজে বানান</a></li><li><a href="#delivery">ডেলিভারি</a></li><li><a href="#special">সপ্তাহের অফার</a></li></ul></div>
+    <div><h3>যোগাযোগ</h3><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[দোকানের ঠিকানা]</li><li>প্রতিদিন সকাল ৯টা – রাত ১১টা</li></ul></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">২০২৬</span> <span data-brand-name>Toastiwala</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
+</div></footer>
+
+<a class="fab call" href="tel:+8801XXXXXXXXX" data-tel aria-label="কল করুন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="fab wa" href="#" data-wa aria-label="WhatsApp-এ মেসেজ দিন"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+<div class="mbar" id="mbar"><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a><a class="btn btn-dark" href="#build">নিজে বানান</a></div>
+
+<!-- WhatsApp অর্ডার preview (demo — কিছু পাঠায় না, শুধু link খোলে) -->
+<dialog class="mod" id="wa" aria-labelledby="wa-title">
+  <div class="ok">
+    <div class="okc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></div>
+    <h3 id="wa-title">অর্ডার message রেডি!</h3>
+    <p>এই message WhatsApp-এ যাবে। ঠিকানাটা যোগ করে পাঠিয়ে দিন।</p>
+    <div class="msg" id="waMsg"></div>
+    <a class="btn btn-leaf" id="waGo" href="#" target="_blank" rel="noopener">WhatsApp খুলুন</a>
+    <button class="btn btn-line" type="button" data-close>পরে করব</button>
+    <p class="demo-note">Demo: আসল website-এ দোকানের WhatsApp নম্বর বসবে।</p>
+  </div>
+</dialog>
+<dialog class="mod" id="subOk" aria-labelledby="sub-title">
+  <div class="ok">
+    <div class="okc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 id="sub-title">ধন্যবাদ!</h3>
+    <p>এখন থেকে প্রতি সপ্তাহের অফার সবার আগে পাবেন। (demo — কোথাও পাঠানো হয়নি)</p>
+    <button class="btn btn-dark" type="button" data-close>ঠিক আছে</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি স্যান্ডউইচ অর্ডার করতে চাই।", delivery: 40, freeOver: 500 };
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const tk = n => "৳" + bn(n.toLocaleString("en-IN"));
+  const wa = t => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t);
+  document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
+  document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
+
+  const PIC = '<span class="pi"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/></svg></span>';
+  const MENU = [
+    { id: "club", name: "ক্লাসিক ক্লাব", d: "চিকেন, ডিম, চিজ, টমেটো — তিন স্তরের টোস্ট", p: 320 },
+    { id: "chicken", name: "চিকেন টিক্কা গ্রিল", d: "ঝাল টিক্কা চিকেন আর পুদিনা মেয়ো", p: 290 },
+    { id: "veggie", name: "ফ্রেশ ভেজি", d: "শসা, টমেটো, লেটুস, ক্যাপসিকাম, চিজ", p: 220 },
+    { id: "egg", name: "ডিম-চিজ ব্রেকফাস্ট", d: "ব্রিওশ বানে ভাজা ডিম আর গলানো চিজ", p: 190 }
+  ];
+  $("mgrid").innerHTML = MENU.map(m => `<article class="mc reveal"><div class="ph">${PIC}<img src="img/${m.id}.webp" alt="${m.name} স্যান্ডউইচ" loading="lazy" onerror="this.remove()"></div><h3>${m.name}</h3><p>${m.d}</p><span class="pr">${tk(m.p)}</span><button class="btn btn-sun" type="button" data-order="${m.name} (${tk(m.p)}) × ১">অর্ডার</button></article>`).join("");
+
+  // builder
+  const OPT = {
+    bread: { multi: false, items: [["সাদা টোস্ট", 0], ["মাল্টিগ্রেন", 30], ["ব্রিওশ বান", 40], ["সাব রোল", 50]] },
+    fill: { multi: false, items: [["গ্রিলড চিকেন", 220], ["চিকেন টিক্কা", 240], ["স্মোকি বিফ", 280], ["ডিম-চিজ", 160], ["ভেজি", 140]] },
+    extra: { multi: true, items: [["এক্সট্রা চিজ", 40], ["ডিম", 30], ["হালাপেনো", 20], ["ক্যারামেলাইজড পেঁয়াজ", 25], ["ফ্রাই", 60]] },
+    size: { multi: false, items: [["রেগুলার", 0], ["লার্জ", 80]] }
+  };
+  const sel = { bread: [0], fill: [0], extra: [], size: [0] }; let qty = 1;
+  document.querySelectorAll("[data-group]").forEach(g => {
+    const k = g.dataset.group;
+    g.innerHTML = OPT[k].items.map((it, i) => `<button class="chip" type="button" data-k="${k}" data-i="${i}" aria-pressed="false">${it[0]}<small>${k === "fill" ? tk(it[1]) : it[1] ? "+" + tk(it[1]) : "ফ্রি"}</small></button>`).join("");
+  });
+  const unit = () => Object.keys(sel).reduce((s, k) => s + sel[k].reduce((a, i) => a + OPT[k].items[i][1], 0), 0);
+  function render(){
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(sel[c.dataset.k].includes(+c.dataset.i))));
+    const rows = [["রুটি", "bread"], ["ফিলিং", "fill"], ["Extra", "extra"], ["সাইজ", "size"]].map(([l, k]) => `<li><span>${l}</span><b>${sel[k].length ? sel[k].map(i => OPT[k].items[i][0]).join(", ") : "—"}</b></li>`);
+    $("sumList").innerHTML = rows.join("");
+    $("qOut").textContent = bn(qty); $("tot").textContent = tk(unit() * qty);
+  }
+  document.addEventListener("click", e => {
+    const c = e.target.closest(".chip");
+    if (c) { const k = c.dataset.k, i = +c.dataset.i; if (OPT[k].multi) { const j = sel[k].indexOf(i); j >= 0 ? sel[k].splice(j, 1) : sel[k].push(i); } else sel[k] = [i]; render(); return; }
+    const o = e.target.closest("[data-order]"); if (o) { openWA("অর্ডার:\n" + o.dataset.order); }
+  });
+  $("qMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); render(); });
+  $("qPlus").addEventListener("click", () => { qty = Math.min(20, qty + 1); render(); });
+  $("bOrder").addEventListener("click", () => {
+    const pick = k => sel[k].map(i => OPT[k].items[i][0]).join(", ") || "নেই";
+    const sub = unit() * qty, del = sub >= CONFIG.freeOver ? 0 : CONFIG.delivery;
+    openWA(`নিজের বানানো স্যান্ডউইচ × ${bn(qty)}\nরুটি: ${pick("bread")}\nফিলিং: ${pick("fill")}\nExtra: ${pick("extra")}\nসাইজ: ${pick("size")}\nদাম: ${tk(sub)} + ডেলিভারি ${del ? tk(del) : "ফ্রি"} = ${tk(sub + del)}`);
+  });
+
+  const dWA = $("wa"), dSub = $("subOk");
+  function openWA(body){
+    const t = "আসসালামু আলাইকুম, " + body + "\nঠিকানা: ";
+    $("waMsg").textContent = t; $("waGo").href = wa(t);
+    dWA.showModal ? dWA.showModal() : dWA.setAttribute("open", "");
+  }
+  [dWA, dSub].forEach(dl => dl.addEventListener("click", e => { if (e.target === dl || e.target.closest("[data-close]")) dl.close(); }));
+  $("waGo").addEventListener("click", () => setTimeout(() => dWA.close(), 300));
+  $("subBtn").addEventListener("click", () => {
+    const v = $("subPhone").value.trim();
+    if (!v) { $("subErr").hidden = false; return; }
+    $("subErr").hidden = true; $("subPhone").value = "";
+    dSub.showModal ? dSub.showModal() : dSub.setAttribute("open", "");
+  });
+
+  // countdown — এই সপ্তাহের বৃহস্পতিবার রাত ১১:৫৯ পর্যন্ত
+  function endOfWeek(){ const n = new Date(), e = new Date(n); const add = (4 - n.getDay() + 7) % 7; e.setDate(n.getDate() + add); e.setHours(23, 59, 59, 0); if (e <= n) e.setDate(e.getDate() + 7); return e; }
+  let END = endOfWeek();
+  const pad = v => bn(String(v).padStart(2, "0"));
+  function tick(){ let s = Math.max(0, Math.floor((END - new Date()) / 1000)); if (!s) END = endOfWeek();
+    $("cdD").textContent = bn(Math.floor(s / 86400)); s %= 86400; $("cdH").textContent = pad(Math.floor(s / 3600)); s %= 3600; $("cdM").textContent = pad(Math.floor(s / 60)); $("cdS").textContent = pad(s % 60); }
+  tick(); setInterval(tick, 1000);
+
+  const mn = $("mnav"), bg = $("burger");
+  bg.addEventListener("click", () => { const o = mn.classList.toggle("open"); bg.setAttribute("aria-expanded", String(o)); });
+  mn.addEventListener("click", e => { if (e.target.closest("a")) { mn.classList.remove("open"); bg.setAttribute("aria-expanded", "false"); } });
+
+  render();
+  $("yr").textContent = bn(new Date().getFullYear());
+  const header = $("top"), mbar = $("mbar");
+  const onScroll = () => { const y = window.scrollY; header.classList.toggle("scrolled", y > 10); mbar.classList.toggle("show", y > 600); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+})();
+</script>
+<!-- THEMEKIT:START -->
+<script>
+// ThemeKit config — Toastiwala। brand = মূল রোদেলা রঙ (hero/header/হলুদ জায়গা), accent = দ্বিতীয় রঙ (সবুজ button/badge)।
+window.THEMEKIT = {
+  demo: "Toastiwala Sandwich",
+  brand: { names: ["Toastiwala"] },
+  presets: [
+    { name: "আসল", base: true, sw: ["#FFC21A", "#2F7D32"] },
+    { name: "কমলা", brand: "#FF8A1F", accent: "#1F5FAD" },
+    { name: "লাল", brand: "#C62828", accent: "#2A2108" },
+    { name: "পুদিনা", brand: "#7FD6B0", accent: "#7A2E8C" },
+    { name: "আকাশি", brand: "#6EC6FF", accent: "#C2410C" },
+    { name: "গোলাপি", brand: "#FF8FB1", accent: "#2E5E4E" }
+  ],
+  custom: true,
+  map: (brand, accent, U) => {
+    const soft = U.shade(brand, 96, 90), dark = U.shade(brand, 12, 45);
+    return {
+      "--sun-text": U.readable(brand, dark, 5), "--sun-text2": U.readable(U.light(brand, 72), dark, 5),
+      "--sun": brand, "--sun2": U.light(brand, 72), "--sun-soft": soft, "--sun-line": U.shade(brand, 84, 70),
+      "--on-sun": U.textOn(brand),
+      "--dark": dark, "--dark2": U.shade(brand, 20, 40),
+      "--leaf": accent, "--on-leaf": U.textOn(accent), "--leaf-soft": U.shade(accent, 93, 50),
+      "--leaf-text": U.readable(accent, "#FFFFFF", 4.8),
+      "--accent-text": U.readable(U.shade(brand, 30, 90), soft, 4.8),
+      "--line": U.shade(brand, 88, 50)
+    };
+  }
+};
+</script>
+<!-- ===== ThemeKit v2 (রঙ + আপনার brand + BanglaAI demo ribbon) — demo রঙ বদলানোর toggle (BanglaAI demo) =====
+     ব্যবহার: </body>-এর আগে প্রথমে page-এর নিজের <script>window.THEMEKIT = {...}</script>, তারপর এই পুরো block।
+     THEMEKIT = {
+       presets: [ {name:"আসল", base:true, sw:["#hex","#hex"]}, {name:"নাম", brand:"#hex", accent:"#hex"} ... ],
+       custom: true,                       // "নিজের রঙ" picker দেখাবে কিনা
+       map: (brand, accent, U) => ({ "--var": "#hex", ... })   // brand/accent থেকে page-এর সব variable
+     }
+     U (helper): U.shade(hex, L) একই রঙ নির্দিষ্ট lightness-এ, U.light(hex, pct) সাদার সাথে মেশানো,
+                 U.textOn(bg) কালো/সাদা লেখা, U.readable(hex, bg, 4.6) bg-তে পড়ার মতো করা (গাঢ় bg-তে হালকা, হালকা bg-তে গাঢ়), U.L(hex) lightness -->
+<style>
+.tk-btn{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#fff;color:#1d1d24;font:600 15px 'Hind Siliguri',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.22);cursor:pointer}
+.tk-btn:hover{transform:translateY(-2px)}
+.tk-btn .dots{display:flex}.tk-btn .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+.tk-btn .dots i:first-child{margin-left:0}
+.tk-panel{position:fixed;left:18px;bottom:78px;z-index:71;width:min(310px,calc(100vw - 36px));background:#fff;color:#1d1d24;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:16px;font:15px/1.5 'Hind Siliguri',system-ui,sans-serif}
+.tk-panel[hidden]{display:none!important}
+.tk-panel h4{margin:0;font-size:16px}
+.tk-panel p{margin:2px 0 12px;color:#5d5d6b;font-size:13px}
+.tk-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tk-sw button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:2px solid #ececf2;background:#fff;cursor:pointer;font:600 12px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24}
+.tk-sw button[aria-pressed="true"]{border-color:#1d1d24}
+.tk-sw .c{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tk-cu{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tk-cu label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border:2px solid #ececf2;border-radius:12px;padding:6px 8px;cursor:pointer}
+.tk-cu input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;flex:0 0 auto}
+.tk-cu .tk-go{grid-column:1/-1;min-height:40px;border-radius:12px;border:0;background:#1d1d24;color:#fff;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#f1f1f5;color:#1d1d24;font-size:18px;cursor:pointer}
+@media (max-width:860px){.tk-btn{bottom:86px;height:44px;padding:0 12px 0 10px}.tk-btn b{display:none}.tk-panel{bottom:140px;max-height:calc(100dvh - 170px)}}
+.tk-panel{max-height:calc(100dvh - 110px);overflow:auto}
+.tk-br{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;gap:8px}
+.tk-br h5{margin:0;font-size:14px}
+.tk-br input[type=text]{min-height:40px;border:2px solid #ececf2;border-radius:10px;padding:6px 10px;font:500 14px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24;width:100%;box-sizing:border-box}
+.tk-br .up{display:flex;align-items:center;gap:8px;border:2px dashed #d6d6e0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.tk-br .up input{position:absolute;opacity:0;width:1px;height:1px}
+.tk-br .row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.tk-br .row2 button{min-height:40px;border-radius:10px;border:0;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-br .row2 .go{background:#1d1d24;color:#fff}.tk-br .row2 .rs{background:#f1f1f5;color:#1d1d24}
+.tk-br small{color:#5d5d6b;font-size:12px}
+img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertical-align:middle;margin-right:.35em;border-radius:6px}
+[data-brand-logo].tk-has-img{background:#fff!important;overflow:hidden}
+[data-brand-logo].tk-has-img img{width:100%;height:100%;object-fit:contain}
+.bai-rib{position:relative;z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:7px 44px 7px 14px;background:#0B1533;color:#E8ECF8;font:500 14px/1.4 'Hind Siliguri',system-ui,sans-serif;text-align:center}
+.bai-rib .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,138,31,.16);border:1px solid rgba(255,138,31,.5);color:#FFB067;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}
+.bai-rib .pill b{color:#fff}.bai-rib .pill b span{color:#FF9A3D}
+.bai-rib a{color:#FFB067;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.bai-rib a.wa{display:inline-flex;align-items:center;gap:5px;background:#25D366;color:#06260F;text-decoration:none;border-radius:999px;padding:2px 12px}
+.bai-rib .rx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+@media (max-width:560px){.bai-rib{font-size:13px;padding-right:40px}.bai-rib .hide-sm{display:none}}
+</style>
+<button class="tk-btn" type="button" id="tkBtn" aria-expanded="false" aria-controls="tkPanel" aria-label="রঙ ও brand বদলে দেখুন"><span class="dots" id="tkDots"></span><b>রঙ ও brand</b></button>
+<div class="tk-panel" id="tkPanel" role="dialog" aria-label="রঙ বদলান" hidden>
+  <button class="tk-x" type="button" id="tkX" aria-label="বন্ধ করুন">×</button>
+  <h4>রঙ ও brand বদলে দেখুন</h4>
+  <p>Demo: আপনার রঙ, নাম আর logo-তে page কেমন লাগবে দেখুন।</p>
+  <div class="tk-sw" id="tkSw"></div>
+  <div class="tk-cu" id="tkCu" hidden>
+    <label>মূল রঙ<input type="color" id="tkBrand" value="#1E4A2E"></label>
+    <label>হাইলাইট<input type="color" id="tkAccent" value="#E9A21B"></label>
+    <button class="tk-go" type="button" id="tkGo">নিজের রঙ দেখুন</button>
+  </div>
+  <div class="tk-br" id="tkBr">
+    <h5>আপনার brand দিয়ে দেখুন</h5>
+    <input type="text" id="tkName" maxlength="30" placeholder="আপনার ব্যবসার নাম" aria-label="আপনার ব্যবসার নাম">
+    <label class="up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span id="tkLogoLbl">Logo বাছুন (PNG/JPG/SVG)</span><input type="file" id="tkLogo" accept="image/*"></label>
+    <div class="row2"><button class="go" type="button" id="tkBrandGo">দেখুন</button><button class="rs" type="button" id="tkBrandReset">আগের মতো</button></div>
+    <small>আপনার নাম আর logo শুধু আপনার browser-এ থাকে — কোথাও পাঠানো হয় না।</small>
+  </div>
+</div>
+<script>
+(function(){
+  const C = window.THEMEKIT; if (!C) return;
+  const $ = id => document.getElementById(id);
+  // ---- color helpers ----
+  const hex2rgb = h => { h = h.replace('#',''); if (h.length === 3) h = h.split('').map(x => x+x).join(''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)); };
+  const rgb2hex = a => '#' + a.map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const rgb2hsl = ([r,g,b]) => { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+    if (mx !== mn) { const d=mx-mn; s = l>.5 ? d/(2-mx-mn) : d/(mx+mn); h = mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4; h/=6; } return [h*360,s*100,l*100]; };
+  const hsl2hex = (h,s,l) => { s/=100; l/=100; const k = n => (n + h/30) % 12, a = s*Math.min(l,1-l); const f = n => l - a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)); return rgb2hex([f(0)*255,f(8)*255,f(4)*255]); };
+  const lum = hx => { const f = v => { v/=255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }; const [r,g,b] = hex2rgb(hx); return .2126*f(r)+.7152*f(g)+.0722*f(b); };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const U = {
+    L: hx => rgb2hsl(hex2rgb(hx))[2],
+    shade: (hx, L, sMax) => { const [h,s] = rgb2hsl(hex2rgb(hx)); return hsl2hex(h, Math.min(s, sMax || 100), L); },
+    light: (hx, pct) => { const a = hex2rgb(hx); return rgb2hex(a.map(v => 255 - (255-v)*pct/100)); },
+    mix: (a, b, pct) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v,i) => v*pct/100 + y[i]*(1-pct/100))); },
+    textOn: bg => ratio(bg,'#FFFFFF') >= ratio(bg,'#1A1A1A') ? '#FFFFFF' : U.shade(bg, 9, 70),
+    readable: (hx, bg, need) => { let [h,s,l] = rgb2hsl(hex2rgb(hx)); let out = hx; const up = lum(bg) < .2; while (ratio(out,bg) < (need||4.6) && l > 2 && l < 98) { l += up ? 2 : -2; out = hsl2hex(h,s,l); } return out; },  // গাঢ় bg হলে হালকা করে, হালকা bg হলে গাঢ় করে
+    ratio
+  };
+  window.ThemeKitUtil = U;
+  // ---- apply ----
+  const root = document.documentElement; let applied = [];
+  const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
+  const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
+  const KEY = 'themekit:' + location.pathname;
+  const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
+  let cur = 0;
+  function apply(i, custom){
+    cur = i;
+    if (custom) setVars(C.map(custom.brand, custom.accent, U));
+    else { const p = C.presets[i]; if (p.base) clear(); else setVars(C.map(p.brand, p.accent, U)); }
+    $('tkSw').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-pressed', !custom && k === i));
+    const sw = custom ? [custom.brand, custom.accent] : (C.presets[i].sw || [C.presets[i].brand, C.presets[i].accent]);
+    $('tkDots').innerHTML = sw.map(c => `<i style="background:${c}"></i>`).join('');
+    if (typeof C.onApply === 'function') C.onApply(U);
+    save(custom ? { custom } : { i });
+  }
+
+  // ---- BanglaAI demo ribbon ----
+  const BAI = { wa: "8801400857305", site: "https://www.banglaai.io" };
+  if (C.ribbon !== false) {
+    const demo = C.demo || document.title.split(/[—|-]/)[0].trim();
+    const msg = encodeURIComponent("আসসালামু আলাইকুম, আমি BanglaAI-এর \"" + demo + "\" demo দেখেছি। আমার ব্যবসার জন্য এরকম website চাই।");
+    let closed = false; try { closed = sessionStorage.getItem("bai-rib") === "x"; } catch(e){}
+    if (!closed) {
+      document.querySelectorAll(".bai-rib").forEach(x => x.remove());
+      const r = document.createElement("div"); r.className = "bai-rib"; r.setAttribute("role", "region"); r.setAttribute("aria-label", "BanglaAI demo");
+      r.innerHTML = `<span class="pill">Demo by <b>Bangla<span>AI</span></b></span><span class="hide-sm">এরকম website আপনার ব্যবসার জন্য চান?</span><a class="wa" href="https://wa.me/${BAI.wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp করুন</a><a class="hide-sm" href="${BAI.site}" target="_blank" rel="noopener">www.banglaai.io</a><button class="rx" type="button" aria-label="Demo bar বন্ধ করুন">×</button>`;
+      document.body.insertBefore(r, document.body.firstChild);
+      r.querySelector(".rx").addEventListener("click", () => { r.remove(); try { sessionStorage.setItem("bai-rib", "x"); } catch(e){} });
+    }
+  }
+  // ---- আপনার brand দিয়ে দেখুন ----
+  const nameEls = [...document.querySelectorAll("[data-brand-name]")];
+  const names = (C.brand && C.brand.names) || (nameEls[0] ? [nameEls[0].textContent.trim()] : []);
+  const origTitle = document.title, origText = new Map(), origHTML = new Map();
+  let logoData = null;
+  const textNodes = () => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("script,style,#tkPanel,.bai-rib,[data-brand-name]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); while (w.nextNode()) out.push(w.currentNode); return out; };
+  function brandReset(){
+    origHTML.forEach((h, el) => { el.innerHTML = h; el.classList.remove("tk-has-img"); }); origHTML.clear();
+    origText.forEach((t, n) => { n.nodeValue = t; }); origText.clear();
+    document.querySelectorAll("img.tk-logo-img").forEach(i => i.remove());
+    document.title = origTitle;
+  }
+  function brandApply(name, logo){
+    brandReset();
+    if (name) {
+      nameEls.forEach(el => { origHTML.set(el, el.innerHTML); el.textContent = name; });
+      textNodes().forEach(n => { let v = n.nodeValue, c = v; names.forEach(o => { if (o) c = c.split(o).join(name); }); if (c !== v) { origText.set(n, v); n.nodeValue = c; } });
+      let t = origTitle; names.forEach(o => { if (o) t = t.split(o).join(name); }); document.title = t;
+    }
+    if (logo) {
+      const marks = document.querySelectorAll("[data-brand-logo]");
+      if (marks.length) marks.forEach(el => { if (!origHTML.has(el)) origHTML.set(el, el.innerHTML); el.innerHTML = ""; const i = new Image(); i.src = logo; i.alt = ""; el.appendChild(i); el.classList.add("tk-has-img"); });
+      else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
+    }
+  }
+  const BKEY = "themekit-brand:" + location.pathname;
+  $("tkLogo").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 192 / Math.max(img.width, img.height)); const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s) || 192; cv.height = Math.round(img.height * s) || 192; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); logoData = cv.toDataURL("image/png"); $("tkLogoLbl").textContent = "✓ " + f.name.slice(0, 26); }; img.src = rd.result; };
+    rd.readAsDataURL(f);
+  });
+  $("tkBrandGo").addEventListener("click", () => { const n = $("tkName").value.trim(); brandApply(n, logoData); try { localStorage.setItem(BKEY, JSON.stringify({ n, l: logoData })); } catch(e){} });
+  $("tkBrandReset").addEventListener("click", () => { brandReset(); logoData = null; $("tkName").value = ""; $("tkLogoLbl").textContent = "Logo বাছুন (PNG/JPG/SVG)"; try { localStorage.removeItem(BKEY); } catch(e){} });
+  try { const b = JSON.parse(localStorage.getItem(BKEY) || "null"); if (b && (b.n || b.l)) { $("tkName").value = b.n || ""; logoData = b.l || null; brandApply(b.n, b.l); } } catch(e){}
+  if (C.brand === false) $("tkBr").hidden = true;
+  window.ThemeKitBrand = { apply: brandApply, reset: brandReset };
+  window.ThemeKit = { apply, count: () => C.presets.length };
+  $('tkSw').innerHTML = C.presets.map(p => { const sw = p.sw || [p.brand, p.accent]; return `<button type="button" aria-pressed="false"><span class="c" style="background:linear-gradient(135deg,${sw[0]} 50%,${sw[1]} 50%)"></span>${p.name}</button>`; }).join('');
+  $('tkSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) apply([...$('tkSw').children].indexOf(b)); });
+  if (C.custom !== false) $('tkCu').hidden = false;
+  const s0 = C.presets[0].sw || [C.presets[0].brand, C.presets[0].accent]; $('tkBrand').value = s0[0]; $('tkAccent').value = s0[1];
+  $('tkGo').addEventListener('click', () => apply(-1, { brand: $('tkBrand').value, accent: $('tkAccent').value }));
+  const toggle = open => { $('tkPanel').hidden = !open; $('tkBtn').setAttribute('aria-expanded', open); };
+  $('tkBtn').addEventListener('click', () => toggle($('tkPanel').hidden));
+  $('tkX').addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  const s = load();
+  if (s && s.custom) { $('tkBrand').value = s.custom.brand; $('tkAccent').value = s.custom.accent; apply(-1, s.custom); }
+  else apply(s && Number.isInteger(s.i) && s.i < C.presets.length ? s.i : 0);
+})();
+</script>
+<!-- ===== /ThemeKit ===== -->
+<!-- THEMEKIT:END -->
+</body>
+</html>

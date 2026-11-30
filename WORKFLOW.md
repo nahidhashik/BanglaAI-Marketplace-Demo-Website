@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v2.9.1 · **শেষ update:** 2026-11-30
+> **Workflow version:** v2.9.2 · **শেষ update:** 2026-11-30
 
 ---
 
@@ -291,7 +291,7 @@ Result সবসময় `TEST.md`-এ সবার উপরে লেখা �
 - Social media: শুধু **icon** (আসল logo), platform-এর নাম লেখা নয়।
 
 **Content**
-- Brand নাম আর রঙ **fictional ও নতুন**: reference-এর আর আগের demo-র থেকে আলাদা — **তবে user reference-এর রঙ চাইলে সেটাই** (যেমন BiteBari লাল)।
+- Brand নাম **fictional**। রঙ: **reference-এর রঙই রাখা** (user-এর পছন্দ — BiteBari লাল, Toastiwala হলুদ); তবে আগের কোনো demo-র সাথে হুবহু এক হলে font/accent দিয়ে আলাদা করা।
 - আসল কোম্পানির নাম, logo, সিনেমা, চরিত্র নয়। Layout নেওয়া যায়, content নিজের।
 - বানানো review বা testimonial নয়। অজানা সংখ্যা `[ ]` বা "sample"।
 - Form demo only: কিছু পাঠায় না, শুধু thank-you popup।
@@ -325,6 +325,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v2.9.2 | 2026-11-30 | ১৩ নম্বর demo Toastiwala; রঙের নিয়ম: reference-এর রঙ রাখা; হালকা brand রঙে `readable()` দিয়ে আলাদা text variable |
 | v2.9.1 | 2026-11-30 | ১২ নম্বর demo BiteBari এই workflow মেনে বানানো; responsive_check-এ demo নাম দেওয়ার সুবিধা |
 | v2.9 | 2026-11-30 | `WORKFLOW.md` তৈরি: পুরো diagram, phase, tool chain, repo map, decision chart, gate, update matrix |
 | v2.8 | 2026-11-30 | `TEST.md`: test result + test থেকে শেখা |
