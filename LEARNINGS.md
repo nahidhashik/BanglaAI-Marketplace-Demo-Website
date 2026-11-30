@@ -86,6 +86,7 @@
 | Nexora Agency | `demos/nexora-agency/` | Dark digital-agency template (Canvix-style, teal) | Charcoal + electric lime, serif heading | ✅ ৪টা আসল ছবি বসানো |
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
 | Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | ✅ hero, ৬ project (collage থেকে কাটা), about বসানো; শুধু `news-house` বাকি; ৯ width scan পাস |
+| মধুবন F-commerce | `demos/modhubon-fcommerce/` | নিজস্ব (market demand list-এর #১) | Forest green + honey + cream, Hind Siliguri | ⏳ layout ও order calculator টেস্ট পাস; ৮টা ছবি বাকি (`IMAGE_PROMPTS.md`) |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
@@ -93,6 +94,7 @@
 ### 2026-11-29
 - Haventa: ছবি বসানো — ৬টা project একটা collage থেকে কেটে আলাদা; hero ছবি পুরো দৃশ্যসহ আসায় cutout না করে hero-তে ডানপাশে full-height photo card (mobile-এ লেখার নিচে)।
 - Haventa Real Estate (নতুন): gradient hero card + email CTA + cutout house, "Everything should be this easy" ৩ ধাপ, ৬ project carousel (JS array, arrow), brokerage + stats placeholder, FAQ, newsletter; site-visit popup-এ project নাম। Explicit grid breakpoint (1020/900/640/420) — auto-fit ব্যবহার করা হয়নি।
+- মধুবন F-commerce (নতুন): পুরো বাংলা single-product order page — package card-এর `data-pick` order form-এ package বেছে scroll করে; zone radio (৳৬০/৳১২০), qty stepper, `calc()` দিয়ে live total, ২ কেজিতে ফ্রি ডেলিভারি; দাম বাংলা সংখ্যায় (`bn()`/`tk()`); thank-you popup-এ order summary; mobile-এ কল/অর্ডার bar order section-এ গেলে লুকায়। `CONFIG`-এ phone/WhatsApp বসাতে হয়।
 - Reelora: Sky Riders poster যোগ (`titled:true`) — ৬টা poster সম্পূর্ণ।
 - **Responsive audit (সব ৭টা demo)**: ৯টা width-এ scan + tablet screenshot; glow overflow, 320px grid overflow, ৩+১ grid ঠিক করা; `tools/responsive_check.py` যোগ।
 - Reelora: ৫টা poster বসানো (station/ashen/shadow-এ নাম ছবিতেই — `titled:true`); backdrop না থাকায় hero-তে poster ডানে mask-fade দিয়ে fallback।
@@ -110,3 +112,6 @@
 - Claude মাস্টারক্লাস: footer-এ brand রঙের social icon; Enroll popup form (demo only); popup bug fix (sandbox, hidden, নাম)।
 - FixFlow Plumbing: প্রথম version blue → user-এর অনুরোধে teal + amber; font fallback fix।
 - TripNest Travel: প্রথম version — hero, services, ৬ destination, steps, FAQ, subscribe, booking + Play Demo popup।
+
+
+**F-commerce rule:** বাংলা order page-এ দাম, পরিমাণ সব বাংলা সংখ্যায়; "অর্ডার করতে কল করুন" + নম্বর hero, form ও footer-এ রাখতে হবে; COD কথাটা topbar ও summary-তে স্পষ্ট।
