@@ -1,5 +1,7 @@
 // ThemeKit config — Haventa Real Estate
 window.THEMEKIT = {
+  demo: "Haventa Real Estate",
+  brand: { names: ["Haventa Builders", "Haventa", "HAVENTA"] },
   presets: [
     { name: "আসল", base: true, sw: ["#1F4D3A", "#E0784E"] },
     { name: "নীল", brand: "#1E3A5F", accent: "#E0A04E" },

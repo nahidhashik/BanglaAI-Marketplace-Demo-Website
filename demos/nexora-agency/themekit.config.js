@@ -1,5 +1,7 @@
 // ThemeKit config — Nexora Agency (প্রায় কালো page + উজ্জ্বল হাইলাইট)
 window.THEMEKIT = {
+  demo: "Nexora Agency",
+  brand: { names: ["Nexora"] },
   presets: [
     { name: "আসল", base: true, sw: ["#0E0F0C", "#C6F432"] },
     { name: "স্কাই", brand: "#0B1220", accent: "#38BDF8" },

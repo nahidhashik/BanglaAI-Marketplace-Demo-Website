@@ -1,5 +1,7 @@
 // ThemeKit config — FixFlow Plumbing
 window.THEMEKIT = {
+  demo: "FixFlow Plumbing",
+  brand: { names: ["FixFlow"] },
   presets: [
     { name: "আসল", base: true, sw: ["#06302F", "#FFC233"] },
     { name: "নীল", brand: "#0B2447", accent: "#FFB020" },

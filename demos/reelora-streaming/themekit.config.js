@@ -1,5 +1,7 @@
 // ThemeKit config — Reelora Streaming (dark; poster ছবি বদলায় না)
 window.THEMEKIT = {
+  demo: "Reelora Streaming",
+  brand: { names: ["Reelora", "REELORA"] },
   presets: [
     { name: "আসল", base: true, sw: ["#08070D", "#FF2E88"] },
     { name: "নীল", brand: "#05080F", accent: "#3B82F6" },

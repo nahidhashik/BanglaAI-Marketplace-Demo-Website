@@ -1,5 +1,7 @@
 // ThemeKit config — Claude মাস্টারক্লাস (dark page)
 window.THEMEKIT = {
+  demo: "Claude মাস্টারক্লাস",
+  brand: { names: ["BanglaAI"] },
   presets: [
     { name: "আসল", base: true, sw: ["#0A1228", "#F97316"] },
     { name: "বেগুনি", brand: "#1A1033", accent: "#F472B6" },

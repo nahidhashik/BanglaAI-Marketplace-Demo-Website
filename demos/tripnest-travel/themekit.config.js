@@ -1,5 +1,7 @@
 // ThemeKit config — TripNest Travel
 window.THEMEKIT = {
+  demo: "TripNest Travel",
+  brand: { names: ["TripNest"] },
   presets: [
     { name: "আসল", base: true, sw: ["#2A1446", "#FF6B4A"] },
     { name: "সমুদ্র", brand: "#0B2A4A", accent: "#FF7A45" },

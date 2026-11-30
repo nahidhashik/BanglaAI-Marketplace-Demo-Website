@@ -62,9 +62,10 @@ flowchart TD
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
+      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
 
-    I3 --> J
+    I4 --> J
 
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
@@ -117,6 +118,7 @@ Demo-তে visitor নিজে রঙ বদলে দেখতে পার�
 - **রঙ ও brand** বোতাম: রঙ বদলানো + visitor নিজের নাম ও logo দিয়ে page দেখতে পারে।
 - প্রতিটা demo-র `logo.svg`, `logo-mark.svg`, favicon (`tools/brand_assets.py`) আর share ছবি `og.jpg` (`tools/make_og.py`)।
 - বিস্তারিত: `LEARNINGS.md` → 0.5।
+- **Export/download-এর জন্য** `dist/<demo>/index.html` ব্যবহার করুন — সব ছবি HTML-এর ভেতরেই (`python3 tools/standalone.py` দিয়ে বানানো)। বিস্তারিত: `LEARNINGS.md` → 0.6।
 
 ## Quality check
 ```bash

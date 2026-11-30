@@ -1,5 +1,7 @@
 // ThemeKit config — BrightNest Cleaning (মূল রঙ = মাঝারি উজ্জ্বল রঙ, যেমন indigo)
 window.THEMEKIT = {
+  demo: "BrightNest Cleaning",
+  brand: { names: ["BrightNest"] },
   presets: [
     { name: "আসল", base: true, sw: ["#4F46E5", "#FFDD3C"] },
     { name: "সবুজ", brand: "#0F8A5F", accent: "#FFD23F" },

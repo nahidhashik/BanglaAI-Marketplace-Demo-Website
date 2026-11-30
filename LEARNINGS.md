@@ -5,7 +5,7 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.6)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.7)
 
 > **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
@@ -32,9 +32,10 @@ flowchart TD
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
+      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
 
-    I3 --> J
+    I4 --> J
 
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
@@ -218,6 +219,19 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - SVG logo-র লেখায় `&` থাকলে `&amp;` — না হলে পুরো SVG ভাঙে (Haventa, Reelora, TripNest-এ হয়েছিল)।
 - Brand নাম বদলানো text node-এ হয় (`textContent`), HTML হিসেবে না — visitor-এর লেখা নিরাপদ।
 
+## 0.6 Export-proof single file (standalone)
+
+**সমস্যা (user report):** Artifact export করে browser-এ খুললে ছবি দেখায়নি, আর custom নাম/logo কাজ করেনি।
+- ছবি: export-এ শুধু একটা `.html` যায়, `img/` folder যায় না → `img/hero.webp` খুঁজে পায় না।
+- নাম: re-clone-এর পর `themekit.config.js`-এ `demo` আর `brand.names` ছিল না → শুধু header-এর নাম বদলাতো, page-এর ভেতরের লেখা আর title বদলাতো না।
+
+**সমাধান**
+- `tools/standalone.py` → `dist/<demo>/index.html`: HTML-এ লেখা সব `img/...` base64 data URI হয়ে যায়; JS template-এ বানানো path (যেমন `img/poster-${id}.webp`) এর জন্য `<head>`-এ ছোট একটা map + MutationObserver।
+- **Artifact-এ সবসময় `dist/` version publish হবে**, `demos/`-এর source নয়। Source-এ ছবি আলাদা থাকে (Lighthouse, edit সহজ)।
+- ১১টা config-এ `demo` + `brand.names` আবার বসানো; ribbon দুবার তৈরি হবে না (আগেরটা মুছে নতুন)।
+- Test: `dist` file আলাদা খালি folder-এ কপি করে `file://` দিয়ে খোলা → সব ছবি load, brand নাম + logo upload কাজ করে (১১/১১)।
+- Size: ৫০KB–১.১MB per demo; ঠিক আছে।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -373,8 +387,11 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন tool: `brand_assets.py`, `make_og.py`, `fontshim.py`; gallery thumbnail এখন og.jpg।
 - যাচাই: ৯ width scan, contrast ০ (১১/১১), sandbox-এ ribbon + brand test (১১/১১), Lighthouse Accessibility/SEO ১০০।
 
-### 2026-11-30 — Promo Reel sample (v2.6)
+### 2026-11-30 — Promo Reel sample (v2.7)
 - মধুবন sample Reel (৩০s, music, voice ছাড়া) — `tools/reel/`; VO script user-কে দেওয়া হয়েছে।
 
-### 2026-11-30 — Promo video বাদ (v2.6)
+### 2026-11-30 — Promo video বাদ (v2.7)
 - User: এই project-এ promotional video লাগবে না। `tools/reel/` আর diagram-এর Reel ধাপ সরানো হয়েছে। Demo-র কাজ শেষ হয় artifact link + share ছবি (OG) দিয়ে।
+
+### 2026-11-30 — Export fix (v2.7)
+- Export করলে ছবি/brand কাজ করছিল না → `tools/standalone.py` + `dist/`; config-এ brand names ফেরত; artifact-এ এখন standalone version।

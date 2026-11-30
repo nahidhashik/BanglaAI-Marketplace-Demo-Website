@@ -1,5 +1,7 @@
 // ThemeKit config — মধুবন। ছবিগুলো সোনালি মধুর, তাই preset-এ highlight রঙ উষ্ণ রাখা হয়েছে।
 window.THEMEKIT = {
+  demo: "মধুবন",
+  brand: { names: ["মধুবন"] },
   presets: [
     { name: "আসল", base: true, sw: ["#163A24", "#E9A21B"] },
     { name: "রয়্যাল", brand: "#14254F", accent: "#F2B33D" },

@@ -1,5 +1,7 @@
 // ThemeKit config — লাবণ্য বিউটি লাউঞ্জ (ছবিতে plum/গোলাপি আভা — preset-এ উষ্ণ হাইলাইট)
 window.THEMEKIT = {
+  demo: "লাবণ্য বিউটি লাউঞ্জ",
+  brand: { names: ["লাবণ্য বিউটি লাউঞ্জ", "লাবণ্য"] },
   presets: [
     { name: "আসল", base: true, sw: ["#2E0F27", "#D4567F"] },
     { name: "পান্না", brand: "#0D2E26", accent: "#D98E73" },

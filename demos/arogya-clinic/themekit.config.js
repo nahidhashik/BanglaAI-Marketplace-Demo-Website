@@ -1,5 +1,7 @@
 // ThemeKit config — আরোগ্য ক্লিনিক
 window.THEMEKIT = {
+  demo: "আরোগ্য ক্লিনিক",
+  brand: { names: ["আরোগ্য"] },
   presets: [
     { name: "আসল", base: true, sw: ["#0F1F5C", "#FF6A55"] },
     { name: "সবুজ", brand: "#0B3D2E", accent: "#F59E0B" },

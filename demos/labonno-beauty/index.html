@@ -553,6 +553,8 @@ dialog.mod[open]{animation:pop .25s ease}
 <script>
 // ThemeKit config — লাবণ্য বিউটি লাউঞ্জ (ছবিতে plum/গোলাপি আভা — preset-এ উষ্ণ হাইলাইট)
 window.THEMEKIT = {
+  demo: "লাবণ্য বিউটি লাউঞ্জ",
+  brand: { names: ["লাবণ্য বিউটি লাউঞ্জ", "লাবণ্য"] },
   presets: [
     { name: "আসল", base: true, sw: ["#2E0F27", "#D4567F"] },
     { name: "পান্না", brand: "#0D2E26", accent: "#D98E73" },
@@ -685,6 +687,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
     const msg = encodeURIComponent("আসসালামু আলাইকুম, আমি BanglaAI-এর \"" + demo + "\" demo দেখেছি। আমার ব্যবসার জন্য এরকম website চাই।");
     let closed = false; try { closed = sessionStorage.getItem("bai-rib") === "x"; } catch(e){}
     if (!closed) {
+      document.querySelectorAll(".bai-rib").forEach(x => x.remove());
       const r = document.createElement("div"); r.className = "bai-rib"; r.setAttribute("role", "region"); r.setAttribute("aria-label", "BanglaAI demo");
       r.innerHTML = `<span class="pill">Demo by <b>Bangla<span>AI</span></b></span><span class="hide-sm">এরকম website আপনার ব্যবসার জন্য চান?</span><a class="wa" href="https://wa.me/${BAI.wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp করুন</a><a class="hide-sm" href="${BAI.site}" target="_blank" rel="noopener">www.banglaai.io</a><button class="rx" type="button" aria-label="Demo bar বন্ধ করুন">×</button>`;
       document.body.insertBefore(r, document.body.firstChild);

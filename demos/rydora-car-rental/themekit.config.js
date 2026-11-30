@@ -1,5 +1,7 @@
 // ThemeKit config — Rydora Car Rental
 window.THEMEKIT = {
+  demo: "Rydora Car Rental",
+  brand: { names: ["Rydora"] },
   presets: [
     { name: "আসল", base: true, sw: ["#111318", "#E11D48"] },
     { name: "নীল", brand: "#0F1623", accent: "#2563EB" },
