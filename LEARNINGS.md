@@ -5,12 +5,12 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.2)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.3)
 
 > **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
-**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`।
+**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`।
 
 ```mermaid
 flowchart TD
@@ -30,7 +30,7 @@ flowchart TD
       F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
-      I --> I2[ThemeKit: সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>tools/add_themekit.py]
+      I --> I2[ThemeKit: themeify.py দিয়ে সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>add_themekit.py দিয়ে বসানো]
     end
 
     I2 --> J
@@ -90,13 +90,15 @@ flowchart TD
 | BrightNest | 99 | 100 | 96 | 100 | 0 |
 | Nexora | 99 | 100 | 96 | 100 | 0 |
 | Rydora | 99 | 100 | 96 | 100 | 0 |
-| Reelora | 87 | 100 | 96 | 100 | 0 |
+| Reelora | 79–87 | 100 | 96 | 100 | 0 |
 | Haventa | 99 | 100 | 96 | 100 | 0 |
 | মধুবন | 99 | 100 | 96 | 100 | 0 |
 | আরোগ্য | 99 | 100 | 96 | 100 | 0 |
 | লাবণ্য | 97 | 100 | 96 | 100 | 0 |
 
-\* ৯৬ শুধু এই sandbox-এ Google Fonts block হওয়ার console error-এর জন্য। Reelora-র Performance কম কারণ অনেক বড় poster ছবি — real use-এ `srcset` দিলে বাড়বে।
+\* ৯৬ শুধু এই sandbox-এ Google Fonts block হওয়ার console error-এর জন্য। Reelora-র Performance কম আর প্রতিবার একটু ওঠানামা করে, কারণ অনেক বড় poster ছবি — real use-এ `srcset` দিলে বাড়বে।
+
+ThemeKit লাগানোর পরে (2026-11-30) আবার চালানো: সব demo Accessibility ১০০, আর `--themes` দিয়ে প্রতিটা রঙে contrast ০।
 
 **এই check-এ ধরা পড়া ও ঠিক করা সমস্যা (আগের ৮টা):**
 - Claude মাস্টারক্লাস: `.mod span` rule "মডিউল" pill-এর লেখাকে ধূসর করে দিচ্ছিল (কমলা background-এ পড়া যাচ্ছিল না) → `.mod > div span`।
@@ -148,6 +150,7 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 | `tools/responsive_check.py` | ৯টা width-এ overflow scan (output খালি = পাস)। |
 | `tools/quality_check.py` | Lighthouse (mobile) + WCAG contrast। `python3 tools/quality_check.py demos/x` বা `--all`; `--themes` দিলে ThemeKit-এর প্রতিটা রঙেও। Lighthouse লাগবে: `npm i -g lighthouse`। |
 | `tools/add_themekit.py` | ThemeKit বসানো/update (0.4 দেখুন)। |
+| `tools/themeify.py` | পুরনো page-এর সরাসরি লেখা রঙকে variable/`color-mix`-এ আনা (0.4 দেখুন)। |
 
 ## 0.3 Public showcase — এখন বন্ধ
 
@@ -173,6 +176,24 @@ Page-এর বাম কোণায় "রঙ বদলান" বোতা�
 4. SVG pattern (data URI) variable নিতে পারে না → `--hexpat` variable + config-এর `onApply`-এ JS দিয়ে নতুন রঙের SVG বানানো।
 5. Preset বাছার সময় ছবির রঙ মাথায় রাখা — ছবি বদলায় না (মধুবনে হাইলাইট সবসময় উষ্ণ/সোনালি)।
 6. `python3 tools/quality_check.py demos/<নাম> --themes` — প্রতিটা preset আর ৩টা কঠিন custom রঙে contrast ০ হতে হবে।
+
+**এখন কোথায় আছে:** ১১টা demo + starter template — সবগুলোতে ৬ preset + নিজের রঙ, প্রতিটা preset আর ৩টা কঠিন custom রঙে contrast ০।
+
+**পুরনো page-এ লাগানো (`tools/themeify.py`)**
+```bash
+python3 tools/themeify.py demos/<নাম>/index.html --vars=--brand,--accent,... [--alias=255,107,74:--coral] --dry   # আগে দেখুন
+python3 tools/themeify.py demos/<নাম>/index.html --vars=...                                                        # তারপর লিখুন
+```
+- সরাসরি লেখা hex/rgba-কে variable-এর `color-mix()`-এ বদলায় (আসল চেহারা প্রায় হুবহু — pixel তুলনায় গড় পার্থক্য < ১.২)।
+- যা মেলে না তা রিপোর্ট করে — success-green, social রঙ, illustration-এর রঙ থাকুক; brand-এর রঙ হলে হাতে variable দিন।
+- `--alias` লাগে যখন রঙ আগে গাঢ় করা হয়েছিল কিন্তু পুরনো rgba glow-তে আগের মান রয়ে গেছে।
+- শেষে পুরনো version-এর সাথে screenshot pixel তুলনা — বড় পার্থক্য থাকলে সেই অংশ চোখে দেখুন (Claude মাস্টারক্লাসে একটা নীল box ধূসর হয়ে গিয়েছিল → নতুন variable `--card2`)।
+
+**Accent রঙের উপর লেখা সবসময় variable** — `--on-orange`, `--on-lime`, `--on-lemon`, `--on-honey`, `--on-mag-deep`। Config-এ `U.textOn(accent)` দিয়ে কালো/সাদা বাছাই হয়। আগে hardcoded কালো লেখা থাকায় নীল custom রঙে button-এর লেখা পড়া যাচ্ছিল না।
+
+**Accent লেখা গাঢ় background-এ** (Nexora, Reelora, BrightNest-এর eyebrow) → `U.readable(accent, darkBg)` — kit এখন গাঢ় bg-তে রঙ হালকা করে, হালকা bg-তে গাঢ় করে।
+
+**মোবাইলে বোতামের জায়গা:** বাম দিকে নিচের mobile bar-এর ঠিক উপরে (ডানে WhatsApp/call FAB-এর সাথে এক লাইনে) — ১১টা demo-তে screenshot দিয়ে যাচাই করা।
 
 **শেখা:** `color-mix()`-এর computed রঙ `color(srgb r g b / a)` আকারে আসে — contrast tool আগে শুধু `rgb()` বুঝত, তাই false alarm দিচ্ছিল; এখন দুটোই বোঝে।
 
@@ -318,3 +339,9 @@ Page-এর বাম কোণায় "রঙ বদলান" বোতা�
 - Starter template আর মধুবনে লাগানো। মধুবনের সব hardcoded রঙ variable/`color-mix`-এ আনা; লাল `--red` একটু গাঢ় `#C4201A` (হালকা নীল custom রঙেও দাম পড়া যায়)।
 - মধুবন preset: আসল, রয়্যাল, মেরুন, চকলেট, টিল, কালো-সোনা + নিজের রঙ — সব রঙে contrast ০, Accessibility ১০০।
 - বাকি ১০টা demo-তে লাগানো বাকি (user-এর অনুমোদনের অপেক্ষায়)।
+
+### 2026-11-30 — ThemeKit সব demo-তে (v2.3)
+- User মধুবনের toggle দেখে "perfect" বলায় বাকি ১০টাতে লাগানো — প্রতিটার নিজস্ব ৬ preset (ছবির সাথে মিলিয়ে) + নিজের রঙ।
+- নতুন tool `tools/themeify.py` (রঙ → variable); kit-এর `U.readable` এখন গাঢ় bg-তে হালকা করে।
+- নতুন variable: `--card2` (মাস্টারক্লাস), `--on-orange` (FixFlow), `--lime-text`/`--on-lime` (Nexora), `--on-lemon` (BrightNest), `--mag-deep` (Reelora), `--gold-text` (লাবণ্য)।
+- যাচাই: ৯ width scan, sandbox click test (১১/১১), Lighthouse Accessibility ১০০ (১১/১১), সব রঙে contrast ০, পুরনো version-এর সাথে pixel তুলনা।

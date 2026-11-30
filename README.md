@@ -60,7 +60,7 @@ flowchart TD
       F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
-      I --> I2[ThemeKit: সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>tools/add_themekit.py]
+      I --> I2[ThemeKit: themeify.py দিয়ে সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>add_themekit.py দিয়ে বসানো]
     end
 
     I2 --> J
@@ -109,7 +109,7 @@ Repo private, তাই GitHub Pages এখন বন্ধ। Demo দেখা
 `templates/starter/index.html` কপি করে `demos/<নাম>/index.html` বানান — palette, CONFIG, popup, footer credit সব আগে থেকেই আছে।
 
 ## রঙ বদলানোর toggle (ThemeKit)
-Demo-তে visitor নিজে রঙ বদলে দেখতে পারে (৬ preset + নিজের রঙ)। লাগানো: `demos/<নাম>/themekit.config.js` লিখে `python3 tools/add_themekit.py demos/<নাম>/index.html demos/<নাম>/themekit.config.js`। বিস্তারিত: `LEARNINGS.md` → 0.4। এখন আছে: starter template, মধুবন।
+Demo-তে visitor নিজে রঙ বদলে দেখতে পারে (৬ preset + নিজের রঙ)। লাগানো: `demos/<নাম>/themekit.config.js` লিখে `python3 tools/add_themekit.py demos/<নাম>/index.html demos/<নাম>/themekit.config.js`। বিস্তারিত: `LEARNINGS.md` → 0.4। এখন আছে: **১১টা demo-তেই** + starter template। পুরনো page-এর রঙ variable-এ আনতে: `python3 tools/themeify.py demos/<নাম>/index.html --vars=--x,--y --dry`।
 
 ## Quality check
 ```bash
