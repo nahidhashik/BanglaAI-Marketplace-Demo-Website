@@ -291,7 +291,7 @@ Result সবসময় `TEST.md`-এ সবার উপরে লেখা �
 - Social media: শুধু **icon** (আসল logo), platform-এর নাম লেখা নয়।
 
 **Content**
-- Brand নাম আর রঙ **fictional ও নতুন**: reference-এর আর আগের demo-র থেকে আলাদা।
+- Brand নাম আর রঙ **fictional ও নতুন**: reference-এর আর আগের demo-র থেকে আলাদা — **তবে user reference-এর রঙ চাইলে সেটাই** (যেমন BiteBari লাল)।
 - আসল কোম্পানির নাম, logo, সিনেমা, চরিত্র নয়। Layout নেওয়া যায়, content নিজের।
 - বানানো review বা testimonial নয়। অজানা সংখ্যা `[ ]` বা "sample"।
 - Form demo only: কিছু পাঠায় না, শুধু thank-you popup।

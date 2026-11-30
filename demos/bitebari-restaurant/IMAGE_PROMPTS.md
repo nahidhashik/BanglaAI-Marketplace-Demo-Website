@@ -1,7 +1,7 @@
 # BiteBari — Gemini image prompts
 
 সব ছবি: **no text, no logo, no brand names, no watermark**। Download করে নাম বদলে পাঠান (যেমন `hero.webp` / `.png` / `.jpg` — যেকোনো format চলবে)।
-রঙের মুড: গাঢ় cocoa-brown background, আগুন-কমলা আর mustard হলুদ highlight।
+রঙের মুড: page-এর রঙ লাল + হলুদ (reference-এর মতো); ছবির background গাঢ় উষ্ণ বাদামি রাখলে লালের সাথে ভালো মেলে।
 
 | # | File | মাপ | Prompt |
 |---|---|---|---|

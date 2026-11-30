@@ -20,6 +20,9 @@
 
 ## Test result
 
+### 2026-11-30 — BiteBari: রঙ লাল + হলুদ (user-এর অনুরোধ)
+- Contrast ১৮/১৮ ✅ (আসল + ৫ preset + ৩ custom × ২ width) · Lighthouse: Performance 94 · Accessibility 100 · Best Practices 100 · SEO 100 · Responsive ৯ width ✅ · `dist/` খালি placeholder ০ ✅ · screenshot চোখে দেখা ✅
+
 ### 2026-11-30 — BiteBari: শেষ ২টা ছবি
 - `dist/` খালি folder-এ: খালি placeholder **০** ✅ (আগে ২)। Combo + "আমাদের কথা" section screenshot চোখে দেখা ✅। Combo ছবির গ্লাসের brand লেখা blur করা ✅।
 

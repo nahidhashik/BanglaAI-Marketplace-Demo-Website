@@ -15,20 +15,20 @@
 <!-- OG:END -->
 
 <meta name="description" content="BiteBari — রসালো বার্গার, চিজি পিজ্জা আর মচমচে ফ্রাইড চিকেন। মেনু দেখে কার্টে যোগ করুন, ক্যাশ অন ডেলিভারি। টেবিল রিজার্ভেশনও করা যায়।">
-<meta name="theme-color" content="#24130D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324130D'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23FF6B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11a7.5 5.5 0 0 1 15 0z'/%3E%3Cpath d='M3.5 13.5h17'/%3E%3Cpath d='M4.5 16h15a2.5 2.5 0 0 1-2.5 3h-10a2.5 2.5 0 0 1-2.5-3z'/%3E%3Cpath d='M9 8.2h.01M12 7.2h.01M15 8.2h.01'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#7A0F0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237A0F0B'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23FFB81C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11a7.5 5.5 0 0 1 15 0z'/%3E%3Cpath d='M3.5 13.5h17'/%3E%3Cpath d='M4.5 16h15a2.5 2.5 0 0 1-2.5 3h-10a2.5 2.5 0 0 1-2.5-3z'/%3E%3Cpath d='M9 8.2h.01M12 7.2h.01M15 8.2h.01'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --dark:#24130D; --dark2:#3D2116;
-  --accent:#FF6B1A; --accent2:#FF9447;
-  --mustard:#FFC233;
-  --accent-text:#B23F00;
-  --soft:#FFF5E8; --soft2:#FCE5C8;
-  --on-accent:#24130D;
-  --ink:#2A1A12; --muted:#6B574B; --line:#F1DFC9;
+  --dark:#7A0F0B; --dark2:#A8160F;
+  --accent:#FFB81C; --accent2:#FFD25C;
+  --mustard:#FFD25C;
+  --accent-text:#B3170F;
+  --soft:#FFF6E8; --soft2:#FDE5C4;
+  --on-accent:#3A0805;
+  --ink:#2A1410; --muted:#6B5048; --line:#F3DEC2;
   --max:1180px; --disp:'Baloo Da 2','Hind Siliguri',sans-serif;
 }
 *{box-sizing:border-box}
@@ -634,13 +634,13 @@ dialog.drawer[open]{display:flex}
 </script>
 <!-- THEMEKIT:START -->
 <script>
-// ThemeKit config — BiteBari। খাবারের ছবি উষ্ণ (কমলা/বাদামি), তাই preset-এ highlight রঙও উষ্ণ বা উজ্জ্বল রাখা হয়েছে।
+// ThemeKit config — BiteBari। আসল রঙ reference-এর মতো লাল + হলুদ (user-এর পছন্দ); খাবারের ছবি উষ্ণ, তাই preset-এ highlight রঙও উষ্ণ বা উজ্জ্বল রাখা হয়েছে।
 window.THEMEKIT = {
   demo: "BiteBari Restaurant",
   brand: { names: ["BiteBari"] },
   presets: [
-    { name: "আসল", base: true, sw: ["#24130D", "#FF6B1A"] },
-    { name: "লাল-হলুদ", brand: "#5A0F12", accent: "#FFC233" },
+    { name: "আসল", base: true, sw: ["#7A0F0B", "#FFB81C"] },
+    { name: "কোকো", brand: "#24130D", accent: "#FF6B1A" },
     { name: "চারকোল", brand: "#1C1C1E", accent: "#FF8A00" },
     { name: "অলিভ", brand: "#1F2A14", accent: "#F2A93B" },
     { name: "নেভি", brand: "#101C3A", accent: "#FF7A45" },
@@ -652,7 +652,7 @@ window.THEMEKIT = {
     return {
       "--dark": U.shade(brand, 11, 55), "--dark2": U.shade(brand, 19, 50),
       "--accent": accent, "--accent2": U.light(accent, 78),
-      "--accent-text": U.readable(accent, soft, 4.8),
+      "--accent-text": U.readable(brand, soft, 4.8), "--mustard": U.light(accent, 70),
       "--soft": soft, "--soft2": U.shade(accent, 88, 80), "--line": U.shade(accent, 87, 45),
       "--on-accent": U.textOn(accent)
     };

@@ -318,7 +318,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | আরোগ্য ক্লিনিক | `demos/arogya-clinic/` | নিজস্ব (market demand list-এর #৩) | Royal navy + blue + coral, Anek Bangla heading + Hind Siliguri | ✅ ৭টা ছবি বসানো (WebP, মোট ~২৬০KB), booking popup টেস্ট পাস; ৯ width scan পাস |
 | লাবণ্য বিউটি লাউঞ্জ | `demos/labonno-beauty/` | নিজস্ব (market demand list) | Plum + rose + rose-gold, Tiro Bangla (serif, italic accent) + Hind Siliguri | ✅ ৯টা ছবি বসানো (WebP, মোট ~৬২০KB), cart ও booking টেস্ট পাস; ৯ width scan পাস |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
-| BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | cocoa-brown + কমলা + mustard | ✅ live, সব ১১টা ছবি বসানো |
+| BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ live, সব ১১টা ছবি বসানো |
 
 ## 6. Change log
 
@@ -415,3 +415,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - ছবি: ৯টা এসেছে (hero, burger, beef-burger, pizza, chicken, wings, pasta, dessert, drinks); `combo` আর `dine` বাকি — placeholder দেখাচ্ছে।
 - Fix: hero ছবি মেনু card-এ (JS template দিয়ে) standalone-এ আসছিল না → `standalone.py`: `img/${` থাকলে সব ছবি map-এ; test-এ খালি placeholder গোনা।
 - BiteBari: শেষ ২টা ছবি (`combo`, `dine`) বসানো। Combo ছবির এক গ্লাসে "Cola" লেখা ছিল → গ্লাসের উপর নরম (feathered) blur, শক্ত চারকোনা blur নয় (চোখে পড়ে)।
+- **User-এর সিদ্ধান্ত:** BiteBari-র রঙ reference-এর মতো **লাল + হলুদ** (`--dark #7A0F0B`, `--accent #FFB81C`, highlight লেখা লাল `#B3170F`)। "Reference থেকে আলাদা রঙ" নিয়মের চেয়ে user-এর স্পষ্ট পছন্দ আগে। আগের cocoa + কমলা এখন ThemeKit-এর "কোকো" preset। ThemeKit map-এ highlight লেখা এখন brand রঙ থেকে (`readable(brand)`)।
