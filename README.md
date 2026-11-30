@@ -17,6 +17,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | Reelora Streaming — movie streaming | [`demos/reelora-streaming/`](demos/reelora-streaming/index.html) |
 | Haventa Real Estate — property / builder | [`demos/haventa-real-estate/`](demos/haventa-real-estate/index.html) |
 | মধুবন — F-commerce single-product order page (বাংলা) | [`demos/modhubon-fcommerce/`](demos/modhubon-fcommerce/index.html) |
+| আরোগ্য — Doctor / Clinic, অনলাইন সিরিয়াল (বাংলা) | [`demos/arogya-clinic/`](demos/arogya-clinic/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 

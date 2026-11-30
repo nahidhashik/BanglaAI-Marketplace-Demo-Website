@@ -87,6 +87,7 @@
 | Rydora Car Rental | `demos/rydora-car-rental/` | Car rental template (violet + orange) | Crimson red + graphite | ✅ ৬ গাড়ি + about ছবি বসানো; hero-তে আপাতত সাদা Axio (cutout) — লাল SUV এলে বদলানো যাবে |
 | Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | ✅ hero, ৬ project (collage থেকে কাটা), about বসানো; শুধু `news-house` বাকি; ৯ width scan পাস |
 | মধুবন F-commerce | `demos/modhubon-fcommerce/` | নিজস্ব (market demand list-এর #১) | Forest green + honey + cream, Hind Siliguri | ✅ ৮টা ছবি বসানো (WebP), order calculator ও popup টেস্ট পাস; ৯ width scan পাস |
+| আরোগ্য ক্লিনিক | `demos/arogya-clinic/` | নিজস্ব (market demand list-এর #৩) | Royal navy + blue + coral, Anek Bangla heading + Hind Siliguri | ⏳ layout, booking popup টেস্ট পাস; ৭টা ছবি বাকি (`IMAGE_PROMPTS.md`) |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
@@ -119,3 +120,6 @@
 - মধুবন redesign (user: "concept okay, not looking good"): পুরো cream/flat ডিজাইন বাদ দিয়ে premium look — গাঢ় সবুজ hero + honeycomb hex pattern + honey glow, gold-ring গোল product ছবি, honey-drip SVG divider, trust card hero-র উপর overlap, hexagon icon, Noto Serif Bengali heading, dark package section, dark order summary card, honey CTA band। আগের version `/tmp`-এ ছিল, git history-তে আছে।
 
 **Design rule:** F-commerce/product page শুধু হালকা এক রঙে বানালে 'সস্তা' লাগে — dark brand-color hero + গ্লো, serif display heading, overlap card আর section-গুলোর মধ্যে light/dark alternation দরকার।
+- আরোগ্য ক্লিনিক (নতুন): navy hero + arch-shape ডাক্তার ছবি + floating chip, hero-র নিচে overlap করা quick booking bar, ৮ বিভাগ (JS array থেকে render, click করলে সেই বিভাগ preselect), ৪ ডাক্তার card (দিন/সময়/ফি), ৩ ধাপ, ৩ চেকআপ প্যাকেজ, টেলিমেডিসিন, ক্লিনিক সুবিধা, FAQ, ইমার্জেন্সি band। Booking dialog: বিভাগ বদলালে ডাক্তার list filter হয়, তারিখ min=আজ, সময় slot button (aria-pressed), confirm-এ সিরিয়াল নম্বর + summary। Stats `[ ]` placeholder। Mobile-এ ডাক্তার card horizontal (ছবি বামে) — নাহলে page অনেক লম্বা হয়ে যায়।
+
+**Mobile rule:** ৪+ card-এর grid mobile-এ এক column-এ বড় ছবিসহ রাখলে page খুব লম্বা হয় — horizontal compact card বা ২ column ব্যবহার করুন।
