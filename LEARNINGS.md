@@ -5,10 +5,12 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.1)
+
+> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
-**v2-তে যা বদলেছে:** ছবির prompt এখন Plan-এর সাথেই দেওয়া হয় (page বানানো আর ছবি generate একসাথে চলে), Build শুরু হয় `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন যোগ হয়েছে, আর Ship-এ public showcase link।
+**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ।
 
 ```mermaid
 flowchart TD
@@ -41,10 +43,10 @@ flowchart TD
 
     L -->|সব ঠিক| M
 
-    subgraph SHIP["৪. Publish + Git"]
-      M[Artifact publish] --> N[Gallery card + README row<br/>+ LEARNINGS update]
-      N --> P[git commit + push]
-      P --> P2[GitHub Pages-এ public link<br/>client-কে পাঠানোর জন্য]
+    subgraph SHIP["৪. Publish + Docs + Git"]
+      M[Artifact publish] --> N[Gallery card + README row]
+      N --> N2[LEARNINGS + README + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
+      N2 --> P[git commit + push]
     end
 
     subgraph IMG["৫. ছবি বসানো"]
@@ -53,20 +55,20 @@ flowchart TD
       T --> U[PIL → WebP, 800–1200px<br/>object-position দিয়ে মুখ রক্ষা]
     end
 
-    P2 --> U
-    U --> J2[আবার test → republish → push]
+    P --> U
+    U --> J2[আবার test → republish → docs → push]
     J2 --> V{User feedback}
     V -->|পরিবর্তন চাই| F
     V -->|perfect| W([Demo শেষ ✅])
-    W -.->|Client কিনতে চাইলে| X[[Real-use checklist — নিচে 0.1]]
+    W -.->|Client কিনতে চাইলে| X[[Real-use checklist]]
 ```
 
 ### সংক্ষেপে ধাপগুলো
-1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt** দেওয়া।
+1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
 2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো।
 3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py` (Lighthouse + contrast) → screenshot + আসল ফোন।
-4. **Ship:** artifact, gallery, README, LEARNINGS → push → GitHub Pages link।
-5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test ও push → feedback loop।
+4. **Ship:** artifact → gallery/README row → **LEARNINGS + README + diagram update** → push।
+5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test, republish, docs, push → feedback loop।
 
 ### Quality target (quality_check.py)
 | Check | লক্ষ্য |
@@ -77,6 +79,32 @@ flowchart TD
 | Contrast (WCAG AA) | ০টা সমস্যা — ছোট লেখা ≥ ৪.৫, বড় লেখা ≥ ৩ |
 
 **Contrast rule:** হালকা background-এ ছোট accent লেখার (eyebrow, দাম, tag) জন্য accent-এর গাঢ় version (`--accent-text`) ব্যবহার করুন। উজ্জ্বল coral/rose/gold রঙ button-এর background বা dark section-এ চলে, সাদা background-এ ছোট লেখায় চলে না।
+
+### সব demo-র quality ফল (2026-11-30, quality_check.py)
+| Demo | Performance | Accessibility | Best Practices* | SEO | Contrast |
+|---|---|---|---|---|---|
+| Claude মাস্টারক্লাস | 100 | 100 | 100 | 100 | 0 |
+| FixFlow | 100 | 100 | 96 | 100 | 0 |
+| TripNest | 96 | 100 | 96 | 100 | 0 |
+| BrightNest | 99 | 100 | 96 | 100 | 0 |
+| Nexora | 99 | 100 | 96 | 100 | 0 |
+| Rydora | 99 | 100 | 96 | 100 | 0 |
+| Reelora | 87 | 100 | 96 | 100 | 0 |
+| Haventa | 99 | 100 | 96 | 100 | 0 |
+| মধুবন | 99 | 100 | 96 | 100 | 0 |
+| আরোগ্য | 99 | 100 | 96 | 100 | 0 |
+| লাবণ্য | 97 | 100 | 96 | 100 | 0 |
+
+\* ৯৬ শুধু এই sandbox-এ Google Fonts block হওয়ার console error-এর জন্য। Reelora-র Performance কম কারণ অনেক বড় poster ছবি — real use-এ `srcset` দিলে বাড়বে।
+
+**এই check-এ ধরা পড়া ও ঠিক করা সমস্যা (আগের ৮টা):**
+- Claude মাস্টারক্লাস: `.mod span` rule "মডিউল" pill-এর লেখাকে ধূসর করে দিচ্ছিল (কমলা background-এ পড়া যাচ্ছিল না) → `.mod > div span`।
+- FixFlow teal `#0E9F8E→#0B7A6D`, TripNest coral `#FF6B4A→#C93E24`, Rydora red `#E11D48→#BE123C`, Haventa terracotta `#E0784E→#B4532E` + তারা `#9A5F08` — সাদা background-এ ছোট লেখা ও button-এর সাদা লেখা পড়ার মতো করা।
+- Reelora "Most Popular" tag `#D3166C`; poster button-এ ভুল `role="listitem"` বাদ।
+- BrightNest popular plan-এর তালিকার লেখা একটু উজ্জ্বল; Nexora process নম্বর গাঢ় lime `#5C7A00`; Rydora-র বড় "01/02/03" সাজানো সংখ্যা `aria-hidden`।
+- সব demo-র footer `<h4>` → `<h3>` (heading-এর ক্রম ঠিক রাখতে); Nexora "Trusted by" h3 → h2।
+
+**নিয়ম:** `.parent span` ধরনের selector দেওয়ার আগে দেখুন ভেতরে অন্য কোনো `span` (pill/badge) আছে কিনা — থাকলে `.parent > div span` বা class দিন।
 
 ### আসল ফোনে যা দেখতে হয়
 - iPhone Safari: date picker, sticky header, `:has()` selector, bottom bar safe-area।
@@ -258,3 +286,7 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 - Workflow map v2: image prompt Plan-এ সরানো, Test-এ Lighthouse + contrast + আসল ফোন, Ship-এ GitHub Pages।
 - নতুন: `templates/starter/index.html`, `tools/quality_check.py`, Real-use checklist (0.1), `.nojekyll`।
 - quality_check-এ ধরা পড়া contrast সমস্যা ঠিক: মধুবন amber `#B8650A→#9A5208`, আরোগ্য coral `#FF6A55→#C2412F`, লাবণ্য rose `#D4567F→#B83A66` + eyebrow/logo gold `#8C5E44`; আরোগ্য quick-bar heading h3→h2; মধুবন call icon-এ aria-label। তিনটাই এখন Accessibility ১০০।
+
+### 2026-11-30 — Process v2.1
+- আগের ৮টা demo-তে quality_check চালানো; সব contrast ও heading সমস্যা ঠিক — এখন ১১টা demo-ই Accessibility ১০০, contrast ০।
+- Workflow diagram v2.1: GitHub Pages ধাপ বাদ, Ship-এ "LEARNINGS + README + diagram update" বাধ্যতামূলক ধাপ; diagram এখন README-তেও।

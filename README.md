@@ -38,6 +38,69 @@ python3 tools/responsive_check.py   # কোনো output না এলে স�
 
 নতুন demo বানানোর নিয়ম, bug থেকে শেখা আর change log: [`LEARNINGS.md`](LEARNINGS.md)
 
+## কাজের ধারা (Workflow)
+
+> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
+
+```mermaid
+flowchart TD
+    A([User দেয়: reference screenshot<br/>অথবা demand list থেকে ধরন]) --> B
+
+    subgraph PLAN["১. Plan"]
+      B[Brand নাম বানানো — fictional<br/>আসল brand/চরিত্র নয়] --> C[নতুন রঙ ও font বাছাই<br/>আগের demo ও reference থেকে আলাদা]
+      C --> D[Section তালিকা + মূল feature ঠিক করা<br/>order calc / booking / cart ...]
+      D --> D2[এখনই IMAGE_PROMPTS.md লিখে<br/>User-কে Gemini prompt দেওয়া]
+    end
+
+    D2 -->|User ছবি বানাতে থাকে| R
+    D2 --> E
+
+    subgraph BUILD["২. Build"]
+      E[templates/starter/index.html কপি করে শুরু<br/>palette variable বদলানো] --> F[Premium look: dark hero + glow,<br/>display heading, overlap card,<br/>light/dark section পালাক্রমে]
+      F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
+      G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
+      H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
+    end
+
+    I --> J
+
+    subgraph TEST["৩. Test"]
+      J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
+      K --> K2[quality_check.py<br/>Lighthouse + contrast 0 সমস্যা]
+      K2 --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
+      L -->|সমস্যা| F
+    end
+
+    L -->|সব ঠিক| M
+
+    subgraph SHIP["৪. Publish + Docs + Git"]
+      M[Artifact publish] --> N[Gallery card + README row]
+      N --> N2[LEARNINGS + README + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
+      N2 --> P[git commit + push]
+    end
+
+    subgraph IMG["৫. ছবি বসানো"]
+      R[User ছবি পাঠায়] --> S[কোন ছবি কোন file — মিলানো<br/>duplicate বাদ]
+      S --> T[আসল brand নাম/লোগো থাকলে crop/blur<br/>দরকারে cutout বা collage slice]
+      T --> U[PIL → WebP, 800–1200px<br/>object-position দিয়ে মুখ রক্ষা]
+    end
+
+    P --> U
+    U --> J2[আবার test → republish → docs → push]
+    J2 --> V{User feedback}
+    V -->|পরিবর্তন চাই| F
+    V -->|perfect| W([Demo শেষ ✅])
+    W -.->|Client কিনতে চাইলে| X[[Real-use checklist]]
+```
+
+1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
+2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো।
+3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py` (Lighthouse + contrast) → screenshot + আসল ফোন।
+4. **Ship:** artifact → gallery/README row → **LEARNINGS + README + diagram update** → push।
+5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test, republish, docs, push → feedback loop।
+
+বিস্তারিত নিয়ম, bug-এর তালিকা ও Real-use checklist: [`LEARNINGS.md`](LEARNINGS.md)
+
 ## Public showcase
 Repo private, তাই GitHub Pages এখন বন্ধ। Demo দেখানো হয় artifact link দিয়ে। পরে লাগলে Netlify-তে deploy করা যাবে।
 

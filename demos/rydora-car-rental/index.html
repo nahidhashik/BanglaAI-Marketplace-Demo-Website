@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--red:#E11D48;--red2:#FB3B64;--rose:#FFE4EA;--ink:#111318;--ink2:#1C1F26;--text:#1A1C22;--muted:#626775;--line:#E8E9EE;--bg:#F6F6F9;--max:1200px}
+:root{--red:#BE123C;--red2:#FB3B64;--rose:#FFE4EA;--ink:#111318;--ink2:#1C1F26;--text:#1A1C22;--muted:#626775;--line:#E8E9EE;--bg:#F6F6F9;--max:1200px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -144,7 +144,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(17,19,24,.08)}
 /* footer */
 footer{background:var(--ink);color:#A9ADB8;padding:68px 0 28px;margin-top:96px}
 .fgrid{display:grid;gap:36px;grid-template-columns:1.8fr 1fr 1fr 1.3fr}
-footer h4{color:#fff;margin:0 0 14px;font-family:Sora,sans-serif;font-size:16px}
+footer h3{color:#fff;margin:0 0 14px;font-family:Sora,sans-serif;font-size:16px}
 footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
 footer a{color:#A9ADB8;text-decoration:none}footer a:hover{color:#fff}
 footer .logo{color:#fff}
@@ -281,9 +281,9 @@ dialog.mod[open]{animation:pop .25s ease}
 <section id="how" class="sec"><div class="wrap">
   <div class="center reveal"><span class="eyebrow">How It Works</span><h2 class="h2">Rent a car in 3 easy steps</h2></div>
   <div class="steps">
-    <div class="step reveal"><div class="n">01</div><h3>Choose your car</h3><p>Pick a car type, pickup place and your travel dates.</p></div>
-    <div class="step reveal"><div class="n">02</div><h3>Confirm booking</h3><p>We call to confirm the price, driver and pickup time.</p></div>
-    <div class="step reveal"><div class="n">03</div><h3>Enjoy the ride</h3><p>Your car arrives on time — clean, fuelled-up and ready to go.</p></div>
+    <div class="step reveal"><div class="n" aria-hidden="true">01</div><h3>Choose your car</h3><p>Pick a car type, pickup place and your travel dates.</p></div>
+    <div class="step reveal"><div class="n" aria-hidden="true">02</div><h3>Confirm booking</h3><p>We call to confirm the price, driver and pickup time.</p></div>
+    <div class="step reveal"><div class="n" aria-hidden="true">03</div><h3>Enjoy the ride</h3><p>Your car arrives on time — clean, fuelled-up and ready to go.</p></div>
   </div>
 </div></section>
 
@@ -316,9 +316,9 @@ dialog.mod[open]{animation:pop .25s ease}
         <a class="s-wa" href="#" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h4>Vehicles</h4><ul><li><a href="#vehicles">Sedan</a></li><li><a href="#vehicles">SUV</a></li><li><a href="#vehicles">Microbus</a></li><li><a href="#vehicles">Luxury</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#" data-book>Book Now</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>[Office address], Dhaka</li><li>+880 1XXX-XXXXXX</li><li>hello@rydora.com</li><li>Open 24/7</li></ul></div>
+    <div><h3>Vehicles</h3><ul><li><a href="#vehicles">Sedan</a></li><li><a href="#vehicles">SUV</a></li><li><a href="#vehicles">Microbus</a></li><li><a href="#vehicles">Luxury</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#about">About Us</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#" data-book>Book Now</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li>[Office address], Dhaka</li><li>+880 1XXX-XXXXXX</li><li>hello@rydora.com</li><li>Open 24/7</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> Rydora Car Rental. All rights reserved.</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
 </div></footer>

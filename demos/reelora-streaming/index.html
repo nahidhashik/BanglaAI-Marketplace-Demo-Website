@@ -130,7 +130,7 @@ header.scrolled{background:rgba(8,7,13,.92);backdrop-filter:blur(12px);-webkit-b
 
 footer{border-top:1px solid var(--line);padding:56px 0 26px;margin-top:84px}
 .fgrid{display:grid;gap:30px;grid-template-columns:1.8fr 1fr 1fr 1fr}
-footer h4{margin:0 0 12px;font-size:15px}
+footer h3{margin:0 0 12px;font-size:15px}
 footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -191,6 +191,7 @@ dialog.mod[open]{animation:pop .25s ease}
   body{padding-bottom:70px}
 }
 @media (max-width:560px){.wrap{padding-left:18px;padding-right:18px}.fgrid{grid-template-columns:1fr}.devices .r{grid-template-columns:1fr}}
+.plan .tag{background:#D3166C}
 </style>
 </head>
 <body>
@@ -222,7 +223,7 @@ dialog.mod[open]{animation:pop .25s ease}
       </div>
     </div>
     <div class="rail-head"><h2>Now Streaming</h2><div class="arrows"><button type="button" id="prev" aria-label="Scroll left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Scroll right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-    <div class="rail" id="rail" role="list"></div>
+    <div class="rail" id="rail"></div>
   </div>
 </section>
 
@@ -287,9 +288,9 @@ dialog.mod[open]{animation:pop .25s ease}
         <a class="s-x" href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zM16.6 19.2h1.7L7.3 4.7H5.5z"/></svg></a>
       </div>
     </div>
-    <div><h4>Browse</h4><ul><li><a href="#top">New Movies</a></li><li><a href="#genres">Genres</a></li><li><a href="#top10">Top 10</a></li></ul></div>
-    <div><h4>Account</h4><ul><li><a href="#plans">Plans</a></li><li><a href="#" data-signup>Sign up</a></li><li><a href="#faq">Help Center</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>support@reelora.tv</li><li>+880 1XXX-XXXXXX</li></ul></div>
+    <div><h3>Browse</h3><ul><li><a href="#top">New Movies</a></li><li><a href="#genres">Genres</a></li><li><a href="#top10">Top 10</a></li></ul></div>
+    <div><h3>Account</h3><ul><li><a href="#plans">Plans</a></li><li><a href="#" data-signup>Sign up</a></li><li><a href="#faq">Help Center</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li>support@reelora.tv</li><li>+880 1XXX-XXXXXX</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> Reelora. All movie titles and posters are fictional samples.</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
 </div></footer>
@@ -348,7 +349,7 @@ dialog.mod[open]{animation:pop .25s ease}
     if (user === true) stopAuto();
   }
   const rail = $("rail");
-  rail.innerHTML = MOVIES.map((m, k) => `<button class="poster" type="button" role="listitem" aria-label="${m.title} — ${m.genre}"><span class="art" style="--g:${m.g}"></span>${imgTag(`img/poster-${m.id}.webp`, m.title + " poster")}${m.titled ? "" : `<span class="ttl disp">${m.title}</span>`}</button>`).join("");
+  rail.innerHTML = MOVIES.map((m, k) => `<button class="poster" type="button" aria-label="${m.title} — ${m.genre}"><span class="art" style="--g:${m.g}"></span>${imgTag(`img/poster-${m.id}.webp`, m.title + " poster")}${m.titled ? "" : `<span class="ttl disp">${m.title}</span>`}</button>`).join("");
   rail.querySelectorAll(".poster").forEach((p, k) => p.addEventListener("click", () => show(k, true)));
   const step = () => rail.querySelector(".poster").getBoundingClientRect().width + 18;
   $("next").addEventListener("click", () => { rail.scrollBy({ left: step() * 2, behavior: "smooth" }); });

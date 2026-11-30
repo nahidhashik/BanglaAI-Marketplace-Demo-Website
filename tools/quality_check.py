@@ -80,8 +80,11 @@ def lighthouse(url, chrome):
     env = dict(os.environ, CHROME_PATH=chrome)
     cmd = [lh, url, "--quiet", "--output=json", f"--output-path={out}",
            "--only-categories=performance,accessibility,best-practices,seo",
-           "--chrome-flags=--headless=new --no-sandbox --disable-gpu"]
-    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=240)
+           "--max-wait-for-load=30000", "--chrome-flags=--headless=new --no-sandbox --disable-gpu"]
+    try:
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=150)
+    except subprocess.TimeoutExpired:
+        return {"error": "timeout (150s) — page-এ কোনো external resource আটকে আছে কিনা দেখুন"}
     if not out.exists():
         return {"error": (r.stderr or r.stdout)[-300:]}
     data = json.loads(out.read_text())
