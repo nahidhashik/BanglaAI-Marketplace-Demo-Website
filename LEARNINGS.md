@@ -395,3 +395,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 
 ### 2026-11-30 — Export fix (v2.7)
 - Export করলে ছবি/brand কাজ করছিল না → `tools/standalone.py` + `dist/`; config-এ brand names ফেরত; artifact-এ এখন standalone version।
+- User test: export করা file browser-এ খুলে ছবি + নাম/logo সব ঠিক — "perfect" ✅
