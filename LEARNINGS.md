@@ -5,6 +5,66 @@
 
 ---
 
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই
+
+নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
+
+```mermaid
+flowchart TD
+    A([User দেয়: reference screenshot<br/>অথবা demand list থেকে ধরন]) --> B
+
+    subgraph PLAN["১. Plan"]
+      B[Brand নাম বানানো — fictional<br/>আসল brand/চরিত্র নয়] --> C[নতুন রঙ ও font বাছাই<br/>আগের demo ও reference থেকে আলাদা]
+      C --> D[Section তালিকা + মূল feature ঠিক করা<br/>order calc / booking / cart ...]
+    end
+
+    D --> E
+
+    subgraph BUILD["২. Build — single-file index.html"]
+      E[Premium look: dark hero + glow,<br/>serif/display heading, overlap card,<br/>light/dark section পালাক্রমে] --> F[ছবির জায়গায় .ph placeholder<br/>img onerror=this.remove]
+      F --> G[Inline SVG icon — emoji নয়<br/>Stats unknown হলে [ ] placeholder<br/>Fake review নয়]
+      G --> H[Demo popup: button type=button + click,<br/>getElementById, CSS [hidden] rule]
+      H --> I[CONFIG-এ phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>footer-এ social icon + banglaai.io credit]
+    end
+
+    I --> J
+
+    subgraph TEST["৩. Test"]
+      J[tools/responsive_check.py<br/>৯টা width — overflow 0] --> K[Playwright sandbox iframe-এ<br/>popup/calculator click test]
+      K --> L[Screenshot 1366 / 768 / 390<br/>চোখে দেখে ঠিক করা]
+      L -->|সমস্যা| E
+    end
+
+    L -->|সব ঠিক| M
+
+    subgraph SHIP["৪. Publish + Git"]
+      M[Artifact publish] --> N[Gallery card + README row<br/>+ LEARNINGS update]
+      N --> O[IMAGE_PROMPTS.md লেখা]
+      O --> P[git commit + push]
+    end
+
+    P --> Q[User-কে Gemini image prompt দেওয়া<br/>ratio + file নাম সহ]
+    Q --> R
+
+    subgraph IMG["৫. ছবি বসানো"]
+      R[User ছবি পাঠায়] --> S[কোন ছবি কোন file — মিলানো<br/>duplicate বাদ]
+      S --> T[আসল brand নাম/লোগো থাকলে crop/blur<br/>দরকারে cutout বা collage slice]
+      T --> U[PIL → WebP, 800–1200px<br/>object-position দিয়ে মুখ রক্ষা]
+    end
+
+    U --> J2[আবার test → republish → push]
+    J2 --> V{User feedback}
+    V -->|পরিবর্তন চাই| E
+    V -->|perfect| W([Demo শেষ ✅<br/>পরের demo])
+```
+
+### সংক্ষেপে ৫টা ধাপ
+1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature।
+2. **Build:** premium design rule, placeholder, SVG icon, demo popup, CONFIG, credit।
+3. **Test:** ৯ width scan → sandbox click test → screenshot; সমস্যা হলে আবার build।
+4. **Ship:** artifact, gallery, README, LEARNINGS, IMAGE_PROMPTS → push; তারপর prompt দেওয়া।
+5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test ও push → feedback loop।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
