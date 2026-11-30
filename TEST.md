@@ -20,6 +20,9 @@
 
 ## Test result
 
+### 2026-11-30 — BiteBari: শেষ ২টা ছবি
+- `dist/` খালি folder-এ: খালি placeholder **০** ✅ (আগে ২)। Combo + "আমাদের কথা" section screenshot চোখে দেখা ✅। Combo ছবির গ্লাসের brand লেখা blur করা ✅।
+
 ### 2026-11-30 — BiteBari: মেনুর "ডাবল চিজ বার্গার" ছবি artifact-এ আসছিল না (user report)
 - **কারণ:** hero ছবি (`img/hero.webp`) HTML-এ সরাসরি লেখা ছিল, তাই `standalone.py` সেটা শুধু hero-তে বসিয়েছিল। মেনু card-এ একই ছবি JS template (`img/${f}.webp`) দিয়ে আসে — সেটা map-এ ছিল না।
 - **আগের test কেন ধরেনি:** ছবি না পেলে `onerror` img-টাই মুছে দেয়, তাই "load হওয়া ছবি ১৫/১৫" দেখাচ্ছিল — খালি placeholder গোনা হচ্ছিল না।
