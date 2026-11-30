@@ -93,7 +93,6 @@ flowchart TD
     V -->|পরিবর্তন চাই| F
     V -->|perfect| W([Demo শেষ ✅])
     W -.->|Client কিনতে চাইলে| X[[Real-use checklist]]
-    W -.->|Marketing| Y[[Promo Reel 9:16 — tools/reel/<br/>phone recording + caption + music + VO]]
 ```
 
 1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
@@ -118,7 +117,6 @@ Demo-তে visitor নিজে রঙ বদলে দেখতে পার�
 - **রঙ ও brand** বোতাম: রঙ বদলানো + visitor নিজের নাম ও logo দিয়ে page দেখতে পারে।
 - প্রতিটা demo-র `logo.svg`, `logo-mark.svg`, favicon (`tools/brand_assets.py`) আর share ছবি `og.jpg` (`tools/make_og.py`)।
 - বিস্তারিত: `LEARNINGS.md` → 0.5।
-- প্রতিটা demo-র **Facebook Reel** (9:16, ৩০s): `tools/reel/` — phone recording + caption + music (+ voice-over)। বিস্তারিত: `LEARNINGS.md` → 0.6।
 
 ## Quality check
 ```bash
