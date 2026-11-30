@@ -60,13 +60,14 @@ flowchart TD
       F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
+      I --> I2[ThemeKit: সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>tools/add_themekit.py]
     end
 
-    I --> J
+    I2 --> J
 
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
-      K --> K2[quality_check.py<br/>Lighthouse + contrast 0 সমস্যা]
+      K --> K2[quality_check.py --themes<br/>Lighthouse + সব রঙে contrast 0]
       K2 --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
       L -->|সমস্যা| F
     end
@@ -94,8 +95,8 @@ flowchart TD
 ```
 
 1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
-2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো।
-3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py` (Lighthouse + contrast) → screenshot + আসল ফোন।
+2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো → ThemeKit config (৬ preset + নিজের রঙ)।
+3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py --themes` (Lighthouse + প্রতিটা রঙে contrast) → screenshot + আসল ফোন।
 4. **Ship:** artifact → gallery/README row → **LEARNINGS + README + diagram update** → push।
 5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test, republish, docs, push → feedback loop।
 
@@ -107,9 +108,13 @@ Repo private, তাই GitHub Pages এখন বন্ধ। Demo দেখা
 ## নতুন demo শুরু করা
 `templates/starter/index.html` কপি করে `demos/<নাম>/index.html` বানান — palette, CONFIG, popup, footer credit সব আগে থেকেই আছে।
 
+## রঙ বদলানোর toggle (ThemeKit)
+Demo-তে visitor নিজে রঙ বদলে দেখতে পারে (৬ preset + নিজের রঙ)। লাগানো: `demos/<নাম>/themekit.config.js` লিখে `python3 tools/add_themekit.py demos/<নাম>/index.html demos/<নাম>/themekit.config.js`। বিস্তারিত: `LEARNINGS.md` → 0.4। এখন আছে: starter template, মধুবন।
+
 ## Quality check
 ```bash
 python3 tools/responsive_check.py              # ৯টা width-এ overflow
 npm i -g lighthouse                            # একবারই
 python3 tools/quality_check.py demos/<নাম>      # Lighthouse + contrast (বা --all)
+python3 tools/quality_check.py demos/<নাম> --themes   # ThemeKit-এর সব রঙেও contrast
 ```

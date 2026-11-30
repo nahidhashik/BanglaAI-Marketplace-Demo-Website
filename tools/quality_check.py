@@ -8,6 +8,7 @@ Usage:
   python3 tools/quality_check.py demos/labonno-beauty            # one demo
   python3 tools/quality_check.py --all                            # every demo
   python3 tools/quality_check.py demos/x --no-lighthouse          # contrast only
+  python3 tools/quality_check.py demos/x --themes                 # ThemeKit-এর সব রঙেও contrast
 
 Needs: pip playwright (chromium) and `npm i -g lighthouse`.
 Targets: Performance >= 80, Accessibility >= 90, Best Practices >= 90, SEO >= 90,
@@ -21,8 +22,12 @@ PORT = 8765
 
 CONTRAST_JS = r"""
 () => {
-  const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null;
-    const p = m[1].split(',').map(x => parseFloat(x)); return {r:p[0], g:p[1], b:p[2], a: p.length > 3 ? p[3] : 1}; };
+  const parse = c => {
+    let m = c.match(/rgba?\(([^)]+)\)/);
+    if (m) { const p = m[1].split(',').map(x => parseFloat(x)); return {r:p[0], g:p[1], b:p[2], a: p.length > 3 ? p[3] : 1}; }
+    m = c.match(/color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+))?\)/);   // color-mix() result
+    if (m) return {r:+m[1]*255, g:+m[2]*255, b:+m[3]*255, a: m[4] !== undefined ? +m[4] : 1};
+    return null; };
   const lum = ({r,g,b}) => { const f = v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
     return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b); };
   const ratio = (a,b) => { const L1 = lum(a), L2 = lum(b); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); };
@@ -99,7 +104,9 @@ def lighthouse(url, chrome):
                 fails.append(f"{cat}: {a['title']}" + "".join(f"\n       · {n}" for n in nodes if n))
     return {"scores": scores, "fails": fails}
 
-def contrast(url):
+THEME_TESTS = [("#1E1E1E", "#FFD400"), ("#7A0019", "#00C2A8"), ("#E8F0FF", "#3366FF")]  # custom picker stress test
+
+def contrast(url, themes=False):
     from playwright.sync_api import sync_playwright
     res = {}
     with sync_playwright() as p:
@@ -110,6 +117,15 @@ def contrast(url):
             pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
             pg.wait_for_timeout(700)
             res[w] = pg.evaluate(CONTRAST_JS)
+            if themes and pg.evaluate("!!window.ThemeKit"):
+                n = pg.evaluate("ThemeKit.count()")
+                for i in range(1, n):
+                    pg.evaluate(f"ThemeKit.apply({i})"); pg.wait_for_timeout(150)
+                    res[f"{w} theme#{i}"] = pg.evaluate(CONTRAST_JS)
+                for tb, ta in THEME_TESTS:
+                    pg.evaluate(f"ThemeKit.apply(-1, {{brand:'{tb}', accent:'{ta}'}})"); pg.wait_for_timeout(150)
+                    res[f"{w} custom {tb}/{ta}"] = pg.evaluate(CONTRAST_JS)
+                pg.evaluate("ThemeKit.apply(0); localStorage.clear()")
             pg.close()
         b.close()
     return res
@@ -136,9 +152,9 @@ def main():
                 print(f"  Lighthouse (mobile): Performance {s.get('performance')} | Accessibility {s.get('accessibility')} | Best Practices {s.get('best-practices')} | SEO {s.get('seo')}")
                 for f in lh["fails"][:12]:
                     print("   -", f)
-        c = contrast(url)
+        c = contrast(url, themes="--themes" in flags)
         for w, items in c.items():
-            print(f"  Contrast @ {w}px: {len(items)} problem(s)")
+            print(f"  Contrast @ {w}: {len(items)} problem(s)")
             for i in items[:10]:
                 print(f"   - \"{i['text']}\" ratio {i['ratio']} (need {i['need']}) {i['color']} on {i['bg']}")
     httpd.shutdown()

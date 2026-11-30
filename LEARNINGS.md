@@ -5,12 +5,12 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.1)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.2)
 
 > **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
-**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ।
+**v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`।
 
 ```mermaid
 flowchart TD
@@ -30,13 +30,14 @@ flowchart TD
       F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
+      I --> I2[ThemeKit: সব রঙ variable-এ,<br/>themekit.config.js — ৬ preset + নিজের রঙ,<br/>tools/add_themekit.py]
     end
 
-    I --> J
+    I2 --> J
 
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
-      K --> K2[quality_check.py<br/>Lighthouse + contrast 0 সমস্যা]
+      K --> K2[quality_check.py --themes<br/>Lighthouse + সব রঙে contrast 0]
       K2 --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
       L -->|সমস্যা| F
     end
@@ -65,8 +66,8 @@ flowchart TD
 
 ### সংক্ষেপে ধাপগুলো
 1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt**।
-2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো।
-3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py` (Lighthouse + contrast) → screenshot + আসল ফোন।
+2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো → ThemeKit config (৬ preset + নিজের রঙ)।
+3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py --themes` (Lighthouse + প্রতিটা রঙে contrast) → screenshot + আসল ফোন।
 4. **Ship:** artifact → gallery/README row → **LEARNINGS + README + diagram update** → push।
 5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test, republish, docs, push → feedback loop।
 
@@ -145,7 +146,8 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 |---|---|
 | `templates/starter/index.html` | নতুন demo-র শুরু। সব নিয়ম আগে থেকেই আছে: palette variable, `[hidden]` rule, `.ph` placeholder, demo popup (`type="button"`), CONFIG, call/WhatsApp FAB, mobile bar, footer credit + social icon, OG tag, favicon, reveal animation, breakpoint। Lighthouse ১০০/১০০/–/১০০। |
 | `tools/responsive_check.py` | ৯টা width-এ overflow scan (output খালি = পাস)। |
-| `tools/quality_check.py` | Lighthouse (mobile) + WCAG contrast। `python3 tools/quality_check.py demos/x` বা `--all`। Lighthouse লাগবে: `npm i -g lighthouse`। |
+| `tools/quality_check.py` | Lighthouse (mobile) + WCAG contrast। `python3 tools/quality_check.py demos/x` বা `--all`; `--themes` দিলে ThemeKit-এর প্রতিটা রঙেও। Lighthouse লাগবে: `npm i -g lighthouse`। |
+| `tools/add_themekit.py` | ThemeKit বসানো/update (0.4 দেখুন)। |
 
 ## 0.3 Public showcase — এখন বন্ধ
 
@@ -153,6 +155,26 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 - User-এর সিদ্ধান্ত (2026-11-30): **এখন না** — client-কে আপাতত artifact link দিয়ে দেখানো হবে।
 - পরে লাগলে দুইটা free উপায়: (১) Netlify-তে deploy — repo private থাকে, user-এর Netlify connected; (২) repo public করে GitHub Pages (`.nojekyll` আগে থেকেই আছে)।
 - Workflow map-এ "GitHub Pages link" ধাপটা আপাতত বাদ — Ship ধাপ artifact publish + push পর্যন্ত।
+
+## 0.4 ThemeKit — visitor নিজে রঙ বদলে দেখতে পারে
+
+Page-এর বাম কোণায় "রঙ বদলান" বোতাম → ৬টা preset রঙ + **নিজের রঙ** (মূল রঙ + হাইলাইট রঙ বাছলে বাকি shade নিজে হিসাব হয়)। শেষ বাছাই মনে থাকে (localStorage, sandbox-এ নিঃশব্দে বাদ)।
+
+| File | কাজ |
+|---|---|
+| `templates/themekit/themekit.html` | Kit-এর master copy (CSS + বোতাম + panel + JS)। এটা বদলালে সব page-এ আবার inject করতে হবে। |
+| `demos/<নাম>/themekit.config.js` | ওই page-এর preset আর `map(brand, accent, U)` — দুইটা রঙ থেকে page-এর সব CSS variable বানায়। |
+| `tools/add_themekit.py` | Config + kit page-এর `</body>`-এর আগে বসায়; বারবার চালালেও একবারই থাকে (`THEMEKIT:START/END` marker)। |
+
+**নতুন demo-তে লাগানোর ধাপ**
+1. CSS-এর সব রঙ `:root` variable-এ আনা। হালকা/গাঢ় tint সরাসরি hex-এ না লিখে `color-mix(in srgb, var(--x) 20%, white)` বা `transparent` দিয়ে — তাহলে variable বদলালে tint-ও বদলায়।
+2. Button-এর উপরের লেখার রঙও variable (`--on-accent`) — হালকা হাইলাইটে কালো, গাঢ়-তে সাদা (`U.textOn`)।
+3. ছোট accent লেখার রঙ `U.readable(accent, bg, 4.8)` দিয়ে — যেকোনো রঙে পড়ার মতো থাকে।
+4. SVG pattern (data URI) variable নিতে পারে না → `--hexpat` variable + config-এর `onApply`-এ JS দিয়ে নতুন রঙের SVG বানানো।
+5. Preset বাছার সময় ছবির রঙ মাথায় রাখা — ছবি বদলায় না (মধুবনে হাইলাইট সবসময় উষ্ণ/সোনালি)।
+6. `python3 tools/quality_check.py demos/<নাম> --themes` — প্রতিটা preset আর ৩টা কঠিন custom রঙে contrast ০ হতে হবে।
+
+**শেখা:** `color-mix()`-এর computed রঙ `color(srgb r g b / a)` আকারে আসে — contrast tool আগে শুধু `rgb()` বুঝত, তাই false alarm দিচ্ছিল; এখন দুটোই বোঝে।
 
 ## 1. Project-এর উদ্দেশ্য
 
@@ -290,3 +312,9 @@ Demo-তে এগুলো লাগে না, কিন্তু real use-এ
 ### 2026-11-30 — Process v2.1
 - আগের ৮টা demo-তে quality_check চালানো; সব contrast ও heading সমস্যা ঠিক — এখন ১১টা demo-ই Accessibility ১০০, contrast ০।
 - Workflow diagram v2.1: GitHub Pages ধাপ বাদ, Ship-এ "LEARNINGS + README + diagram update" বাধ্যতামূলক ধাপ; diagram এখন README-তেও।
+
+### 2026-11-30 — ThemeKit (v2.2)
+- নতুন: রঙ বদলানোর toggle — `templates/themekit/`, `tools/add_themekit.py`, `quality_check.py --themes`।
+- Starter template আর মধুবনে লাগানো। মধুবনের সব hardcoded রঙ variable/`color-mix`-এ আনা; লাল `--red` একটু গাঢ় `#C4201A` (হালকা নীল custom রঙেও দাম পড়া যায়)।
+- মধুবন preset: আসল, রয়্যাল, মেরুন, চকলেট, টিল, কালো-সোনা + নিজের রঙ — সব রঙে contrast ০, Accessibility ১০০।
+- বাকি ১০টা demo-তে লাগানো বাকি (user-এর অনুমোদনের অপেক্ষায়)।
