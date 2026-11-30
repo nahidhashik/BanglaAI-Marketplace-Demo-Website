@@ -413,3 +413,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - শেখা: CTA box-এর `.cta a{color:inherit}` dark button-এর লেখাও অদৃশ্য করেছিল → `.cta p a`-তে সীমিত। Toast লুকানো অবস্থায় full-page screenshot-এ দেখা যাচ্ছিল → `visibility:hidden`। Step-এর বড় decorative সংখ্যা contrast fail → `--accent-text` রঙ।
 - `responsive_check.py` এখন demo নাম দিলে শুধু সেটাই চেক করে (`python3 tools/responsive_check.py bitebari-restaurant`)।
 - ছবি: ৯টা এসেছে (hero, burger, beef-burger, pizza, chicken, wings, pasta, dessert, drinks); `combo` আর `dine` বাকি — placeholder দেখাচ্ছে।
+- Fix: hero ছবি মেনু card-এ (JS template দিয়ে) standalone-এ আসছিল না → `standalone.py`: `img/${` থাকলে সব ছবি map-এ; test-এ খালি placeholder গোনা।

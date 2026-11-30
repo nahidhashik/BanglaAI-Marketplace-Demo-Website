@@ -11,7 +11,7 @@
 | Responsive (৯টা width: 320, 360, 390, 414, 768, 834, 1024, 1280, 1920) | `python3 tools/responsive_check.py \| grep -v "skip \[-999"` | শুধু `done` লেখা আসে, কোনো overflow নেই |
 | Contrast (WCAG), সব রঙে | `python3 tools/quality_check.py --all --no-lighthouse --themes` | প্রতিটা demo-তে `0 problem(s)` |
 | Lighthouse (mobile) | `python3 tools/quality_check.py demos/<নাম>` | Accessibility / Best Practices / SEO 100 |
-| Export-proof (single file) | `python3 tools/standalone.py` → `dist/<নাম>/index.html` আলাদা খালি folder-এ কপি করে `file://` দিয়ে খোলা | সব ছবি load হয়, brand নাম + logo বদলায় |
+| Export-proof (single file) | `python3 tools/standalone.py` → `dist/<নাম>/index.html` আলাদা খালি folder-এ কপি করে `file://` দিয়ে খোলা, পুরো page scroll করে | সব ছবি load হয়, **খালি placeholder = শুধু যে ছবি এখনো আসেনি**, brand নাম + logo বদলায় |
 | Brand preview আর ribbon | Playwright: "রঙ ও brand" → নাম + logo → "দেখুন" | header, page-এর লেখা আর title-এ নতুন নাম; logo বসে; ribbon একটাই |
 | Popup / form | Sandbox iframe-এ click test | Thank-you popup খোলে, কোথাও কিছু পাঠায় না |
 | Diagram | প্রতিটা ```` ```mermaid ```` block `mmdc` দিয়ে render | সব diagram error ছাড়া ছবি হয় |
@@ -19,6 +19,12 @@
 ---
 
 ## Test result
+
+### 2026-11-30 — BiteBari: মেনুর "ডাবল চিজ বার্গার" ছবি artifact-এ আসছিল না (user report)
+- **কারণ:** hero ছবি (`img/hero.webp`) HTML-এ সরাসরি লেখা ছিল, তাই `standalone.py` সেটা শুধু hero-তে বসিয়েছিল। মেনু card-এ একই ছবি JS template (`img/${f}.webp`) দিয়ে আসে — সেটা map-এ ছিল না।
+- **আগের test কেন ধরেনি:** ছবি না পেলে `onerror` img-টাই মুছে দেয়, তাই "load হওয়া ছবি ১৫/১৫" দেখাচ্ছিল — খালি placeholder গোনা হচ্ছিল না।
+- **Fix:** page-এ `img/${` template থাকলে সব ছবি map-এ। নতুন test: **খালি placeholder গোনা** (দেখা যাচ্ছে এমন `.ph`, যার ভেতরে img নেই)।
+- **ফল (১২টা demo, dist, খালি folder):** খালি placeholder — bitebari ২ (`combo`, `dine` — ছবি এখনো আসেনি), brightnest ১ (`move`), haventa ১ (`news-house`), বাকি ৯টা ০ ✅। সবগুলো আগে থেকে জানা বাকি ছবি।
 
 ### 2026-11-30 — BiteBari Restaurant (নতুন demo)
 | Gate | ফল |
@@ -104,3 +110,4 @@
 7. **Contrast শুধু আসল রঙে দেখলে হবে না।** Visitor রঙ বদলাতে পারে, তাই ৫টা preset আর ৩টা কঠিন custom রঙেও (হলুদ, teal, হালকা নীল) check করা হয়।
 8. **Diagram-ও test করতে হয়।** Master diagram আগে থেকেই GitHub-এ ভাঙা ছিল (label-এ `[ ]`), কেউ টের পায়নি। এখন প্রতিবার `mmdc` দিয়ে render test হবে।
 9. **Parent selector খুব চওড়া হলে অন্য element-এর রঙ ভাঙে।** `.cta a{color:inherit}` dark button-এর লেখা মুছে দিয়েছিল — contrast tool এটা ধরেনি, screenshot ধরেছে। তাই G6 (চোখে দেখা) বাদ দেওয়া যাবে না।
+10. **"কতগুলো ছবি load হলো" গুনলে হবে না, "কতগুলো জায়গা খালি" গুনতে হবে।** `onerror="this.remove()"` ভাঙা ছবি সরিয়ে দেয়, তাই ভাঙা ছবি গোনায় আসে না।

@@ -261,7 +261,7 @@ flowchart TD
 | G2 Contrast | `quality_check.py --all --no-lighthouse --themes` | আসল + ৫ preset + ৩ custom রঙে ০টা সমস্যা |
 | G3 Lighthouse | `quality_check.py demos/<নাম>` | Accessibility / Best Practices / SEO ১০০ (sandbox-এ font block-এর জন্য BP ৯৬ চলবে) |
 | G4 Click test | Playwright / sandbox | Popup, calculator, menu, form → thank-you |
-| G5 Export-proof | `dist/` file **আলাদা খালি folder-এ** `file://` দিয়ে খোলা | সব ছবি load, brand নাম + logo বদলায়, ribbon একটা |
+| G5 Export-proof | `dist/` file **আলাদা খালি folder-এ** `file://` দিয়ে খোলা, পুরো scroll | খালি placeholder শুধু বাকি ছবির জন্য, brand নাম + logo বদলায়, ribbon একটা |
 | G6 চোখে দেখা | Screenshot 1366 / 768 / 390 | Layout ঠিক, কিছু কাটা বা ঢাকা নেই |
 
 Result সবসময় `TEST.md`-এ সবার উপরে লেখা হবে।

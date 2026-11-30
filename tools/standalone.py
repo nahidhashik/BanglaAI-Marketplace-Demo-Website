@@ -13,7 +13,9 @@ def build(d):
         return "data:%s;base64,%s" % (MIME[p.suffix.lower()], base64.b64encode(p.read_bytes()).decode())
     out = re.sub(r"(?<=[\"'(])(img/[A-Za-z0-9_.\-/]+\.(?:webp|jpe?g|png|svg))(?=[\"')])", rep, html)
     # JS template-এ বানানো path (যেমন `img/poster-${id}.webp`) — বাকি ছবিগুলো map-এ রেখে src বদলে দেওয়া
-    rest = [f for f in sorted((d / "img").glob("*")) if f.suffix.lower() in MIME and ("img/" + f.name) not in html] if (d / "img").exists() else []
+    # JS template-এ img/${...} থাকলে HTML-এ আগে থেকে থাকা ছবিও template দিয়ে আবার আসতে পারে (যেমন hero ছবি মেনু card-এও) — তখন সব ছবি map-এ রাখা
+    dyn = "img/${" in html
+    rest = [f for f in sorted((d / "img").glob("*")) if f.suffix.lower() in MIME and (dyn or ("img/" + f.name) not in html)] if (d / "img").exists() else []
     if rest:
         mp = ",".join('"img/%s":"data:%s;base64,%s"' % (f.name, MIME[f.suffix.lower()], base64.b64encode(f.read_bytes()).decode()) for f in rest)
         js = ('<script>/*STANDALONE*/(function(){var M={%s};function fx(n){if(n.tagName==="IMG"){var s=n.getAttribute("src");if(s&&M[s])n.setAttribute("src",M[s]);}'
