@@ -88,7 +88,7 @@
 | Haventa Real Estate | `demos/haventa-real-estate/` | Builder/real-estate template (pastel teal) | Forest green + terracotta + cream, Poppins | ✅ hero, ৬ project (collage থেকে কাটা), about বসানো; শুধু `news-house` বাকি; ৯ width scan পাস |
 | মধুবন F-commerce | `demos/modhubon-fcommerce/` | নিজস্ব (market demand list-এর #১) | Forest green + honey + cream, Hind Siliguri | ✅ ৮টা ছবি বসানো (WebP), order calculator ও popup টেস্ট পাস; ৯ width scan পাস |
 | আরোগ্য ক্লিনিক | `demos/arogya-clinic/` | নিজস্ব (market demand list-এর #৩) | Royal navy + blue + coral, Anek Bangla heading + Hind Siliguri | ✅ ৭টা ছবি বসানো (WebP, মোট ~২৬০KB), booking popup টেস্ট পাস; ৯ width scan পাস |
-| লাবণ্য বিউটি লাউঞ্জ | `demos/labonno-beauty/` | নিজস্ব (market demand list) | Plum + rose + rose-gold, Tiro Bangla (serif, italic accent) + Hind Siliguri | ⏳ layout, cart ও booking টেস্ট পাস; ৯টা ছবি বাকি (`IMAGE_PROMPTS.md`) |
+| লাবণ্য বিউটি লাউঞ্জ | `demos/labonno-beauty/` | নিজস্ব (market demand list) | Plum + rose + rose-gold, Tiro Bangla (serif, italic accent) + Hind Siliguri | ✅ ৯টা ছবি বসানো (WebP, মোট ~৬২০KB), cart ও booking টেস্ট পাস; ৯ width scan পাস |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 
 ## 6. Change log
@@ -129,3 +129,6 @@
 
 **Bug:** `.svc span{display:none}` mobile-এ পুরো text wrapper (`span.tx`) লুকিয়ে ফেলেছিল — wrapper আর ভেতরের element একই tag হলে child selector (`.tx > span`) দিন।
 **Bug:** translate দিয়ে লুকানো fixed element full-page screenshot-এ দেখা যায় — `:not(.show){visibility:hidden}` যোগ করুন।
+- লাবণ্য: ৯টা ছবি বসানো। Makeup ছবির palette-এ একটা আসল brand-এর নাম লেখা ছিল — ছবির নিচের ৩০% crop করে বাদ দেওয়া হয়েছে।
+
+**Image rule:** Gemini ছবিতে আসল brand-এর নাম/লোগো (palette, বোতল, সাইনবোর্ড) এলে crop বা blur করে সরিয়ে তারপর বসাতে হবে।
