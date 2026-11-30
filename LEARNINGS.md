@@ -5,9 +5,9 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.8)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.9)
 
-> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md` আর এই workflow diagram — চারটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
+> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md`, `WORKFLOW.md` আর এই workflow diagram — সবগুলো update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
 **v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`। **v2.4:** Branding kit — BanglaAI demo ribbon, "আপনার brand দিয়ে দেখুন", প্রতিটা demo-র logo + favicon, share ছবি (OG)। **v2.6:** এই project-এ promo video/Reel লাগবে না (user-এর সিদ্ধান্ত) — workflow থেকে বাদ।
@@ -27,8 +27,8 @@ flowchart TD
 
     subgraph BUILD["২. Build"]
       E[templates/starter/index.html কপি করে শুরু<br/>palette variable বদলানো] --> F[Premium look: dark hero + glow,<br/>display heading, overlap card,<br/>light/dark section পালাক্রমে]
-      F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
-      G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
+      F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে #91; #93;, fake review নয়]
+      G --> H[Demo popup: type=button + click,<br/>getElementById, CSS #91;hidden#93; rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
@@ -48,7 +48,7 @@ flowchart TD
 
     subgraph SHIP["৪. Publish + Docs + Git"]
       M[Artifact publish] --> N[Gallery card + README row]
-      N --> N2[LEARNINGS + README + TEST + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
+      N --> N2[LEARNINGS + README + TEST + WORKFLOW<br/>+ এই diagram update — প্রতিবার বাধ্যতামূলক]
       N2 --> P[git commit + push]
     end
 
@@ -388,15 +388,19 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন tool: `brand_assets.py`, `make_og.py`, `fontshim.py`; gallery thumbnail এখন og.jpg।
 - যাচাই: ৯ width scan, contrast ০ (১১/১১), sandbox-এ ribbon + brand test (১১/১১), Lighthouse Accessibility/SEO ১০০।
 
-### 2026-11-30 — Promo Reel sample (v2.8)
+### 2026-11-30 — Promo Reel sample (v2.9)
 - মধুবন sample Reel (৩০s, music, voice ছাড়া) — `tools/reel/`; VO script user-কে দেওয়া হয়েছে।
 
-### 2026-11-30 — Promo video বাদ (v2.8)
+### 2026-11-30 — Promo video বাদ (v2.9)
 - User: এই project-এ promotional video লাগবে না। `tools/reel/` আর diagram-এর Reel ধাপ সরানো হয়েছে। Demo-র কাজ শেষ হয় artifact link + share ছবি (OG) দিয়ে।
 
-### 2026-11-30 — Export fix (v2.8)
+### 2026-11-30 — Export fix (v2.9)
 - Export করলে ছবি/brand কাজ করছিল না → `tools/standalone.py` + `dist/`; config-এ brand names ফেরত; artifact-এ এখন standalone version।
 - User test: export করা file browser-এ খুলে ছবি + নাম/logo সব ঠিক — "perfect" ✅
 
-### 2026-11-30 — TEST.md (v2.8)
+### 2026-11-30 — TEST.md (v2.9)
 - নতুন `TEST.md`: test command, প্রতিটা run-এর result (responsive ১১/১১, contrast ১৯৮/১৯৮, standalone ১১/১১, Lighthouse source বনাম dist) আর test থেকে শেখা। এখন থেকে প্রতি পরিবর্তনে update বাধ্যতামূলক।
+
+### 2026-11-30 — WORKFLOW.md (v2.9)
+- নতুন `WORKFLOW.md` = master playbook: Claude-কে দিয়ে শুরুর prompt, master diagram, ৫ phase, ধাপে ধাপে input/output, tool chain, repo map, decision chart, quality gate, কোন পরিবর্তনে কোন file update, brand নিয়ম, image prompt template, version history। লক্ষ্য: পরে এই repo অন্য Claude user-রা skill-এর মতো ব্যবহার করবে। প্রতি পরিবর্তনে update বাধ্যতামূলক।
+- Master diagram GitHub-এ ভাঙা ছিল (Mermaid label-এ `[ ]`) → `#91;` `#93;` দিয়ে ঠিক; `docs/workflow.png` যোগ।

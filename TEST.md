@@ -1,6 +1,6 @@
 # TEST.md — Test result আর test থেকে শেখা
 
-এই file-এ প্রতিটা test run-এর ফল আর তা থেকে যা শিখেছি সেগুলো থাকবে। **নিয়ম:** প্রতিটা পরিবর্তনের পরে test চালিয়ে নতুন result এখানে সবার উপরে যোগ হবে, আর একই commit-এ `LEARNINGS.md`, `README.md` আর diagram-এর সাথে push হবে।
+এই file-এ প্রতিটা test run-এর ফল আর তা থেকে যা শিখেছি সেগুলো থাকবে। **নিয়ম:** প্রতিটা পরিবর্তনের পরে test চালিয়ে নতুন result এখানে সবার উপরে যোগ হবে, আর একই commit-এ `LEARNINGS.md`, `README.md`, `WORKFLOW.md` আর diagram-এর সাথে push হবে।
 
 ---
 
@@ -14,10 +14,15 @@
 | Export-proof (single file) | `python3 tools/standalone.py` → `dist/<নাম>/index.html` আলাদা খালি folder-এ কপি করে `file://` দিয়ে খোলা | সব ছবি load হয়, brand নাম + logo বদলায় |
 | Brand preview আর ribbon | Playwright: "রঙ ও brand" → নাম + logo → "দেখুন" | header, page-এর লেখা আর title-এ নতুন নাম; logo বসে; ribbon একটাই |
 | Popup / form | Sandbox iframe-এ click test | Thank-you popup খোলে, কোথাও কিছু পাঠায় না |
+| Diagram | প্রতিটা ```` ```mermaid ```` block `mmdc` দিয়ে render | সব diagram error ছাড়া ছবি হয় |
 
 ---
 
 ## Test result
+
+### 2026-11-30 — WORKFLOW.md (v2.9)
+- WORKFLOW.md-এর ৫টা Mermaid diagram `mmdc` দিয়ে render test: প্রথমে master diagram **fail** (label-এ `[ ]` আর `[hidden]`) → `#91;` `#93;` দিয়ে ঠিক করার পরে ৫/৫ ✅। README আর LEARNINGS-এর diagram-ও ঠিক হয়েছে এবং তিনটা হুবহু এক।
+- `docs/workflow.png` render করে চোখে দেখা হয়েছে ✅
 
 ### 2026-11-30 — Export fix-এর পরে (v2.7)
 
@@ -86,3 +91,4 @@
 5. **JS দিয়ে বানানো ছবির path** (যেমন `img/poster-${id}.webp`) সাধারণ খোঁজে ধরা পড়ে না। Standalone-এ এর জন্য আলাদা map লাগে। Reelora আর Haventa-তে এটা দরকার হয়েছে।
 6. **Sandbox-এ Google Fonts block থাকে।** তাই Best Practices কখনো কখনো ৯৬ দেখায় আর screenshot-এ ভুল font আসে। এজন্য screenshot-এ `tools/fontshim.py` ব্যবহার করা হয়।
 7. **Contrast শুধু আসল রঙে দেখলে হবে না।** Visitor রঙ বদলাতে পারে, তাই ৫টা preset আর ৩টা কঠিন custom রঙেও (হলুদ, teal, হালকা নীল) check করা হয়।
+8. **Diagram-ও test করতে হয়।** Master diagram আগে থেকেই GitHub-এ ভাঙা ছিল (label-এ `[ ]`), কেউ টের পায়নি। এখন প্রতিবার `mmdc` দিয়ে render test হবে।

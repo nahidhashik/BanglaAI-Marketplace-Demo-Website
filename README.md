@@ -40,9 +40,11 @@ python3 tools/responsive_check.py   # কোনো output না এলে স�
 
 প্রতিটা test-এর ফল আর test থেকে শেখা: [`TEST.md`](TEST.md)
 
+**নতুন demo বানাতে চান (মানুষ বা অন্য Claude user)?** পুরো process, diagram, chart আর নিয়ম এক জায়গায়: [`WORKFLOW.md`](WORKFLOW.md)
+
 ## কাজের ধারা (Workflow)
 
-> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md` আর এই workflow diagram — চারটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
+> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md`, `WORKFLOW.md` আর এই workflow diagram — সবগুলো update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 ```mermaid
 flowchart TD
@@ -59,8 +61,8 @@ flowchart TD
 
     subgraph BUILD["২. Build"]
       E[templates/starter/index.html কপি করে শুরু<br/>palette variable বদলানো] --> F[Premium look: dark hero + glow,<br/>display heading, overlap card,<br/>light/dark section পালাক্রমে]
-      F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
-      G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
+      F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে #91; #93;, fake review নয়]
+      G --> H[Demo popup: type=button + click,<br/>getElementById, CSS #91;hidden#93; rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
@@ -80,7 +82,7 @@ flowchart TD
 
     subgraph SHIP["৪. Publish + Docs + Git"]
       M[Artifact publish] --> N[Gallery card + README row]
-      N --> N2[LEARNINGS + README + TEST + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
+      N --> N2[LEARNINGS + README + TEST + WORKFLOW<br/>+ এই diagram update — প্রতিবার বাধ্যতামূলক]
       N2 --> P[git commit + push]
     end
 
