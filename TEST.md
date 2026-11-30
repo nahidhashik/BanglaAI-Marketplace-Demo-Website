@@ -1,0 +1,88 @@
+# TEST.md — Test result আর test থেকে শেখা
+
+এই file-এ প্রতিটা test run-এর ফল আর তা থেকে যা শিখেছি সেগুলো থাকবে। **নিয়ম:** প্রতিটা পরিবর্তনের পরে test চালিয়ে নতুন result এখানে সবার উপরে যোগ হবে, আর একই commit-এ `LEARNINGS.md`, `README.md` আর diagram-এর সাথে push হবে।
+
+---
+
+## কীভাবে test চালাই
+
+| Test | Command | Pass মানে |
+|---|---|---|
+| Responsive (৯টা width: 320, 360, 390, 414, 768, 834, 1024, 1280, 1920) | `python3 tools/responsive_check.py \| grep -v "skip \[-999"` | শুধু `done` লেখা আসে, কোনো overflow নেই |
+| Contrast (WCAG), সব রঙে | `python3 tools/quality_check.py --all --no-lighthouse --themes` | প্রতিটা demo-তে `0 problem(s)` |
+| Lighthouse (mobile) | `python3 tools/quality_check.py demos/<নাম>` | Accessibility / Best Practices / SEO 100 |
+| Export-proof (single file) | `python3 tools/standalone.py` → `dist/<নাম>/index.html` আলাদা খালি folder-এ কপি করে `file://` দিয়ে খোলা | সব ছবি load হয়, brand নাম + logo বদলায় |
+| Brand preview আর ribbon | Playwright: "রঙ ও brand" → নাম + logo → "দেখুন" | header, page-এর লেখা আর title-এ নতুন নাম; logo বসে; ribbon একটাই |
+| Popup / form | Sandbox iframe-এ click test | Thank-you popup খোলে, কোথাও কিছু পাঠায় না |
+
+---
+
+## Test result
+
+### 2026-11-30 — Export fix-এর পরে (v2.7)
+
+**১. Responsive: ✅ ১১/১১ pass।** ৯টা width-এই কোনো horizontal overflow নেই।
+
+**২. Contrast: ✅ ১১/১১ pass।** প্রতিটা demo-তে ১৮টা check (২টা width × ৯টা রঙ: আসল + ৫ preset + ৩টা কঠিন custom), মোট ১৯৮টা check-এ ০টা সমস্যা।
+
+| Demo | Checks | সমস্যা |
+|---|---|---|
+| arogya-clinic | 18 | 0 |
+| brightnest-cleaning | 18 | 0 |
+| claude-masterclass | 18 | 0 |
+| fixflow-plumbing | 18 | 0 |
+| haventa-real-estate | 18 | 0 |
+| labonno-beauty | 18 | 0 |
+| modhubon-fcommerce | 18 | 0 |
+| nexora-agency | 18 | 0 |
+| reelora-streaming | 18 | 0 |
+| rydora-car-rental | 18 | 0 |
+| tripnest-travel | 18 | 0 |
+
+**৩. Export-proof standalone: ✅ ১১/১১ pass।** আলাদা খালি folder থেকে `file://` দিয়ে খোলা হয়েছে:
+
+| Demo | ছবি load | Brand নাম (title-এ) | Size |
+|---|---|---|---|
+| arogya-clinic | 7/7 | ✅ | 427KB |
+| brightnest-cleaning | 7/7 | ✅ | 414KB |
+| claude-masterclass | ছবি নেই | header ✅ | 51KB |
+| fixflow-plumbing | ছবি নেই | ✅ | 56KB |
+| haventa-real-estate | 8/8 | ✅ | 1.1MB |
+| labonno-beauty | 9/9 | ✅ | 897KB |
+| modhubon-fcommerce | 8/8 | ✅ | 554KB |
+| nexora-agency | 4/4 | ✅ | 295KB |
+| reelora-streaming | 12/12 | ✅ | 861KB |
+| rydora-car-rental | 8/8 | ✅ | 347KB |
+| tripnest-travel | 8/8 | ✅ | 1.1MB |
+
+- Logo upload (UI দিয়ে) মধুবন-এ test করা হয়েছে: header-এর দুই জায়গাতেই logo বসেছে ✅
+- **User test:** export করা file Windows browser-এ খুলে দেখেছেন, ছবি + নাম + logo সব ঠিক, "perfect" ✅
+- `brightnest/img/move.webp` আর `haventa/img/news-house.webp` repo-তে নেই। ওখানে আগে থেকেই placeholder দেখায় (ছবি দিলে বসবে)।
+
+**৪. Lighthouse (mobile), source বনাম standalone:**
+
+| Demo | Version | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|---|
+| modhubon | `demos/` (ছবি আলাদা) | 98 | 100 | 100 | 100 |
+| modhubon | `dist/` (ছবি ভেতরে) | 75 | 100 | 100 | 100 |
+| tripnest | `demos/` (ছবি আলাদা) | 95 | 100 | 100 | 100 |
+| tripnest | `dist/` (ছবি ভেতরে) | 59 | 100 | 100 | 100 |
+
+### 2026-11-30 — Branding kit (v2.4)
+- ১১টা demo-তে ribbon + brand preview sandbox test: ✅ ১১/১১।
+- Lighthouse samples (modhubon, arogya, labonno, reelora): Accessibility 100, SEO 100। Reelora Performance 79–92 (বড় poster ছবি)।
+- OG share ছবি আর gallery thumbnail চোখে দেখে check করা হয়েছে ✅
+
+---
+
+## Test থেকে শেখা
+
+1. **Export করলে শুধু একটা `.html` যায়।** ছবি আলাদা folder-এ থাকলে দেখায় না। তাই artifact-এ সবসময় `dist/` version publish হবে।
+2. **Standalone-এর দাম আছে: Performance কমে যায় (98 → 75, 95 → 59)।** সব ছবি HTML-এর ভেতরে থাকায় page প্রথমেই বড় file পড়ে, আর `loading="lazy"`-এর সুবিধা থাকে না। তাই:
+   - Demo দেখানো / export / download → `dist/`
+   - Client-এর আসল website (hosting-এ) → `demos/`-এর source, ছবি আলাদা file হিসেবে
+3. **Test সবসময় আলাদা খালি folder-এ করতে হবে।** Repo folder থেকে খুললে `img/` পাশেই থাকে, তাই ভুল করে pass দেখায়। এভাবেই এবারের bug আগে ধরা পড়েনি।
+4. **Config file আসলেই ঠিক আছে কিনা দেখতে হবে।** Repo আবার clone করার পরে `brand.names` হারিয়ে গিয়েছিল। এখন test-এ title বদলায় কিনা দেখা হয়, শুধু header নয়।
+5. **JS দিয়ে বানানো ছবির path** (যেমন `img/poster-${id}.webp`) সাধারণ খোঁজে ধরা পড়ে না। Standalone-এ এর জন্য আলাদা map লাগে। Reelora আর Haventa-তে এটা দরকার হয়েছে।
+6. **Sandbox-এ Google Fonts block থাকে।** তাই Best Practices কখনো কখনো ৯৬ দেখায় আর screenshot-এ ভুল font আসে। এজন্য screenshot-এ `tools/fontshim.py` ব্যবহার করা হয়।
+7. **Contrast শুধু আসল রঙে দেখলে হবে না।** Visitor রঙ বদলাতে পারে, তাই ৫টা preset আর ৩টা কঠিন custom রঙেও (হলুদ, teal, হালকা নীল) check করা হয়।

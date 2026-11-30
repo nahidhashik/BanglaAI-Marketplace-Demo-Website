@@ -5,9 +5,9 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.7)
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.8)
 
-> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
+> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md` আর এই workflow diagram — চারটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
 **v2:** ছবির prompt Plan-এর সাথে, Build শুরু `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন। **v2.1:** GitHub Pages ধাপ বাদ (repo private, user-এর সিদ্ধান্ত), Ship-এ docs update বাধ্যতামূলক ধাপ। **v2.2:** Build-এ ThemeKit (রঙ বদলানোর toggle), Test-এ `--themes`। **v2.3:** ThemeKit এখন ১১টা demo-তেই; পুরনো page-এর রঙ variable-এ আনতে `tools/themeify.py`। **v2.4:** Branding kit — BanglaAI demo ribbon, "আপনার brand দিয়ে দেখুন", প্রতিটা demo-র logo + favicon, share ছবি (OG)। **v2.6:** এই project-এ promo video/Reel লাগবে না (user-এর সিদ্ধান্ত) — workflow থেকে বাদ।
@@ -48,7 +48,7 @@ flowchart TD
 
     subgraph SHIP["৪. Publish + Docs + Git"]
       M[Artifact publish] --> N[Gallery card + README row]
-      N --> N2[LEARNINGS + README + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
+      N --> N2[LEARNINGS + README + TEST + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
       N2 --> P[git commit + push]
     end
 
@@ -230,7 +230,8 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **Artifact-এ সবসময় `dist/` version publish হবে**, `demos/`-এর source নয়। Source-এ ছবি আলাদা থাকে (Lighthouse, edit সহজ)।
 - ১১টা config-এ `demo` + `brand.names` আবার বসানো; ribbon দুবার তৈরি হবে না (আগেরটা মুছে নতুন)।
 - Test: `dist` file আলাদা খালি folder-এ কপি করে `file://` দিয়ে খোলা → সব ছবি load, brand নাম + logo upload কাজ করে (১১/১১)।
-- Size: ৫০KB–১.১MB per demo; ঠিক আছে।
+- Size: ৫০KB–১.১MB per demo।
+- **সাবধান:** standalone-এ Lighthouse Performance কমে (মধুবন 98→75, TripNest 95→59)। তাই `dist/` শুধু demo/export-এর জন্য; client-এর আসল hosting-এ `demos/` source। বিস্তারিত: `TEST.md`।
 
 ## 1. Project-এর উদ্দেশ্য
 
@@ -387,12 +388,15 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন tool: `brand_assets.py`, `make_og.py`, `fontshim.py`; gallery thumbnail এখন og.jpg।
 - যাচাই: ৯ width scan, contrast ০ (১১/১১), sandbox-এ ribbon + brand test (১১/১১), Lighthouse Accessibility/SEO ১০০।
 
-### 2026-11-30 — Promo Reel sample (v2.7)
+### 2026-11-30 — Promo Reel sample (v2.8)
 - মধুবন sample Reel (৩০s, music, voice ছাড়া) — `tools/reel/`; VO script user-কে দেওয়া হয়েছে।
 
-### 2026-11-30 — Promo video বাদ (v2.7)
+### 2026-11-30 — Promo video বাদ (v2.8)
 - User: এই project-এ promotional video লাগবে না। `tools/reel/` আর diagram-এর Reel ধাপ সরানো হয়েছে। Demo-র কাজ শেষ হয় artifact link + share ছবি (OG) দিয়ে।
 
-### 2026-11-30 — Export fix (v2.7)
+### 2026-11-30 — Export fix (v2.8)
 - Export করলে ছবি/brand কাজ করছিল না → `tools/standalone.py` + `dist/`; config-এ brand names ফেরত; artifact-এ এখন standalone version।
 - User test: export করা file browser-এ খুলে ছবি + নাম/logo সব ঠিক — "perfect" ✅
+
+### 2026-11-30 — TEST.md (v2.8)
+- নতুন `TEST.md`: test command, প্রতিটা run-এর result (responsive ১১/১১, contrast ১৯৮/১৯৮, standalone ১১/১১, Lighthouse source বনাম dist) আর test থেকে শেখা। এখন থেকে প্রতি পরিবর্তনে update বাধ্যতামূলক।

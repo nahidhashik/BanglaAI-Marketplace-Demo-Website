@@ -38,9 +38,11 @@ python3 tools/responsive_check.py   # কোনো output না এলে স�
 
 নতুন demo বানানোর নিয়ম, bug থেকে শেখা আর change log: [`LEARNINGS.md`](LEARNINGS.md)
 
+প্রতিটা test-এর ফল আর test থেকে শেখা: [`TEST.md`](TEST.md)
+
 ## কাজের ধারা (Workflow)
 
-> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md` আর এই workflow diagram — তিনটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
+> **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md` আর এই workflow diagram — চারটাই update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
 ```mermaid
 flowchart TD
@@ -78,7 +80,7 @@ flowchart TD
 
     subgraph SHIP["৪. Publish + Docs + Git"]
       M[Artifact publish] --> N[Gallery card + README row]
-      N --> N2[LEARNINGS + README + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
+      N --> N2[LEARNINGS + README + TEST + এই diagram<br/>update — প্রতিবার বাধ্যতামূলক]
       N2 --> P[git commit + push]
     end
 
