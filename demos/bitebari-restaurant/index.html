@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiteBari — বার্গার, পিজ্জা আর ফ্রাইড চিকেন | অনলাইনে অর্ডার (Demo)</title>
+<!-- OG:START -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="BiteBari — বার্গার, পিজ্জা আর ফ্রাইড চিকেন | অনলাইনে অর্ডার (Demo)">
+<meta property="og:description" content="BiteBari — রসালো বার্গার, চিজি পিজ্জা আর মচমচে ফ্রাইড চিকেন। মেনু দেখে কার্টে যোগ করুন, ক্যাশ অন ডেলিভারি। টেবিল রিজার্ভেশনও করা যায়।">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- OG:END -->
+
+<meta name="description" content="BiteBari — রসালো বার্গার, চিজি পিজ্জা আর মচমচে ফ্রাইড চিকেন। মেনু দেখে কার্টে যোগ করুন, ক্যাশ অন ডেলিভারি। টেবিল রিজার্ভেশনও করা যায়।">
+<meta name="theme-color" content="#24130D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324130D'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23FF6B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11a7.5 5.5 0 0 1 15 0z'/%3E%3Cpath d='M3.5 13.5h17'/%3E%3Cpath d='M4.5 16h15a2.5 2.5 0 0 1-2.5 3h-10a2.5 2.5 0 0 1-2.5-3z'/%3E%3Cpath d='M9 8.2h.01M12 7.2h.01M15 8.2h.01'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#24130D; --dark2:#3D2116;
+  --accent:#FF6B1A; --accent2:#FF9447;
+  --mustard:#FFC233;
+  --accent-text:#B23F00;
+  --soft:#FFF5E8; --soft2:#FCE5C8;
+  --on-accent:#24130D;
+  --ink:#2A1A12; --muted:#6B574B; --line:#F1DFC9;
+  --max:1180px; --disp:'Baloo Da 2','Hind Siliguri',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:17px}
+a{color:var(--accent-text)}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:20px;padding-right:20px}
+.sec{padding:92px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--accent-text);font-size:15px;letter-spacing:.02em}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.h2{margin:8px 0 0;font-family:var(--disp);font-size:clamp(30px,4.2vw,48px);line-height:1.15;font-weight:800;color:var(--dark)}
+.h2 span{color:var(--accent-text)}
+.sub{margin:10px auto 0;color:var(--muted);max-width:620px}
+.center{text-align:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,filter .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-main{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--on-accent);box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 38%,transparent)}.btn-main:hover{color:var(--on-accent)}
+.btn-dark{background:var(--dark);color:#fff}.btn-dark:hover{color:#fff}
+.btn-line{background:#fff;color:var(--dark);border:2px solid var(--line)}.btn-line:hover{color:var(--dark)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.3)}.btn-ghost:hover{color:#fff}
+
+.ph{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--dark2),var(--dark))}
+.ph .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent2);opacity:.55}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;z-index:1}
+.ph:has(img) .pi{display:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.scrolled{box-shadow:0 10px 30px rgba(36,19,13,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark);font-family:var(--disp);font-weight:800;font-size:26px;line-height:1}
+.logo b{color:var(--accent-text);font-weight:800}
+.logo .mk{width:44px;height:44px;border-radius:14px;background:var(--dark);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.menu{display:flex;gap:26px}.menu a{color:var(--ink);text-decoration:none;font-weight:600}.menu a:hover{color:var(--accent-text)}
+.nr{display:flex;align-items:center;gap:10px}
+.cartbtn{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cartbtn:hover{border-color:var(--accent)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.badge.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.nav .btn{min-height:46px;padding:8px 20px;font-size:16px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--dark);align-items:center;justify-content:center;cursor:pointer}
+.mnav{display:none}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(ellipse at 75% 40%,var(--dark2),var(--dark) 65%);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;width:680px;height:680px;right:-120px;top:-80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 40%,transparent),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:70px;background:#fff;clip-path:ellipse(75% 100% at 50% 100%)}
+.hero > .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:110px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--mustard);font-weight:700;padding:5px 14px;border-radius:999px;font-size:15px}
+.hero h1{margin:16px 0 0;font-family:var(--disp);font-size:clamp(38px,6vw,68px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.hero h1 span{color:var(--accent2)}
+.hero h1 em{font-style:normal;color:var(--mustard)}
+.hero p.lead{margin:16px 0 0;color:color-mix(in srgb,var(--dark) 20%,white);font-size:18px;max-width:520px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hfacts{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:30px;color:color-mix(in srgb,var(--dark) 18%,white);font-weight:600;font-size:15px}
+.hfacts span{display:inline-flex;align-items:center;gap:8px}
+.hfacts svg{color:var(--mustard)}
+.hero-img{position:relative;justify-self:center;width:100%;max-width:520px}
+.hero-img .disc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 22%,transparent),0 40px 90px rgba(0,0,0,.5)}
+.hero-img .ph{position:absolute;inset:0}
+.price-tag{position:absolute;z-index:2;right:-2%;bottom:10%;background:#fff;color:var(--ink);border-radius:20px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.price-tag b{display:block;font-family:var(--disp);font-size:18px;line-height:1.2;color:var(--dark)}
+.price-tag span{color:var(--accent-text);font-weight:800}
+.price-tag button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.hot{position:absolute;z-index:2;left:2%;top:8%;width:96px;height:96px;border-radius:50%;background:var(--mustard);color:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--disp);font-weight:800;line-height:1.05;font-size:15px;transform:rotate(-12deg);box-shadow:0 16px 30px rgba(0,0,0,.35)}
+.hot b{font-size:26px}
+
+/* category rail */
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);padding:6px}
+.cat .ph{width:100%;max-width:150px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--line);transition:box-shadow .2s,transform .2s}
+.cat:hover .ph{transform:translateY(-4px)}
+.cat[aria-pressed="true"] .ph{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--accent)}
+.cat b{font-family:var(--disp);font-size:19px;font-weight:700}
+.cat small{color:var(--muted);font-size:14px;margin-top:-10px}
+
+/* menu */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.tab{min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 16px 'Hind Siliguri',sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.item{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(36,19,13,.12)}
+.item .ph{aspect-ratio:4/3}
+.item .tag{position:absolute;z-index:2;left:12px;top:12px;background:#fff;color:var(--accent-text);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.item .tag.sp{background:var(--accent);color:var(--on-accent)}
+.ib{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ib h3{margin:0;font-family:var(--disp);font-size:22px;line-height:1.2;color:var(--dark)}
+.ib p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.ibf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-family:var(--disp);font-weight:800;font-size:24px;color:var(--dark)}
+.price s{font-size:15px;color:var(--muted);font-weight:500;margin-left:6px}
+.add{min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:var(--dark);color:#fff;font:700 15px 'Hind Siliguri',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.add:hover{background:var(--accent);color:var(--on-accent)}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--dark);font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.qty button:hover{background:var(--accent);color:var(--on-accent)}
+.qty output{min-width:26px;text-align:center;font-weight:800}
+
+/* combos (dark) */
+.dark-sec{background:linear-gradient(160deg,var(--dark),var(--dark2));color:#fff;position:relative;overflow:hidden}
+.dark-sec::after{content:"";position:absolute;width:520px;height:520px;left:-160px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 65%);pointer-events:none}
+.dark-sec > .wrap{position:relative;z-index:1}
+.dark-sec .h2{color:#fff}.dark-sec .h2 span{color:var(--accent2)}.dark-sec .eyebrow{color:var(--mustard)}
+.dark-sec .sub{color:color-mix(in srgb,var(--dark) 22%,white)}
+.combo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:44px}
+.combo .ph{aspect-ratio:3/2;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.deals{display:flex;flex-direction:column;gap:14px}
+.deal{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px 18px}
+.deal .dic{width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.deal .dt{flex:1;min-width:0}
+.deal b{display:block;font-family:var(--disp);font-size:21px;line-height:1.25}
+.deal span{display:block;color:color-mix(in srgb,var(--dark) 26%,white);font-size:15px}
+.deal .dp{text-align:right;flex:0 0 auto}
+.deal .dp strong{display:block;font-family:var(--disp);font-size:24px;color:var(--mustard)}
+.deal .dp small{display:inline-block;background:color-mix(in srgb,var(--mustard) 18%,transparent);color:var(--mustard);border-radius:999px;padding:0 8px;font-weight:700;font-size:13px}
+.deal .add{background:#fff;color:var(--dark);margin-top:6px}
+.deal .add:hover{background:var(--accent);color:var(--on-accent)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.exp-img{position:relative;max-width:460px;width:100%;justify-self:center}
+.exp-img .ph{aspect-ratio:9/11;border-radius:200px 200px 28px 28px}
+.exp-img .chip{position:absolute;z-index:2;right:-8%;bottom:14%;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:10px 16px 10px 10px;border-radius:18px;box-shadow:0 20px 40px rgba(36,19,13,.2);font-weight:700;line-height:1.3;font-size:15px}
+.exp-img .chip i{width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-style:normal}
+.exp-img .chip small{display:block;color:var(--muted);font-weight:500}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft2);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-style:normal;margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.fact{background:var(--soft);border-radius:20px;padding:18px 16px;text-align:center}
+.fact b{display:block;font-family:var(--disp);font-size:30px;line-height:1.1;color:var(--dark)}
+.fact span{color:var(--muted);font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.st{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 24px}
+.st i{width:52px;height:52px;border-radius:16px;background:var(--dark);color:var(--accent);display:flex;align-items:center;justify-content:center;font-style:normal;margin-bottom:14px}
+.st em{position:absolute;right:20px;top:14px;font-style:normal;font-family:var(--disp);font-size:40px;font-weight:800;color:var(--accent-text);line-height:1}
+.st b{display:block;font-family:var(--disp);font-size:22px;color:var(--dark)}.st span{color:var(--muted)}
+.soft-sec{background:var(--soft)}
+
+/* reservation + delivery */
+.rv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:44px;align-items:start}
+.rv-form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rv-form h3{grid-column:1/-1;margin:0;font-family:var(--disp);font-size:26px;color:var(--dark)}
+.rv-form .full{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-weight:600;font-size:15px}
+.fld input,.fld select,.fld textarea{min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#FFFCF8;color:var(--ink);font:inherit;font-size:16px;width:100%;min-width:0}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--dark);background:#fff}
+.err{color:#B3261E;font-weight:600;font-size:15px;margin:0}
+.dl{background:var(--dark);color:#fff;border-radius:28px;padding:28px;display:grid;gap:18px}
+.dl h3{margin:0;font-family:var(--disp);font-size:24px}
+.dl p{margin:0;color:color-mix(in srgb,var(--dark) 22%,white)}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:15px}
+.hrs{display:grid;gap:8px}
+.hrs div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.16);padding-bottom:8px}
+.hrs b{color:var(--mustard)}
+
+/* faq */
+.faq{max-width:820px;margin:36px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq details{border-radius:18px;background:#fff;border:1px solid var(--line)}
+.faq details[open]{border-color:var(--accent);box-shadow:0 14px 34px rgba(36,19,13,.08)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;color:var(--dark);display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;color:var(--dark);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 22px 18px;color:var(--muted)}
+
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,var(--accent2),var(--accent));color:var(--on-accent);border-radius:30px;padding:38px}
+.cta h3{margin:0;font-family:var(--disp);font-size:clamp(24px,3.2vw,36px);line-height:1.2}
+.cta p{margin:4px 0 0;font-weight:700;font-size:18px}.cta p a{color:inherit}
+
+footer{background:var(--dark);color:color-mix(in srgb,var(--dark) 24%,white);padding:56px 0 24px;margin-top:92px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h4{color:#fff;margin:0 0 12px;font-size:18px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+footer a{color:color-mix(in srgb,var(--dark) 24%,white);text-decoration:none}footer a:hover{color:#fff}
+footer .logo{color:#fff}footer .logo b{color:var(--accent2)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{width:42px;height:42px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.s-fb{background:#1877F2}.s-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}.s-tt{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.s-wa{background:#25D366}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.fab{position:fixed;right:18px;z-index:60;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.fab.wa{bottom:18px;background:#25D366}.fab.call{bottom:84px;background:var(--dark)}.fab:hover{color:#fff}
+.mbar{display:none}
+
+/* dialogs */
+dialog.mod{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:auto}
+dialog.mod::backdrop,dialog.drawer::backdrop{background:rgba(20,10,6,.6);backdrop-filter:blur(4px)}
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100%);padding:0;border:0;border-radius:26px 0 0 26px;background:#fff;color:var(--ink);display:none;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.35)}
+dialog.drawer[open]{display:flex}
+.mh{position:relative;background:var(--dark);color:#fff;padding:22px 24px}
+.mh h3{margin:0;font-family:var(--disp);font-size:26px;line-height:1.2}.mh p{margin:2px 0 0;color:color-mix(in srgb,var(--dark) 22%,white);font-size:15px}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.mb{padding:22px 24px 24px;display:grid;gap:14px}
+.mb .btn{width:100%}
+.cbody{flex:1;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.cline{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:10px}
+.cline .ph{width:64px;height:64px;border-radius:14px;flex:0 0 auto}
+.cline .ct{flex:1;min-width:0}
+.cline b{display:block;font-size:16px;line-height:1.3;color:var(--dark)}
+.cline span{color:var(--muted);font-size:14px}
+.cline .qty button{width:32px;height:32px;font-size:18px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty svg{color:var(--soft2)}
+.cfoot{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;background:#FFFCF8}
+.row-s{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.row-s.tot{color:var(--dark);font-family:var(--disp);font-size:22px;font-weight:800}
+.note{background:var(--soft);border-radius:12px;padding:6px 12px;font-size:14px;color:var(--accent-text);font-weight:600;text-align:center}
+.ok{padding:32px 24px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ok .okc{width:80px;height:80px;border-radius:50%;background:#E6F6EE;color:#1E8A5A;display:flex;align-items:center;justify-content:center}
+.ok h3{margin:4px 0 0;font-family:var(--disp);font-size:30px;color:var(--dark)}.ok p{margin:0;color:var(--muted)}
+.ok .oid{background:var(--soft);border-radius:12px;padding:6px 14px;font-weight:700;color:var(--dark)}
+.ok .btn{width:100%}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--dark);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.3);transition:transform .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1080px){
+  .menu{display:none}.burger{display:flex}
+  .mnav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(36,19,13,.12);padding:10px 20px 18px;flex-direction:column}
+  .mnav.open{display:flex}
+  .mnav a{padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+}
+@media (max-width:980px){
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .combo,.rv{grid-template-columns:minmax(0,1fr)}
+  .combo .ph{max-width:640px;width:100%;justify-self:center}
+}
+@media (max-width:860px){
+  .hero > .wrap{grid-template-columns:minmax(0,1fr);padding-top:34px;padding-bottom:90px;gap:36px}
+  .hero-img{max-width:400px}
+  .exp{grid-template-columns:minmax(0,1fr);gap:40px}
+  .exp-img{max-width:380px}.exp-img .chip{right:-2%}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .sec{padding:70px 0}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .mbar.show{transform:none}.mbar:not(.show){visibility:hidden}
+  .mbar .btn{flex:1;min-height:50px;font-size:16px;padding:10px 12px}
+  .fab.wa{bottom:86px}.fab.call{display:none}
+  .toast{bottom:90px}
+  body{padding-bottom:72px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .logo{font-size:23px}.logo .mk{width:40px;height:40px}
+  .cats{gap:10px}.cat b{font-size:17px}
+  .mgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .item{flex-direction:row}
+  .item .ph{aspect-ratio:auto;width:38%;flex:0 0 38%;min-height:150px}
+  .item .tag{left:8px;top:8px;font-size:12px;padding:2px 8px}
+  .ib{padding:14px 14px 14px}
+  .ib h3{font-size:19px}.ib p{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ibf{flex-wrap:wrap;gap:8px}
+  .price{font-size:21px}
+  .deal{flex-wrap:wrap}.deal .dp{text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .deal .add{margin-top:0}
+  .facts{gap:8px}.fact{padding:14px 8px}.fact b{font-size:23px}.fact span{font-size:13px;line-height:1.3;display:block}
+  .rv-form{grid-template-columns:minmax(0,1fr);padding:22px}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .hero .row .btn{flex:1 1 100%}
+  .price-tag{right:0;bottom:4%}.hot{width:80px;height:80px;font-size:13px;left:auto;right:2%;top:4%}.hot b{font-size:22px}
+  .cta{padding:26px 22px}.cta .btn{width:100%}
+  dialog.drawer{border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<header id="top"><div class="wrap nav">
+  <a class="logo" href="#top"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11a7.5 5.5 0 0 1 15 0z"/><path d="M3.5 13.5h17"/><path d="M4.5 16h15a2.5 2.5 0 0 1-2.5 3h-10a2.5 2.5 0 0 1-2.5-3z"/><path d="M9 8.2h.01M12 7.2h.01M15 8.2h.01"/></svg></span><span data-brand-name>Bite<b>Bari</b></span></a>
+  <nav class="menu" aria-label="মেনু"><a href="#menu">মেনু</a><a href="#combo">কম্বো অফার</a><a href="#about">আমাদের কথা</a><a href="#reserve">রিজার্ভেশন</a><a href="#faq">প্রশ্নোত্তর</a></nav>
+  <div class="nr">
+    <button class="cartbtn" type="button" data-cart aria-label="কার্ট দেখুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.7L5.4 3.5H2.5"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span class="badge" id="cnt" hidden>০</span></button>
+    <a class="btn btn-main" href="#menu">অর্ডার করুন</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="মেনু খুলুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="মোবাইল মেনু"><a href="#menu">মেনু</a><a href="#combo">কম্বো অফার</a><a href="#about">আমাদের কথা</a><a href="#reserve">রিজার্ভেশন</a><a href="#faq">প্রশ্নোত্তর</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="reveal in">
+    <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.2 4.5 9.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 9 9 7.5 9.5 5.5 11 7 11.6 4.6 12 2zm-6 12.5c.3 4 2.9 7.5 6 7.5s5.7-3.5 6-7.5c-1.3 2.4-3.5 3.5-6 3.5s-4.7-1.1-6-3.5z"/></svg>গরম গরম · সরাসরি kitchen থেকে</span>
+    <h1>ক্রেভিং মেটাই <span>যত্ন নিয়ে</span>, স্বাদে <em>সেরা</em></h1>
+    <p class="lead">রসালো বার্গার, চিজি পিজ্জা আর মচমচে ফ্রাইড চিকেন — প্রতিদিনের তাজা উপকরণে বানানো। পছন্দের খাবার কার্টে নিন, দরজায় পৌঁছে যাবে গরম অবস্থায়।</p>
+    <div class="row">
+      <a class="btn btn-main" href="#menu">মেনু দেখুন</a>
+      <a class="btn btn-ghost" href="tel:+8801XXXXXXXXX" data-tel><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>অর্ডার করতে কল করুন</a>
+    </div>
+    <div class="hfacts">
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>১০০% হালাল</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ক্যাশ অন ডেলিভারি</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>৳১,০০০+ অর্ডারে ফ্রি ডেলিভারি</span>
+    </div>
+  </div>
+  <div class="hero-img reveal in">
+    <div class="disc"><div class="ph"><span class="pi"><svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3.5 13.5h17M4 16h16a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3z"/></svg></span><img src="img/hero.webp" alt="উপকরণ উড়ছে এমন ডাবল চিজ বিফ বার্গার" width="1200" height="1200" onerror="this.remove()"></div></div>
+    <div class="hot"><b>নতুন</b>ডাবল<br>চিজ</div>
+    <div class="price-tag"><div><b>ডাবল চিজ বার্গার</b><span id="heroPrice">৳৪৪০</span></div><button type="button" data-add="double" aria-label="ডাবল চিজ বার্গার কার্টে যোগ করুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="cats" style="padding-top:56px"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">ক্যাটাগরি</span><h2 class="h2">কী খেতে <span>মন চাইছে?</span></h2><p class="sub">একটা বাছুন — নিচের মেনুতে শুধু সেই খাবারগুলো দেখাবে।</p></div>
+  <div class="cats reveal" id="catRow"></div>
+</div></section>
+
+<section class="sec soft-sec" id="menu"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">আমাদের মেনু</span><h2 class="h2">সবচেয়ে <span>জনপ্রিয় খাবার</span></h2><p class="sub">দাম ট্যাক্সসহ। "যোগ করুন" চাপলেই কার্টে চলে যাবে।</p></div>
+  <div class="tabs reveal" id="tabs" role="group" aria-label="মেনু ফিল্টার"></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section class="sec dark-sec" id="combo"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">কম্বো অফার</span><h2 class="h2">একসাথে নিলে <span>সাশ্রয় বেশি</span></h2><p class="sub">বন্ধুদের আড্ডা বা পরিবারের রাতের খাবার — সবার জন্য সেট মিল।</p></div>
+  <div class="combo">
+    <div class="ph reveal"><span class="pi"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><img src="img/combo.webp" alt="বার্গার, পিজ্জা, ফ্রাইড চিকেন আর ড্রিংকসের ফ্যামিলি মিল" width="1200" height="800" loading="lazy" onerror="this.remove()"></div>
+    <div class="deals" id="deals"></div>
+  </div>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap exp">
+  <div class="exp-img reveal">
+    <div class="ph"><span class="pi"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M14 15.2c3 0 5.2 1.6 6 4.8"/></svg></span><img src="img/dine.webp" alt="রেস্টুরেন্টে বন্ধুরা বার্গার খাচ্ছে" width="900" height="1100" loading="lazy" onerror="this.remove()"></div>
+    <div class="chip"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><span>খোলা kitchen<small>রান্না সামনে থেকে দেখুন</small></span></div>
+  </div>
+  <div class="reveal">
+    <span class="eyebrow">আমাদের কথা</span>
+    <h2 class="h2">প্রতিটা কামড়ে <span>তাজা স্বাদ</span></h2>
+    <p style="margin:14px 0 0;color:var(--muted)">আমরা বিশ্বাস করি ভালো খাবার মানে ভালো উপকরণ। তাই মাংস আর সবজি আসে প্রতিদিন সকালে, সস বানাই নিজেদের রেসিপিতে, আর প্রতিটা অর্ডার রান্না হয় অর্ডার পাওয়ার পরেই।</p>
+    <ul class="ticks">
+      <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>হালাল মাংস</b> — বিশ্বস্ত সরবরাহকারী থেকে, প্রতিদিন তাজা</span></li>
+      <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>নিজেদের রেসিপির সস</b> — ঝাল, ধোঁয়াটে আর ক্রিমি, তিন রকম</span></li>
+      <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>গরম অবস্থায় ডেলিভারি</b> — তাপ ধরে রাখা ব্যাগে প্যাক</span></li>
+    </ul>
+    <div class="facts">
+      <div class="fact"><b>১০০%</b><span>হালাল উপকরণ</span></div>
+      <div class="fact"><b>৩০–৪০</b><span>মিনিটে ডেলিভারি</span></div>
+      <div class="fact"><b>১১–১১</b><span>প্রতিদিন খোলা</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec soft-sec" id="how"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">কীভাবে অর্ডার করবেন</span><h2 class="h2">মাত্র <span>৩ ধাপে</span> খাবার হাজির</h2></div>
+  <div class="steps">
+    <div class="st reveal"><em>১</em><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg></i><b>মেনু থেকে বাছুন</b><span>ক্যাটাগরি বা ট্যাব দিয়ে পছন্দের খাবার খুঁজে "যোগ করুন"।</span></div>
+    <div class="st reveal"><em>২</em><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><b>ঠিকানা দিন</b><span>কার্টে নাম, মোবাইল আর ঠিকানা লিখে অর্ডার কনফার্ম করুন।</span></div>
+    <div class="st reveal"><em>৩</em><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><b>খাবার পেয়ে টাকা দিন</b><span>ক্যাশ অন ডেলিভারি — খাবার হাতে পেয়ে তারপর পেমেন্ট।</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="reserve"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">রিজার্ভেশন</span><h2 class="h2">বসে খেতে চান? <span>টেবিল বুক করুন</span></h2><p class="sub">জন্মদিন, অফিস পার্টি বা পরিবারের সাথে ডিনার — আগে থেকে জানালে টেবিল রেডি থাকবে।</p></div>
+  <div class="rv">
+    <form class="rv-form reveal" onsubmit="return false" aria-label="টেবিল রিজার্ভেশন">
+      <h3>টেবিল রিজার্ভেশন</h3>
+      <div class="fld"><label for="r-name">আপনার নাম</label><input id="r-name" autocomplete="name" placeholder="পূর্ণ নাম"></div>
+      <div class="fld"><label for="r-phone">মোবাইল নম্বর</label><input id="r-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="fld"><label for="r-date">তারিখ</label><input id="r-date" type="date"></div>
+      <div class="fld"><label for="r-time">সময়</label><select id="r-time"><option>দুপুর ১টা</option><option>দুপুর ৩টা</option><option>সন্ধ্যা ৬টা</option><option selected>রাত ৮টা</option><option>রাত ১০টা</option></select></div>
+      <div class="fld full"><label for="r-guests">কতজন</label><select id="r-guests"><option>২ জন</option><option selected>৪ জন</option><option>৬ জন</option><option>৮ জন</option><option>১০+ জন (পার্টি)</option></select></div>
+      <p class="err full" id="r-err" hidden>নাম আর মোবাইল নম্বর দিন।</p>
+      <button class="btn btn-main full" type="button" id="r-submit">টেবিল বুক করুন</button>
+    </form>
+    <div class="dl reveal">
+      <div><h3>ডেলিভারি এলাকা</h3><p style="margin-top:6px">ঢাকার এই এলাকাগুলোতে ৩০–৪০ মিনিটে পৌঁছাই।</p></div>
+      <div class="areas"><span>ধানমন্ডি</span><span>মোহাম্মদপুর</span><span>গুলশান</span><span>বনানী</span><span>মিরপুর</span><span>উত্তরা</span><span>বসুন্ধরা</span></div>
+      <div class="hrs"><div><span>শনি – বৃহস্পতি</span><b>সকাল ১১টা – রাত ১১টা</b></div><div><span>শুক্রবার</span><b>দুপুর ২টা – রাত ১১টা</b></div></div>
+      <p>ঠিকানা: [রেস্টুরেন্টের ঠিকানা]<br>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel style="color:var(--mustard);font-weight:700"><span data-phone>01XXX-XXXXXX</span></a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec soft-sec" id="faq"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">প্রশ্নোত্তর</span><h2 class="h2">সাধারণ <span>জিজ্ঞাসা</span></h2></div>
+  <div class="faq">
+    <details class="reveal" open><summary>ডেলিভারি চার্জ কত?</summary><p>৳১,০০০-এর কম অর্ডারে ৳৬০। ৳১,০০০ বা তার বেশি অর্ডারে ডেলিভারি একদম ফ্রি।</p></details>
+    <details class="reveal"><summary>খাবার পৌঁছাতে কত সময় লাগে?</summary><p>ডেলিভারি এলাকার ভেতরে সাধারণত ৩০–৪০ মিনিট। বৃষ্টি বা খুব ভিড়ের সময় একটু বেশি লাগতে পারে — আমরা কল করে জানিয়ে দিই।</p></details>
+    <details class="reveal"><summary>সব খাবার কি হালাল?</summary><p>হ্যাঁ, আমাদের সব মাংস হালাল আর বিশ্বস্ত সরবরাহকারী থেকে প্রতিদিন আনা হয়।</p></details>
+    <details class="reveal"><summary>পার্টি বা অফিসের জন্য বড় অর্ডার নেন?</summary><p>নেন। অন্তত এক দিন আগে কল বা WhatsApp করুন — মেনু আর দাম ঠিক করে দেব।</p></details>
+  </div>
+</div></section>
+
+<section style="margin-top:92px"><div class="wrap"><div class="cta reveal">
+  <div><h3>খিদে পেয়েছে? এখনই অর্ডার করুন</h3><p>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></p></div>
+  <a class="btn btn-dark" href="#menu">মেনু দেখুন</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11a7.5 5.5 0 0 1 15 0z"/><path d="M3.5 13.5h17"/><path d="M4.5 16h15a2.5 2.5 0 0 1-2.5 3h-10a2.5 2.5 0 0 1-2.5-3z"/><path d="M9 8.2h.01M12 7.2h.01M15 8.2h.01"/></svg></span><span data-brand-name>Bite<b>Bari</b></span></a>
+      <p style="margin:12px 0 0;max-width:320px">বার্গার, পিজ্জা আর ফ্রাইড চিকেন — তাজা উপকরণে, যত্ন নিয়ে।</p>
+      <div class="social" aria-label="Social media">
+        <a class="s-fb" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
+        <a class="s-ig" href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="s-tt" href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.3a2.8 2.8 0 1 0 2 2.7V3z"/></svg></a>
+        <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>লিংক</h4><ul><li><a href="#menu">মেনু</a></li><li><a href="#combo">কম্বো অফার</a></li><li><a href="#reserve">রিজার্ভেশন</a></li><li><a href="#faq">প্রশ্নোত্তর</a></li></ul></div>
+    <div><h4>যোগাযোগ</h4><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[রেস্টুরেন্টের ঠিকানা]</li><li>প্রতিদিন সকাল ১১টা – রাত ১১টা</li></ul></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> <span data-brand-name>BiteBari</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
+</div></footer>
+
+<a class="fab call" href="tel:+8801XXXXXXXXX" data-tel aria-label="কল করুন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="fab wa" href="#" data-wa aria-label="WhatsApp-এ মেসেজ দিন"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+<div class="mbar" id="mbar"><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a><button class="btn btn-main" type="button" data-cart>কার্ট · <span id="mtot">৳০</span></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- CART (demo — কোথাও কিছু পাঠায় না) -->
+<dialog class="drawer" id="cart" aria-labelledby="c-title">
+  <div class="mh"><h3 id="c-title">আপনার কার্ট</h3><p id="c-sub">ক্যাশ অন ডেলিভারি</p><button class="x" type="button" data-close aria-label="বন্ধ করুন">×</button></div>
+  <div class="cbody" id="cbody"></div>
+  <div class="cbody" id="cform" hidden>
+    <div class="fld"><label for="o-name">আপনার নাম</label><input id="o-name" autocomplete="name" placeholder="পূর্ণ নাম"></div>
+    <div class="fld"><label for="o-phone">মোবাইল নম্বর</label><input id="o-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="fld"><label for="o-area">এলাকা</label><select id="o-area"><option>ধানমন্ডি</option><option>মোহাম্মদপুর</option><option>গুলশান</option><option>বনানী</option><option>মিরপুর</option><option>উত্তরা</option><option>বসুন্ধরা</option></select></div>
+    <div class="fld"><label for="o-addr">পুরো ঠিকানা</label><textarea id="o-addr" placeholder="বাসা, রোড, ফ্ল্যাট নম্বর"></textarea></div>
+    <p class="err" id="o-err" hidden>নাম আর মোবাইল নম্বর দিন।</p>
+  </div>
+  <div class="cfoot" id="cfoot">
+    <div class="note" id="c-note"></div>
+    <div class="row-s"><span>সাবটোটাল</span><span id="c-sub2">৳০</span></div>
+    <div class="row-s"><span>ডেলিভারি চার্জ</span><span id="c-del">৳০</span></div>
+    <div class="row-s tot"><span>মোট</span><span id="c-tot">৳০</span></div>
+    <button class="btn btn-main" type="button" id="c-next">অর্ডার করতে এগিয়ে যান</button>
+    <button class="btn btn-line" type="button" id="c-back" hidden>← কার্টে ফিরে যান</button>
+  </div>
+  <div class="ok" id="c-ok" hidden>
+    <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>ধন্যবাদ<span id="ok-name"></span>!</h3>
+    <p>আপনার অর্ডার পেয়েছি। কিছুক্ষণের মধ্যেই কল করে কনফার্ম করা হবে।</p>
+    <span class="oid" id="ok-id"></span>
+    <p id="ok-tot"></p>
+    <button class="btn btn-dark" type="button" data-close>ঠিক আছে</button>
+  </div>
+</dialog>
+
+<dialog class="mod" id="rok" aria-labelledby="rok-title">
+  <div class="ok">
+    <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 id="rok-title">ধন্যবাদ<span id="rok-name"></span>!</h3>
+    <p id="rok-txt">আপনার টেবিল রিকোয়েস্ট পেয়েছি। কল করে কনফার্ম করা হবে।</p>
+    <button class="btn btn-dark" type="button" data-close>ঠিক আছে</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি খাবার অর্ডার করতে চাই।", delivery: 60, freeOver: 1000 };
+
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const tk = n => "৳" + bn(n.toLocaleString("en-IN"));
+  document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
+  document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
+
+  const PIC = '<span class="pi"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3.5 13.5h17M4 16h16a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3z"/></svg></span>';
+  const CATS = [
+    { id: "burger", name: "বার্গার", img: "burger" }, { id: "pizza", name: "পিজ্জা", img: "pizza" },
+    { id: "chicken", name: "চিকেন", img: "chicken" }, { id: "pasta", name: "পাস্তা", img: "pasta" },
+    { id: "dessert", name: "ডেজার্ট", img: "dessert" }, { id: "drinks", name: "ড্রিংকস", img: "drinks" }
+  ];
+  const MENU = [
+    { id: "double", cat: "burger", name: "ডাবল চিজ বার্গার", d: "দুই স্তর বিফ প্যাটি, গলানো চেডার, ক্যারামেলাইজড পেঁয়াজ।", p: 440, img: "hero", tag: "নতুন" },
+    { id: "crispy", cat: "burger", name: "ক্রিসপি চিকেন বার্গার", d: "মচমচে চিকেন ফিলে, লেটুস, হাউস মেয়ো — সাথে ফ্রাই।", p: 290, img: "burger", tag: "বেস্টসেলার" },
+    { id: "bbq", cat: "burger", name: "স্মোকি BBQ বিফ বার্গার", d: "ধোঁয়াটে BBQ সস, হালাপেনো আর চিজ।", p: 390, img: "beef-burger", sp: 1 },
+    { id: "tikka", cat: "pizza", name: "চিকেন টিক্কা পিজ্জা (১০\")", d: "ঝাল টিক্কা চিকেন, ক্যাপসিকাম, পেঁয়াজ, মোজারেলা।", p: 690, old: 790, img: "pizza", sp: 1 },
+    { id: "fried", cat: "chicken", name: "ক্রিসপি ফ্রাইড চিকেন (৪ পিস)", d: "সোনালি মচমচে চিকেন, সাথে ডিপিং সস।", p: 460, img: "chicken", tag: "বেস্টসেলার" },
+    { id: "wings", cat: "chicken", name: "স্পাইসি গ্লেজড উইংস (৬ পিস)", d: "আঠালো ঝাল-মিষ্টি গ্লেজ, তিল আর পেঁয়াজপাতা।", p: 350, img: "wings", sp: 1 },
+    { id: "alfredo", cat: "pasta", name: "ক্রিমি চিকেন আলফ্রেডো", d: "মাশরুম, চিকেন আর পারমেজান চিজের ক্রিমি সস।", p: 420, img: "pasta" },
+    { id: "lava", cat: "dessert", name: "চকলেট লাভা কেক", d: "ভেতরে গলানো চকলেট, সাথে ভ্যানিলা আইসক্রিম।", p: 260, img: "dessert" },
+    { id: "lassi", cat: "drinks", name: "ম্যাংগো লাচ্চি / মিল্কশেক", d: "ঠান্ডা আমের লাচ্চি বা ঘন চকলেট মিল্কশেক।", p: 180, img: "drinks" }
+  ];
+  const DEALS = [
+    { id: "solo", name: "সোলো মিল", d: "১ ক্রিসপি বার্গার + ফ্রাই + ড্রিংক", p: 450, save: 80, icon: '<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3.5 13.5h17M4 16h16a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3z"/>' },
+    { id: "duo", name: "ডুও ডিল", d: "২ বার্গার + ৬ উইংস + ২ ড্রিংক", p: 990, save: 190, icon: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c.5-3 2.7-5 5.5-5s5 2 5.5 5M10.5 20c.5-3 2.7-5 5.5-5s5 2 5.5 5"/>' },
+    { id: "family", name: "ফ্যামিলি ফিস্ট", d: "১ পিজ্জা + ৮ চিকেন + ৪ বার্গার + ৪ ড্রিংক", p: 2490, save: 520, icon: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>' }
+  ];
+  const ALL = {}; MENU.forEach(m => ALL[m.id] = m); DEALS.forEach(m => ALL[m.id] = Object.assign({ img: "combo" }, m));
+  const imgTag = (f, alt, lazy) => `<img src="img/${f}.webp" alt="${alt}" ${lazy ? 'loading="lazy"' : ""} onerror="this.remove()">`;
+
+  // categories + tabs
+  let filter = "all";
+  $("catRow").innerHTML = CATS.map(c => `<button class="cat" type="button" data-f="${c.id}" aria-pressed="false"><span class="ph">${PIC}${imgTag(c.img, "", true)}</span><b>${c.name}</b><small>${bn(MENU.filter(m => m.cat === c.id).length)}টা আইটেম</small></button>`).join("");
+  $("tabs").innerHTML = `<button class="tab" type="button" data-f="all" aria-pressed="true">সব</button>` + CATS.map(c => `<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.name}</button>`).join("");
+
+  // cart state (শুধু এই browser-এ)
+  const KEY = "bitebari-cart";
+  let cart = {}; try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
+  Object.keys(cart).forEach(k => { if (!ALL[k] || !(cart[k] > 0)) delete cart[k]; });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+  const ctrl = id => cart[id] ? `<div class="qty"><button type="button" data-dec="${id}" aria-label="একটা কমান">−</button><output aria-live="polite">${bn(cart[id])}</output><button type="button" data-inc="${id}" aria-label="একটা বাড়ান">+</button></div>`
+                              : `<button class="add" type="button" data-add="${id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>যোগ করুন</button>`;
+
+  function renderMenu(){
+    const list = MENU.filter(m => filter === "all" || m.cat === filter);
+    $("mgrid").innerHTML = list.map(m => `<article class="item"><div class="ph">${PIC}${imgTag(m.img, m.name, true)}${m.sp ? '<span class="tag sp">ঝাল</span>' : m.tag ? `<span class="tag">${m.tag}</span>` : ""}</div>
+      <div class="ib"><h3>${m.name}</h3><p>${m.d}</p><div class="ibf"><span class="price">${tk(m.p)}${m.old ? `<s>${tk(m.old)}</s>` : ""}</span><span data-ctl="${m.id}">${ctrl(m.id)}</span></div></div></article>`).join("");
+    document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+  }
+  function renderDeals(){
+    $("deals").innerHTML = DEALS.map(d => `<div class="deal reveal in"><span class="dic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.icon}</svg></span>
+      <div class="dt"><b>${d.name}</b><span>${d.d}</span></div><div class="dp"><strong>${tk(d.p)}</strong><small>${tk(d.save)} সাশ্রয়</small><br><span data-ctl="${d.id}">${ctrl(d.id)}</span></div></div>`).join("");
+  }
+  const totals = () => { const sub = Object.keys(cart).reduce((s, k) => s + ALL[k].p * cart[k], 0); const del = sub === 0 || sub >= CONFIG.freeOver ? 0 : CONFIG.delivery; return { sub, del, tot: sub + del, n: Object.values(cart).reduce((a, b) => a + b, 0) }; };
+  function renderCart(){
+    const ids = Object.keys(cart), t = totals();
+    $("cbody").innerHTML = ids.length ? ids.map(k => { const m = ALL[k]; return `<div class="cline"><span class="ph">${PIC}${imgTag(m.img, "", false)}</span><div class="ct"><b>${m.name}</b><span>${tk(m.p)} × ${bn(cart[k])} = ${tk(m.p * cart[k])}</span></div><div class="qty"><button type="button" data-dec="${k}" aria-label="একটা কমান">−</button><output>${bn(cart[k])}</output><button type="button" data-inc="${k}" aria-label="একটা বাড়ান">+</button></div></div>`; }).join("")
+      : `<div class="empty"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.7L5.4 3.5H2.5"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><p><b>কার্ট এখনো খালি</b><br>মেনু থেকে পছন্দের খাবার যোগ করুন।</p></div>`;
+    $("c-sub2").textContent = tk(t.sub); $("c-del").textContent = t.sub ? (t.del ? tk(t.del) : "ফ্রি") : tk(0); $("c-tot").textContent = tk(t.tot);
+    $("c-note").textContent = !t.sub ? "৳১,০০০+ অর্ডারে ডেলিভারি ফ্রি" : t.del ? `আর ${tk(CONFIG.freeOver - t.sub)} যোগ করলেই ডেলিভারি ফ্রি!` : "অভিনন্দন! আপনার ডেলিভারি ফ্রি 🎉";
+    $("c-next").disabled = !t.n; $("c-next").style.opacity = t.n ? 1 : .5;
+    const b = $("cnt"); b.hidden = !t.n; b.textContent = bn(t.n);
+    $("mtot").textContent = tk(t.tot);
+    document.querySelectorAll("[data-ctl]").forEach(s => s.innerHTML = ctrl(s.dataset.ctl));
+  }
+  let tt; const toast = msg => { const e = $("toast"); e.textContent = msg; e.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("show"), 1800); };
+  const change = (id, d) => { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; save(); renderCart(); if (d > 0) { const b = $("cnt"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); } };
+
+  // cart drawer
+  const cd = $("cart"), rok = $("rok");
+  const showStep = s => { $("cbody").hidden = s !== 1; $("cform").hidden = s !== 2; $("cfoot").hidden = s === 3; $("c-ok").hidden = s !== 3; $("c-back").hidden = s !== 2;
+    $("c-next").textContent = s === 1 ? "অর্ডার করতে এগিয়ে যান" : "অর্ডার কনফার্ম করুন (ক্যাশ অন ডেলিভারি)"; $("c-title").textContent = s === 2 ? "ডেলিভারির তথ্য" : "আপনার কার্ট"; step = s; };
+  let step = 1;
+  const openCart = () => { showStep(1); renderCart(); cd.showModal ? cd.showModal() : cd.setAttribute("open", ""); };
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const f = t.closest("[data-f]"); if (f) { filter = filter === f.dataset.f && f.classList.contains("cat") ? "all" : f.dataset.f; renderMenu(); if (f.classList.contains("cat")) document.getElementById("menu").scrollIntoView({ behavior: "smooth" }); return; }
+    const a = t.closest("[data-add]"); if (a) { change(a.dataset.add, 1); toast(ALL[a.dataset.add].name + " কার্টে যোগ হয়েছে"); return; }
+    const i = t.closest("[data-inc]"); if (i) { change(i.dataset.inc, 1); return; }
+    const d = t.closest("[data-dec]"); if (d) { change(d.dataset.dec, -1); return; }
+    if (t.closest("[data-cart]")) { e.preventDefault(); openCart(); return; }
+  });
+  [cd, rok].forEach(dl => dl.addEventListener("click", e => { if (e.target === dl || e.target.closest("[data-close]")) dl.close(); }));
+  $("c-next").addEventListener("click", () => {
+    if (step === 1) { if (totals().n) showStep(2); return; }
+    const name = $("o-name").value.trim(), ph = $("o-phone").value.trim();
+    if (!name || !ph) { $("o-err").hidden = false; return; }
+    $("o-err").hidden = true;
+    const t = totals();
+    $("ok-name").textContent = ", " + name;
+    $("ok-id").textContent = "অর্ডার নম্বর: #BB-" + bn(String(Date.now()).slice(-5));
+    $("ok-tot").textContent = "মোট " + tk(t.tot) + " · খাবার পেয়ে টাকা দেবেন (demo — কোথাও পাঠানো হয়নি)";
+    cart = {}; save(); renderCart(); showStep(3);
+    ["o-name", "o-phone", "o-addr"].forEach(x => $(x).value = "");
+  });
+  $("c-back").addEventListener("click", () => showStep(1));
+
+  // reservation
+  $("r-submit").addEventListener("click", () => {
+    const name = $("r-name").value.trim(), ph = $("r-phone").value.trim();
+    if (!name || !ph) { $("r-err").hidden = false; return; }
+    $("r-err").hidden = true;
+    $("rok-name").textContent = ", " + name;
+    $("rok-txt").textContent = `${$("r-guests").value}-এর টেবিল, ${$("r-time").value} — রিকোয়েস্ট পেয়েছি। কল করে কনফার্ম করা হবে। (demo — কোথাও পাঠানো হয়নি)`;
+    rok.showModal ? rok.showModal() : rok.setAttribute("open", "");
+    ["r-name", "r-phone", "r-date"].forEach(x => $(x).value = "");
+  });
+  try { const d = new Date(); d.setDate(d.getDate() + 1); $("r-date").min = new Date().toISOString().slice(0, 10); } catch (e) {}
+
+  // mobile nav
+  const mn = $("mnav"), bg = $("burger");
+  bg.addEventListener("click", () => { const o = mn.classList.toggle("open"); bg.setAttribute("aria-expanded", String(o)); });
+  mn.addEventListener("click", e => { if (e.target.closest("a")) { mn.classList.remove("open"); bg.setAttribute("aria-expanded", "false"); } });
+
+  renderMenu(); renderDeals(); renderCart();
+  $("heroPrice").textContent = tk(ALL.double.p);
+  $("yr").textContent = bn(new Date().getFullYear());
+  const header = $("top"), mbar = $("mbar");
+  const onScroll = () => { const y = window.scrollY; header.classList.toggle("scrolled", y > 10); mbar.classList.toggle("show", y > 600); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const ds = document.querySelectorAll(".faq details");
+  ds.forEach(d => d.addEventListener("toggle", () => { if (d.open) ds.forEach(o => o !== d && (o.open = false)); }));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+})();
+</script>
+<!-- THEMEKIT:START -->
+<script>
+// ThemeKit config — BiteBari। খাবারের ছবি উষ্ণ (কমলা/বাদামি), তাই preset-এ highlight রঙও উষ্ণ বা উজ্জ্বল রাখা হয়েছে।
+window.THEMEKIT = {
+  demo: "BiteBari Restaurant",
+  brand: { names: ["BiteBari"] },
+  presets: [
+    { name: "আসল", base: true, sw: ["#24130D", "#FF6B1A"] },
+    { name: "লাল-হলুদ", brand: "#5A0F12", accent: "#FFC233" },
+    { name: "চারকোল", brand: "#1C1C1E", accent: "#FF8A00" },
+    { name: "অলিভ", brand: "#1F2A14", accent: "#F2A93B" },
+    { name: "নেভি", brand: "#101C3A", accent: "#FF7A45" },
+    { name: "টিল", brand: "#0B2E2E", accent: "#FFB703" }
+  ],
+  custom: true,
+  map: (brand, accent, U) => {
+    const soft = U.shade(accent, 96, 85);
+    return {
+      "--dark": U.shade(brand, 11, 55), "--dark2": U.shade(brand, 19, 50),
+      "--accent": accent, "--accent2": U.light(accent, 78),
+      "--accent-text": U.readable(accent, soft, 4.8),
+      "--soft": soft, "--soft2": U.shade(accent, 88, 80), "--line": U.shade(accent, 87, 45),
+      "--on-accent": U.textOn(accent)
+    };
+  }
+};
+</script>
+<!-- ===== ThemeKit v2 (রঙ + আপনার brand + BanglaAI demo ribbon) — demo রঙ বদলানোর toggle (BanglaAI demo) =====
+     ব্যবহার: </body>-এর আগে প্রথমে page-এর নিজের <script>window.THEMEKIT = {...}</script>, তারপর এই পুরো block।
+     THEMEKIT = {
+       presets: [ {name:"আসল", base:true, sw:["#hex","#hex"]}, {name:"নাম", brand:"#hex", accent:"#hex"} ... ],
+       custom: true,                       // "নিজের রঙ" picker দেখাবে কিনা
+       map: (brand, accent, U) => ({ "--var": "#hex", ... })   // brand/accent থেকে page-এর সব variable
+     }
+     U (helper): U.shade(hex, L) একই রঙ নির্দিষ্ট lightness-এ, U.light(hex, pct) সাদার সাথে মেশানো,
+                 U.textOn(bg) কালো/সাদা লেখা, U.readable(hex, bg, 4.6) bg-তে পড়ার মতো করা (গাঢ় bg-তে হালকা, হালকা bg-তে গাঢ়), U.L(hex) lightness -->
+<style>
+.tk-btn{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#fff;color:#1d1d24;font:600 15px 'Hind Siliguri',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.22);cursor:pointer}
+.tk-btn:hover{transform:translateY(-2px)}
+.tk-btn .dots{display:flex}.tk-btn .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+.tk-btn .dots i:first-child{margin-left:0}
+.tk-panel{position:fixed;left:18px;bottom:78px;z-index:71;width:min(310px,calc(100vw - 36px));background:#fff;color:#1d1d24;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:16px;font:15px/1.5 'Hind Siliguri',system-ui,sans-serif}
+.tk-panel[hidden]{display:none!important}
+.tk-panel h4{margin:0;font-size:16px}
+.tk-panel p{margin:2px 0 12px;color:#5d5d6b;font-size:13px}
+.tk-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tk-sw button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:2px solid #ececf2;background:#fff;cursor:pointer;font:600 12px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24}
+.tk-sw button[aria-pressed="true"]{border-color:#1d1d24}
+.tk-sw .c{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tk-cu{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tk-cu label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border:2px solid #ececf2;border-radius:12px;padding:6px 8px;cursor:pointer}
+.tk-cu input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;flex:0 0 auto}
+.tk-cu .tk-go{grid-column:1/-1;min-height:40px;border-radius:12px;border:0;background:#1d1d24;color:#fff;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#f1f1f5;color:#1d1d24;font-size:18px;cursor:pointer}
+@media (max-width:860px){.tk-btn{bottom:86px;height:44px;padding:0 12px 0 10px}.tk-btn b{display:none}.tk-panel{bottom:140px;max-height:calc(100dvh - 170px)}}
+.tk-panel{max-height:calc(100dvh - 110px);overflow:auto}
+.tk-br{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;gap:8px}
+.tk-br h5{margin:0;font-size:14px}
+.tk-br input[type=text]{min-height:40px;border:2px solid #ececf2;border-radius:10px;padding:6px 10px;font:500 14px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24;width:100%;box-sizing:border-box}
+.tk-br .up{display:flex;align-items:center;gap:8px;border:2px dashed #d6d6e0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.tk-br .up input{position:absolute;opacity:0;width:1px;height:1px}
+.tk-br .row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.tk-br .row2 button{min-height:40px;border-radius:10px;border:0;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-br .row2 .go{background:#1d1d24;color:#fff}.tk-br .row2 .rs{background:#f1f1f5;color:#1d1d24}
+.tk-br small{color:#5d5d6b;font-size:12px}
+img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertical-align:middle;margin-right:.35em;border-radius:6px}
+[data-brand-logo].tk-has-img{background:#fff!important;overflow:hidden}
+[data-brand-logo].tk-has-img img{width:100%;height:100%;object-fit:contain}
+.bai-rib{position:relative;z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:7px 44px 7px 14px;background:#0B1533;color:#E8ECF8;font:500 14px/1.4 'Hind Siliguri',system-ui,sans-serif;text-align:center}
+.bai-rib .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,138,31,.16);border:1px solid rgba(255,138,31,.5);color:#FFB067;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}
+.bai-rib .pill b{color:#fff}.bai-rib .pill b span{color:#FF9A3D}
+.bai-rib a{color:#FFB067;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.bai-rib a.wa{display:inline-flex;align-items:center;gap:5px;background:#25D366;color:#06260F;text-decoration:none;border-radius:999px;padding:2px 12px}
+.bai-rib .rx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+@media (max-width:560px){.bai-rib{font-size:13px;padding-right:40px}.bai-rib .hide-sm{display:none}}
+</style>
+<button class="tk-btn" type="button" id="tkBtn" aria-expanded="false" aria-controls="tkPanel" aria-label="রঙ ও brand বদলে দেখুন"><span class="dots" id="tkDots"></span><b>রঙ ও brand</b></button>
+<div class="tk-panel" id="tkPanel" role="dialog" aria-label="রঙ বদলান" hidden>
+  <button class="tk-x" type="button" id="tkX" aria-label="বন্ধ করুন">×</button>
+  <h4>রঙ ও brand বদলে দেখুন</h4>
+  <p>Demo: আপনার রঙ, নাম আর logo-তে page কেমন লাগবে দেখুন।</p>
+  <div class="tk-sw" id="tkSw"></div>
+  <div class="tk-cu" id="tkCu" hidden>
+    <label>মূল রঙ<input type="color" id="tkBrand" value="#1E4A2E"></label>
+    <label>হাইলাইট<input type="color" id="tkAccent" value="#E9A21B"></label>
+    <button class="tk-go" type="button" id="tkGo">নিজের রঙ দেখুন</button>
+  </div>
+  <div class="tk-br" id="tkBr">
+    <h5>আপনার brand দিয়ে দেখুন</h5>
+    <input type="text" id="tkName" maxlength="30" placeholder="আপনার ব্যবসার নাম" aria-label="আপনার ব্যবসার নাম">
+    <label class="up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span id="tkLogoLbl">Logo বাছুন (PNG/JPG/SVG)</span><input type="file" id="tkLogo" accept="image/*"></label>
+    <div class="row2"><button class="go" type="button" id="tkBrandGo">দেখুন</button><button class="rs" type="button" id="tkBrandReset">আগের মতো</button></div>
+    <small>আপনার নাম আর logo শুধু আপনার browser-এ থাকে — কোথাও পাঠানো হয় না।</small>
+  </div>
+</div>
+<script>
+(function(){
+  const C = window.THEMEKIT; if (!C) return;
+  const $ = id => document.getElementById(id);
+  // ---- color helpers ----
+  const hex2rgb = h => { h = h.replace('#',''); if (h.length === 3) h = h.split('').map(x => x+x).join(''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)); };
+  const rgb2hex = a => '#' + a.map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const rgb2hsl = ([r,g,b]) => { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+    if (mx !== mn) { const d=mx-mn; s = l>.5 ? d/(2-mx-mn) : d/(mx+mn); h = mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4; h/=6; } return [h*360,s*100,l*100]; };
+  const hsl2hex = (h,s,l) => { s/=100; l/=100; const k = n => (n + h/30) % 12, a = s*Math.min(l,1-l); const f = n => l - a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)); return rgb2hex([f(0)*255,f(8)*255,f(4)*255]); };
+  const lum = hx => { const f = v => { v/=255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }; const [r,g,b] = hex2rgb(hx); return .2126*f(r)+.7152*f(g)+.0722*f(b); };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const U = {
+    L: hx => rgb2hsl(hex2rgb(hx))[2],
+    shade: (hx, L, sMax) => { const [h,s] = rgb2hsl(hex2rgb(hx)); return hsl2hex(h, Math.min(s, sMax || 100), L); },
+    light: (hx, pct) => { const a = hex2rgb(hx); return rgb2hex(a.map(v => 255 - (255-v)*pct/100)); },
+    mix: (a, b, pct) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v,i) => v*pct/100 + y[i]*(1-pct/100))); },
+    textOn: bg => ratio(bg,'#FFFFFF') >= ratio(bg,'#1A1A1A') ? '#FFFFFF' : U.shade(bg, 9, 70),
+    readable: (hx, bg, need) => { let [h,s,l] = rgb2hsl(hex2rgb(hx)); let out = hx; const up = lum(bg) < .2; while (ratio(out,bg) < (need||4.6) && l > 2 && l < 98) { l += up ? 2 : -2; out = hsl2hex(h,s,l); } return out; },  // গাঢ় bg হলে হালকা করে, হালকা bg হলে গাঢ় করে
+    ratio
+  };
+  window.ThemeKitUtil = U;
+  // ---- apply ----
+  const root = document.documentElement; let applied = [];
+  const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
+  const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
+  const KEY = 'themekit:' + location.pathname;
+  const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
+  let cur = 0;
+  function apply(i, custom){
+    cur = i;
+    if (custom) setVars(C.map(custom.brand, custom.accent, U));
+    else { const p = C.presets[i]; if (p.base) clear(); else setVars(C.map(p.brand, p.accent, U)); }
+    $('tkSw').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-pressed', !custom && k === i));
+    const sw = custom ? [custom.brand, custom.accent] : (C.presets[i].sw || [C.presets[i].brand, C.presets[i].accent]);
+    $('tkDots').innerHTML = sw.map(c => `<i style="background:${c}"></i>`).join('');
+    if (typeof C.onApply === 'function') C.onApply(U);
+    save(custom ? { custom } : { i });
+  }
+
+  // ---- BanglaAI demo ribbon ----
+  const BAI = { wa: "8801400857305", site: "https://www.banglaai.io" };
+  if (C.ribbon !== false) {
+    const demo = C.demo || document.title.split(/[—|-]/)[0].trim();
+    const msg = encodeURIComponent("আসসালামু আলাইকুম, আমি BanglaAI-এর \"" + demo + "\" demo দেখেছি। আমার ব্যবসার জন্য এরকম website চাই।");
+    let closed = false; try { closed = sessionStorage.getItem("bai-rib") === "x"; } catch(e){}
+    if (!closed) {
+      document.querySelectorAll(".bai-rib").forEach(x => x.remove());
+      const r = document.createElement("div"); r.className = "bai-rib"; r.setAttribute("role", "region"); r.setAttribute("aria-label", "BanglaAI demo");
+      r.innerHTML = `<span class="pill">Demo by <b>Bangla<span>AI</span></b></span><span class="hide-sm">এরকম website আপনার ব্যবসার জন্য চান?</span><a class="wa" href="https://wa.me/${BAI.wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp করুন</a><a class="hide-sm" href="${BAI.site}" target="_blank" rel="noopener">www.banglaai.io</a><button class="rx" type="button" aria-label="Demo bar বন্ধ করুন">×</button>`;
+      document.body.insertBefore(r, document.body.firstChild);
+      r.querySelector(".rx").addEventListener("click", () => { r.remove(); try { sessionStorage.setItem("bai-rib", "x"); } catch(e){} });
+    }
+  }
+  // ---- আপনার brand দিয়ে দেখুন ----
+  const nameEls = [...document.querySelectorAll("[data-brand-name]")];
+  const names = (C.brand && C.brand.names) || (nameEls[0] ? [nameEls[0].textContent.trim()] : []);
+  const origTitle = document.title, origText = new Map(), origHTML = new Map();
+  let logoData = null;
+  const textNodes = () => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("script,style,#tkPanel,.bai-rib,[data-brand-name]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); while (w.nextNode()) out.push(w.currentNode); return out; };
+  function brandReset(){
+    origHTML.forEach((h, el) => { el.innerHTML = h; el.classList.remove("tk-has-img"); }); origHTML.clear();
+    origText.forEach((t, n) => { n.nodeValue = t; }); origText.clear();
+    document.querySelectorAll("img.tk-logo-img").forEach(i => i.remove());
+    document.title = origTitle;
+  }
+  function brandApply(name, logo){
+    brandReset();
+    if (name) {
+      nameEls.forEach(el => { origHTML.set(el, el.innerHTML); el.textContent = name; });
+      textNodes().forEach(n => { let v = n.nodeValue, c = v; names.forEach(o => { if (o) c = c.split(o).join(name); }); if (c !== v) { origText.set(n, v); n.nodeValue = c; } });
+      let t = origTitle; names.forEach(o => { if (o) t = t.split(o).join(name); }); document.title = t;
+    }
+    if (logo) {
+      const marks = document.querySelectorAll("[data-brand-logo]");
+      if (marks.length) marks.forEach(el => { if (!origHTML.has(el)) origHTML.set(el, el.innerHTML); el.innerHTML = ""; const i = new Image(); i.src = logo; i.alt = ""; el.appendChild(i); el.classList.add("tk-has-img"); });
+      else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
+    }
+  }
+  const BKEY = "themekit-brand:" + location.pathname;
+  $("tkLogo").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 192 / Math.max(img.width, img.height)); const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s) || 192; cv.height = Math.round(img.height * s) || 192; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); logoData = cv.toDataURL("image/png"); $("tkLogoLbl").textContent = "✓ " + f.name.slice(0, 26); }; img.src = rd.result; };
+    rd.readAsDataURL(f);
+  });
+  $("tkBrandGo").addEventListener("click", () => { const n = $("tkName").value.trim(); brandApply(n, logoData); try { localStorage.setItem(BKEY, JSON.stringify({ n, l: logoData })); } catch(e){} });
+  $("tkBrandReset").addEventListener("click", () => { brandReset(); logoData = null; $("tkName").value = ""; $("tkLogoLbl").textContent = "Logo বাছুন (PNG/JPG/SVG)"; try { localStorage.removeItem(BKEY); } catch(e){} });
+  try { const b = JSON.parse(localStorage.getItem(BKEY) || "null"); if (b && (b.n || b.l)) { $("tkName").value = b.n || ""; logoData = b.l || null; brandApply(b.n, b.l); } } catch(e){}
+  if (C.brand === false) $("tkBr").hidden = true;
+  window.ThemeKitBrand = { apply: brandApply, reset: brandReset };
+  window.ThemeKit = { apply, count: () => C.presets.length };
+  $('tkSw').innerHTML = C.presets.map(p => { const sw = p.sw || [p.brand, p.accent]; return `<button type="button" aria-pressed="false"><span class="c" style="background:linear-gradient(135deg,${sw[0]} 50%,${sw[1]} 50%)"></span>${p.name}</button>`; }).join('');
+  $('tkSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) apply([...$('tkSw').children].indexOf(b)); });
+  if (C.custom !== false) $('tkCu').hidden = false;
+  const s0 = C.presets[0].sw || [C.presets[0].brand, C.presets[0].accent]; $('tkBrand').value = s0[0]; $('tkAccent').value = s0[1];
+  $('tkGo').addEventListener('click', () => apply(-1, { brand: $('tkBrand').value, accent: $('tkAccent').value }));
+  const toggle = open => { $('tkPanel').hidden = !open; $('tkBtn').setAttribute('aria-expanded', open); };
+  $('tkBtn').addEventListener('click', () => toggle($('tkPanel').hidden));
+  $('tkX').addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  const s = load();
+  if (s && s.custom) { $('tkBrand').value = s.custom.brand; $('tkAccent').value = s.custom.accent; apply(-1, s.custom); }
+  else apply(s && Number.isInteger(s.i) && s.i < C.presets.length ? s.i : 0);
+})();
+</script>
+<!-- ===== /ThemeKit ===== -->
+<!-- THEMEKIT:END -->
+</body>
+</html>

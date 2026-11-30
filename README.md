@@ -19,6 +19,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | মধুবন — F-commerce single-product order page (বাংলা) | [`demos/modhubon-fcommerce/`](demos/modhubon-fcommerce/index.html) |
 | আরোগ্য — Doctor / Clinic, অনলাইন সিরিয়াল (বাংলা) | [`demos/arogya-clinic/`](demos/arogya-clinic/index.html) |
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
+| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
@@ -115,7 +116,7 @@ Repo private, তাই GitHub Pages এখন বন্ধ। Demo দেখা
 `templates/starter/index.html` কপি করে `demos/<নাম>/index.html` বানান — palette, CONFIG, popup, footer credit সব আগে থেকেই আছে।
 
 ## রঙ বদলানোর toggle (ThemeKit)
-Demo-তে visitor নিজে রঙ বদলে দেখতে পারে (৬ preset + নিজের রঙ)। লাগানো: `demos/<নাম>/themekit.config.js` লিখে `python3 tools/add_themekit.py demos/<নাম>/index.html demos/<নাম>/themekit.config.js`। বিস্তারিত: `LEARNINGS.md` → 0.4। এখন আছে: **১১টা demo-তেই** + starter template। পুরনো page-এর রঙ variable-এ আনতে: `python3 tools/themeify.py demos/<নাম>/index.html --vars=--x,--y --dry`।
+Demo-তে visitor নিজে রঙ বদলে দেখতে পারে (৬ preset + নিজের রঙ)। লাগানো: `demos/<নাম>/themekit.config.js` লিখে `python3 tools/add_themekit.py demos/<নাম>/index.html demos/<নাম>/themekit.config.js`। বিস্তারিত: `LEARNINGS.md` → 0.4। এখন আছে: **১২টা demo-তেই** + starter template। পুরনো page-এর রঙ variable-এ আনতে: `python3 tools/themeify.py demos/<নাম>/index.html --vars=--x,--y --dry`।
 
 ## Branding kit
 - প্রতিটা demo-র উপরে **BanglaAI demo ribbon** (WhatsApp CTA, demo-র নাম সহ)।

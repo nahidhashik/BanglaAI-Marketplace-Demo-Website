@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import json
 import sys, os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","demos")+"/"
-demos=sorted(d for d in os.listdir(R) if os.path.isfile(R+d+"/index.html"))
+demos=sorted(d for d in os.listdir(R) if os.path.isfile(R+d+"/index.html") and (len(sys.argv)<2 or d in sys.argv[1:]))
 W=[320,360,390,414,768,834,1024,1280,1920]
 JS="""(vw)=>{
  document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));

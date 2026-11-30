@@ -20,6 +20,16 @@
 
 ## Test result
 
+### 2026-11-30 — BiteBari Restaurant (নতুন demo)
+| Gate | ফল |
+|---|---|
+| G1 Responsive (৯ width) | ✅ overflow ০ |
+| G2 Contrast (৯ রঙ × ২ width) | প্রথমে ❌ step-এর decorative সংখ্যা (১.২:১) → ঠিক করার পরে ✅ ১৮/১৮ |
+| G3 Lighthouse (mobile) | Performance 89 · Accessibility 100 · Best Practices 100 · SEO 100 |
+| G4 Click test (390px) | ✅ ক্যাটাগরি filter (পিজ্জা → ১টা), সব → ৯টা; cart badge ৩, মোট ৳১,২৭০, ডেলিভারি "ফ্রি"; ফাঁকা নাম → error; COD confirm → "ধন্যবাদ, রহিম!" + cart খালি; hamburger menu খোলে/বন্ধ হয়; রিজার্ভেশন popup; JS error ০ |
+| G5 Export-proof (`dist/`, খালি folder) | ✅ ছবি ১৫/১৫, brand নাম title-এ বদলায়, ribbon ১টা, cart-এর ছবিও আসে |
+| G6 চোখে দেখা | ✅ 1366 + 390 screenshot; CTA button-এর লেখা অদৃশ্য আর লুকানো toast দেখা যাচ্ছিল → ঠিক |
+
 ### 2026-11-30 — WORKFLOW.md (v2.9)
 - WORKFLOW.md-এর ৫টা Mermaid diagram `mmdc` দিয়ে render test: প্রথমে master diagram **fail** (label-এ `[ ]` আর `[hidden]`) → `#91;` `#93;` দিয়ে ঠিক করার পরে ৫/৫ ✅। README আর LEARNINGS-এর diagram-ও ঠিক হয়েছে এবং তিনটা হুবহু এক।
 - `docs/workflow.png` render করে চোখে দেখা হয়েছে ✅
@@ -93,3 +103,4 @@
 6. **Sandbox-এ Google Fonts block থাকে।** তাই Best Practices কখনো কখনো ৯৬ দেখায় আর screenshot-এ ভুল font আসে। এজন্য screenshot-এ `tools/fontshim.py` ব্যবহার করা হয়।
 7. **Contrast শুধু আসল রঙে দেখলে হবে না।** Visitor রঙ বদলাতে পারে, তাই ৫টা preset আর ৩টা কঠিন custom রঙেও (হলুদ, teal, হালকা নীল) check করা হয়।
 8. **Diagram-ও test করতে হয়।** Master diagram আগে থেকেই GitHub-এ ভাঙা ছিল (label-এ `[ ]`), কেউ টের পায়নি। এখন প্রতিবার `mmdc` দিয়ে render test হবে।
+9. **Parent selector খুব চওড়া হলে অন্য element-এর রঙ ভাঙে।** `.cta a{color:inherit}` dark button-এর লেখা মুছে দিয়েছিল — contrast tool এটা ধরেনি, screenshot ধরেছে। তাই G6 (চোখে দেখা) বাদ দেওয়া যাবে না।

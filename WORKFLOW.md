@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v2.9 · **শেষ update:** 2026-11-30
+> **Workflow version:** v2.9.1 · **শেষ update:** 2026-11-30
 
 ---
 
@@ -197,7 +197,7 @@ flowchart LR
 | `tools/brand_assets.py` | প্রতিটা demo-র `logo.svg`, `logo-mark.svg`, inline favicon | নতুন demo বা logo বদলালে |
 | `tools/make_og.py` | 1200×630 `og.jpg` (share preview + gallery thumbnail) | Design বদলালে |
 | `tools/standalone.py` | সব ছবি base64 করে `dist/`-এ single file | **প্রতিবার publish-এর আগে** |
-| `tools/responsive_check.py` | ৯টা width-এ overflow scan | প্রতিবার |
+| `tools/responsive_check.py` | ৯টা width-এ overflow scan (`responsive_check.py <demo>` = শুধু একটা) | প্রতিবার |
 | `tools/quality_check.py` | Lighthouse + WCAG contrast (`--themes` = সব রঙে) | প্রতিবার |
 | `tools/fontshim.py` | Sandbox-এ Google Fonts block থাকলে local font দেয় | Screenshot/OG/test-এ (ভেতরে নিজেই ব্যবহার হয়) |
 
@@ -325,6 +325,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v2.9.1 | 2026-11-30 | ১২ নম্বর demo BiteBari এই workflow মেনে বানানো; responsive_check-এ demo নাম দেওয়ার সুবিধা |
 | v2.9 | 2026-11-30 | `WORKFLOW.md` তৈরি: পুরো diagram, phase, tool chain, repo map, decision chart, gate, update matrix |
 | v2.8 | 2026-11-30 | `TEST.md`: test result + test থেকে শেখা |
 | v2.7 | 2026-11-30 | `standalone.py` + `dist/`: export করলেও ছবি, নাম, logo কাজ করে |

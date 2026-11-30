@@ -318,6 +318,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | আরোগ্য ক্লিনিক | `demos/arogya-clinic/` | নিজস্ব (market demand list-এর #৩) | Royal navy + blue + coral, Anek Bangla heading + Hind Siliguri | ✅ ৭টা ছবি বসানো (WebP, মোট ~২৬০KB), booking popup টেস্ট পাস; ৯ width scan পাস |
 | লাবণ্য বিউটি লাউঞ্জ | `demos/labonno-beauty/` | নিজস্ব (market demand list) | Plum + rose + rose-gold, Tiro Bangla (serif, italic accent) + Hind Siliguri | ✅ ৯টা ছবি বসানো (WebP, মোট ~৬২০KB), cart ও booking টেস্ট পাস; ৯ width scan পাস |
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
+| BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | cocoa-brown + কমলা + mustard | ✅ live (ছবি ৯/১১) |
 
 ## 6. Change log
 
@@ -405,3 +406,10 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন `WORKFLOW.md` = master playbook: Claude-কে দিয়ে শুরুর prompt, master diagram, ৫ phase, ধাপে ধাপে input/output, tool chain, repo map, decision chart, quality gate, কোন পরিবর্তনে কোন file update, brand নিয়ম, image prompt template, version history। লক্ষ্য: পরে এই repo অন্য Claude user-রা skill-এর মতো ব্যবহার করবে। প্রতি পরিবর্তনে update বাধ্যতামূলক।
 - Master diagram GitHub-এ ভাঙা ছিল (Mermaid label-এ `[ ]`) → `#91;` `#93;` দিয়ে ঠিক; `docs/workflow.png` যোগ।
 - User: WORKFLOW.md — "perfect" ✅
+
+### 2026-11-30 — BiteBari Restaurant (১২ নম্বর demo)
+- Reference: লাল fast-food landing page → fictional **BiteBari**, রঙ cocoa-brown + আগুন-কমলা + mustard (Rydora-র লাল থেকে আলাদা), font Baloo Da 2 + Hind Siliguri।
+- Feature: ৬টা গোল ক্যাটাগরি (চাপলে মেনু filter), মেনু tab, ৯টা খাবার, **cart drawer** (পরিমাণ +/−, ৳৬০ ডেলিভারি, ৳১,০০০+ ফ্রি, browser-এ মনে রাখে), COD checkout → অর্ডার নম্বর popup, ৩টা কম্বো, টেবিল রিজার্ভেশন, ডেলিভারি এলাকা, মোবাইলে hamburger menu + নিচে "কার্ট · ৳মোট" bar।
+- শেখা: CTA box-এর `.cta a{color:inherit}` dark button-এর লেখাও অদৃশ্য করেছিল → `.cta p a`-তে সীমিত। Toast লুকানো অবস্থায় full-page screenshot-এ দেখা যাচ্ছিল → `visibility:hidden`। Step-এর বড় decorative সংখ্যা contrast fail → `--accent-text` রঙ।
+- `responsive_check.py` এখন demo নাম দিলে শুধু সেটাই চেক করে (`python3 tools/responsive_check.py bitebari-restaurant`)।
+- ছবি: ৯টা এসেছে (hero, burger, beef-burger, pizza, chicken, wings, pasta, dessert, drinks); `combo` আর `dine` বাকি — placeholder দেখাচ্ছে।
