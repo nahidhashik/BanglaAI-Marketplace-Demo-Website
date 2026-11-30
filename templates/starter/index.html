@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ১. BRAND: title, description, OG — নতুন demo-তে বদলান -->
+<title>ব্র্যান্ড নাম — এক লাইনে কী সেবা দেয়</title>
+<meta name="description" content="১৫০ অক্ষরের মধ্যে সেবার বর্ণনা — Google ও Facebook share-এ দেখায়।">
+<meta property="og:title" content="ব্র্যান্ড নাম — এক লাইনে কী সেবা দেয়">
+<meta property="og:description" content="১৫০ অক্ষরের মধ্যে সেবার বর্ণনা।">
+<meta property="og:image" content="img/og.webp">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213D'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F0A500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- ২. FONT: display font + body font (Bangla হলে Hind Siliguri body রাখুন) -->
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ৩. PALETTE: শুধু এই variable-গুলো বদলালেই পুরো page-এর রঙ বদলাবে।
+   নিয়ম: --accent-text হালকা background-এ ছোট লেখার জন্য — white-এ contrast ≥ 4.5 হতে হবে (tools/quality_check.py দিয়ে যাচাই)। */
+:root{
+  --dark:#14213D; --dark2:#1F3460;           /* hero, dark section */
+  --accent:#F0A500; --accent2:#FFC23D;       /* button, highlight (dark bg-এ লেখা) */
+  --accent-text:#8A5A00;                     /* হালকা bg-এ ছোট accent লেখা */
+  --soft:#F5F7FB; --soft2:#E7ECF5;           /* হালকা section bg */
+  --ink:#141A2A; --muted:#5B6478; --line:#E3E8F0;
+  --max:1160px; --disp:'Anek Bangla','Hind Siliguri',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:17px}
+a{color:var(--accent-text)}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:20px;padding-right:20px} /* media query-তে শুধু padding-left/right বদলান */
+.sec{padding:88px 0}
+.eyebrow{display:inline-block;font-weight:700;color:var(--accent-text);font-size:15px}
+.h2{margin:10px 0 0;font-family:var(--disp);font-size:clamp(28px,4vw,44px);line-height:1.25;font-weight:800;color:var(--dark)}
+.h2 span{color:var(--accent-text)}
+.sub{margin:10px auto 0;color:var(--muted);max-width:600px}
+.center{text-align:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important} /* বাধ্যতামূলক — না হলে display:flex hidden-কে override করে */
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,filter .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-main{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#1A1200;box-shadow:0 14px 30px rgba(240,165,0,.35)}.btn-main:hover{color:#1A1200}
+.btn-dark{background:var(--dark);color:#fff}.btn-dark:hover{color:#fff}
+.btn-line{background:#fff;color:var(--dark);border:2px solid var(--line)}.btn-line:hover{color:var(--dark)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.3)}.btn-ghost:hover{color:#fff}
+
+/* ছবির জায়গা: ছবি না থাকলে placeholder, ছবি দিলে code না বদলেই বসে যায় */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--soft),var(--soft2))}
+.ph .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.45}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;z-index:1}
+.ph:has(img) .pi{display:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.scrolled{box-shadow:0 10px 30px rgba(20,33,61,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark);font-family:var(--disp);font-weight:800;font-size:24px}
+.logo .mk{width:42px;height:42px;border-radius:12px;background:var(--dark);color:var(--accent2);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.menu{display:flex;gap:26px}.menu a{color:var(--ink);text-decoration:none;font-weight:600}.menu a:hover{color:var(--accent-text)}
+.nav .btn{min-height:46px;padding:8px 20px;font-size:16px}
+
+/* hero: dark + glow — glow-এর container-এ overflow:hidden বাধ্যতামূলক */
+.hero{position:relative;background:linear-gradient(135deg,var(--dark),var(--dark2));color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;width:600px;height:600px;right:-140px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,.35),transparent 65%);pointer-events:none}
+.hero > .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:84px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#E4E9F5;font-weight:600;padding:5px 14px;border-radius:999px;font-size:15px}
+.hero h1{margin:16px 0 0;font-family:var(--disp);font-size:clamp(34px,5.4vw,60px);line-height:1.18;font-weight:800}
+.hero h1 span{color:var(--accent2)}
+.hero p.lead{margin:14px 0 0;color:#C9D2E8;font-size:18px;max-width:540px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:32px}
+.stats b{display:block;font-family:var(--disp);font-size:30px;font-weight:800}
+.stats span{color:#AEB9D6;font-size:15px}
+.hero-img{position:relative;justify-self:center;width:100%;max-width:460px}
+.hero-img .frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.hero-img .ph{position:absolute;inset:0}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:10px 16px 10px 10px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.3);font-weight:700;line-height:1.3;font-size:15px;left:-8%;bottom:12%}
+.chip i{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--dark);display:flex;align-items:center;justify-content:center;font-style:normal}
+.chip small{display:block;color:var(--muted);font-weight:500}
+
+/* cards: ৩টা item → 3→2→1, ৪টা item → 4→2→1 (auto-fit নয়) */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,33,61,.1)}
+.card .ic{width:56px;height:56px;border-radius:16px;background:var(--dark);color:var(--accent2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-family:var(--disp);font-size:21px;color:var(--dark)}
+.card p{margin:0;color:var(--muted);font-size:16px}
+
+.dark-sec{background:linear-gradient(135deg,var(--dark),var(--dark2));color:#fff}
+.dark-sec .h2{color:#fff}.dark-sec .h2 span{color:var(--accent2)}.dark-sec .eyebrow{color:var(--accent2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px 22px}
+.st i{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#1A1200;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-bottom:12px}
+.st b{display:block;font-family:var(--disp);font-size:20px}.st span{color:#C9D2E8}
+
+.faq{max-width:820px;margin:36px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq details{border-radius:18px;background:#fff;border:1px solid var(--line)}
+.faq details[open]{border-color:var(--accent);box-shadow:0 14px 34px rgba(20,33,61,.08)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;color:var(--dark);display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;color:var(--dark);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 22px 18px;color:var(--muted)}
+
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,var(--accent2),var(--accent));color:#1A1200;border-radius:28px;padding:36px}
+.cta h3{margin:0;font-family:var(--disp);font-size:clamp(22px,3vw,32px);line-height:1.25}
+.cta p{margin:4px 0 0;font-weight:600}.cta a{color:inherit}
+
+footer{background:var(--dark);color:#B9C3DB;padding:56px 0 24px;margin-top:88px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h4{color:#fff;margin:0 0 12px;font-size:18px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+footer a{color:#B9C3DB;text-decoration:none}footer a:hover{color:#fff}
+footer .logo{color:#fff}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{width:42px;height:42px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.s-fb{background:#1877F2}.s-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}.s-yt{background:#FF0000}.s-wa{background:#25D366}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.fab{position:fixed;right:18px;z-index:60;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.fab.wa{bottom:18px;background:#25D366}.fab.call{bottom:84px;background:var(--dark)}.fab:hover{color:#fff}
+.mbar{display:none}
+
+dialog.mod{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:auto}
+dialog.mod::backdrop{background:rgba(10,16,32,.6);backdrop-filter:blur(4px)}
+.mh{position:relative;background:var(--dark);color:#fff;padding:22px 24px}
+.mh h3{margin:0;font-family:var(--disp);font-size:24px}.mh p{margin:2px 0 0;color:#C9D2E8;font-size:15px}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.mb{padding:22px 24px 24px;display:grid;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-weight:600;font-size:15px}
+.fld input,.fld select{min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#FAFBFD;color:var(--ink);font:inherit;font-size:16px;width:100%;min-width:0}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--dark);background:#fff}
+.mb .btn{width:100%}
+.ok{padding:32px 24px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ok .okc{width:80px;height:80px;border-radius:50%;background:#E6F6EE;color:#1E8A5A;display:flex;align-items:center;justify-content:center}
+.ok h3{margin:4px 0 0;font-family:var(--disp);font-size:28px;color:var(--dark)}.ok p{margin:0;color:var(--muted)}
+.ok .btn{width:100%}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1080px){.menu{display:none}}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .hero > .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:60px;gap:40px}
+  .hero-img{max-width:340px}.chip{left:-4%}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .sec{padding:68px 0}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .mbar.show{transform:none}.mbar:not(.show){visibility:hidden}
+  .mbar .btn{flex:1;min-height:50px;font-size:16px;padding:10px 12px}
+  .fab.wa{bottom:86px}.fab.call{display:none}
+  body{padding-bottom:72px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .cards{grid-template-columns:minmax(0,1fr)}  /* ৪+ card হলে 2 column বা horizontal card রাখুন — page বেশি লম্বা হয় */
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .hero .row .btn{flex:1 1 100%}
+  .cta{padding:26px 22px}.cta .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header id="top"><div class="wrap nav">
+  <a class="logo" href="#top"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></span><span>ব্র্যান্ড</span></a>
+  <nav class="menu" aria-label="মেনু"><a href="#services">সেবা</a><a href="#steps">কীভাবে</a><a href="#faq">প্রশ্নোত্তর</a></nav>
+  <button class="btn btn-main" type="button" data-open>বুক করুন</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="reveal in">
+    <span class="pill">ছোট একটা trust লাইন</span>
+    <h1>মূল headline-এর প্রথম অংশ <span>হাইলাইট অংশ</span></h1>
+    <p class="lead">দুই লাইনের মধ্যে কী সেবা, কার জন্য, কেন এখানে — পরিষ্কার করে বলুন।</p>
+    <div class="row">
+      <button class="btn btn-main" type="button" data-open>মূল CTA</button>
+      <a class="btn btn-ghost" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a>
+    </div>
+    <div class="stats"><div><b>[ ]+</b><span>সংখ্যা জানা না থাকলে [ ]</span></div><div><b>[ ]+</b><span>বানানো সংখ্যা নয়</span></div></div>
+  </div>
+  <div class="hero-img reveal in">
+    <div class="frame"><div class="ph"><span class="pi"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><img src="img/hero.webp" alt="ছবির বর্ণনা" width="800" height="1000" onerror="this.remove()"></div></div>
+    <div class="chip"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>ভাসমান trust chip<small>ছোট লাইন</small></span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">ছোট eyebrow</span><h2 class="h2">Section heading <span>হাইলাইট</span></h2><p class="sub">এক লাইনের ব্যাখ্যা।</p></div>
+  <div class="cards">
+    <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>সেবা ১</h3><p>এক-দুই লাইনের বর্ণনা।</p></div>
+    <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>সেবা ২</h3><p>এক-দুই লাইনের বর্ণনা।</p></div>
+    <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>সেবা ৩</h3><p>এক-দুই লাইনের বর্ণনা।</p></div>
+  </div>
+</div></section>
+
+<section class="sec dark-sec" id="steps"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">কীভাবে কাজ করে</span><h2 class="h2">মাত্র <span>৩ ধাপে</span></h2></div>
+  <div class="steps">
+    <div class="st reveal"><i>১</i><b>ধাপ এক</b><span>ছোট ব্যাখ্যা।</span></div>
+    <div class="st reveal"><i>২</i><b>ধাপ দুই</b><span>ছোট ব্যাখ্যা।</span></div>
+    <div class="st reveal"><i>৩</i><b>ধাপ তিন</b><span>ছোট ব্যাখ্যা।</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">প্রশ্নোত্তর</span><h2 class="h2">সাধারণ <span>জিজ্ঞাসা</span></h2></div>
+  <div class="faq">
+    <details class="reveal" open><summary>প্রশ্ন ১?</summary><p>উত্তর।</p></details>
+    <details class="reveal"><summary>প্রশ্ন ২?</summary><p>উত্তর।</p></details>
+    <details class="reveal"><summary>প্রশ্ন ৩?</summary><p>উত্তর।</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta reveal">
+  <div><h3>শেষ CTA-এর headline</h3><p>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></p></div>
+  <button class="btn btn-dark" type="button" data-open>মূল CTA</button>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></span><span>ব্র্যান্ড</span></a>
+      <p style="margin:12px 0 0;max-width:320px">ব্র্যান্ডের এক লাইনের পরিচয়।</p>
+      <div class="social" aria-label="Social media">
+        <a class="s-fb" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
+        <a class="s-ig" href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="s-yt" href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 7.8v8.4L16.8 12z"/></svg></a>
+        <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>লিংক</h4><ul><li><a href="#services">সেবা</a></li><li><a href="#steps">কীভাবে</a></li><li><a href="#faq">প্রশ্নোত্তর</a></li></ul></div>
+    <div><h4>যোগাযোগ</h4><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[ঠিকানা]</li></ul></div>
+  </div>
+  <!-- ৪. CREDIT: বাধ্যতামূলক, বাদ দেবেন না -->
+  <div class="copy"><span>© <span id="yr">2026</span> ব্র্যান্ড। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
+</div></footer>
+
+<a class="fab call" href="tel:+8801XXXXXXXXX" data-tel aria-label="কল করুন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="fab wa" href="#" data-wa aria-label="WhatsApp-এ মেসেজ দিন"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+<div class="mbar" id="mbar"><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a><button class="btn btn-main" type="button" data-open>বুক করুন</button></div>
+
+<!-- ৫. DEMO POPUP: কোথাও কিছু পাঠায় না। Submit button type="button" (sandbox-এ form submit block হয়) -->
+<dialog class="mod" id="dlg" aria-labelledby="d-title">
+  <div id="d-form">
+    <div class="mh"><h3 id="d-title">বুকিং / অর্ডার</h3><p>তথ্য দিন, আমরা কল করে কনফার্ম করব</p><button class="x" type="button" data-close aria-label="বন্ধ করুন">×</button></div>
+    <form class="mb" onsubmit="return false">
+      <div class="fld"><label for="f-name">আপনার নাম</label><input id="f-name" autocomplete="name" placeholder="পূর্ণ নাম"></div>
+      <div class="fld"><label for="f-phone">মোবাইল নম্বর</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <button class="btn btn-main" type="button" id="f-submit">কনফার্ম করুন</button>
+    </form>
+  </div>
+  <div class="ok" id="d-ok" hidden>
+    <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>ধন্যবাদ<span id="ok-name"></span>!</h3>
+    <p>আপনার রিকোয়েস্ট পেয়েছি। কিছুক্ষণের মধ্যেই কল করা হবে।</p>
+    <button class="btn btn-dark" type="button" data-close>ঠিক আছে</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* ===== ৬. CONFIG: নিজের তথ্য এখানে ===== */
+  const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি জানতে চাই।" };
+
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);           // বাংলা সংখ্যা
+  const tk = n => "৳" + bn(n.toLocaleString("en-IN"));                         // ৳১,২০০
+  document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
+  document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
+
+  // popup — input সবসময় getElementById দিয়ে পড়ুন (form.name নয়)
+  const dlg = $("dlg");
+  const open = () => { $("d-form").hidden = false; $("d-ok").hidden = true; dlg.showModal ? dlg.showModal() : dlg.setAttribute("open",""); };
+  document.addEventListener("click", e => { if (e.target.closest("[data-open]")) { e.preventDefault(); open(); } });
+  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+  $("f-submit").addEventListener("click", () => {
+    const name = $("f-name").value.trim();
+    $("ok-name").textContent = name ? ", " + name : "";
+    $("d-form").hidden = true; $("d-ok").hidden = false;
+    $("f-name").value = ""; $("f-phone").value = "";
+  });
+
+  $("yr").textContent = bn(new Date().getFullYear());
+  const header = $("top"), mbar = $("mbar");
+  const onScroll = () => { const y = window.scrollY; header.classList.toggle("scrolled", y > 10); mbar.classList.toggle("show", y > 600); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const ds = document.querySelectorAll(".faq details");
+  ds.forEach(d => d.addEventListener("toggle", () => { if (d.open) ds.forEach(o => o !== d && (o.open = false)); }));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+})();
+</script>
+</body>
+</html>

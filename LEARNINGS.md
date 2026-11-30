@@ -5,9 +5,10 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই
+## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2)
 
 নতুন demo শুরুর আগে এই map দেখে ধাপগুলো মিলিয়ে নিন। (GitHub-এ diagram হিসেবে দেখাবে।)
+**v2-তে যা বদলেছে:** ছবির prompt এখন Plan-এর সাথেই দেওয়া হয় (page বানানো আর ছবি generate একসাথে চলে), Build শুরু হয় `templates/starter/` থেকে, Test-এ Lighthouse + contrast + আসল ফোন যোগ হয়েছে, আর Ship-এ public showcase link।
 
 ```mermaid
 flowchart TD
@@ -16,35 +17,35 @@ flowchart TD
     subgraph PLAN["১. Plan"]
       B[Brand নাম বানানো — fictional<br/>আসল brand/চরিত্র নয়] --> C[নতুন রঙ ও font বাছাই<br/>আগের demo ও reference থেকে আলাদা]
       C --> D[Section তালিকা + মূল feature ঠিক করা<br/>order calc / booking / cart ...]
+      D --> D2[এখনই IMAGE_PROMPTS.md লিখে<br/>User-কে Gemini prompt দেওয়া]
     end
 
-    D --> E
+    D2 -->|User ছবি বানাতে থাকে| R
+    D2 --> E
 
-    subgraph BUILD["২. Build — single-file index.html"]
-      E[Premium look: dark hero + glow,<br/>serif/display heading, overlap card,<br/>light/dark section পালাক্রমে] --> F[ছবির জায়গায় .ph placeholder<br/>img onerror=this.remove]
-      F --> G[Inline SVG icon — emoji নয়<br/>Stats unknown হলে [ ] placeholder<br/>Fake review নয়]
-      G --> H[Demo popup: button type=button + click,<br/>getElementById, CSS [hidden] rule]
-      H --> I[CONFIG-এ phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>footer-এ social icon + banglaai.io credit]
+    subgraph BUILD["২. Build"]
+      E[templates/starter/index.html কপি করে শুরু<br/>palette variable বদলানো] --> F[Premium look: dark hero + glow,<br/>display heading, overlap card,<br/>light/dark section পালাক্রমে]
+      F --> G[.ph placeholder, inline SVG icon,<br/>Stats unknown হলে [ ], fake review নয়]
+      G --> H[Demo popup: type=button + click,<br/>getElementById, CSS [hidden] rule]
+      H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
     end
 
     I --> J
 
     subgraph TEST["৩. Test"]
-      J[tools/responsive_check.py<br/>৯টা width — overflow 0] --> K[Playwright sandbox iframe-এ<br/>popup/calculator click test]
-      K --> L[Screenshot 1366 / 768 / 390<br/>চোখে দেখে ঠিক করা]
-      L -->|সমস্যা| E
+      J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
+      K --> K2[quality_check.py<br/>Lighthouse + contrast 0 সমস্যা]
+      K2 --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
+      L -->|সমস্যা| F
     end
 
     L -->|সব ঠিক| M
 
     subgraph SHIP["৪. Publish + Git"]
       M[Artifact publish] --> N[Gallery card + README row<br/>+ LEARNINGS update]
-      N --> O[IMAGE_PROMPTS.md লেখা]
-      O --> P[git commit + push]
+      N --> P[git commit + push]
+      P --> P2[GitHub Pages-এ public link<br/>client-কে পাঠানোর জন্য]
     end
-
-    P --> Q[User-কে Gemini image prompt দেওয়া<br/>ratio + file নাম সহ]
-    Q --> R
 
     subgraph IMG["৫. ছবি বসানো"]
       R[User ছবি পাঠায়] --> S[কোন ছবি কোন file — মিলানো<br/>duplicate বাদ]
@@ -52,18 +53,79 @@ flowchart TD
       T --> U[PIL → WebP, 800–1200px<br/>object-position দিয়ে মুখ রক্ষা]
     end
 
+    P2 --> U
     U --> J2[আবার test → republish → push]
     J2 --> V{User feedback}
-    V -->|পরিবর্তন চাই| E
-    V -->|perfect| W([Demo শেষ ✅<br/>পরের demo])
+    V -->|পরিবর্তন চাই| F
+    V -->|perfect| W([Demo শেষ ✅])
+    W -.->|Client কিনতে চাইলে| X[[Real-use checklist — নিচে 0.1]]
 ```
 
-### সংক্ষেপে ৫টা ধাপ
-1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature।
-2. **Build:** premium design rule, placeholder, SVG icon, demo popup, CONFIG, credit।
-3. **Test:** ৯ width scan → sandbox click test → screenshot; সমস্যা হলে আবার build।
-4. **Ship:** artifact, gallery, README, LEARNINGS, IMAGE_PROMPTS → push; তারপর prompt দেওয়া।
+### সংক্ষেপে ধাপগুলো
+1. **Plan:** fictional brand, নতুন রঙ, section ও মূল feature → **সাথে সাথেই image prompt** দেওয়া।
+2. **Build:** `templates/starter/index.html` কপি → palette বদলানো → section বানানো।
+3. **Test:** `responsive_check.py` → sandbox click test → `quality_check.py` (Lighthouse + contrast) → screenshot + আসল ফোন।
+4. **Ship:** artifact, gallery, README, LEARNINGS → push → GitHub Pages link।
 5. **ছবি:** মিলানো → brand সরানো → WebP → আবার test ও push → feedback loop।
+
+### Quality target (quality_check.py)
+| Check | লক্ষ্য |
+|---|---|
+| Lighthouse Performance (mobile) | ≥ ৮০ |
+| Accessibility / SEO | ≥ ৯০ (এখনকার demo-গুলো ১০০) |
+| Best Practices | ≥ ৯০ — এই sandbox-এ Google Fonts block হয় বলে "console error" আসে, আসল server-এ আসে না |
+| Contrast (WCAG AA) | ০টা সমস্যা — ছোট লেখা ≥ ৪.৫, বড় লেখা ≥ ৩ |
+
+**Contrast rule:** হালকা background-এ ছোট accent লেখার (eyebrow, দাম, tag) জন্য accent-এর গাঢ় version (`--accent-text`) ব্যবহার করুন। উজ্জ্বল coral/rose/gold রঙ button-এর background বা dark section-এ চলে, সাদা background-এ ছোট লেখায় চলে না।
+
+### আসল ফোনে যা দেখতে হয়
+- iPhone Safari: date picker, sticky header, `:has()` selector, bottom bar safe-area।
+- Android Chrome: font load, call/WhatsApp link খোলে কিনা।
+- ধীর 4G-তে প্রথম স্ক্রিন কত দ্রুত আসে।
+
+## 0.1 Real-use checklist — client কিনলে যা যোগ করতে হবে
+
+Demo-তে এগুলো লাগে না, কিন্তু real use-এর আগে প্রতিটা ✅ হতে হবে।
+
+**Data ও form**
+- [ ] Form-এর data আসলে কোথাও যায়: Google Sheet (Apps Script), WhatsApp, email বা database (Supabase)।
+- [ ] Phone নম্বর validation (০১ দিয়ে শুরু, ১১ সংখ্যা) আর spam রোধ (honeypot field)।
+- [ ] Submit-এর পরে client-কে নোটিফিকেশন (SMS/WhatsApp/email)।
+
+**Tracking (বিশেষ করে F-commerce)**
+- [ ] Facebook Pixel + Conversion API (`Lead`, `Purchase` event) — ad থেকে কোন order আসছে বোঝার জন্য।
+- [ ] Google Analytics 4 / Tag Manager।
+- [ ] Cookie/consent notice দরকার হলে।
+
+**Content**
+- [ ] Client-এর আসল ছবি (AI মানুষের মুখ demo-তেই — বিশেষ করে ডাক্তার/স্টাফের ছবি আসল হতে হবে)।
+- [ ] আসল দাম, ঠিকানা, ফোন, সময়সূচি; সব `[ ]` placeholder পূরণ।
+- [ ] আসল review থাকলে দেওয়া (client-এর অনুমতিসহ), বানানো নয়।
+- [ ] Privacy policy / return policy page দরকার হলে।
+
+**Technical**
+- [ ] Domain + HTTPS (Netlify/Cloudflare Pages)।
+- [ ] SEO: title, description, OG image (Facebook share preview), favicon, `sitemap.xml`।
+- [ ] ছবিতে `srcset` (ফোনে ছোট ছবি), hero ছবি `preload`।
+- [ ] Font self-host বা `display=swap` (ইতিমধ্যে আছে)।
+- [ ] Lighthouse আবার — real server-এ সব ≥ ৯০।
+- [ ] Footer credit `Designed & developed by www.banglaai.io` রাখা (চুক্তি অনুযায়ী)।
+
+## 0.2 Starter template ও tools
+
+| File | কাজ |
+|---|---|
+| `templates/starter/index.html` | নতুন demo-র শুরু। সব নিয়ম আগে থেকেই আছে: palette variable, `[hidden]` rule, `.ph` placeholder, demo popup (`type="button"`), CONFIG, call/WhatsApp FAB, mobile bar, footer credit + social icon, OG tag, favicon, reveal animation, breakpoint। Lighthouse ১০০/১০০/–/১০০। |
+| `tools/responsive_check.py` | ৯টা width-এ overflow scan (output খালি = পাস)। |
+| `tools/quality_check.py` | Lighthouse (mobile) + WCAG contrast। `python3 tools/quality_check.py demos/x` বা `--all`। Lighthouse লাগবে: `npm i -g lighthouse`। |
+
+## 0.3 Public showcase (GitHub Pages)
+
+Repo-র root `index.html` হলো সব demo-র gallery। GitHub Pages চালু করলে একটা public link হয়, যেটা client-কে পাঠানো যায়:
+`https://nahidhashik.github.io/BanglaAI-Marketplace-Demo-Website/`
+- চালু করা (একবারই): GitHub repo → **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**।
+- `.nojekyll` file রাখা আছে, যাতে সব file যেমন আছে তেমন serve হয়।
+- প্রতিটা push-এর ১–২ মিনিট পরে site নিজে থেকে update হয়।
 
 ## 1. Project-এর উদ্দেশ্য
 
@@ -192,3 +254,8 @@ flowchart TD
 - লাবণ্য: ৯টা ছবি বসানো। Makeup ছবির palette-এ একটা আসল brand-এর নাম লেখা ছিল — ছবির নিচের ৩০% crop করে বাদ দেওয়া হয়েছে।
 
 **Image rule:** Gemini ছবিতে আসল brand-এর নাম/লোগো (palette, বোতল, সাইনবোর্ড) এলে crop বা blur করে সরিয়ে তারপর বসাতে হবে।
+
+### 2026-11-30 — Process v2
+- Workflow map v2: image prompt Plan-এ সরানো, Test-এ Lighthouse + contrast + আসল ফোন, Ship-এ GitHub Pages।
+- নতুন: `templates/starter/index.html`, `tools/quality_check.py`, Real-use checklist (0.1), `.nojekyll`।
+- quality_check-এ ধরা পড়া contrast সমস্যা ঠিক: মধুবন amber `#B8650A→#9A5208`, আরোগ্য coral `#FF6A55→#C2412F`, লাবণ্য rose `#D4567F→#B83A66` + eyebrow/logo gold `#8C5E44`; আরোগ্য quick-bar heading h3→h2; মধুবন call icon-এ aria-label। তিনটাই এখন Accessibility ১০০।

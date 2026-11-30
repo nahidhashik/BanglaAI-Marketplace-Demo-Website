@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F1F5C;--navy2:#1A2F80;--blue:#2F5BEA;--sky:#EEF3FF;--sky2:#DCE6FF;--coral:#FF6A55;--coral2:#FF8A73;--mint:#1FA97A;--ink:#141B34;--muted:#5D6685;--line:#E3E8F6;--max:1180px;--disp:'Anek Bangla','Hind Siliguri',sans-serif}
+:root{--navy:#0F1F5C;--navy2:#1A2F80;--blue:#2F5BEA;--sky:#EEF3FF;--sky2:#DCE6FF;--coral:#C2412F;--coral2:#E2604B;--mint:#1FA97A;--ink:#141B34;--muted:#5D6685;--line:#E3E8F6;--max:1180px;--disp:'Anek Bangla','Hind Siliguri',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:17px}
@@ -41,7 +41,7 @@ a{color:var(--blue)}
 .topbar{background:var(--navy);color:#C9D4FF;font-size:14px}
 .topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
 .topbar b{color:#fff}
-.topbar a{color:var(--coral2);font-weight:700;text-decoration:none}
+.topbar a{color:#FF9C88;font-weight:700;text-decoration:none}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
 header.scrolled{box-shadow:0 10px 30px rgba(15,31,92,.08)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
@@ -82,8 +82,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(15,31,92,.08)}
 /* quick booking bar */
 .qb{position:relative;z-index:3;margin-top:-64px}
 .qb form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end;background:#fff;border-radius:24px;padding:22px;box-shadow:0 30px 60px rgba(15,31,92,.16);border:1px solid var(--line)}
-.qb h3{grid-column:1/-1;margin:0;font-family:var(--disp);font-size:21px;color:var(--navy);display:flex;align-items:center;gap:10px}
-.qb h3 i{width:34px;height:34px;border-radius:10px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-style:normal}
+.qb h2{grid-column:1/-1;margin:0;font-family:var(--disp);font-size:21px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.qb h2 i{width:34px;height:34px;border-radius:10px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-style:normal}
 .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
 .fld label,.fld .lb{font-weight:600;font-size:15px;color:var(--ink)}
 .fld label i{color:var(--coral);font-style:normal}
@@ -326,7 +326,7 @@ dialog.mod[open]{animation:pop .25s ease}
 
 <section class="qb"><div class="wrap">
   <form id="quick" onsubmit="return false">
-    <h3><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>দ্রুত সিরিয়াল খুঁজুন</h3>
+    <h2><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>দ্রুত সিরিয়াল খুঁজুন</h2>
     <div class="fld"><label for="q-dept">বিভাগ</label><select id="q-dept"></select></div>
     <div class="fld"><label for="q-date">তারিখ</label><input id="q-date" type="date"></div>
     <div class="fld"><label for="q-phone">মোবাইল নম্বর</label><input id="q-phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>

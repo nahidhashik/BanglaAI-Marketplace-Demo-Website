@@ -37,3 +37,17 @@ python3 tools/responsive_check.py   # কোনো output না এলে স�
 ## নিয়ম ও শেখা
 
 নতুন demo বানানোর নিয়ম, bug থেকে শেখা আর change log: [`LEARNINGS.md`](LEARNINGS.md)
+
+## Public showcase
+GitHub Pages চালু থাকলে সব demo এক link-এ: https://nahidhashik.github.io/BanglaAI-Marketplace-Demo-Website/
+(চালু করা: Settings → Pages → Deploy from a branch → `main` / root)
+
+## নতুন demo শুরু করা
+`templates/starter/index.html` কপি করে `demos/<নাম>/index.html` বানান — palette, CONFIG, popup, footer credit সব আগে থেকেই আছে।
+
+## Quality check
+```bash
+python3 tools/responsive_check.py              # ৯টা width-এ overflow
+npm i -g lighthouse                            # একবারই
+python3 tools/quality_check.py demos/<নাম>      # Lighthouse + contrast (বা --all)
+```
