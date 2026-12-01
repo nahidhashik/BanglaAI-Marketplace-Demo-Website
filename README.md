@@ -21,7 +21,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
 | BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
 | Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
-| Sarathi Advisory — Business consulting, health check + case filter + pricing toggle (বাংলা) | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
+| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms (বাংলা) | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
@@ -44,6 +44,8 @@ python3 tools/responsive_check.py   # কোনো output না এলে স�
 প্রতিটা test-এর ফল আর test থেকে শেখা: [`TEST.md`](TEST.md)
 
 **নতুন demo বানাতে চান (মানুষ বা অন্য Claude user)?** পুরো process, diagram, chart আর নিয়ম এক জায়গায়: [`WORKFLOW.md`](WORKFLOW.md)
+
+**Landing page বনাম Business website:** landing page = এক page, সব section একসাথে। Business website = অনেক page (হোম, আমাদের কথা, প্রতিটা সেবার আলাদা page, যোগাযোগ…), footer-এর প্রতিটা লিংক আলাদা page — `src/build.py` একই header/footer দিয়ে সব page বানায় (উদাহরণ: `demos/sarathi-consulting/`)।
 
 ## কাজের ধারা (Workflow)
 
@@ -68,6 +70,8 @@ flowchart TD
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS #91;hidden#93; rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
+      I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
+      I2b -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end

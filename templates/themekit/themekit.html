@@ -92,7 +92,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -146,7 +148,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();

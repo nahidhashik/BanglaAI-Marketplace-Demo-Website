@@ -87,25 +87,25 @@ NAME_RULES = {
 
 def main():
     for d, b in BRANDS.items():
-        p = ROOT / "demos" / d / "index.html"
-        s = p.read_text(encoding="utf-8")
-        for old, new in NAME_RULES.get(d, []):
-            if new not in s:
-                assert old in s, (d, old)
-                s = s.replace(old, new)
-        # .mk-এর ভেতরের svg নতুন mark দিয়ে বদলানো (size আগেরটা রেখে)
-        def repl_mk(m):
-            size = re.search(r'width="(\d+)"', m.group(2))
-            return m.group(1) + mark_svg(b, int(size.group(1)) if size else 24) + "</span>"
-        s = re.sub(r'(<span class="mk"(?: data-brand-logo)?>)(<svg.*?</svg>)</span>', repl_mk, s, flags=re.S)
-        s = s.replace('<span class="mk">', '<span class="mk" data-brand-logo>')
-        # favicon
-        link = f'<link rel="icon" href="{favicon_uri(b)}">'
-        if 'rel="icon"' in s:
-            s = re.sub(r'<link rel="icon"[^>]*>', lambda m: link, s, count=1)
-        else:
-            s = s.replace('<meta name="viewport"', link + '\n<meta name="viewport"', 1)
-        p.write_text(s, encoding="utf-8")
+        # multi-page site হলে folder-এর সব .html-এ logo + favicon (NAME_RULES শুধু index-এ)
+        for p in sorted((ROOT / "demos" / d).glob("*.html")):
+            s = p.read_text(encoding="utf-8")
+            for old, new in (NAME_RULES.get(d, []) if p.name == "index.html" else []):
+                if new not in s:
+                    assert old in s, (d, old)
+                    s = s.replace(old, new)
+            # .mk-এর ভেতরের svg নতুন mark দিয়ে বদলানো (size আগেরটা রেখে)
+            def repl_mk(m):
+                size = re.search(r'width="(\d+)"', m.group(2))
+                return m.group(1) + mark_svg(b, int(size.group(1)) if size else 24) + "</span>"
+            s = re.sub(r'(<span class="mk"(?: data-brand-logo)?>)(<svg.*?</svg>)</span>', repl_mk, s, flags=re.S)
+            s = s.replace('<span class="mk">', '<span class="mk" data-brand-logo>')
+            link = f'<link rel="icon" href="{favicon_uri(b)}">'
+            if 'rel="icon"' in s:
+                s = re.sub(r'<link rel="icon"[^>]*>', lambda m: link, s, count=1)
+            else:
+                s = s.replace('<meta name="viewport"', link + '\n<meta name="viewport"', 1)
+            p.write_text(s, encoding="utf-8")
         logo_files(d, b)
         print("brand ok:", d)
 

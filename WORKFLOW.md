@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v2.9.3 · **শেষ update:** 2026-11-30
+> **Workflow version:** v3.0 · **শেষ update:** 2026-11-30
 
 ---
 
@@ -70,6 +70,8 @@ flowchart TD
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS #91;hidden#93; rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
+      I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
+      I2b -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
@@ -199,6 +201,7 @@ flowchart LR
 | `tools/standalone.py` | সব ছবি base64 করে `dist/`-এ single file | **প্রতিবার publish-এর আগে** |
 | `tools/responsive_check.py` | ৯টা width-এ overflow scan (`responsive_check.py <demo>` = শুধু একটা) | প্রতিবার |
 | `tools/quality_check.py` | Lighthouse + WCAG contrast (`--themes` = সব রঙে) | প্রতিবার |
+| `demos/<নাম>/src/build.py` | Business website-এর সব page একই header/footer/CSS দিয়ে বানায় + ThemeKit বসায় | Multi-page site-এ content বদলালে |
 | `tools/fontshim.py` | Sandbox-এ Google Fonts block থাকলে local font দেয় | Screenshot/OG/test-এ (ভেতরে নিজেই ব্যবহার হয়) |
 
 ---
@@ -245,6 +248,7 @@ flowchart TD
 | পরিস্থিতি | কী করবেন |
 |---|---|
 | ব্যবসার ধরন পরিষ্কার | নিজেই Plan দিয়ে শুরু, সাথে image prompt |
+| "Business website" / "company website" চাইলে | **Multi-page** (`src/build.py`) — footer-এর প্রতিটা লিংক আলাদা page; শুধু "landing page" বললে এক page |
 | ধরন অস্পষ্ট (যেমন শুধু "business site"), reference নেই | **একটা** প্রশ্ন — ৪টা option দিয়ে ধরন জানা; তারপর নতুন রঙ |
 | Brand নাম / রঙ | নিজে প্রস্তাব দিন; user বদলাতে চাইলে বদলান |
 | ছবি এখনো আসেনি | Placeholder দিয়ে build চালিয়ে যান, থামবেন না |
@@ -326,6 +330,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v3.0 | 2026-12-01 | **Business website (multi-page)** শাখা: `src/build.py`, ThemeKit `site` key, tool-গুলো multi-page, প্রতিটা page আলাদা test |
 | v2.9.3 | 2026-12-01 | ১৪ নম্বর demo Sarathi (reference ছাড়া); অস্পষ্ট অনুরোধে একটা প্রশ্নের নিয়ম |
 | v2.9.2 | 2026-11-30 | ১৩ নম্বর demo Toastiwala; রঙের নিয়ম: reference-এর রঙ রাখা; হালকা brand রঙে `readable()` দিয়ে আলাদা text variable |
 | v2.9.1 | 2026-11-30 | ১২ নম্বর demo BiteBari এই workflow মেনে বানানো; responsive_check-এ demo নাম দেওয়ার সুবিধা |

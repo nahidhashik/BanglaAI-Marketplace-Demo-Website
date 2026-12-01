@@ -5,7 +5,7 @@
 
 ---
 
-## 0. Workflow map — একটা landing page demo কীভাবে বানাই (v2.9)
+## 0. Workflow map — landing page / business website demo কীভাবে বানাই (v3.0)
 
 > **স্থায়ী নিয়ম:** প্রতিটা পরিবর্তনের পরে (নতুন demo, ছবি, fix, process বদল) `LEARNINGS.md`, `README.md`, `TEST.md`, `WORKFLOW.md` আর এই workflow diagram — সবগুলো update করে একই commit-এ push করতে হবে। Diagram দুই file-এ হুবহু এক থাকবে।
 
@@ -31,6 +31,8 @@ flowchart TD
       G --> H[Demo popup: type=button + click,<br/>getElementById, CSS #91;hidden#93; rule]
       H --> I[CONFIG phone/WhatsApp,<br/>অর্ডার করতে কল করুন + নম্বর,<br/>social icon + banglaai.io credit]
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
+      I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
+      I2b -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
@@ -233,6 +235,26 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - Size: ৫০KB–১.১MB per demo।
 - **সাবধান:** standalone-এ Lighthouse Performance কমে (মধুবন 98→75, TripNest 95→59)। তাই `dist/` শুধু demo/export-এর জন্য; client-এর আসল hosting-এ `demos/` source। বিস্তারিত: `TEST.md`।
 
+## 0.7 Business website (multi-page) — landing page থেকে আলাদা
+
+**User-এর কথা:** "এটা landing page-এর মতো, কিন্তু business website হওয়া উচিত — footer-এর প্রতিটা feature একটা linkable আলাদা page।"
+
+| | Landing page | Business website |
+|---|---|---|
+| Page | ১টা (`index.html`) | অনেক (Sarathi-তে ১৭টা) |
+| Footer লিংক | একই page-এর section (`#services`) | আলাদা page (`service-strategy.html`) |
+| বানানো | হাতে `index.html` | `demos/<নাম>/src/build.py` → সব page |
+| Header | section-এ scroll | page nav + সেবার dropdown + active page চিহ্ন + breadcrumb |
+
+**কীভাবে বানাই (`src/`)**
+- `style.css` + `extra.css` (shared CSS) + `build.py` (header, footer, BASE_JS, প্রতিটা page-এর content)। একবার `python3 demos/<নাম>/src/build.py` → সব page লেখে + প্রতিটায় ThemeKit বসায়।
+- প্রতিটা page **single-file** (CSS/JS inline) — কোনো shared .css file নেই, তাই artifact বা export-এ ভাঙে না।
+- Page-এর মধ্যে তথ্য পাঠানো URL দিয়ে: `contact.html?svc=export` (সেবা আগে থেকে বাছা), `?plan=Growth`, `?msg=...` (health check-এর score)।
+- ThemeKit config-এ `site: "নাম"` → রঙ আর "আপনার brand" সব page-এ একই থাকে (আগে page-এর path দিয়ে আলাদা মনে রাখত)।
+- Tool-গুলো multi-page বুঝে: `brand_assets.py` (সব .html-এ logo/favicon), `standalone.py` (`src/build.py` থাকলে সব page → `dist/<নাম>/`), `quality_check.py demos/<নাম>/about.html` (নির্দিষ্ট page)।
+- **শেখা:** inner page-এ hero-র h1-এর পরে সরাসরি card-এর h3 → Lighthouse "heading order" (৯৮)। প্রতিটা page-এ h1 → h2 → h3 রাখা (দরকারে `.sr-only` h2)।
+- **শেখা:** `standalone.py` আগে "HTML-এ নাম নেই এমন সব ছবি" map-এ ঢোকাত → multi-page-এ প্রতিটা page-এ সব ছবি (৯৫৫KB করে)। এখন শুধু `img/...${` template থাকলে map; page প্রতি ৫০–৬৩০KB।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -320,7 +342,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
-| Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ live, ৯টা ছবি বসানো |
+| Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ live — **business website, ১৭ page** |
 
 ## 6. Change log
 
@@ -391,20 +413,20 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন tool: `brand_assets.py`, `make_og.py`, `fontshim.py`; gallery thumbnail এখন og.jpg।
 - যাচাই: ৯ width scan, contrast ০ (১১/১১), sandbox-এ ribbon + brand test (১১/১১), Lighthouse Accessibility/SEO ১০০।
 
-### 2026-11-30 — Promo Reel sample (v2.9)
+### 2026-11-30 — Promo Reel sample (v3.0)
 - মধুবন sample Reel (৩০s, music, voice ছাড়া) — `tools/reel/`; VO script user-কে দেওয়া হয়েছে।
 
-### 2026-11-30 — Promo video বাদ (v2.9)
+### 2026-11-30 — Promo video বাদ (v3.0)
 - User: এই project-এ promotional video লাগবে না। `tools/reel/` আর diagram-এর Reel ধাপ সরানো হয়েছে। Demo-র কাজ শেষ হয় artifact link + share ছবি (OG) দিয়ে।
 
-### 2026-11-30 — Export fix (v2.9)
+### 2026-11-30 — Export fix (v3.0)
 - Export করলে ছবি/brand কাজ করছিল না → `tools/standalone.py` + `dist/`; config-এ brand names ফেরত; artifact-এ এখন standalone version।
 - User test: export করা file browser-এ খুলে ছবি + নাম/logo সব ঠিক — "perfect" ✅
 
-### 2026-11-30 — TEST.md (v2.9)
+### 2026-11-30 — TEST.md (v3.0)
 - নতুন `TEST.md`: test command, প্রতিটা run-এর result (responsive ১১/১১, contrast ১৯৮/১৯৮, standalone ১১/১১, Lighthouse source বনাম dist) আর test থেকে শেখা। এখন থেকে প্রতি পরিবর্তনে update বাধ্যতামূলক।
 
-### 2026-11-30 — WORKFLOW.md (v2.9)
+### 2026-11-30 — WORKFLOW.md (v3.0)
 - নতুন `WORKFLOW.md` = master playbook: Claude-কে দিয়ে শুরুর prompt, master diagram, ৫ phase, ধাপে ধাপে input/output, tool chain, repo map, decision chart, quality gate, কোন পরিবর্তনে কোন file update, brand নিয়ম, image prompt template, version history। লক্ষ্য: পরে এই repo অন্য Claude user-রা skill-এর মতো ব্যবহার করবে। প্রতি পরিবর্তনে update বাধ্যতামূলক।
 - Master diagram GitHub-এ ভাঙা ছিল (Mermaid label-এ `[ ]`) → `#91;` `#93;` দিয়ে ঠিক; `docs/workflow.png` যোগ।
 - User: WORKFLOW.md — "perfect" ✅
@@ -434,3 +456,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - সততা: client logo = placeholder বাক্স, case study-তে "উদাহরণ", team নাম `[নাম]`, দাম "উদাহরণ হিসেবে" — কোনো বানানো review/সংখ্যা নেই।
 - প্রথম চেষ্টাতেই contrast ১৮/১৮ — Toastiwala-র শেখা (`readable()` দিয়ে dark-এর উপর লেখার আলাদা variable) শুরু থেকেই config-এ রাখায়।
 - Sarathi: ৯টা ছবি বসানো। আসল brand blur: hero-র laptop-এ Apple logo, factory ছবির সেলাই মেশিনে "JUKI" লেখা (৪ জায়গা)। শেখা: blur-এর জায়গা ঠিক করতে আগে crop করে দেখা — প্রথম চেষ্টায় ভুল জায়গায় blur পড়েছিল, crop check-এ ধরা পড়ল।
+
+### 2026-12-01 — Sarathi → multi-page business website (v3.0)
+- User: landing page নয়, business website — footer-এর প্রতিটা লিংক আলাদা page। ১৭ page: হোম, আমাদের কথা, টিম, সেবা + ৬টা সেবার page, Health Check, Case Study, প্যাকেজ (তুলনা টেবিল), FAQ (৮টা), যোগাযোগ (map জায়গা), গোপনীয়তা নীতি, শর্তাবলি।
+- নতুন: `src/build.py`, ThemeKit `site` key, tool-গুলো multi-page। Diagram-এ "Business website হলে" শাখা।

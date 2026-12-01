@@ -1,5 +1,6 @@
 // ThemeKit config — Sarathi Advisory। brand = গাঢ় corporate রঙ (hero, dark section, button), accent = gold highlight।
 window.THEMEKIT = {
+  site: "sarathi-advisory",
   demo: "Sarathi Advisory (Business Consulting)",
   brand: { names: ["Sarathi Advisory"] },
   presets: [

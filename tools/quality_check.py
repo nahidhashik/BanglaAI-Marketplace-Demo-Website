@@ -141,7 +141,8 @@ def main():
     chrome = chrome_path()
     for t in targets:
         rel = t.relative_to(ROOT).as_posix()
-        url = f"http://127.0.0.1:{PORT}/{rel}/index.html"
+        # multi-page site: demos/x/about.html-এর মতো নির্দিষ্ট page-ও দেওয়া যায়
+        url = f"http://127.0.0.1:{PORT}/{rel}" if rel.endswith(".html") else f"http://127.0.0.1:{PORT}/{rel}/index.html"
         print(f"\n=== {rel} ===")
         if "--no-lighthouse" not in flags:
             lh = lighthouse(url, chrome)

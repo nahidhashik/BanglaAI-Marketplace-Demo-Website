@@ -20,6 +20,17 @@
 
 ## Test result
 
+### 2026-12-01 — Sarathi business website (১৭ page)
+| Gate | ফল |
+|---|---|
+| লিংক চেক | ✅ ১৭ page-এর সব `.html` লিংক আছে; footer-এর ১৬টা আলাদা লিংক = ১৬টা page |
+| G1 Responsive | ✅ ১৭ page × ৯ width = ১৫৩ বার, overflow ০ |
+| G2 Contrast | ✅ ১১ রকম page × ১৮ check — ০ সমস্যা |
+| G3 Lighthouse | প্রথমে contact/services/health-check/case-studies/pricing-এ Accessibility ৯৮ (heading order) → h2 যোগ করে **সব page ১০০**; Performance ৯৩–৯৯, Best Practices ১০০, SEO ১০০ |
+| G4 Click (desktop + 390px) | ✅ সেবা dropdown → service page, active চিহ্ন; "এই সেবা নিয়ে কথা বলুন" → contact-এ সেবা বাছা; health check ৬৭% → সাজেশনে service page লিংক → contact-এ score বসে; বাৎসরিক → ৳৩,৫০,০০০; প্যাকেজ বাটন → contact-এ প্যাকেজ; form → popup; IT filter → ১টা case; **রঙ বদলালে অন্য page-এও থাকে**; মোবাইল menu ৮ লিংক; JS error ০ |
+| G5 Export-proof | ✅ `dist/` ১৭ page খালি folder-এ, খালি placeholder ০; page প্রতি ৫১–৬৩৬KB |
+| G6 চোখে দেখা | ✅ service page desktop + মোবাইল menu |
+
 ### 2026-12-01 — Sarathi Advisory (নতুন demo, placeholder ছবি)
 | Gate | ফল |
 |---|---|
@@ -140,3 +151,4 @@
 8. **Diagram-ও test করতে হয়।** Master diagram আগে থেকেই GitHub-এ ভাঙা ছিল (label-এ `[ ]`), কেউ টের পায়নি। এখন প্রতিবার `mmdc` দিয়ে render test হবে।
 9. **Parent selector খুব চওড়া হলে অন্য element-এর রঙ ভাঙে।** `.cta a{color:inherit}` dark button-এর লেখা মুছে দিয়েছিল — contrast tool এটা ধরেনি, screenshot ধরেছে। তাই G6 (চোখে দেখা) বাদ দেওয়া যাবে না।
 10. **"কতগুলো ছবি load হলো" গুনলে হবে না, "কতগুলো জায়গা খালি" গুনতে হবে।** `onerror="this.remove()"` ভাঙা ছবি সরিয়ে দেয়, তাই ভাঙা ছবি গোনায় আসে না।
+11. **Multi-page site-এ প্রতিটা page আলাদা test।** একই header/footer হলেও content আলাদা — heading order-এর ভুল ৫টা page-এ ছিল, index-এ ছিল না।

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sarathi Advisory — ব্যবসার পরামর্শ, strategy আর compliance | Business Consulting (Demo)</title>
+<title>ব্যবসার পরামর্শ, strategy আর compliance — Business Consulting | Sarathi Advisory (Demo)</title>
 <!-- OG:START -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sarathi Advisory — ব্যবসার পরামর্শ, strategy আর compliance | Business Consulting (Demo)">
-<meta property="og:description" content="Sarathi Advisory — ছোট ও মাঝারি ব্যবসার জন্য strategy, finance ও tax compliance, HR policy, digital transformation আর export readiness পরামর্শ। ফ্রি ৩০ মিনিটের consultation বুক করুন।">
+<meta property="og:title" content="ব্যবসার পরামর্শ, strategy আর compliance — Business Consulting | Sarathi Advisory (Demo)">
+<meta property="og:description" content="Sarathi Advisory — ছোট ও মাঝারি ব্যবসার জন্য strategy, finance ও tax compliance, HR policy, digital transformation আর export readiness পরামর্শ।">
 <meta property="og:image" content="og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- OG:END -->
 
-<meta name="description" content="Sarathi Advisory — ছোট ও মাঝারি ব্যবসার জন্য strategy, finance ও tax compliance, HR policy, digital transformation আর export readiness পরামর্শ। ফ্রি ৩০ মিনিটের consultation বুক করুন।">
+<meta name="description" content="Sarathi Advisory — ছোট ও মাঝারি ব্যবসার জন্য strategy, finance ও tax compliance, HR policy, digital transformation আর export readiness পরামর্শ।">
 <meta name="theme-color" content="#4A1426">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234A1426'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23D4AF6A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 18l7-12 7 12'/%3E%3Cpath d='M8.5 13h7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,18 +285,97 @@ dialog.mod::backdrop{background:rgba(42,11,22,.6);backdrop-filter:blur(4px)}
   .fgrid{grid-template-columns:minmax(0,1fr)}
   .about-img .q2{position:static;margin-top:14px;max-width:none}
 }
+
+/* ---- multi-page business website extras ---- */
+.menu a[aria-current="page"]{color:var(--accent-text);box-shadow:inset 0 -2px 0 var(--gold)}
+.mnav a[aria-current="page"]{color:var(--accent-text);font-weight:700}
+.dd{position:relative}
+.dd > a::after{content:"▾";font-size:12px;margin-left:4px}
+.dd-menu{position:absolute;top:100%;left:-14px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 50px rgba(74,20,38,.14);padding:8px;display:none;z-index:60}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
+.dd-menu a{padding:9px 12px;border-radius:8px;font-weight:600;font-size:15px;box-shadow:none!important}
+.dd-menu a:hover{background:var(--ivory)}
+.menu{align-items:center}
+
+.phero{background:linear-gradient(120deg,var(--wine),var(--wine2));color:#fff;position:relative;overflow:hidden}
+.phero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px);pointer-events:none}
+.phero .wrap{position:relative;z-index:1;padding-top:54px;padding-bottom:62px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:color-mix(in srgb,var(--wine) 18%,white);margin:0 0 14px;padding:0;list-style:none}
+.crumb a{color:var(--gold-text);text-decoration:none}
+.crumb li+li::before{content:"/";margin-right:8px;opacity:.6}
+.phero h1{margin:0;font-family:var(--serif);font-size:clamp(30px,4.4vw,50px);line-height:1.3}
+.phero h1 em{font-style:normal;color:var(--gold-text)}
+.phero p{margin:14px 0 0;max-width:680px;font-size:18px;color:color-mix(in srgb,var(--wine) 14%,white)}
+.phero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+.sv a.more{margin-top:auto;font-weight:700;text-decoration:none;color:var(--accent-text);display:inline-flex;align-items:center;gap:6px;padding-top:8px}
+.sv a.more:hover{gap:10px}
+a.sv{text-decoration:none;color:inherit}
+
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:start}
+.panel{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h3{margin:0 0 10px;font-family:var(--serif);font-size:20px;color:var(--wine)}
+.facts-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts-list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:15.5px}
+.facts-list b{color:var(--wine);text-align:right}
+.ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--ivory2);color:#1F6B45;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+.dlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.dlv div{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.dlv b{display:block;font-family:var(--serif);font-size:18px;color:var(--wine);margin-bottom:4px}
+.dlv span{color:var(--muted);font-size:15px}
+.lead2{font-size:18px;color:var(--muted);margin:14px 0 0}
+
+.ctab{background:linear-gradient(120deg,var(--wine),var(--wine2));color:#fff;border-radius:20px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.ctab h2{margin:0;font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.35}
+.ctab p{margin:6px 0 0;color:color-mix(in srgb,var(--wine) 14%,white)}
+
+.cmp{width:100%;border-collapse:collapse;margin-top:34px;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{background:var(--wine);color:#fff;font-family:var(--serif);font-weight:600}
+.cmp td.y{color:#1F6B45;font-weight:800}.cmp td.n{color:var(--muted)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.prose{max-width:800px}
+.prose h2{font-family:var(--serif);color:var(--wine);font-size:24px;margin:34px 0 8px}
+.prose p,.prose li{color:var(--ink)}
+.prose .note{background:var(--ivory);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;color:var(--muted)}
+
+.map{aspect-ratio:16/7;border-radius:16px;margin-top:28px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--ivory) 0 14px,var(--ivory2) 14px 28px);color:var(--muted);font-weight:600;border:1px solid var(--line);text-align:center;padding:20px}
+
+footer .fgrid{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
+@media (max-width:980px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .dlv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1080px){ .dd-menu{display:none!important} .dd > a::after{content:""} }
+@media (max-width:560px){
+  .dlv{grid-template-columns:minmax(0,1fr)}
+  footer .fgrid{grid-template-columns:minmax(0,1fr)}
+  .ctab{padding:28px 22px}.ctab .btn{width:100%}
+  .phero .row .btn{flex:1 1 100%}
+}
+
+.cinfo h2{margin:0;font-family:var(--serif);font-size:24px;color:var(--gold-text)}
+.form h2{grid-column:1/-1;margin:0;font-family:var(--serif);font-size:24px;color:var(--wine)}
+.res h2{margin:0;font-family:var(--serif);font-size:22px;color:var(--wine)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 </style>
 </head>
 <body>
 
 <header id="top"><div class="wrap nav">
-  <a class="logo" href="#top"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l7-12 7 12"/><path d="M8.5 13h7"/></svg></span><span><span data-brand-name>Sarathi Advisory</span><small>BUSINESS CONSULTING</small></span></a>
-  <nav class="menu" aria-label="মেনু"><a href="#services">সেবা</a><a href="#check">Health Check</a><a href="#cases">Case Study</a><a href="#team">টিম</a><a href="#pricing">প্যাকেজ</a><a href="#contact">যোগাযোগ</a></nav>
+  <a class="logo" href="index.html"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l7-12 7 12"/><path d="M8.5 13h7"/></svg></span><span><span data-brand-name>Sarathi Advisory</span><small>BUSINESS CONSULTING</small></span></a>
+  <nav class="menu" aria-label="মেনু"><a href="index.html" aria-current="page">হোম</a><a href="about.html">আমাদের কথা</a><div class="dd"><a href="services.html">সেবা</a><div class="dd-menu"><a href="service-strategy.html">Business Strategy</a><a href="service-finance-tax.html">Finance ও Tax Compliance</a><a href="service-hr-policy.html">HR ও Policy</a><a href="service-digital.html">Digital Transformation</a><a href="service-export.html">Export Readiness</a><a href="service-iso-quality.html">ISO ও Quality System</a></div></div><a href="case-studies.html">Case Study</a><a href="pricing.html">প্যাকেজ</a><a href="contact.html">যোগাযোগ</a></nav>
   <div class="nr">
-    <a class="btn btn-wine" href="#contact">ফ্রি Consultation</a>
+    <a class="btn btn-wine" href="contact.html">ফ্রি Consultation</a>
     <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="মেনু খুলুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <nav class="mnav" id="mnav" aria-label="মোবাইল মেনু"><a href="#services">সেবা</a><a href="#check">Health Check</a><a href="#cases">Case Study</a><a href="#team">টিম</a><a href="#pricing">প্যাকেজ</a><a href="#contact">যোগাযোগ</a></nav>
+  <nav class="mnav" id="mnav" aria-label="মোবাইল মেনু"><a href="index.html" aria-current="page">হোম</a><a href="about.html">আমাদের কথা</a><a href="services.html">সেবা</a><a href="case-studies.html">Case Study</a><a href="pricing.html">প্যাকেজ</a><a href="contact.html">যোগাযোগ</a><a href="health-check.html">Business Health Check</a><a href="faq.html">প্রশ্নোত্তর</a></nav>
 </div></header>
 
 <main>
@@ -305,40 +384,21 @@ dialog.mod::backdrop{background:rgba(42,11,22,.6);backdrop-filter:blur(4px)}
     <span class="eyebrow">ছোট ও মাঝারি ব্যবসার পরামর্শক</span>
     <h1>আপনার ব্যবসার পথের <em>বিশ্বস্ত সারথি</em></h1>
     <p class="lead">Strategy থেকে tax compliance, HR policy থেকে digital system — ব্যবসা বড় করার প্রতিটা ধাপে পাশে থাকে অভিজ্ঞ টিম। আগে সমস্যা বুঝি, তারপর বাস্তবসম্মত পরিকল্পনা দিই।</p>
-    <div class="row">
-      <a class="btn btn-gold" href="#contact">ফ্রি ৩০ মিনিটের Consultation</a>
-      <a class="btn btn-ghost" href="#check">Business Health Check দিন</a>
-    </div>
-    <div class="hpts">
-      <div><b>৬টা</b><span>বিশেষায়িত সেবা</span></div>
-      <div><b>৭ দিনে</b><span>প্রথম diagnosis রিপোর্ট</span></div>
-      <div><b>বাংলায়</b><span>সহজ ভাষায় পরামর্শ</span></div>
-    </div>
+    <div class="row"><a class="btn btn-gold" href="contact.html">ফ্রি ৩০ মিনিটের Consultation</a><a class="btn btn-ghost" href="health-check.html">Business Health Check দিন</a></div>
+    <div class="hpts"><div><b>৬টা</b><span>বিশেষায়িত সেবা</span></div><div><b>৭ দিনে</b><span>প্রথম diagnosis রিপোর্ট</span></div><div><b>বাংলায়</b><span>সহজ ভাষায় পরামর্শ</span></div></div>
   </div>
   <div class="hero-img reveal in">
-    <div class="ph"><span class="pi"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></span><img src="img/hero.webp" alt="অফিসে consultant টিম চার্ট নিয়ে আলোচনা করছে" width="1400" height="1000" onerror="this.remove()"></div>
+    <div class="ph"><span class="pi"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></span><img src="img/hero.webp" alt="অফিসে consultant টিম চার্ট নিয়ে আলোচনা করছে" width="1400" height="1000" onerror="this.remove()"></div>
     <div class="card"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><span><b>তথ্য সম্পূর্ণ গোপন</b><span>প্রথম মিটিংয়েই NDA সই</span></span></div>
   </div>
 </div></section>
-
-<section class="logos" aria-label="আমাদের client"><div class="wrap">
-  <p>যাদের সাথে কাজ করি:</p>
-  <span class="lg">Client logo ১</span><span class="lg">Client logo ২</span><span class="lg">Client logo ৩</span><span class="lg">Client logo ৪</span><span class="lg">Client logo ৫</span>
+<section class="logos" aria-label="আমাদের client"><div class="wrap"><p>যাদের সাথে কাজ করি:</p><span class="lg">Client logo ১</span><span class="lg">Client logo ২</span><span class="lg">Client logo ৩</span><span class="lg">Client logo ৪</span><span class="lg">Client logo ৫</span></div></section>
+<section class="sec"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">আমাদের সেবা</span><h2 class="h2">ব্যবসার যেখানে আটকে আছেন, <em>সেখান থেকেই শুরু</em></h2><p class="sub">প্রতিটা সেবার আলাদা page-এ দেখুন — কাদের জন্য, কী পাবেন, কত সময় আর খরচ।</p></div>
+  <div class="svc"><a class="sv reveal" href="service-strategy.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><h3>Business Strategy</h3><p>কোথায় দাঁড়িয়ে আছেন আর কোথায় যেতে চান — পরিষ্কার roadmap।</p><span class="more">বিস্তারিত দেখুন →</span></a><a class="sv reveal" href="service-finance-tax.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></i><h3>Finance ও Tax Compliance</h3><p>হিসাব গোছানো, VAT-Tax রিটার্ন আর audit-এর প্রস্তুতি।</p><span class="more">বিস্তারিত দেখুন →</span></a><a class="sv reveal" href="service-hr-policy.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M14.5 15c3 0 5.2 1.6 6 4.8"/></svg></i><h3>HR ও Policy</h3><p>নিয়োগ, বেতন কাঠামো আর শ্রম আইন মেনে policy।</p><span class="more">বিস্তারিত দেখুন →</span></a><a class="sv reveal" href="service-digital.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><h3>Digital Transformation</h3><p>খাতা-কলম থেকে software — ERP, POS আর automation।</p><span class="more">বিস্তারিত দেখুন →</span></a><a class="sv reveal" href="service-export.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><h3>Export Readiness</h3><p>বিদেশি buyer-এর জন্য কাগজপত্র, certificate আর pricing।</p><span class="more">বিস্তারিত দেখুন →</span></a><a class="sv reveal" href="service-iso-quality.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><h3>ISO ও Quality System</h3><p>ISO 9001/14001-এর documentation আর internal audit।</p><span class="more">বিস্তারিত দেখুন →</span></a></div>
+  <div class="center" style="margin-top:30px"><a class="btn btn-line" href="services.html">সব সেবা এক নজরে</a></div>
 </div></section>
-
-<section class="sec" id="services"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">আমাদের সেবা</span><h2 class="h2">ব্যবসার যেখানে আটকে আছেন, <em>সেখান থেকেই শুরু</em></h2><p class="sub">একটা সেবা নিন বা পুরো প্যাকেজ — আপনার প্রয়োজন অনুযায়ী টিম সাজাই।</p></div>
-  <div class="svc">
-    <article class="sv reveal"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><h3>Business Strategy</h3><p>কোথায় দাঁড়িয়ে আছেন আর কোথায় যেতে চান — পরিষ্কার roadmap।</p><ul><li>Market ও competitor বিশ্লেষণ</li><li>৩ বছরের growth plan</li></ul></article>
-    <article class="sv reveal"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></i><h3>Finance ও Tax Compliance</h3><p>হিসাব গোছানো, VAT-Tax রিটার্ন আর audit-এর জন্য প্রস্তুতি।</p><ul><li>মাসিক বুককিপিং ও রিপোর্ট</li><li>VAT, Tax ও RJSC compliance</li></ul></article>
-    <article class="sv reveal"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M14.5 15c3 0 5.2 1.6 6 4.8"/></svg></i><h3>HR ও Policy</h3><p>নিয়োগ, বেতন কাঠামো আর শ্রম আইন মেনে policy।</p><ul><li>HR policy ও employee handbook</li><li>Performance review system</li></ul></article>
-    <article class="sv reveal"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><h3>Digital Transformation</h3><p>খাতা-কলম থেকে software — ERP, POS আর automation।</p><ul><li>সঠিক software বাছাই</li><li>টিমকে training</li></ul></article>
-    <article class="sv reveal"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><h3>Export Readiness</h3><p>বিদেশি buyer-এর জন্য কাগজপত্র, certificate আর pricing।</p><ul><li>Buyer compliance checklist</li><li>Export pricing ও documentation</li></ul></article>
-    <article class="sv reveal"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><h3>ISO ও Quality System</h3><p>ISO 9001/14001-এর documentation আর internal audit।</p><ul><li>Gap analysis</li><li>Certification audit-এর প্রস্তুতি</li></ul></article>
-  </div>
-</div></section>
-
-<section class="sec dark" id="process"><div class="wrap">
+<section class="sec dark"><div class="wrap">
   <div class="center reveal"><span class="eyebrow">কাজের ধাপ</span><h2 class="h2">৪ ধাপে <em>পরিষ্কার পরিকল্পনা</em></h2><p class="sub">প্রতিটা ধাপ শেষে লিখিত রিপোর্ট — কী হলো, পরের ধাপে কী হবে।</p></div>
   <div class="steps">
     <div class="st reveal"><em>১</em><b>আলোচনা</b><span>ফ্রি ৩০ মিনিটে আপনার ব্যবসা আর সমস্যা শুনি।</span></div>
@@ -347,115 +407,24 @@ dialog.mod::backdrop{background:rgba(42,11,22,.6);backdrop-filter:blur(4px)}
     <div class="st reveal"><em>৪</em><b>বাস্তবায়ন</b><span>আপনার টিমের সাথে কাজ, প্রতি মাসে অগ্রগতি review।</span></div>
   </div>
 </div></section>
-
-<section class="sec soft" id="check"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">Business Health Check</span><h2 class="h2">২ মিনিটে দেখুন — <em>ব্যবসা কতটা সুস্থ?</em></h2><p class="sub">৬টা প্রশ্নের উত্তর দিন। কোন জায়গায় নজর দরকার, সাথে সাথে দেখাবে।</p></div>
-  <div class="hc">
-    <div class="qs" id="qs"></div>
-    <aside class="res reveal" aria-live="polite">
-      <h3>আপনার ফলাফল</h3>
-      <div class="gauge"><div class="ring" id="ring"><b id="score">০%</b></div><p id="verdict">প্রশ্নগুলোর উত্তর দিন — ফলাফল এখানে দেখাবে।</p></div>
-      <ul class="recs" id="recs"></ul>
-      <a class="btn btn-wine" href="#contact" id="hcBtn">ফলাফল নিয়ে ফ্রি আলোচনা বুক করুন</a>
-      <p class="note">এটা একটা প্রাথমিক ধারণা — আসল diagnosis-এর জন্য ফ্রি consultation নিন।</p>
-    </aside>
-  </div>
+<section class="sec soft"><div class="wrap two">
+  <div class="reveal"><span class="eyebrow">Business Health Check</span><h2 class="h2">২ মিনিটে দেখুন — <em>ব্যবসা কতটা সুস্থ?</em></h2><p class="lead2">৬টা হ্যাঁ/না প্রশ্নের উত্তর দিন — score আর কোন সেবা দরকার, সাথে সাথে দেখাবে।</p><div style="margin-top:24px"><a class="btn btn-wine" href="health-check.html">Health Check শুরু করুন</a></div></div>
+  <div class="panel reveal"><h3>যা যাচাই হয়</h3><ul class="ticks" style="margin:0"><li>মাসিক লাভ-ক্ষতির হিসাব</li><li>VAT ও Tax রিটার্ন</li><li>লিখিত HR policy</li><li>Software-এ stock/বিক্রি</li><li>লিখিত পরিকল্পনা</li><li>Audit-এর কাগজপত্র</li></ul></div>
 </div></section>
-
-<section class="sec" id="about"><div class="wrap about">
-  <div class="about-img reveal">
-    <div class="ph"><span class="pi"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg></span><img src="img/about.webp" alt="ব্যবসায়ীদের সামনে growth strategy উপস্থাপন করছেন একজন consultant" width="900" height="1100" loading="lazy" onerror="this.remove()"></div>
-    <div class="q2">"ভালো পরামর্শ মানে শুধু রিপোর্ট নয় — যেটা আপনার টিম কাল থেকেই করতে পারবে।"</div>
-  </div>
-  <div class="reveal">
-    <span class="eyebrow">আমাদের কথা</span>
-    <h2 class="h2">বড় কোম্পানির অভিজ্ঞতা, <em>ছোট ব্যবসার বাজেটে</em></h2>
-    <p style="margin:14px 0 0;color:var(--muted)">আমাদের টিমে আছেন chartered accountant, HR specialist, IT consultant আর export বিশেষজ্ঞ। আমরা বিশ্বাস করি — বাংলাদেশের ছোট ও মাঝারি ব্যবসাই অর্থনীতির মেরুদণ্ড, আর তাদের দরকার সহজ ভাষায়, সাধ্যের মধ্যে ভালো পরামর্শ।</p>
-    <div class="vals">
-      <div class="val"><b>স্বচ্ছ খরচ</b><span>কাজ শুরুর আগেই লিখিত quotation।</span></div>
-      <div class="val"><b>গোপনীয়তা</b><span>NDA সই, তথ্য শুধু আপনার।</span></div>
-      <div class="val"><b>বাস্তব পরিকল্পনা</b><span>যা করা সম্ভব, শুধু সেটাই।</span></div>
-      <div class="val"><b>সহজ ভাষা</b><span>জটিল শব্দ নয়, বাংলায় বোঝাই।</span></div>
-    </div>
-  </div>
+<section class="sec"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Case Study (উদাহরণ)</span><h2 class="h2">কেমন সমস্যায় <em>কীভাবে কাজ করি</em></h2></div>
+  <div class="cases" style="margin-top:40px"><article class="cs reveal" data-c="mfg"><div class="ph"><span class="pi"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></span><img src="img/case-factory.webp" alt="গোছানো garment factory-র production line" width="1000" height="700" loading="lazy" onerror="this.remove()"><span class="tag">Manufacturing</span></div>
+      <div class="cb"><small>উদাহরণ · Garment accessories কারখানা</small><h3>Buyer audit-এর আগে compliance গোছানো</h3><dl><dt>সমস্যা</dt><dd>কাগজপত্র ছড়ানো, buyer audit-এ বারবার আপত্তি।</dd><dt>আমরা যা করেছি</dt><dd>Gap analysis, HR ও safety policy, document system।</dd></dl><a class="more" style="font-weight:700;text-decoration:none" href="service-iso-quality.html">সংশ্লিষ্ট সেবা: ISO ও Quality System →</a></div></article><article class="cs reveal" data-c="retail"><div class="ph"><span class="pi"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></span><img src="img/case-retail.webp" alt="ঢাকার একটা গোছানো retail দোকান" width="1000" height="700" loading="lazy" onerror="this.remove()"><span class="tag">Retail</span></div>
+      <div class="cb"><small>উদাহরণ · ৩ শাখার retail চেইন</small><h3>খাতা থেকে POS — stock-এর হিসাব হাতের মুঠোয়</h3><dl><dt>সমস্যা</dt><dd>শাখাগুলোর stock আর বিক্রির হিসাব মিলত না।</dd><dt>আমরা যা করেছি</dt><dd>POS বাছাই, stock process, staff training।</dd></dl><a class="more" style="font-weight:700;text-decoration:none" href="service-digital.html">সংশ্লিষ্ট সেবা: Digital Transformation →</a></div></article><article class="cs reveal" data-c="it"><div class="ph"><span class="pi"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></span><img src="img/case-it.webp" alt="IT অফিসে software টিম একসাথে কাজ করছে" width="1000" height="700" loading="lazy" onerror="this.remove()"><span class="tag">IT</span></div>
+      <div class="cb"><small>উদাহরণ · ২৫ জনের software firm</small><h3>দ্রুত বাড়তে থাকা টিমের জন্য HR system</h3><dl><dt>সমস্যা</dt><dd>বেতন কাঠামো আর promotion-এর নিয়ম পরিষ্কার না।</dd><dt>আমরা যা করেছি</dt><dd>Salary band, review cycle, employee handbook।</dd></dl><a class="more" style="font-weight:700;text-decoration:none" href="service-hr-policy.html">সংশ্লিষ্ট সেবা: HR ও Policy →</a></div></article></div>
+  <div class="center" style="margin-top:30px"><a class="btn btn-line" href="case-studies.html">সব Case Study</a></div>
 </div></section>
-
-<section class="sec soft" id="cases"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">Case Study (উদাহরণ)</span><h2 class="h2">কেমন সমস্যায় <em>কীভাবে কাজ করি</em></h2><p class="sub">Demo-র জন্য উদাহরণ — আসল website-এ client-এর অনুমতি নিয়ে আসল case study বসবে।</p></div>
-  <div class="tabs reveal" id="ctabs" role="group" aria-label="Industry filter">
-    <button class="tab" type="button" data-f="all" aria-pressed="true">সব</button>
-    <button class="tab" type="button" data-f="mfg" aria-pressed="false">Manufacturing</button>
-    <button class="tab" type="button" data-f="retail" aria-pressed="false">Retail</button>
-    <button class="tab" type="button" data-f="it" aria-pressed="false">IT</button>
-  </div>
-  <div class="cases" id="cases-grid">
-    <article class="cs" data-c="mfg"><div class="ph"><span class="pi"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/></svg></span><img src="img/case-factory.webp" alt="গোছানো garment factory-র production line" width="1000" height="700" loading="lazy" onerror="this.remove()"><span class="tag">Manufacturing</span></div>
-      <div class="cb"><small>উদাহরণ · Garment accessories কারখানা</small><h3>Buyer audit-এর আগে compliance গোছানো</h3><dl><dt>সমস্যা</dt><dd>কাগজপত্র ছড়ানো, buyer audit-এ বারবার আপত্তি।</dd><dt>আমরা যা করেছি</dt><dd>Gap analysis, HR ও safety policy, document system।</dd></dl></div></article>
-    <article class="cs" data-c="retail"><div class="ph"><span class="pi"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18"/></svg></span><img src="img/case-retail.webp" alt="ঢাকার একটা গোছানো retail দোকান" width="1000" height="700" loading="lazy" onerror="this.remove()"><span class="tag">Retail</span></div>
-      <div class="cb"><small>উদাহরণ · ৩ শাখার retail চেইন</small><h3>খাতা থেকে POS — stock-এর হিসাব হাতের মুঠোয়</h3><dl><dt>সমস্যা</dt><dd>শাখাগুলোর stock আর বিক্রির হিসাব মিলত না।</dd><dt>আমরা যা করেছি</dt><dd>POS বাছাই, stock process, staff training।</dd></dl></div></article>
-    <article class="cs" data-c="it"><div class="ph"><span class="pi"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></span><img src="img/case-it.webp" alt="IT অফিসে software টিম একসাথে কাজ করছে" width="1000" height="700" loading="lazy" onerror="this.remove()"><span class="tag">IT</span></div>
-      <div class="cb"><small>উদাহরণ · ২৫ জনের software firm</small><h3>দ্রুত বাড়তে থাকা টিমের জন্য HR system</h3><dl><dt>সমস্যা</dt><dd>বেতন কাঠামো আর promotion-এর নিয়ম পরিষ্কার না।</dd><dt>আমরা যা করেছি</dt><dd>Salary band, review cycle, employee handbook।</dd></dl></div></article>
-  </div>
-</div></section>
-
-<section class="sec" id="team"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">আমাদের টিম</span><h2 class="h2">যাদের হাতে <em>আপনার ব্যবসা</em></h2></div>
-  <div class="team">
-    <div class="tm reveal"><div class="ph"><span class="pi"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg></span><img src="img/team1.webp" alt="ব্যবস্থাপনা পরিচালকের ছবি" width="800" height="1000" loading="lazy" onerror="this.remove()"></div><b>[নাম]</b><span>Managing Partner · Strategy</span></div>
-    <div class="tm reveal"><div class="ph"><span class="pi"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg></span><img src="img/team2.webp" alt="Finance প্রধানের ছবি" width="800" height="1000" loading="lazy" onerror="this.remove()"></div><b>[নাম]</b><span>Head of Finance &amp; Tax</span></div>
-    <div class="tm reveal"><div class="ph"><span class="pi"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg></span><img src="img/team3.webp" alt="Digital consultant-এর ছবি" width="800" height="1000" loading="lazy" onerror="this.remove()"></div><b>[নাম]</b><span>Digital Transformation Lead</span></div>
-    <div class="tm reveal"><div class="ph"><span class="pi"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg></span><img src="img/team4.webp" alt="HR ও compliance প্রধানের ছবি" width="800" height="1000" loading="lazy" onerror="this.remove()"></div><b>[নাম]</b><span>HR &amp; Compliance Lead</span></div>
-  </div>
-</div></section>
-
-<section class="sec soft" id="pricing"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">প্যাকেজ</span><h2 class="h2">যেমন দরকার, <em>তেমন প্যাকেজ</em></h2><p class="sub">দাম উদাহরণ হিসেবে — আসল quotation কাজের পরিমাণ দেখে।</p>
-    <div class="toggle" role="group" aria-label="বিল করার ধরন"><button type="button" data-bill="m" aria-pressed="true">মাসিক</button><button type="button" data-bill="y" aria-pressed="false">বাৎসরিক <small>(২ মাস ফ্রি)</small></button></div>
-  </div>
-  <div class="plans">
-    <div class="pl reveal"><h3>Starter</h3><p>নতুন বা ছোট ব্যবসার জন্য</p><div class="amt" data-m="15000">৳১৫,০০০ <small>/মাস</small></div><ul><li>মাসিক বুককিপিং</li><li>VAT ও Tax রিটার্ন</li><li>মাসে ১টা পরামর্শ মিটিং</li></ul><a class="btn btn-line" href="#contact" data-plan="Starter">এই প্যাকেজ নিন</a></div>
-    <div class="pl pop reveal"><span class="badge">সবচেয়ে জনপ্রিয়</span><h3>Growth</h3><p>বাড়তে থাকা ব্যবসার জন্য</p><div class="amt" data-m="35000">৳৩৫,০০০ <small>/মাস</small></div><ul><li>Starter-এর সব কিছু</li><li>HR policy ও payroll সহায়তা</li><li>ত্রৈমাসিক strategy review</li><li>মাসে ৩টা পরামর্শ মিটিং</li></ul><a class="btn btn-wine" href="#contact" data-plan="Growth">এই প্যাকেজ নিন</a></div>
-    <div class="pl reveal"><h3>Enterprise</h3><p>একাধিক শাখা বা কারখানার জন্য</p><div class="amt" data-m="75000">৳৭৫,০০০ <small>/মাস</small></div><ul><li>Growth-এর সব কিছু</li><li>ISO / buyer compliance</li><li>Digital system বাস্তবায়ন</li><li>নির্দিষ্ট relationship manager</li></ul><a class="btn btn-line" href="#contact" data-plan="Enterprise">এই প্যাকেজ নিন</a></div>
-  </div>
-</div></section>
-
-<section class="sec" id="faq"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">প্রশ্নোত্তর</span><h2 class="h2">সাধারণ <em>জিজ্ঞাসা</em></h2></div>
-  <div class="faq">
-    <details class="reveal" open><summary>প্রথম consultation কি সত্যিই ফ্রি?</summary><p>হ্যাঁ। প্রথম ৩০ মিনিটের আলোচনা একদম ফ্রি, কোনো বাধ্যবাধকতা নেই। আপনার সমস্যা শুনে আমরা বলব কোথা থেকে শুরু করা ভালো।</p></details>
-    <details class="reveal"><summary>আমাদের ব্যবসার তথ্য কি গোপন থাকবে?</summary><p>প্রথম মিটিংয়েই আমরা NDA (গোপনীয়তা চুক্তি) সই করি। আপনার হিসাব বা তথ্য অন্য কারো সাথে শেয়ার হয় না।</p></details>
-    <details class="reveal"><summary>শুধু একটা কাজের জন্য নেওয়া যায়?</summary><p>যায়। যেমন শুধু ISO documentation বা শুধু HR policy — প্রজেক্ট ভিত্তিতে আলাদা quotation দিই।</p></details>
-    <details class="reveal"><summary>ঢাকার বাইরে কাজ করেন?</summary><p>করি। প্রথম মিটিং online-এ, দরকার হলে কারখানা বা অফিসে সরাসরি যাই।</p></details>
-  </div>
-</div></section>
-
-<section class="sec soft" id="contact"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">যোগাযোগ</span><h2 class="h2">ফ্রি <em>Consultation বুক করুন</em></h2><p class="sub">ফর্ম পূরণ করুন — এক কর্মদিবসের মধ্যে কল করে সময় ঠিক করব।</p></div>
-  <div class="ct">
-    <div class="cinfo reveal">
-      <h3>সরাসরি কথা বলুন</h3>
-      <div class="it"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><b>কল করুন</b><a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></div></div>
-      <div class="it"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Email</b><span>[ইমেইল ঠিকানা]</span></div></div>
-      <div class="it"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>অফিস</b><span>[অফিসের ঠিকানা], ঢাকা</span></div></div>
-      <div class="it"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>সময়</b><span>রবি – বৃহস্পতি, সকাল ১০টা – সন্ধ্যা ৬টা</span></div></div>
-    </div>
-    <form class="form reveal" onsubmit="return false" aria-label="Consultation বুকিং">
-      <h3>আপনার তথ্য দিন</h3>
-      <div class="fld"><label for="f-name">আপনার নাম</label><input id="f-name" autocomplete="name" placeholder="পূর্ণ নাম"></div>
-      <div class="fld"><label for="f-co">প্রতিষ্ঠানের নাম</label><input id="f-co" autocomplete="organization" placeholder="কোম্পানি / দোকান"></div>
-      <div class="fld"><label for="f-phone">মোবাইল নম্বর</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
-      <div class="fld"><label for="f-svc">কোন বিষয়ে পরামর্শ চান?</label><select id="f-svc"><option>Business Strategy</option><option>Finance ও Tax Compliance</option><option>HR ও Policy</option><option>Digital Transformation</option><option>Export Readiness</option><option>ISO ও Quality System</option><option>এখনো নিশ্চিত না</option></select></div>
-      <div class="fld full"><label for="f-msg">সংক্ষেপে আপনার সমস্যা <span style="font-weight:400;color:var(--muted)">(ঐচ্ছিক)</span></label><textarea id="f-msg" placeholder="যেমন: হিসাব গোছানো নেই, buyer audit সামনে…"></textarea></div>
-      <p class="err full" id="f-err" hidden>নাম আর মোবাইল নম্বর দিন।</p>
-      <button class="btn btn-wine full" type="button" id="f-submit">ফ্রি Consultation বুক করুন</button>
-    </form>
-  </div>
-</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="ctab reveal"><div><h2>আপনার ব্যবসা নিয়ে কথা বলতে চান?</h2><p>প্রথম ৩০ মিনিটের আলোচনা একদম ফ্রি — কোনো বাধ্যবাধকতা নেই।</p></div><a class="btn btn-gold" href="contact.html">ফ্রি Consultation বুক করুন</a></div></div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="logo" href="#top"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l7-12 7 12"/><path d="M8.5 13h7"/></svg></span><span><span data-brand-name>Sarathi Advisory</span><small>BUSINESS CONSULTING</small></span></a>
+    <div><a class="logo" href="index.html"><span class="mk" data-brand-logo><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l7-12 7 12"/><path d="M8.5 13h7"/></svg></span><span><span data-brand-name>Sarathi Advisory</span><small>BUSINESS CONSULTING</small></span></a>
       <p style="margin:12px 0 0;max-width:340px">ছোট ও মাঝারি ব্যবসার strategy, finance, HR আর compliance-এর বিশ্বস্ত সারথি।</p>
       <div class="social" aria-label="Social media">
         <a class="s-fb" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
@@ -463,109 +432,34 @@ dialog.mod::backdrop{background:rgba(42,11,22,.6);backdrop-filter:blur(4px)}
         <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h3>সেবা</h3><ul><li><a href="#services">Business Strategy</a></li><li><a href="#services">Finance ও Tax</a></li><li><a href="#services">HR ও Policy</a></li><li><a href="#services">ISO ও Quality</a></li></ul></div>
-    <div><h3>যোগাযোগ</h3><ul><li>কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[অফিসের ঠিকানা], ঢাকা</li><li>রবি – বৃহস্পতি, ১০টা – ৬টা</li></ul></div>
+    <div><h3>কোম্পানি</h3><ul><li><a href="about.html">আমাদের কথা</a></li><li><a href="team.html">আমাদের টিম</a></li><li><a href="case-studies.html">Case Study</a></li><li><a href="pricing.html">প্যাকেজ ও দাম</a></li><li><a href="contact.html">যোগাযোগ</a></li></ul></div>
+    <div><h3>সেবা</h3><ul><li><a href="service-strategy.html">Business Strategy</a></li><li><a href="service-finance-tax.html">Finance ও Tax Compliance</a></li><li><a href="service-hr-policy.html">HR ও Policy</a></li><li><a href="service-digital.html">Digital Transformation</a></li><li><a href="service-export.html">Export Readiness</a></li><li><a href="service-iso-quality.html">ISO ও Quality System</a></li></ul></div>
+    <div><h3>সহায়তা</h3><ul><li><a href="health-check.html">Business Health Check</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">২০২৬</span> <span data-brand-name>Sarathi Advisory</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
 </div></footer>
-
 <a class="fab call" href="tel:+8801XXXXXXXXX" data-tel aria-label="কল করুন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
 <a class="fab wa" href="#" data-wa aria-label="WhatsApp-এ মেসেজ দিন"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
-<div class="mbar" id="mbar"><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a><a class="btn btn-wine" href="#contact">ফ্রি Consultation</a></div>
-
-<dialog class="mod" id="ok" aria-labelledby="ok-title">
-  <div class="ok">
-    <div class="okc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h3 id="ok-title">ধন্যবাদ<span id="ok-name"></span>!</h3>
-    <p id="ok-txt">আপনার রিকোয়েস্ট পেয়েছি। এক কর্মদিবসের মধ্যে কল করে সময় ঠিক করব।</p>
-    <button class="btn btn-wine" type="button" data-close>ঠিক আছে</button>
-  </div>
-</dialog>
+<div class="mbar" id="mbar"><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a><a class="btn btn-wine" href="contact.html">ফ্রি Consultation</a></div>
 
 <script>
 (function(){
   const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি একটা consultation নিতে চাই।" };
-  const $ = id => document.getElementById(id);
   const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-  const tk = n => "৳" + bn(n.toLocaleString("en-IN"));
+  window.SA = { bn, tk: n => "৳" + bn(n.toLocaleString("en-IN")) };
   document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
   document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
   document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
-
-  // Health check
-  const QS = [
-    ["প্রতি মাসের লাভ-ক্ষতির হিসাব আপনি জানেন?", "Finance ও Tax Compliance — মাসিক রিপোর্ট"],
-    ["VAT ও Tax রিটার্ন সময়মতো জমা হয়?", "Finance ও Tax Compliance — compliance calendar"],
-    ["লিখিত HR policy আর নিয়োগপত্র আছে?", "HR ও Policy — handbook ও নিয়োগপত্র"],
-    ["স্টক / বিক্রির হিসাব software-এ রাখেন?", "Digital Transformation — POS / ERP"],
-    ["আগামী ১–২ বছরের লিখিত পরিকল্পনা আছে?", "Business Strategy — growth roadmap"],
-    ["বড় buyer বা audit-এর জন্য কাগজপত্র গোছানো?", "ISO ও Quality System — gap analysis"]
-  ];
-  const ans = QS.map(() => null);
-  $("qs").innerHTML = QS.map((q, i) => `<div class="q reveal"><span>${bn(i + 1)}. ${q[0]}</span><div class="yn" role="group" aria-label="প্রশ্ন ${bn(i + 1)}"><button type="button" data-q="${i}" data-v="1" aria-pressed="false">হ্যাঁ</button><button type="button" data-q="${i}" data-v="0" aria-pressed="false">না</button></div></div>`).join("");
-  function renderHC(){
-    const done = ans.filter(a => a !== null).length, yes = ans.filter(a => a === 1).length;
-    const pct = done ? Math.round(yes / QS.length * 100) : 0;
-    $("ring").style.setProperty("--p", pct); $("score").textContent = bn(pct) + "%";
-    $("verdict").textContent = !done ? "প্রশ্নগুলোর উত্তর দিন — ফলাফল এখানে দেখাবে।"
-      : done < QS.length ? `${bn(done)}/${bn(QS.length)}টা উত্তর দিয়েছেন — বাকিগুলোও দিন।`
-      : pct >= 80 ? "চমৎকার! ভিত্তি মজবুত — এখন বড় হওয়ার পরিকল্পনা করার সময়।"
-      : pct >= 50 ? "ভালো অবস্থা, তবে কয়েকটা জায়গায় নজর দরকার।"
-      : "বেশ কিছু জায়গায় গোছানো দরকার — শুরু করার এখনই সময়।";
-    const recs = [...new Set(QS.filter((q, i) => ans[i] === 0).map(q => q[1]))];
-    $("recs").innerHTML = recs.map(r => `<li>${r}</li>`).join("") || (done === QS.length ? "<li>Business Strategy — পরের ধাপের growth plan</li>" : "");
-    document.querySelectorAll(".yn button").forEach(b => b.setAttribute("aria-pressed", String(ans[+b.dataset.q] === +b.dataset.v)));
-  }
-
-  // case filter
-  document.querySelectorAll("#ctabs .tab").forEach(t => t.addEventListener("click", () => {
-    const f = t.dataset.f;
-    document.querySelectorAll("#ctabs .tab").forEach(x => x.setAttribute("aria-pressed", String(x === t)));
-    document.querySelectorAll("#cases-grid .cs").forEach(c => c.hidden = !(f === "all" || c.dataset.c === f));
-  }));
-
-  // pricing toggle
-  function bill(mode){
-    document.querySelectorAll("[data-bill]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.bill === mode)));
-    document.querySelectorAll(".amt").forEach(a => { const m = +a.dataset.m; a.innerHTML = mode === "m" ? `${tk(m)} <small>/মাস</small>` : `${tk(m * 10)} <small>/বছর</small>`; });
-  }
-  document.querySelectorAll("[data-bill]").forEach(b => b.addEventListener("click", () => bill(b.dataset.bill)));
-  document.querySelectorAll("[data-plan]").forEach(a => a.addEventListener("click", () => { $("f-msg").value = a.dataset.plan + " প্যাকেজ নিয়ে জানতে চাই।"; }));
-
-  document.addEventListener("click", e => {
-    const b = e.target.closest(".yn button"); if (b) { ans[+b.dataset.q] = +b.dataset.v; renderHC(); }
-  });
-  $("hcBtn").addEventListener("click", () => {
-    const done = ans.filter(a => a !== null).length;
-    if (done) $("f-msg").value = "Business Health Check score: " + $("score").textContent + "। " + [...$("recs").querySelectorAll("li")].map(l => l.textContent).join(", ");
-  });
-
-  // booking
-  const dlg = $("ok");
-  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
-  $("f-submit").addEventListener("click", () => {
-    const name = $("f-name").value.trim(), ph = $("f-phone").value.trim();
-    if (!name || !ph) { $("f-err").hidden = false; return; }
-    $("f-err").hidden = true;
-    $("ok-name").textContent = ", " + name;
-    $("ok-txt").textContent = `"${$("f-svc").value}" নিয়ে আপনার রিকোয়েস্ট পেয়েছি। এক কর্মদিবসের মধ্যে কল করে সময় ঠিক করব। (demo — কোথাও পাঠানো হয়নি)`;
-    dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
-    ["f-name", "f-co", "f-phone", "f-msg"].forEach(x => $(x).value = "");
-  });
-
-  const mn = $("mnav"), bg = $("burger");
+  const mn = document.getElementById("mnav"), bg = document.getElementById("burger");
   bg.addEventListener("click", () => { const o = mn.classList.toggle("open"); bg.setAttribute("aria-expanded", String(o)); });
-  mn.addEventListener("click", e => { if (e.target.closest("a")) { mn.classList.remove("open"); bg.setAttribute("aria-expanded", "false"); } });
-
-  renderHC(); bill("m");
-  $("yr").textContent = bn(new Date().getFullYear());
-  const header = $("top"), mbar = $("mbar");
-  const onScroll = () => { const y = window.scrollY; header.classList.toggle("scrolled", y > 10); mbar.classList.toggle("show", y > 600); };
+  const yr = document.getElementById("yr"); if (yr) yr.textContent = bn(new Date().getFullYear());
+  const header = document.getElementById("top"), mbar = document.getElementById("mbar");
+  const onScroll = () => { const y = window.scrollY; header.classList.toggle("scrolled", y > 10); mbar.classList.toggle("show", y > 500); };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const ds = document.querySelectorAll(".faq details");
   ds.forEach(d => d.addEventListener("toggle", () => { if (d.open) ds.forEach(o => o !== d && (o.open = false)); }));
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 })();
@@ -574,6 +468,7 @@ dialog.mod::backdrop{background:rgba(42,11,22,.6);backdrop-filter:blur(4px)}
 <script>
 // ThemeKit config — Sarathi Advisory। brand = গাঢ় corporate রঙ (hero, dark section, button), accent = gold highlight।
 window.THEMEKIT = {
+  site: "sarathi-advisory",
   demo: "Sarathi Advisory (Business Consulting)",
   brand: { names: ["Sarathi Advisory"] },
   presets: [
@@ -691,7 +586,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -745,7 +642,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();
