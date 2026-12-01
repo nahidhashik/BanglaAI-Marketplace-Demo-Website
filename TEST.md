@@ -30,6 +30,8 @@
 | G5 Export-proof (`dist/`, খালি folder) | ✅ খালি placeholder ০ |
 | G6 চোখে দেখা | ✅ desktop + mobile; rider ছবির brand লেখা blur চেক |
 
+- **User review:** Toastiwala — "perfect" ✅
+
 ### 2026-11-30 — BiteBari: রঙ লাল + হলুদ (user-এর অনুরোধ)
 - Contrast ১৮/১৮ ✅ (আসল + ৫ preset + ৩ custom × ২ width) · Lighthouse: Performance 94 · Accessibility 100 · Best Practices 100 · SEO 100 · Responsive ৯ width ✅ · `dist/` খালি placeholder ০ ✅ · screenshot চোখে দেখা ✅
 - **User review:** BiteBari — "perfect" ✅
