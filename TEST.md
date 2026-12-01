@@ -31,6 +31,7 @@
 | Contrast | প্রথমে হলুদ/ধূসর chip ৪.১৬ ও ৩.৭১ ❌ → ০ ✅ |
 | চোখে দেখা | ১২৮০ + ৩৯০ screenshot: sidebar রঙ লম্বা page-এ থেমে যাচ্ছিল, খালি toast কালো ফোঁটা দেখাচ্ছিল → ঠিক ✅ |
 | পুরনো test | Site → admin E2E ✅ · Sarathi EN coverage ✅ |
+| User review | Admin panel v2 + বাংলা/English toggle — "perfect for now" ✅ |
 
 ### 2026-12-01 — বাংলা/English toggle (Sarathi, ১৭ page) + Owner panel demo (৩টা demo)
 | Gate | ফল |

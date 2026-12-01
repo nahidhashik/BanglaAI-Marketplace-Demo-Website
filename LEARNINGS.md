@@ -493,3 +493,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - User: "owner panel-এর বদলে admin panel লিখুন, খুব দুর্বল — লাভ, ক্ষতি, খরচ, payment history, মাসিক, বাৎসরিক হিসাব যোগ করুন"।
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
+- User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
