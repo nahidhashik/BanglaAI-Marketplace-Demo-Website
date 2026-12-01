@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v2.9.2 · **শেষ update:** 2026-11-30
+> **Workflow version:** v2.9.3 · **শেষ update:** 2026-11-30
 
 ---
 
@@ -245,6 +245,7 @@ flowchart TD
 | পরিস্থিতি | কী করবেন |
 |---|---|
 | ব্যবসার ধরন পরিষ্কার | নিজেই Plan দিয়ে শুরু, সাথে image prompt |
+| ধরন অস্পষ্ট (যেমন শুধু "business site"), reference নেই | **একটা** প্রশ্ন — ৪টা option দিয়ে ধরন জানা; তারপর নতুন রঙ |
 | Brand নাম / রঙ | নিজে প্রস্তাব দিন; user বদলাতে চাইলে বদলান |
 | ছবি এখনো আসেনি | Placeholder দিয়ে build চালিয়ে যান, থামবেন না |
 | Test fail | নিজে ঠিক করুন, user-কে শুধু ফল জানান |
@@ -325,6 +326,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v2.9.3 | 2026-12-01 | ১৪ নম্বর demo Sarathi (reference ছাড়া); অস্পষ্ট অনুরোধে একটা প্রশ্নের নিয়ম |
 | v2.9.2 | 2026-11-30 | ১৩ নম্বর demo Toastiwala; রঙের নিয়ম: reference-এর রঙ রাখা; হালকা brand রঙে `readable()` দিয়ে আলাদা text variable |
 | v2.9.1 | 2026-11-30 | ১২ নম্বর demo BiteBari এই workflow মেনে বানানো; responsive_check-এ demo নাম দেওয়ার সুবিধা |
 | v2.9 | 2026-11-30 | `WORKFLOW.md` তৈরি: পুরো diagram, phase, tool chain, repo map, decision chart, gate, update matrix |

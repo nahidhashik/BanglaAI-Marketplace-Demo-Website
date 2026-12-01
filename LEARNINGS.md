@@ -320,6 +320,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
+| Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ live (ছবির অপেক্ষায়) |
 
 ## 6. Change log
 
@@ -426,3 +427,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - শেখা: ছবিতে আসল brand (scooter/jacket-এ লেখা, হেলমেটের logo) → feathered blur, কাছ থেকে crop করে চেক।
 - Duplicate ছবি `cmp` দিয়ে ধরা (chicken ছবি দুবার এসেছিল)।
 - User: Toastiwala — "perfect" ✅
+
+### 2026-12-01 — Sarathi Advisory, Business Consulting (১৪ নম্বর demo)
+- Reference ছাড়া অনুরোধ ("business site") → একটা প্রশ্নে ধরন জানা হলো (Corporate / Consulting)। Reference না থাকলে রঙ নতুন: wine + gold (আগের ১৩টার কোনোটার সাথে মেলে না), font Noto Serif Bengali + Hind Siliguri (Tiro Bangla লাবণ্যতে আছে)।
+- Feature: **Business Health Check** (৬ প্রশ্ন হ্যাঁ/না → conic-gradient ring score + "না"-গুলো থেকে সেবা সাজেশন → booking form-এ আগে থেকে লিখে দেয়), case study industry filter, **মাসিক/বাৎসরিক toggle** (বাৎসরিক = ১০ মাসের দাম), প্যাকেজ বাটন form-এ প্যাকেজের নাম বসায়, consultation booking popup।
+- সততা: client logo = placeholder বাক্স, case study-তে "উদাহরণ", team নাম `[নাম]`, দাম "উদাহরণ হিসেবে" — কোনো বানানো review/সংখ্যা নেই।
+- প্রথম চেষ্টাতেই contrast ১৮/১৮ — Toastiwala-র শেখা (`readable()` দিয়ে dark-এর উপর লেখার আলাদা variable) শুরু থেকেই config-এ রাখায়।
