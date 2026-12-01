@@ -474,7 +474,6 @@
  "৳৭০,০০০ থেকে (প্রজেক্ট)": "From ৳70,000 (project)",
  "৳৮০,০০০ থেকে (প্রজেক্ট)": "From ৳80,000 (project)",
  "📍 Sarathi Advisory — লেভেল ৫, বাড়ি ১২, রোড ৭, ধানমন্ডি, ঢাকা-১২০৫": "📍 Sarathi Advisory — Level 5, House 12, Road 7, Dhanmondi, Dhaka-1205",
- "🔐 এই রিকোয়েস্ট মালিক কোথায় দেখবেন? →": "🔐 Where does the owner see this request? →",
  "চমৎকার! ভিত্তি মজবুত — এখন বড় হওয়ার পরিকল্পনা করার সময়।": "Excellent! The foundation is strong — now is the time to plan for growth.",
  "ভালো অবস্থা, তবে কয়েকটা জায়গায় নজর দরকার।": "Good shape, but a few areas need attention.",
  "বেশ কিছু জায়গায় গোছানো দরকার — শুরু করার এখনই সময়।": "Quite a few areas need organising — now is the time to start.",
@@ -485,5 +484,6 @@
  "Business Strategy — growth roadmap": "Business Strategy — growth roadmap",
  "ISO ও Quality System — gap analysis": "ISO & Quality System — gap analysis",
  "Business Strategy — পরের ধাপের growth plan": "Business Strategy — growth plan for the next stage",
- "/বছর": "/year"
+ "/বছর": "/year",
+ "🔐 Admin panel-এ এই রিকোয়েস্ট দেখুন →": "🔐 See this request in the Admin panel →"
 }

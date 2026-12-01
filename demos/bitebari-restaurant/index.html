@@ -448,7 +448,7 @@ dialog.drawer[open]{display:flex}
         <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h4>লিংক</h4><ul><li><a href="#menu">মেনু</a></li><li><a href="#combo">কম্বো অফার</a></li><li><a href="#reserve">রিজার্ভেশন</a></li><li><a href="#faq">প্রশ্নোত্তর</a></li><li><a href="admin.html">Owner panel (demo)</a></li></ul></div>
+    <div><h4>লিংক</h4><ul><li><a href="#menu">মেনু</a></li><li><a href="#combo">কম্বো অফার</a></li><li><a href="#reserve">রিজার্ভেশন</a></li><li><a href="#faq">প্রশ্নোত্তর</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
     <div><h4>যোগাযোগ</h4><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[রেস্টুরেন্টের ঠিকানা]</li><li>প্রতিদিন সকাল ১১টা – রাত ১১টা</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> <span data-brand-name>BiteBari</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
@@ -484,7 +484,7 @@ dialog.drawer[open]{display:flex}
     <p>আপনার অর্ডার পেয়েছি। কিছুক্ষণের মধ্যেই কল করে কনফার্ম করা হবে।</p>
     <span class="oid" id="ok-id"></span>
     <p id="ok-tot"></p>
-    <a class="btn btn-main" href="admin.html#demo">🔐 দোকানের মালিক এই অর্ডার কোথায় দেখবেন? →</a>
+    <a class="btn btn-main" href="admin.html#demo">🔐 Admin panel-এ এই অর্ডার আর হিসাব দেখুন →</a>
     <button class="btn btn-dark" type="button" data-close>ঠিক আছে</button>
   </div>
 </dialog>
@@ -494,7 +494,7 @@ dialog.drawer[open]{display:flex}
     <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3 id="rok-title">ধন্যবাদ<span id="rok-name"></span>!</h3>
     <p id="rok-txt">আপনার টেবিল রিকোয়েস্ট পেয়েছি। কল করে কনফার্ম করা হবে।</p>
-    <a class="btn btn-main" href="admin.html#demo">🔐 মালিকের panel-এ দেখুন →</a>
+    <a class="btn btn-main" href="admin.html#demo">🔐 Admin panel-এ দেখুন →</a>
     <button class="btn btn-dark" type="button" data-close>ঠিক আছে</button>
   </div>
 </dialog>
@@ -532,7 +532,7 @@ dialog.drawer[open]{display:flex}
     { id: "duo", name: "ডুও ডিল", d: "২ বার্গার + ৬ উইংস + ২ ড্রিংক", p: 990, save: 190, icon: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c.5-3 2.7-5 5.5-5s5 2 5.5 5M10.5 20c.5-3 2.7-5 5.5-5s5 2 5.5 5"/>' },
     { id: "family", name: "ফ্যামিলি ফিস্ট", d: "১ পিজ্জা + ৮ চিকেন + ৪ বার্গার + ৪ ড্রিংক", p: 2490, save: 520, icon: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>' }
   ];
-  // demo owner panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
+  // demo admin panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
   const adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
   const ALL = {}; MENU.forEach(m => ALL[m.id] = m); DEALS.forEach(m => ALL[m.id] = Object.assign({ img: "combo" }, m));
   const imgTag = (f, alt, lazy) => `<img src="img/${f}.webp" alt="${alt}" ${lazy ? 'loading="lazy"' : ""} onerror="this.remove()">`;

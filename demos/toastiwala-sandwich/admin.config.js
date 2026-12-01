@@ -1,9 +1,24 @@
-// Toastiwala owner panel — website-এর WhatsApp অর্ডার message আর অফার subscriber এখানে আসে
+// Toastiwala admin panel — website-এর WhatsApp অর্ডার message আর অফার subscriber এখানে আসে
 window.ADMIN = {
   brand: "Toastiwala", prefix: "toastiwala", site: "index.html",
-  colors: { p: "#2A2108", p2: "#3D3110", a: "#FFC21A", onA: "#2A2108" },
+  colors: { line: "#0F766E", p: "#2A2108", p2: "#3D3110", a: "#FFC21A", onA: "#2A2108" },
   mark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/><path d="M8.5 11.5h7"/></svg>',
   chart: { section: "orders", field: "itemsArr", title: "সবচেয়ে জনপ্রিয় ফিলিং / আইটেম" },
+  finance: {
+    mode: "retail", months: 24, base: 420000, growth: 0.02, inflation: 0.005, target: 560000, avgOrder: 340,
+    season: [1.05, 0.9, 0.6, 1.1, 0.98, 1.02, 0.88, 0.92, 0.98, 1.02, 1.06, 1.15],
+    week: [1, 0.92, 0.92, 0.96, 1.08, 1.32, 1.22],
+    dayLabel: "কাউন্টার + WhatsApp", revName: "স্যান্ডউইচ বিক্রি", cogsName: "খাবারের খরচ", unit: "অর্ডার",
+    payHint: "কাউন্টার ক্যাশ, bKash, Nagad আর WhatsApp অর্ডার — প্রতিদিনের সব টাকা এক জায়গায়।",
+    expHint: "রুটি, চিজ, মাংস, বেতন, ভাড়া — প্রতিটা খরচ লিখুন, লাভ-ক্ষতি নিজে থেকে হিসাব হবে।",
+    methods: [["cash", "ক্যাশ", 0.35], ["bkash", "bKash", 0.4], ["nagad", "Nagad", 0.15], ["card", "কার্ড", 0.1], ["bank", "ব্যাংক ট্রান্সফার", 0]],
+    refundRate: 0.08, refundWhy: ["ঠান্ডা স্যান্ডউইচ", "ভুল অর্ডার", "দেরিতে ডেলিভারি"],
+    cats: [["ingredients", "কাঁচামাল (রুটি, চিজ, মাংস, সবজি)", "#B45309", 1], ["packaging", "প্যাকেজিং", "#CA8A04", 1], ["salary", "স্টাফ বেতন", "#2A2108"], ["rent", "দোকান ভাড়া", "#1D4ED8"], ["utility", "বিদ্যুৎ, গ্যাস", "#0E7490"], ["delivery", "রাইডার / ডেলিভারি", "#7C3AED"], ["marketing", "মার্কেটিং", "#DB2777"], ["maint", "মেরামত ও যন্ত্রপাতি", "#4B5563"], ["other", "অন্যান্য", "#9CA3AF"]],
+    fixed: [["salary", 85000, 28, "৬ জন স্টাফের বেতন"], ["rent", 45000, 5, "দোকান ভাড়া — মিরপুর"], ["utility", 16000, 10, "বিদ্যুৎ + গ্যাস বিল"], ["marketing", 12000, 12, "Facebook বিজ্ঞাপন + লিফলেট"], ["other", 5000, 20, "ইন্টারনেট, অন্যান্য"]],
+    variable: [["ingredients", 0.34, "বেকারি + চিজ + মাংস সাপ্লায়ার", 3], ["packaging", 0.04, "র‍্যাপার, বক্স, ব্যাগ", 7], ["delivery", 0.05, "রাইডার কমিশন", 7]],
+    oneOff: [[6, "maint", 38000, "নতুন sandwich press"], [18, "maint", 24000, "ফ্রিজ মেরামত"]],
+    source: { section: "orders", amount: "total", paid: ["done"], due: ["new", "confirmed", "making"], method: "bkash" }
+  },
   sections: [
     { id: "orders", key: "toastiwala-admin:orders", prefix: "TW", emoji: "💬", label: "WhatsApp অর্ডার", kpiLabel: "আজকের অর্ডার", amount: "total", amountLabel: "আজকের বিক্রি", cancel: "cancel", title: "name",
       hint: "Website-এ \"WhatsApp-এ অর্ডার\" চাপলে যে message তৈরি হয় — তার হিসাব। কনফার্ম হলে status বদলান।",

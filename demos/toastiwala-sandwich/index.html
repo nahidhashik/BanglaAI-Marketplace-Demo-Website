@@ -364,7 +364,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
         <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h3>লিংক</h3><ul><li><a href="#menu">মেনু</a></li><li><a href="#build">নিজে বানান</a></li><li><a href="#delivery">ডেলিভারি</a></li><li><a href="#special">সপ্তাহের অফার</a></li><li><a href="admin.html">Owner panel (demo)</a></li></ul></div>
+    <div><h3>লিংক</h3><ul><li><a href="#menu">মেনু</a></li><li><a href="#build">নিজে বানান</a></li><li><a href="#delivery">ডেলিভারি</a></li><li><a href="#special">সপ্তাহের অফার</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
     <div><h3>যোগাযোগ</h3><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[দোকানের ঠিকানা]</li><li>প্রতিদিন সকাল ৯টা – রাত ১১টা</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">২০২৬</span> <span data-brand-name>Toastiwala</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
@@ -383,7 +383,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
     <div class="msg" id="waMsg"></div>
     <a class="btn btn-leaf" id="waGo" href="#" target="_blank" rel="noopener">WhatsApp খুলুন</a>
     <button class="btn btn-line" type="button" data-close>পরে করব</button>
-    <a class="btn btn-sun" href="admin.html#demo">🔐 দোকানের মালিক অর্ডার কোথায় দেখবেন? →</a>
+    <a class="btn btn-sun" href="admin.html#demo">🔐 Admin panel-এ এই অর্ডার আর হিসাব দেখুন →</a>
     <p class="demo-note">Demo: আসল website-এ দোকানের WhatsApp নম্বর বসবে।</p>
   </div>
 </dialog>
@@ -407,7 +407,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
   document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
   document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
 
-  // demo owner panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
+  // demo admin panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
   const adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
   const PIC = '<span class="pi"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/></svg></span>';
   const MENU = [

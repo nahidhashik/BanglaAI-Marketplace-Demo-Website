@@ -1,4 +1,4 @@
-"""Owner/Admin panel demo বানায়: demos/<demo>/admin.config.js + templates/admin/admin-engine.html → demos/<demo>/admin.html
+"""Admin panel demo বানায়: demos/<demo>/admin.config.js + templates/admin/admin-engine.html → demos/<demo>/admin.html
 ব্যবহার: python3 tools/build_admin.py            # যেসব demo-তে admin.config.js আছে
          python3 tools/build_admin.py bitebari-restaurant
 Site-এর form/অর্ডার config-এর key-তে localStorage-এ জমা হয় (site-এর নিজের JS-এ adminSave) → admin panel সেটা দেখায়।"""
@@ -10,8 +10,8 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Owner Panel (Demo)</title>
-<meta name="description" content="Demo owner panel — website-এর অর্ডার, booking আর form এক জায়গায়।">
+<title>Admin Panel (Demo)</title>
+<meta name="description" content="Demo admin panel — অর্ডার, পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি আর মাসিক/বাৎসরিক হিসাব এক জায়গায়।">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">

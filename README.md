@@ -19,9 +19,9 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | মধুবন — F-commerce single-product order page (বাংলা) | [`demos/modhubon-fcommerce/`](demos/modhubon-fcommerce/index.html) |
 | আরোগ্য — Doctor / Clinic, অনলাইন সিরিয়াল (বাংলা) | [`demos/arogya-clinic/`](demos/arogya-clinic/index.html) |
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
-| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Owner panel demo** (`admin.html`) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
-| Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Owner panel demo** | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
-| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Owner panel demo** | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
+| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
+| Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
+| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Admin panel** | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
@@ -72,7 +72,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Owner panel demo admin.html<br/>site-এর order localStorage → live feed, status, CSV]
+      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
       I2c -.-> I3
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json → build]
       I2d -.-> I3
@@ -135,14 +135,25 @@ Demo-তে visitor নিজে রঙ বদলে দেখতে পার�
 - বিস্তারিত: `LEARNINGS.md` → 0.5।
 - **Export/download-এর জন্য** `dist/<demo>/index.html` ব্যবহার করুন — সব ছবি HTML-এর ভেতরেই (`python3 tools/standalone.py` দিয়ে বানানো)। বিস্তারিত: `LEARNINGS.md` → 0.6।
 
-## Owner panel demo (admin.html)
+## Admin panel (admin.html) — অর্ডার + পুরো হিসাব
 
-Client-কে দেখানো যায় order/booking/lead **মালিক কোথায় দেখবেন**। Site-এ form submit করলে `adminSave()` browser-এর localStorage-এ রাখে → `admin.html` live দেখায় ("আপনার" badge, ৪ সেকেন্ডে নতুন toast), status বদলানো, search, CSV export। Login screen আছে; `admin.html#demo` সরাসরি ঢোকে। কোথাও data পাঠানো হয় না।
+Client-কে দেখানো যায় ব্যবসা চালানোর পুরো panel। Login screen আছে; `admin.html#demo` দিয়ে সরাসরি ঢোকা যায় (`#pay`, `#exp`, `#pl`, `#rep` দিয়ে নির্দিষ্ট page)।
+
+| Page | কী আছে |
+|---|---|
+| ড্যাশবোর্ড | এই মাসের আয় / খরচ / নিট লাভ (গত মাসের একই সময়ের সাথে ▲▼ তুলনা), বকেয়া পাওনা, আজকের আয়, বছরের লাভ, ১২ মাসের আয়-খরচ-লাভ chart (ক্ষতির মাস লাল), মাসিক লক্ষ্য + মাস শেষের forecast, খরচের ভাগ (donut), live feed |
+| অর্ডার / রিকোয়েস্ট | Website থেকে live ("আপনার" badge, ৪ সেকেন্ডে toast), status বদল, search, filter, CSV; অর্ডার "ডেলিভারি হয়েছে" করলে আয়ে যোগ হয় |
+| পেমেন্ট হিস্টরি | মাস / মাধ্যম (ক্যাশ, bKash, Nagad, কার্ড, ব্যাংক, চেক) / status (পরিশোধিত, বকেয়া, মেয়াদোত্তীর্ণ, রিফান্ড) filter, নতুন পেমেন্ট যোগ, বকেয়া → "পেমেন্ট পেয়েছি", CSV |
+| খরচ | খাত অনুযায়ী (কাঁচামাল, বেতন, ভাড়া, বিল …), নতুন খরচ যোগ/মুছে ফেলা, খাতের ভাগ, CSV |
+| লাভ-ক্ষতি | মাসিক বা বাৎসরিক P&L বিবরণী: আয় − রিফান্ড − সরাসরি খরচ = Gross profit − পরিচালন খরচ = নিট লাভ/ক্ষতি, আগের মাস/বছরের সাথে তুলনা, "১০০ টাকা আয়ে" ভাগ, Print / PDF |
+| মাসিক / বাৎসরিক | বছরের ১২ মাসের টেবিল + chart, সবচেয়ে লাভ/ক্ষতির মাস, Quarter হিসাব, বছর বনাম বছর প্রবৃদ্ধি, বছর শেষের forecast, CSV |
+
+হিসাবের demo data config-এর `finance` থেকে **২৪ মাসের** লেনদেন হিসেবে তৈরি হয় — মৌসুম (রমজানে বিক্রি কম → ক্ষতি, ঈদে বেশি), সপ্তাহের দিন, প্রবৃদ্ধি সহ; একই seed তাই সবসময় একই সংখ্যা। User-এর যোগ করা পেমেন্ট/খরচ localStorage-এ। কোথাও data পাঠানো হয় না।
 
 ```
 python3 tools/build_admin.py <demo>      # demos/<demo>/admin.config.js → admin.html
 ```
-Engine: `templates/admin/admin-engine.html`। এখন আছে: BiteBari, Toastiwala, Sarathi।
+Engine: `templates/admin/admin-engine.html` (v2)। দুই ধরন: `mode: "retail"` (দোকান/রেস্টুরেন্ট — দৈনিক বিক্রি) আর `mode: "invoice"` (সেবা/consulting — client retainer + প্রজেক্ট বিল)। এখন আছে: BiteBari, Toastiwala (retail), Sarathi (invoice)।
 
 ## বাংলা/English toggle (i18n kit)
 

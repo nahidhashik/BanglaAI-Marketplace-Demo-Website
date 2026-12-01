@@ -114,7 +114,7 @@ FOOT = f'''<footer><div class="wrap">
     </div>
     <div><h3>কোম্পানি</h3><ul><li><a href="about.html">আমাদের কথা</a></li><li><a href="team.html">আমাদের টিম</a></li><li><a href="case-studies.html">Case Study</a></li><li><a href="pricing.html">প্যাকেজ ও দাম</a></li><li><a href="contact.html">যোগাযোগ</a></li></ul></div>
     <div><h3>সেবা</h3><ul>{"".join(f'<li><a href="service-{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div>
-    <div><h3>সহায়তা</h3><ul><li><a href="health-check.html">Business Health Check</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li><li><a href="admin.html">Owner panel (demo)</a></li></ul></div>
+    <div><h3>সহায়তা</h3><ul><li><a href="health-check.html">Business Health Check</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">২০২৬</span> <span data-brand-name>{BRAND}</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
 </div></footer>
@@ -126,7 +126,7 @@ BASE_JS = r'''
 (function(){
   const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি একটা consultation নিতে চাই।" };
   const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-  // demo owner panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
+  // demo admin panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
   const adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
   window.SA = { bn, tk: n => "৳" + bn(n.toLocaleString("en-IN")), adminSave };
   document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
@@ -528,7 +528,7 @@ PAGES["contact.html"] = ("যোগাযোগ — ফ্রি Consultation �
   </div>
   <div class="map reveal" role="img" aria-label="অফিসের map-এর জায়গা">📍 Sarathi Advisory — লেভেল ৫, বাড়ি ১২, রোড ৭, ধানমন্ডি, ঢাকা-১২০৫<br><small>(Demo map — আসল website-এ Google Map বসবে)</small></div>
 </div></section>
-<dialog class="mod" id="ok" aria-labelledby="ok-title"><div class="ok"><div class="okc">{ic("shield", 36)}</div><h3 id="ok-title">ধন্যবাদ<span id="ok-name"></span>!</h3><p id="ok-txt">আপনার রিকোয়েস্ট পেয়েছি।</p><a class="btn btn-gold" href="admin.html#demo">🔐 এই রিকোয়েস্ট মালিক কোথায় দেখবেন? →</a><button class="btn btn-wine" type="button" data-close>ঠিক আছে</button></div></dialog>''', CONTACT_JS)
+<dialog class="mod" id="ok" aria-labelledby="ok-title"><div class="ok"><div class="okc">{ic("shield", 36)}</div><h3 id="ok-title">ধন্যবাদ<span id="ok-name"></span>!</h3><p id="ok-txt">আপনার রিকোয়েস্ট পেয়েছি।</p><a class="btn btn-gold" href="admin.html#demo">🔐 Admin panel-এ এই রিকোয়েস্ট দেখুন →</a><button class="btn btn-wine" type="button" data-close>ঠিক আছে</button></div></dialog>''', CONTACT_JS)
 
 # ---- legal ----
 LEGAL_NOTE = '<p class="note">Demo template — আসল website-এ client-এর আইনজীবীর দেখে নেওয়া নীতি বসবে।</p>'

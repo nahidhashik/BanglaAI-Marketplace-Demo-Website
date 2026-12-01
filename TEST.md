@@ -20,6 +20,18 @@
 
 ## Test result
 
+### 2026-12-01 — Admin panel v2 (BiteBari, Toastiwala, Sarathi)
+| Gate | ফল |
+|---|---|
+| JS error | ৩ demo × ৫ page (ড্যাশবোর্ড, পেমেন্ট, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক) — ০ ✅ |
+| সংখ্যা বাস্তবসম্মত | BiteBari margin ১৯–২২%, রমজানের মাসে ক্ষতি/প্রায় শূন্য; Toastiwala ২২–২৬%; Sarathi প্রথমে ১২ মাসই ক্ষতি ❌ → retainer/প্রজেক্ট/বেতন ঠিক করে ৯% → ১৯%, বছরে ২টা ক্ষতির মাস ✅ |
+| Click flow | Website অর্ডার → বকেয়া +৳২,০০০ → "ডেলিভারি হয়েছে" → আয় +৳২,০০০ ✅ · পেমেন্ট যোগ (বকেয়া) → "পেমেন্ট পেয়েছি" ✅ · খরচ যোগ ✅ · খালি form-এ error ✅ · লক্ষ্য বদল ✅ · CSV download ✅ · মাসের সারি → সেই মাসের P&L ✅ · Reset ✅ |
+| Responsive | ৯ width × ৩ demo × ৭ view — overflow ০ ✅ (টেবিল নিজের ভেতরে scroll) |
+| Lighthouse | Accessibility ১০০ · BP ১০০ (SEO ৬০ ইচ্ছাকৃত — `noindex`) ✅ |
+| Contrast | প্রথমে হলুদ/ধূসর chip ৪.১৬ ও ৩.৭১ ❌ → ০ ✅ |
+| চোখে দেখা | ১২৮০ + ৩৯০ screenshot: sidebar রঙ লম্বা page-এ থেমে যাচ্ছিল, খালি toast কালো ফোঁটা দেখাচ্ছিল → ঠিক ✅ |
+| পুরনো test | Site → admin E2E ✅ · Sarathi EN coverage ✅ |
+
 ### 2026-12-01 — বাংলা/English toggle (Sarathi, ১৭ page) + Owner panel demo (৩টা demo)
 | Gate | ফল |
 |---|---|
@@ -172,3 +184,5 @@
 12. **অনুবাদ টুকরো টুকরো হলে শব্দের ক্রম ভুল হয়।** `ফ্রি <em>Consultation বুক করুন</em>` → "Free Book a consultation"। Heading-গুলোর ইংরেজি পুরোটা একসাথে পড়ে দেখতে হয় — এজন্য heading block (পুরো innerHTML → English HTML)।
 13. **দুই ভাষার site-এ responsive test দুই ভাষাতেই।** ইংরেজি লেখা লম্বা; বাংলায় যা ঠিক ছিল, ইংরেজিতে `white-space:nowrap` button page ভেঙেছে।
 14. **৳ (U+09F3) বাংলা Unicode block-এ পড়ে** — "বাংলা বাকি আছে কি" test-এ এটা বাদ দিতে হয়।
+15. **Demo-র সংখ্যাও test করতে হয়।** Code ঠিক থাকলেও model-এর সংখ্যা অবাস্তব হতে পারে (Sarathi-র প্রতি মাসে ক্ষতি)। ২৪ মাসের টেবিল print করে margin আর ক্ষতির মাস গুনে দেখা।
+16. **"আজ"-এর উপর নির্ভর করা page মাসের ১ তারিখে আলাদা দেখায়।** তারিখ বদলে (মাসের শুরু/মাঝ) দেখতে হয় — খালি বা অদ্ভুত (−৫০০০% margin) সংখ্যা ধরা পড়ে।

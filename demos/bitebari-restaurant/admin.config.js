@@ -1,9 +1,25 @@
-// BiteBari owner panel — website-এর cart checkout আর টেবিল রিজার্ভেশন এখানে আসে
+// BiteBari admin panel — website-এর cart checkout আর টেবিল রিজার্ভেশন এখানে আসে
 window.ADMIN = {
   brand: "BiteBari", prefix: "bitebari", site: "index.html",
-  colors: { p: "#7A0F0B", p2: "#A8160F", a: "#FFB81C", onA: "#3A0805" },
+  colors: { line: "#0F766E", p: "#7A0F0B", p2: "#A8160F", a: "#FFB81C", onA: "#3A0805" },
   mark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11a7.5 5.5 0 0 1 15 0z"/><path d="M3.5 13.5h17"/><path d="M4.5 16h15a2.5 2.5 0 0 1-2.5 3h-10a2.5 2.5 0 0 1-2.5-3z"/></svg>',
   chart: { section: "orders", field: "itemsArr", title: "সবচেয়ে বেশি বিক্রি (পিস)" },
+  finance: {
+    mode: "retail", months: 24, base: 950000, growth: 0.012, inflation: 0.005, target: 1100000, avgOrder: 780,
+    // জানু … ডিসে — রমজানে (মার্চ) বিক্রি কম → ক্ষতি, ঈদ/শীতে বেশি
+    season: [1.02, 0.86, 0.6, 1.16, 0.98, 1.06, 0.9, 0.93, 0.97, 1.0, 1.04, 1.16],
+    week: [1, 0.9, 0.9, 0.95, 1.1, 1.35, 1.25],
+    dayLabel: "দোকান + ডেলিভারি", revName: "খাবার বিক্রি", cogsName: "খাবারের খরচ", unit: "অর্ডার",
+    payHint: "দোকানের ক্যাশ, bKash, Nagad, কার্ড আর website অর্ডার — প্রতিদিনের সব টাকা এক জায়গায়।",
+    expHint: "বাজার, বেতন, ভাড়া, বিল, রাইডার — প্রতিটা খরচ লিখে রাখুন, লাভ-ক্ষতি নিজে থেকে হিসাব হবে।",
+    methods: [["cash", "ক্যাশ", 0.42], ["bkash", "bKash", 0.3], ["nagad", "Nagad", 0.1], ["card", "কার্ড", 0.18], ["bank", "ব্যাংক ট্রান্সফার", 0]],
+    refundRate: 0.12, refundWhy: ["ভুল আইটেম", "দেরিতে ডেলিভারি", "অর্ডার বাতিল"],
+    cats: [["ingredients", "কাঁচামাল (মাংস, সবজি, রুটি)", "#B45309", 1], ["packaging", "প্যাকেজিং", "#CA8A04", 1], ["salary", "স্টাফ বেতন", "#7A0F0B"], ["rent", "দোকান ভাড়া", "#1D4ED8"], ["utility", "বিদ্যুৎ, গ্যাস, পানি", "#0E7490"], ["delivery", "রাইডার / ডেলিভারি", "#7C3AED"], ["marketing", "মার্কেটিং", "#DB2777"], ["maint", "মেরামত ও যন্ত্রপাতি", "#4B5563"], ["other", "অন্যান্য", "#9CA3AF"]],
+    fixed: [["salary", 210000, 28, "১২ জন স্টাফের বেতন"], ["rent", 95000, 5, "দোকান ভাড়া — ধানমন্ডি"], ["utility", 38000, 10, "বিদ্যুৎ + গ্যাস + পানির বিল"], ["marketing", 22000, 12, "Facebook / Instagram বিজ্ঞাপন"], ["other", 8000, 20, "ইন্টারনেট, POS software, অন্যান্য"]],
+    variable: [["ingredients", 0.36, "কাঁচাবাজার / মাংস সাপ্লায়ার", 3], ["packaging", 0.035, "বক্স, ব্যাগ, টিস্যু", 7], ["delivery", 0.045, "রাইডার কমিশন", 7]],
+    oneOff: [[4, "maint", 65000, "নতুন ডিপ ফ্রায়ার"], [15, "maint", 42000, "AC সার্ভিসিং ও মেরামত"]],
+    source: { section: "orders", amount: "total", paid: ["done"], due: ["new", "cooking", "onway"], method: "cash" }
+  },
   sections: [
     { id: "orders", key: "bitebari-admin:orders", prefix: "BB", emoji: "🛒", label: "অর্ডার", kpiLabel: "আজকের অর্ডার", amount: "total", amountLabel: "আজকের বিক্রি", cancel: "cancel", title: "name",
       hint: "Website-এর cart থেকে আসা অর্ডার — status বদলালে রান্নাঘর আর রাইডার বুঝবে কোনটা কোথায়।",
