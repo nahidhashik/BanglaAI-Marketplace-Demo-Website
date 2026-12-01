@@ -27,8 +27,8 @@
 | G2 Contrast (৯ রঙ × ২ width) | ✅ ১৮/১৮ প্রথম চেষ্টাতেই |
 | G3 Lighthouse (mobile) | Performance 98 · Accessibility 100 · Best Practices 96 (sandbox font block) · SEO 100 |
 | G4 Click test (390px) | ✅ Health check (৪ হ্যাঁ ২ না) → ৬৭%, "ভালো অবস্থা", ২টা সাজেশন, booking form-এ score বসে; Retail filter → ১টা case; বাৎসরিক → Growth ৳৩,৫০,০০০/বছর; ফাঁকা form → error; নাম+নম্বর → "ধন্যবাদ, করিম!"; hamburger; JS error ০ |
-| G5 Export-proof | ছবি আসার পরে চেক হবে |
-| G6 চোখে দেখা | ✅ desktop sheet |
+| G5 Export-proof | ✅ ছবি আসার পরে: `dist/` খালি folder-এ খালি placeholder ০ |
+| G6 চোখে দেখা | ✅ desktop sheet (ছবিসহ আবার); brand logo blur crop করে চেক — প্রথমবার ভুল জায়গায় পড়েছিল, ঠিক করা হয়েছে |
 
 ### 2026-11-30 — Toastiwala Sandwich (নতুন demo)
 | Gate | ফল |
