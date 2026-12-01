@@ -298,7 +298,7 @@ Result সবসময় `TEST.md`-এ সবার উপরে লেখা �
 **Content**
 - Brand নাম **fictional**। রঙ: **reference-এর রঙই রাখা** (user-এর পছন্দ — BiteBari লাল, Toastiwala হলুদ); তবে আগের কোনো demo-র সাথে হুবহু এক হলে font/accent দিয়ে আলাদা করা।
 - আসল কোম্পানির নাম, logo, সিনেমা, চরিত্র নয়। Layout নেওয়া যায়, content নিজের।
-- বানানো review বা testimonial নয়। অজানা সংখ্যা `[ ]` বা "sample"।
+- বানানো review বা testimonial নয়। **ফাঁকা `[ ]` রাখা নয়** — নাম, ঠিকানা, ইমেইল, client wordmark কাল্পনিক demo তথ্য দিয়ে ভরা, পাশে "(demo)"; ফোন নম্বর placeholder (01XXX)।
 - Form demo only: কিছু পাঠায় না, শুধু thank-you popup।
 
 **Technical**

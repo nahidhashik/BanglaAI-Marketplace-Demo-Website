@@ -20,6 +20,11 @@
 
 ## Test result
 
+### 2026-12-01 — Sarathi: ফাঁকা content ভরা (user: "perfect, কিছু content ফাঁকা")
+- `[নাম]`, `[ইমেইল]`, `[ঠিকানা]`, `[অভিজ্ঞতা]`, map-এর লেখা, "Client logo ১–৫" → demo নাম/তথ্য। দুই জায়গায় (`demos/` + `dist/`) grep — ফাঁকা bracket ০ ✅
+- Responsive ১৭ page × ৯ width ✅ · Lighthouse index/team/contact: Accessibility ১০০, BP ১০০, SEO ১০০ ✅ · Contrast ✅ · team/logo/contact screenshot চোখে দেখা ✅
+- User review: business website — "perfect" ✅
+
 ### 2026-12-01 — Sarathi business website (১৭ page)
 | Gate | ফল |
 |---|---|

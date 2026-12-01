@@ -202,9 +202,9 @@ def case_cards(lazy=True):
     return "".join(f'''<article class="cs reveal" data-c="{c}"><div class="ph"><span class="pi">{ic("chart", 80, 1)}</span><img src="img/{img}.webp" alt="{alt}" width="1000" height="700"{" loading=\"lazy\"" if lazy else ""} onerror="this.remove()"><span class="tag">{tag}</span></div>
       <div class="cb"><small>উদাহরণ · {who}</small><h3>{h}</h3><dl><dt>সমস্যা</dt><dd>{prob}</dd><dt>আমরা যা করেছি</dt><dd>{did}</dd></dl><a class="more" style="font-weight:700;text-decoration:none" href="service-{svc}.html">সংশ্লিষ্ট সেবা: {SV[svc]["name"]} →</a></div></article>''' for c, tag, img, alt, who, h, prob, did, svc in CASES)
 
-TEAM = [("team1", "ব্যবস্থাপনা পরিচালকের ছবি", "Managing Partner · Strategy"), ("team2", "Finance প্রধানের ছবি", "Head of Finance &amp; Tax"), ("team3", "Digital consultant-এর ছবি", "Digital Transformation Lead"), ("team4", "HR ও compliance প্রধানের ছবি", "HR &amp; Compliance Lead")]
+TEAM = [("team1", "আরিফুর রহমানের ছবি", "Managing Partner · Strategy", "আরিফুর রহমান"), ("team2", "নুসরাত জাহানের ছবি", "Head of Finance &amp; Tax", "নুসরাত জাহান, FCA"), ("team3", "তানভীর হাসানের ছবি", "Digital Transformation Lead", "তানভীর হাসান"), ("team4", "সাবরিনা আক্তারের ছবি", "HR &amp; Compliance Lead", "সাবরিনা আক্তার")]
 def team_cards():
-    return '<div class="team">' + "".join(f'<div class="tm reveal">{ph(i, a, 800, 1000, "user")}<b>[নাম]</b><span>{r}</span></div>' for i, a, r in TEAM) + '</div>'
+    return '<div class="team">' + "".join(f'<div class="tm reveal">{ph(i, a, 800, 1000, "user")}<b>{nm}</b><span>{r}</span></div>' for i, a, r, nm in TEAM) + '</div>'
 
 FAQ_ALL = [
  ("প্রথম consultation কি সত্যিই ফ্রি?", "হ্যাঁ। প্রথম ৩০ মিনিটের আলোচনা একদম ফ্রি, কোনো বাধ্যবাধকতা নেই। আপনার সমস্যা শুনে আমরা বলব কোথা থেকে শুরু করা ভালো।"),
@@ -314,7 +314,7 @@ PAGES["index.html"] = ("ব্যবসার পরামর্শ, strategy �
     <div class="card"><i>{ic("shield", 22)}</i><span><b>তথ্য সম্পূর্ণ গোপন</b><span>প্রথম মিটিংয়েই NDA সই</span></span></div>
   </div>
 </div></section>
-<section class="logos" aria-label="আমাদের client"><div class="wrap"><p>যাদের সাথে কাজ করি:</p><span class="lg">Client logo ১</span><span class="lg">Client logo ২</span><span class="lg">Client logo ৩</span><span class="lg">Client logo ৪</span><span class="lg">Client logo ৫</span></div></section>
+<section class="logos" aria-label="আমাদের client"><div class="wrap"><p>যাদের সাথে কাজ করি (demo):</p><span class="lg">Kashful Textiles</span><span class="lg">Jhinuk Foods</span><span class="lg">Dheu Retail</span><span class="lg">Shalik IT</span><span class="lg">Nokshi Exports</span></div></section>
 <section class="sec"><div class="wrap">
   <div class="center reveal"><span class="eyebrow">আমাদের সেবা</span><h2 class="h2">ব্যবসার যেখানে আটকে আছেন, <em>সেখান থেকেই শুরু</em></h2><p class="sub">প্রতিটা সেবার আলাদা page-এ দেখুন — কাদের জন্য, কী পাবেন, কত সময় আর খরচ।</p></div>
   {svc_cards()}
@@ -357,16 +357,16 @@ PAGES["about.html"] = ("আমাদের কথা", "Sarathi Advisory সম�
 {cta()}''')
 
 # ---- team ----
-TEAM_BIO = ["Strategy আর ব্যবসা বড় করার পরিকল্পনা দেখেন। [অভিজ্ঞতা ও যোগ্যতা এখানে]", "হিসাব, VAT-Tax আর audit-এর দায়িত্বে। [অভিজ্ঞতা ও যোগ্যতা এখানে]", "Software বাছাই, setup আর training দেখেন। [অভিজ্ঞতা ও যোগ্যতা এখানে]", "HR policy, শ্রম আইন আর ISO compliance দেখেন। [অভিজ্ঞতা ও যোগ্যতা এখানে]"]
+TEAM_BIO = ["Strategy আর ব্যবসা বড় করার পরিকল্পনা দেখেন। Corporate strategy-তে ১৫ বছরের অভিজ্ঞতা, MBA।", "হিসাব, VAT-Tax আর audit-এর দায়িত্বে। Chartered Accountant, ১২ বছর audit ও tax-এ।", "Software বাছাই, setup আর training দেখেন। ERP ও POS বাস্তবায়নে ৮ বছর।", "HR policy, শ্রম আইন আর ISO compliance দেখেন। HR ও ISO lead auditor হিসেবে ১৪ বছর।"]
 PAGES["team.html"] = ("আমাদের টিম", "Sarathi Advisory-র অভিজ্ঞ consultant টিম — strategy, finance, digital আর HR বিশেষজ্ঞ।",
  phero([("about.html", "আমাদের কথা"), (None, "টিম")], "যাদের হাতে <em>আপনার ব্যবসা</em>", "প্রতিটা প্রজেক্টে একজন নির্দিষ্ট lead থাকেন — আপনি সবসময় জানবেন কার সাথে কথা বলবেন।") + f'''
 <section class="sec"><div class="wrap">
-  <div class="team">{"".join(f'<div class="tm reveal">{ph(i, a, 800, 1000, "user", lazy=(n > 1))}<b>[নাম]</b><span>{r}</span><p style="margin:8px 0 0;font-size:15px;color:var(--muted)">{TEAM_BIO[n]}</p></div>' for n, (i, a, r) in enumerate(TEAM))}</div>
-  <p class="center" style="margin-top:30px;color:var(--muted)">Demo-র ছবি — আসল website-এ টিমের আসল ছবি, নাম আর যোগ্যতা বসবে।</p>
+  <div class="team">{"".join(f'<div class="tm reveal">{ph(i, a, 800, 1000, "user", lazy=(n > 1))}<b>{nm}</b><span>{r}</span><p style="margin:8px 0 0;font-size:15px;color:var(--muted)">{TEAM_BIO[n]}</p></div>' for n, (i, a, r, nm) in enumerate(TEAM))}</div>
+  <p class="center" style="margin-top:30px;color:var(--muted);font-size:14px">Demo — নাম, ছবি ও যোগ্যতা কাল্পনিক।</p>
 </div></section>
 <section class="sec soft"><div class="wrap two">
   <div class="reveal"><span class="eyebrow">আমাদের সাথে কাজ করুন</span><h2 class="h2">অভিজ্ঞ consultant <em>খুঁজছি</em></h2><p class="lead2">Finance, HR বা IT-তে অভিজ্ঞতা আছে, আর ছোট ব্যবসার পাশে দাঁড়াতে চান? আপনার CV পাঠান।</p></div>
-  <div class="panel reveal"><h3>যোগাযোগ</h3><p style="margin:0;color:var(--muted)">[career ইমেইল ঠিকানা] — বিষয়ে লিখুন "Consultant CV"।</p></div>
+  <div class="panel reveal"><h3>যোগাযোগ</h3><p style="margin:0;color:var(--muted)">careers@sarathiadvisory.com — বিষয়ে লিখুন "Consultant CV"।</p></div>
 </div></section>
 {cta()}''')
 
@@ -480,8 +480,8 @@ PAGES["contact.html"] = ("যোগাযোগ — ফ্রি Consultation �
     <div class="cinfo reveal">
       <h2>সরাসরি কথা বলুন</h2>
       <div class="it"><i>{ic("phone", 20)}</i><div><b>কল করুন</b><a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></div></div>
-      <div class="it"><i>{ic("mail", 20)}</i><div><b>Email</b><span>[ইমেইল ঠিকানা]</span></div></div>
-      <div class="it"><i>{ic("pin", 20)}</i><div><b>অফিস</b><span>[অফিসের ঠিকানা], ঢাকা</span></div></div>
+      <div class="it"><i>{ic("mail", 20)}</i><div><b>Email</b><span>info@sarathiadvisory.com</span></div></div>
+      <div class="it"><i>{ic("pin", 20)}</i><div><b>অফিস</b><span>লেভেল ৫, বাড়ি ১২, রোড ৭, ধানমন্ডি, ঢাকা-১২০৫</span></div></div>
       <div class="it"><i>{ic("clock", 20)}</i><div><b>সময়</b><span>রবি – বৃহস্পতি, সকাল ১০টা – সন্ধ্যা ৬টা</span></div></div>
     </div>
     <form class="form reveal" onsubmit="return false" aria-label="Consultation বুকিং">
@@ -495,7 +495,7 @@ PAGES["contact.html"] = ("যোগাযোগ — ফ্রি Consultation �
       <button class="btn btn-wine full" type="button" id="f-submit">ফ্রি Consultation বুক করুন</button>
     </form>
   </div>
-  <div class="map reveal" role="img" aria-label="অফিসের map-এর জায়গা">[এখানে Google Map বসবে — অফিসের ঠিকানা দিলে]</div>
+  <div class="map reveal" role="img" aria-label="অফিসের map-এর জায়গা">📍 Sarathi Advisory — লেভেল ৫, বাড়ি ১২, রোড ৭, ধানমন্ডি, ঢাকা-১২০৫<br><small>(Demo map — আসল website-এ Google Map বসবে)</small></div>
 </div></section>
 <dialog class="mod" id="ok" aria-labelledby="ok-title"><div class="ok"><div class="okc">{ic("shield", 36)}</div><h3 id="ok-title">ধন্যবাদ<span id="ok-name"></span>!</h3><p id="ok-txt">আপনার রিকোয়েস্ট পেয়েছি।</p><button class="btn btn-wine" type="button" data-close>ঠিক আছে</button></div></dialog>''', CONTACT_JS)
 

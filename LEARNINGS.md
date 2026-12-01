@@ -342,7 +342,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | Reelora Streaming | `demos/reelora-streaming/` | Movie streaming hero (Spider-Man reference — copyrighted, তাই fictional movies) | Midnight + magenta/violet, Bebas Neue titles | ✅ ৬টা poster বসানো (সব)। Backdrop ঐচ্ছিক — এখন poster-ই hero-তে দেখায় |
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
-| Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ live — **business website, ১৭ page** |
+| Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ শেষ — business website, ১৭ page, user: "perfect" |
 
 ## 6. Change log
 
@@ -460,3 +460,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 ### 2026-12-01 — Sarathi → multi-page business website (v3.0)
 - User: landing page নয়, business website — footer-এর প্রতিটা লিংক আলাদা page। ১৭ page: হোম, আমাদের কথা, টিম, সেবা + ৬টা সেবার page, Health Check, Case Study, প্যাকেজ (তুলনা টেবিল), FAQ (৮টা), যোগাযোগ (map জায়গা), গোপনীয়তা নীতি, শর্তাবলি।
 - নতুন: `src/build.py`, ThemeKit `site` key, tool-গুলো multi-page। Diagram-এ "Business website হলে" শাখা।
+- User: "perfect, কিছু content ফাঁকা — demo নাম দিয়ে ভরে দিন"। **নতুন নিয়ম:** demo-তে `[নাম]`, `[ঠিকানা]`, "Client logo ১"-এর মতো ফাঁকা জায়গা রাখা যাবে না — কাল্পনিক নাম/ঠিকানা/ইমেইল দিয়ে ভরা, আর পাশে ছোট করে "(demo)" / "কাল্পনিক" লেখা। Team: আরিফুর রহমান, নুসরাত জাহান FCA, তানভীর হাসান, সাবরিনা আক্তার; client wordmark: Kashful Textiles, Jhinuk Foods, Dheu Retail, Shalik IT, Nokshi Exports; ঠিকানা ধানমন্ডি; info@ / careers@sarathiadvisory.com। ফোন নম্বর placeholder (01XXX) থাকে — আসল কারো নম্বর যেন না হয়।
