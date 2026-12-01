@@ -4,7 +4,7 @@
   python3 demos/sarathi-consulting/src/build.py
   python3 tools/add_themekit.py-এর কাজ build নিজেই করে (সব page-এ)
 """
-import pathlib, subprocess, sys, html
+import pathlib, subprocess, sys, html, json
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
 ROOT = OUT.parent.parent
@@ -95,6 +95,7 @@ def header(cur):
   <a class="logo" href="index.html"><span class="mk" data-brand-logo>{MARK}</span><span><span data-brand-name>{BRAND}</span><small>BUSINESS CONSULTING</small></span></a>
   <nav class="menu" aria-label="মেনু">{"".join(items)}</nav>
   <div class="nr">
+    <button class="langbtn" type="button" data-i18n-toggle data-i18n-skip lang="en" aria-label="View in English">EN</button>
     <a class="btn btn-wine" href="contact.html">ফ্রি Consultation</a>
     <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="মেনু খুলুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -113,7 +114,7 @@ FOOT = f'''<footer><div class="wrap">
     </div>
     <div><h3>কোম্পানি</h3><ul><li><a href="about.html">আমাদের কথা</a></li><li><a href="team.html">আমাদের টিম</a></li><li><a href="case-studies.html">Case Study</a></li><li><a href="pricing.html">প্যাকেজ ও দাম</a></li><li><a href="contact.html">যোগাযোগ</a></li></ul></div>
     <div><h3>সেবা</h3><ul>{"".join(f'<li><a href="service-{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div>
-    <div><h3>সহায়তা</h3><ul><li><a href="health-check.html">Business Health Check</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li></ul></div>
+    <div><h3>সহায়তা</h3><ul><li><a href="health-check.html">Business Health Check</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li><li><a href="admin.html">Owner panel (demo)</a></li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">২০২৬</span> <span data-brand-name>{BRAND}</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
 </div></footer>
@@ -125,7 +126,9 @@ BASE_JS = r'''
 (function(){
   const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি একটা consultation নিতে চাই।" };
   const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-  window.SA = { bn, tk: n => "৳" + bn(n.toLocaleString("en-IN")) };
+  // demo owner panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
+  const adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+  window.SA = { bn, tk: n => "৳" + bn(n.toLocaleString("en-IN")), adminSave };
   document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
   document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
   document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
@@ -143,6 +146,29 @@ BASE_JS = r'''
   } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 })();
 '''
+
+I18N_DICT = json.loads((SRC / "i18n.en.json").read_text(encoding="utf-8"))
+I18N_RX = [
+  [r"^(\S+)/(\S+)টা উত্তর দিয়েছেন — বাকিগুলোও দিন।$", "$1/$2 answered — please answer the rest."],
+  [r'^"(.+)" নিয়ে আপনার রিকোয়েস্ট পেয়েছি। এক কর্মদিবসের মধ্যে কল করে সময় ঠিক করব। \(demo — কোথাও পাঠানো হয়নি\)$', 'We have received your request about "$1". We will call within one working day to set a time. (demo — nothing was sent)'],
+  [r"^স্কোর (.+)$", "Score $1"],
+]
+I18N_BLOCKS = {
+  "ফ্রি <em>Consultation বুক করুন</em>": "Book a <em>free consultation</em>",
+  "কেমন সমস্যায় <em>কীভাবে কাজ করি</em>": "Real problems, <em>how we solved them</em>",
+  "তিনটা <em>প্যাকেজ</em>": "Three <em>packages</em>",
+  "কোন প্যাকেজে <em>কী আছে</em>": "What each <em>package includes</em>",
+  "গোপনীয়তা <em>নীতি</em>": "Privacy <em>policy</em>",
+  "সেবার <em>শর্তাবলি</em>": "Terms of <em>service</em>",
+  "সময় আর <em>শুরুর খরচ</em>": "Time and <em>starting cost</em>",
+  "হাতে-কলমে <em>যা দিয়ে যাই</em>": "What we <em>hand over</em>",
+  "সাথে <em>দরকার হতে পারে</em>": "You may <em>also need</em>",
+  "প্যাকেজ নিয়ে <em>জিজ্ঞাসা</em>": "Questions about <em>packages</em>",
+}
+for _s in SERVICES:
+    I18N_BLOCKS[f"{_s['name']} নিয়ে <em>জিজ্ঞাসা</em>"] = f"Questions about <em>{I18N_DICT.get(_s['name'], _s['name'])}</em>"
+I18N_KIT = (ROOT / "templates" / "i18n" / "i18n.js").read_text(encoding="utf-8")
+I18N_JS = "window.I18N = " + json.dumps({"key": "sarathi-lang", "dict": I18N_DICT, "rx": I18N_RX, "blocks": I18N_BLOCKS}, ensure_ascii=False).replace("</", "<\\/") + ";\n" + I18N_KIT
 
 def page(fname, title, desc, body, js=""):
     return f'''<!doctype html>
@@ -172,6 +198,7 @@ def page(fname, title, desc, body, js=""):
 {FOOT}
 
 <script>{BASE_JS}{js}</script>
+<script>{I18N_JS}</script>
 </body>
 </html>
 '''
@@ -245,7 +272,7 @@ HC_QS = '''[
 HC_JS = r'''
 (function(){ const bn = SA.bn, $ = id => document.getElementById(id);
   const QS = ''' + HC_QS + r''';
-  const ans = QS.map(() => null);
+  const ans = QS.map(() => null); let lastSaved = "";
   $("qs").innerHTML = QS.map((q, i) => `<div class="q"><span>${bn(i + 1)}. ${q[0]}</span><div class="yn" role="group" aria-label="প্রশ্ন ${bn(i + 1)}"><button type="button" data-q="${i}" data-v="1" aria-pressed="false">হ্যাঁ</button><button type="button" data-q="${i}" data-v="0" aria-pressed="false">না</button></div></div>`).join("");
   function render(){
     const done = ans.filter(a => a !== null).length, yes = ans.filter(a => a === 1).length;
@@ -262,6 +289,8 @@ HC_JS = r'''
     document.querySelectorAll(".yn button").forEach(b => b.setAttribute("aria-pressed", String(ans[+b.dataset.q] === +b.dataset.v)));
     const msg = done ? "Business Health Check score: " + bn(pct) + "%। " + recs.map(r => r[1]).join(", ") : "";
     $("hcBtn").href = "contact.html" + (msg ? "?msg=" + encodeURIComponent(msg) : "");
+    const sig = ans.join("");
+    if (done === QS.length && sig !== lastSaved) { lastSaved = sig; SA.adminSave("sarathi-admin:checks", { id: "HC-" + String(Date.now()).slice(-5), label: "স্কোর " + bn(pct) + "%", recs: recs.map(r => r[1].split(" — ")[0]).join(", ") || "—" }); }
   }
   document.addEventListener("click", e => { const b = e.target.closest(".yn button"); if (b) { ans[+b.dataset.q] = +b.dataset.v; render(); } });
   render();
@@ -282,6 +311,8 @@ CONTACT_JS = r'''
     $("f-err").hidden = true;
     $("ok-name").textContent = ", " + name;
     $("ok-txt").textContent = `"${$("f-svc").value}" নিয়ে আপনার রিকোয়েস্ট পেয়েছি। এক কর্মদিবসের মধ্যে কল করে সময় ঠিক করব। (demo — কোথাও পাঠানো হয়নি)`;
+    const sv = $("f-svc").value;
+    SA.adminSave("sarathi-admin:leads", { id: "LD-" + String(Date.now()).slice(-5), name, company: $("f-co").value.trim(), phone: ph, service: sv, svcArr: [[sv, 1]], msg: $("f-msg").value.trim(), source: svc ? "সেবার page" : plan ? "প্যাকেজ: " + plan : msg ? "Health Check" : "Contact page" });
     dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
     ["f-name", "f-co", "f-phone", "f-msg"].forEach(x => $(x).value = "");
   });
@@ -497,7 +528,7 @@ PAGES["contact.html"] = ("যোগাযোগ — ফ্রি Consultation �
   </div>
   <div class="map reveal" role="img" aria-label="অফিসের map-এর জায়গা">📍 Sarathi Advisory — লেভেল ৫, বাড়ি ১২, রোড ৭, ধানমন্ডি, ঢাকা-১২০৫<br><small>(Demo map — আসল website-এ Google Map বসবে)</small></div>
 </div></section>
-<dialog class="mod" id="ok" aria-labelledby="ok-title"><div class="ok"><div class="okc">{ic("shield", 36)}</div><h3 id="ok-title">ধন্যবাদ<span id="ok-name"></span>!</h3><p id="ok-txt">আপনার রিকোয়েস্ট পেয়েছি।</p><button class="btn btn-wine" type="button" data-close>ঠিক আছে</button></div></dialog>''', CONTACT_JS)
+<dialog class="mod" id="ok" aria-labelledby="ok-title"><div class="ok"><div class="okc">{ic("shield", 36)}</div><h3 id="ok-title">ধন্যবাদ<span id="ok-name"></span>!</h3><p id="ok-txt">আপনার রিকোয়েস্ট পেয়েছি।</p><a class="btn btn-gold" href="admin.html#demo">🔐 এই রিকোয়েস্ট মালিক কোথায় দেখবেন? →</a><button class="btn btn-wine" type="button" data-close>ঠিক আছে</button></div></dialog>''', CONTACT_JS)
 
 # ---- legal ----
 LEGAL_NOTE = '<p class="note">Demo template — আসল website-এ client-এর আইনজীবীর দেখে নেওয়া নীতি বসবে।</p>'

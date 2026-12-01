@@ -30,5 +30,5 @@ def build(d, page="index.html"):
 dirs = [ROOT / "demos" / a for a in sys.argv[1:]] or sorted(p for p in (ROOT / "demos").iterdir() if (p / "index.html").exists())
 for d in dirs:
     # multi-page site: folder-এর সব .html (index-blue.html-এর মতো variant বাদ — শুধু index.html থাকলে সেটাই)
-    pages = sorted(p.name for p in d.glob("*.html")) if (d / "src" / "build.py").exists() else ["index.html"]
+    pages = sorted(p.name for p in d.glob("*.html")) if (d / "src" / "build.py").exists() else ["index.html"] + (["admin.html"] if (d / "admin.html").exists() else [])
     for pg in pages: build(d, pg)

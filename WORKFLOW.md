@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v3.0 · **শেষ update:** 2026-11-30
+> **Workflow version:** v3.1 · **শেষ update:** 2026-12-01
 
 ---
 
@@ -72,6 +72,10 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
+      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Owner panel demo admin.html<br/>site-এর order localStorage → live feed, status, CSV]
+      I2c -.-> I3
+      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json → build]
+      I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
@@ -202,6 +206,9 @@ flowchart LR
 | `tools/responsive_check.py` | ৯টা width-এ overflow scan (`responsive_check.py <demo>` = শুধু একটা) | প্রতিবার |
 | `tools/quality_check.py` | Lighthouse + WCAG contrast (`--themes` = সব রঙে) | প্রতিবার |
 | `demos/<নাম>/src/build.py` | Business website-এর সব page একই header/footer/CSS দিয়ে বানায় + ThemeKit বসায় | Multi-page site-এ content বদলালে |
+| `tools/build_admin.py` | `admin.config.js` থেকে Owner panel demo `admin.html` (engine: `templates/admin/`) | Order/booking/lead আছে এমন demo-তে; config বদলালে |
+| `tools/i18n_extract.py` | Browser-এ render করে সব বাংলা লেখা → `src/i18n.en.json` (পুরনো অনুবাদ রাখে) | দুই ভাষার site-এ content বদলালে, তারপর `""` গুলো অনুবাদ |
+| `templates/i18n/i18n.js` | বাংলা/English toggle kit — build.py নিজেই বসায় | — |
 | `tools/fontshim.py` | Sandbox-এ Google Fonts block থাকলে local font দেয় | Screenshot/OG/test-এ (ভেতরে নিজেই ব্যবহার হয়) |
 
 ---
@@ -255,6 +262,8 @@ flowchart TD
 | Test fail | নিজে ঠিক করুন, user-কে শুধু ফল জানান |
 | Public hosting / domain / খরচ আছে এমন কিছু | **আগে user-কে জিজ্ঞেস** |
 | User "perfect" বললে | TEST.md + LEARNINGS-এ লিখে push |
+| Client-কে "order কোথায় যায়" দেখাতে চাইলে | Owner panel demo (`build_admin.py`) + site-এর success popup-এ `admin.html#demo` লিংক |
+| বিদেশি client / দুই ভাষা চাইলে | i18n kit — `i18n_extract.py` → অনুবাদ → build; দুই ভাষাতেই test |
 
 ---
 
@@ -330,6 +339,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v3.1 | 2026-12-01 | **Owner panel demo** (`build_admin.py`, BiteBari/Toastiwala/Sarathi) + **বাংলা/English toggle** (i18n kit, Sarathi); standalone-এ admin.html; diagram-এ দুইটা নতুন শাখা |
 | v3.0 | 2026-12-01 | **Business website (multi-page)** শাখা: `src/build.py`, ThemeKit `site` key, tool-গুলো multi-page, প্রতিটা page আলাদা test |
 | v2.9.3 | 2026-12-01 | ১৪ নম্বর demo Sarathi (reference ছাড়া); অস্পষ্ট অনুরোধে একটা প্রশ্নের নিয়ম |
 | v2.9.2 | 2026-11-30 | ১৩ নম্বর demo Toastiwala; রঙের নিয়ম: reference-এর রঙ রাখা; হালকা brand রঙে `readable()` দিয়ে আলাদা text variable |

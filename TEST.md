@@ -20,6 +20,18 @@
 
 ## Test result
 
+### 2026-12-01 — বাংলা/English toggle (Sarathi, ১৭ page) + Owner panel demo (৩টা demo)
+| Gate | ফল |
+|---|---|
+| অনুবাদ coverage | ১৭ page `?lang=en`-এ বাকি বাংলা লেখা ০ (শুধু ৳ চিহ্ন রাখা) ✅ — ৪৮৭টা লেখা + ৩টা regex নিয়ম + ১৬টা heading block |
+| Dynamic লেখা | Health check: "1/6 answered…", verdict, score "67%", সাজেশন ✅ · Pricing মাসিক/বাৎসরিক "/month" "/year" ✅ · Contact popup ✅ |
+| ভাষা মনে রাখা | EN বেছে অন্য page-এ গেলে EN থাকে, `<html lang="en">` ✅ · আবার বাং চাপলে মূল বাংলা ফেরত ✅ |
+| Responsive (EN) | ১৭ page × ৯ width — প্রথমে health-check-এ 432px overflow (ইংরেজি লম্বা button, `nowrap`) → EN-এ `.btn` wrap → ০ ✅ |
+| Lighthouse | বাংলা: index/contact/health-check A11y ১০০ · BP ১০০ · SEO ১০০ · EN: index/pricing একই ১০০ ✅ |
+| Contrast | দুই ভাষাতেই ০ সমস্যা (1366 + 390) ✅ |
+| Owner panel | Site থেকে order/booking/lead/health check → admin-এ "আপনার" badge, live toast, status বদল, search, CSV ✅ · ৯ width overflow ০ ✅ · contrast ০ ✅ |
+| Export (dist) | admin.html এখন BiteBari/Toastiwala/Sarathi-র `dist/`-এ ✅ |
+
 ### 2026-12-01 — Sarathi: ফাঁকা content ভরা (user: "perfect, কিছু content ফাঁকা")
 - `[নাম]`, `[ইমেইল]`, `[ঠিকানা]`, `[অভিজ্ঞতা]`, map-এর লেখা, "Client logo ১–৫" → demo নাম/তথ্য। দুই জায়গায় (`demos/` + `dist/`) grep — ফাঁকা bracket ০ ✅
 - Responsive ১৭ page × ৯ width ✅ · Lighthouse index/team/contact: Accessibility ১০০, BP ১০০, SEO ১০০ ✅ · Contrast ✅ · team/logo/contact screenshot চোখে দেখা ✅
@@ -157,3 +169,6 @@
 9. **Parent selector খুব চওড়া হলে অন্য element-এর রঙ ভাঙে।** `.cta a{color:inherit}` dark button-এর লেখা মুছে দিয়েছিল — contrast tool এটা ধরেনি, screenshot ধরেছে। তাই G6 (চোখে দেখা) বাদ দেওয়া যাবে না।
 10. **"কতগুলো ছবি load হলো" গুনলে হবে না, "কতগুলো জায়গা খালি" গুনতে হবে।** `onerror="this.remove()"` ভাঙা ছবি সরিয়ে দেয়, তাই ভাঙা ছবি গোনায় আসে না।
 11. **Multi-page site-এ প্রতিটা page আলাদা test।** একই header/footer হলেও content আলাদা — heading order-এর ভুল ৫টা page-এ ছিল, index-এ ছিল না।
+12. **অনুবাদ টুকরো টুকরো হলে শব্দের ক্রম ভুল হয়।** `ফ্রি <em>Consultation বুক করুন</em>` → "Free Book a consultation"। Heading-গুলোর ইংরেজি পুরোটা একসাথে পড়ে দেখতে হয় — এজন্য heading block (পুরো innerHTML → English HTML)।
+13. **দুই ভাষার site-এ responsive test দুই ভাষাতেই।** ইংরেজি লেখা লম্বা; বাংলায় যা ঠিক ছিল, ইংরেজিতে `white-space:nowrap` button page ভেঙেছে।
+14. **৳ (U+09F3) বাংলা Unicode block-এ পড়ে** — "বাংলা বাকি আছে কি" test-এ এটা বাদ দিতে হয়।

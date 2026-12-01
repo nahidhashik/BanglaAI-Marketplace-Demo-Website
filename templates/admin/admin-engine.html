@@ -1,0 +1,283 @@
+<!-- ADMIN ENGINE — demo owner panel. ব্যবহার: tools/build_admin.py <demo> (demos/<demo>/admin.config.js থেকে admin.html বানায়)
+     Site-এর form/অর্ডার localStorage-এ (config-এর key) জমা হয় → এখানে দেখায়। সব কিছু শুধু এই browser-এ, কোথাও পাঠানো হয় না। -->
+<style>
+:root{--p:#333;--p2:#555;--a:#f5a524;--on-a:#1a1a1a;--bg:#F6F5F2;--card:#fff;--ink:#1F1D1A;--muted:#6A655E;--line:#E7E3DC;--ok:#15803D}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,var(--p),var(--p2))}
+.lbox{width:min(420px,100%);background:#fff;border-radius:20px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.lbox h1{margin:10px 0 4px;font-size:26px;line-height:1.3}
+.lbox p{margin:0 0 18px;color:var(--muted)}
+.lbox label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+.lbox input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:#FAFAF8}
+.lbox .btn{width:100%;margin-top:18px}
+.lbox small{display:block;margin-top:14px;color:var(--muted);text-align:center}
+.brandrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brandrow .mk{width:42px;height:42px;border-radius:12px;background:var(--p);color:var(--a);display:flex;align-items:center;justify-content:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn-a{background:var(--a);color:var(--on-a)}
+.btn-p{background:var(--p);color:#fff}
+.btn-l{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{min-height:38px;padding:6px 12px;font-size:14px}
+
+/* layout: two-column */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{background:var(--p);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side .brandrow{color:#fff;margin:0 6px 18px;font-size:18px;line-height:1.2}
+.side .brandrow small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.side .brandrow .mk{background:rgba(255,255,255,.12)}
+.nv{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.85);cursor:pointer;text-align:left;font-weight:600}
+.nv:hover{background:rgba(255,255,255,.08);color:#fff}
+.nv[aria-current="page"]{background:var(--a);color:var(--on-a)}
+.nv .cnt{margin-left:auto;background:rgba(255,255,255,.18);border-radius:999px;padding:0 8px;font-size:13px}
+.nv[aria-current="page"] .cnt{background:rgba(0,0,0,.12)}
+.side .grow{flex:1}
+.side a.nv{text-decoration:none}
+.side .demo{font-size:12px;opacity:.7;margin:8px 8px 0}
+
+.main{min-width:0;padding:22px 26px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:26px;line-height:1.3}
+.top p{margin:0;color:var(--muted);font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ok);font-weight:600}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(21,128,61,.18);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(21,128,61,0)}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi span{display:block;color:var(--muted);font-size:14px;font-weight:600}
+.kpi b{display:block;font-size:28px;line-height:1.25;margin-top:4px}
+.kpi small{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{margin:0 0 12px;font-size:18px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.feed li{display:flex;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.feed li:hover{background:var(--bg)}
+.feed .ic{flex:0 0 36px;height:36px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--p)}
+.feed .tx{flex:1;min-width:0}
+.feed .tx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .tx span{font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bar i{grid-column:1/-1;height:10px;border-radius:999px;background:var(--bg);overflow:hidden;display:block}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--a);border-radius:999px}
+.empty{color:var(--muted);text-align:center;padding:24px 10px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:38px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1;min-width:180px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{background:var(--bg);font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.tbl tr.row{cursor:pointer}
+.tbl tr.row:hover td{background:#FBFAF7}
+.tbl tr.fresh td{animation:fresh 2.5s}
+@keyframes fresh{0%{background:color-mix(in srgb,var(--a) 35%,white)}}
+.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--c) 10%,white);color:color-mix(in srgb,var(--c) 78%,black)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tbl-wrap{overflow-x:auto;border-radius:14px}
+.mine{display:inline-block;margin-left:6px;background:var(--a);color:var(--on-a);border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;vertical-align:middle}
+
+dialog{border:0;padding:0;border-radius:18px;width:min(480px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dh{background:var(--p);color:#fff;padding:18px 20px;position:relative}
+.dh h2{margin:0;font-size:20px}.dh p{margin:2px 0 0;opacity:.8;font-size:14px}
+.dh .x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+.db{padding:18px 20px;display:grid;gap:12px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;word-break:break-word}
+.db label{font-weight:700;font-size:14px}
+.db select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;width:100%}
+.db .row2{display:flex;gap:8px;flex-wrap:wrap}.db .row2 .btn{flex:1}
+
+.toast{position:fixed;right:20px;bottom:20px;z-index:99;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .25s;max-width:calc(100% - 40px)}
+.toast.show{transform:none}
+
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:6px}
+  .side .brandrow{margin:0 6px 0 0;font-size:15px;flex:0 0 auto}.side .brandrow small,.side .grow,.side .demo{display:none}
+  .side .brandrow .mk{width:36px;height:36px}
+  .nv{width:auto;flex:0 0 auto;min-height:42px;padding:6px 12px;font-size:14px}
+  .main{padding:16px 14px 30px}
+  .tbl .hide-m{display:none}
+}
+@media (max-width:560px){.kpis{gap:10px}.kpi{padding:12px}.kpi b{font-size:22px}.top h1{font-size:22px}}
+</style>
+
+<div class="login" id="login">
+  <div class="lbox">
+    <div class="brandrow"><span class="mk" id="lmk"></span><span id="lbrand"></span></div>
+    <h1>Owner Panel-এ ঢুকুন</h1>
+    <p>এটা demo — যেকোনো কিছু লিখলেই চলবে, বা নিচের বাটন চাপুন।</p>
+    <label for="lu">ইমেইল / মোবাইল</label><input id="lu" autocomplete="username" value="owner@demo">
+    <label for="lp">পাসওয়ার্ড</label><input id="lp" type="password" autocomplete="current-password" value="demo1234">
+    <button class="btn btn-p" type="button" id="lgo">Demo হিসেবে ঢুকুন</button>
+    <small>আসল website-এ নিরাপদ login থাকবে — শুধু মালিক দেখতে পারবেন।</small>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side" aria-label="মেনু">
+    <div class="brandrow"><span class="mk" id="smk"></span><span><span id="sbrand"></span><small>Owner Panel</small></span></div>
+    <nav id="nav" style="display:contents"></nav>
+    <div class="grow"></div>
+    <a class="nv" id="siteLink" href="index.html">← Website-এ ফিরে যান</a>
+    <button class="nv" type="button" id="reset">↺ Demo data আবার শুরু</button>
+    <p class="demo">Demo — সব তথ্য শুধু এই browser-এ।</p>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<dialog id="det" aria-labelledby="dtitle"><div class="dh"><h2 id="dtitle"></h2><p id="dsub"></p><button class="x" type="button" data-close aria-label="বন্ধ করুন">×</button></div><div class="db" id="dbody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const A = window.ADMIN; const $ = id => document.getElementById(id);
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const tk = n => "৳" + bn(Math.round(n).toLocaleString("en-IN"));
+  const r = document.documentElement.style;
+  r.setProperty("--p", A.colors.p); r.setProperty("--p2", A.colors.p2 || A.colors.p); r.setProperty("--a", A.colors.a); r.setProperty("--on-a", A.colors.onA || "#1a1a1a");
+  document.title = A.brand + " — Owner Panel (Demo)";
+  ["lmk", "smk"].forEach(id => $(id).innerHTML = A.mark); $("lbrand").textContent = A.brand; $("sbrand").textContent = A.brand;
+  $("siteLink").href = A.site || "index.html";
+
+  // ---- data ----
+  const now = Date.now();
+  const load = s => { try { return JSON.parse(localStorage.getItem(s.key) || "[]"); } catch (e) { return []; } };
+  const store = (s, arr) => { try { localStorage.setItem(s.key, JSON.stringify(arr)); } catch (e) {} };
+  function seed(force){
+    A.sections.forEach(s => {
+      const flag = s.key + ":seeded";
+      let seeded = false; try { seeded = localStorage.getItem(flag) === "1"; } catch (e) {}
+      if (seeded && !force) return;
+      const mine = force ? [] : load(s).filter(x => x.mine);
+      const demo = s.seed.map((x, i) => Object.assign({ id: s.prefix + "-" + (1000 + s.seed.length - i), t: now - x.ago * 60000 }, x));
+      store(s, mine.concat(demo));
+      try { localStorage.setItem(flag, "1"); } catch (e) {}
+    });
+  }
+  seed(false);
+  const statusOf = (s, v) => s.statuses.find(x => x[0] === v) || s.statuses[0];
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "এইমাত্র" : m < 60 ? bn(m) + " মিনিট আগে" : m < 1440 ? bn(Math.round(m / 60)) + " ঘণ্টা আগে" : bn(Math.round(m / 1440)) + " দিন আগে"; };
+  const today = t => new Date(t).toDateString() === new Date().toDateString();
+  const fmt = (c, v, rec) => c[2] === "money" ? tk(+v || 0) : c[2] === "time" ? ago(rec.t) : c[2] === "status" ? "" : (v == null || v === "" ? "—" : String(v));
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let view = "overview", filter = "all", q = "", known = new Set();
+  A.sections.forEach(s => load(s).forEach(x => known.add(s.id + x.id)));
+
+  function nav(){
+    const items = [["overview", "📊", "সারসংক্ষেপ"]].concat(A.sections.map(s => [s.id, s.emoji, s.label]));
+    $("nav").innerHTML = items.map(([id, e, l]) => {
+      const s = A.sections.find(x => x.id === id);
+      const n = s ? load(s).filter(x => x.status === s.statuses[0][0]).length : 0;
+      return `<button class="nv" type="button" data-v="${id}"${view === id ? ' aria-current="page"' : ""}><span aria-hidden="true">${e}</span>${l}${n ? `<span class="cnt" aria-label="${bn(n)}টা নতুন">${bn(n)}</span>` : ""}</button>`;
+    }).join("");
+  }
+
+  function overview(){
+    const k = [];
+    A.sections.forEach(s => {
+      const all = load(s), td = all.filter(x => today(x.t));
+      k.push(`<div class="kpi"><span>${s.kpiLabel}</span><b>${bn(td.length)}</b><small>মোট ${bn(all.length)} · নতুন ${bn(all.filter(x => x.status === s.statuses[0][0]).length)}</small></div>`);
+      if (s.amount) { const sum = td.filter(x => x.status !== s.cancel).reduce((a, x) => a + (+x[s.amount] || 0), 0); k.push(`<div class="kpi"><span>${s.amountLabel}</span><b>${tk(sum)}</b><small>বাতিল বাদে</small></div>`); }
+    });
+    const feed = A.sections.flatMap(s => load(s).map(x => ({ s, x }))).sort((a, b) => b.x.t - a.x.t).slice(0, 7);
+    let chart = "";
+    if (A.chart) {
+      const s = A.sections.find(x => x.id === A.chart.section), cnt = {};
+      load(s).forEach(x => (x[A.chart.field] || []).forEach(([n, qn]) => cnt[n] = (cnt[n] || 0) + (+qn || 1)));
+      const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = top.length ? top[0][1] : 1;
+      chart = `<div class="card"><h2>${A.chart.title}</h2><div class="bars">${top.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><b>${bn(v)}</b><i style="--w:${Math.round(v / mx * 100)}%"></i></div>`).join("") || '<p class="empty">এখনো তথ্য নেই</p>'}</div></div>`;
+    } else {
+      const s = A.sections[0], all = load(s);
+      chart = `<div class="card"><h2>${s.label} — status</h2><div class="bars">${s.statuses.map(st => { const n = all.filter(x => x.status === st[0]).length; return `<div class="bar"><span>${st[1]}</span><b>${bn(n)}</b><i style="--w:${all.length ? Math.round(n / all.length * 100) : 0}%"></i></div>`; }).join("")}</div></div>`;
+    }
+    return `<div class="top"><div><h1>সারসংক্ষেপ</h1><p>${new Date().toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long" })}</p></div><span class="live">Live — website থেকে নতুন তথ্য সাথে সাথে আসে</span></div>
+      <div class="kpis">${k.slice(0, 4).join("")}</div>
+      <div class="grid2"><div class="card"><h2>সর্বশেষ কার্যক্রম</h2><ul class="feed">${feed.map(({ s, x }) => { const st = statusOf(s, x.status); return `<li data-s="${s.id}" data-id="${esc(x.id)}" tabindex="0"><span class="ic" aria-hidden="true">${s.emoji}</span><span class="tx"><b>${esc(x[s.title] || x.id)}${x.mine ? '<span class="mine">আপনার</span>' : ""}</b><span>${s.label} · ${ago(x.t)}</span></span><span class="st" style="--c:${st[2]}">${st[1]}</span></li>`; }).join("") || '<li class="empty">এখনো কিছু নেই</li>'}</ul></div>${chart}</div>
+      <p style="margin:18px 0 0;color:var(--muted);font-size:14px">টিপ: website-এ গিয়ে একটা ${A.sections[0].label} দিন — এখানে সাথে সাথে "আপনার" লেবেলসহ দেখাবে।</p>`;
+  }
+
+  function section(s){
+    let all = load(s).sort((a, b) => b.t - a.t);
+    const counts = Object.fromEntries(s.statuses.map(x => [x[0], all.filter(r => r.status === x[0]).length]));
+    let rows = all.filter(x => (filter === "all" || x.status === filter) && (!q || JSON.stringify(x).toLowerCase().includes(q.toLowerCase())));
+    const head = s.cols.map(c => `<th${c[3] ? ' class="hide-m"' : ""}>${c[1]}</th>`).join("") + "<th>Status</th>";
+    const body = rows.map(x => { const st = statusOf(s, x.status); return `<tr class="row${known.has(s.id + x.id) ? "" : " fresh"}" data-s="${s.id}" data-id="${esc(x.id)}" tabindex="0">${s.cols.map(c => `<td class="${c[2] ? "mono" : ""}${c[3] ? " hide-m" : ""}">${esc(fmt(c, x[c[0]], x))}${c[0] === s.title && x.mine ? '<span class="mine">আপনার</span>' : ""}</td>`).join("")}<td><span class="st" style="--c:${st[2]}">${st[1]}</span></td></tr>`; }).join("");
+    rows.forEach(x => known.add(s.id + x.id));
+    return `<div class="top"><div><h1>${s.label}</h1><p>${s.hint}</p></div><button class="btn btn-l btn-sm" type="button" id="csv">⬇ CSV download</button></div>
+      <div class="chips" role="group" aria-label="Status filter"><button class="chip" type="button" data-f="all" aria-pressed="${filter === "all"}">সব (${bn(all.length)})</button>${s.statuses.map(x => `<button class="chip" type="button" data-f="${x[0]}" aria-pressed="${filter === x[0]}">${x[1]} (${bn(counts[x[0]])})</button>`).join("")}</div>
+      <div class="tools"><label class="sr-only" for="q">খুঁজুন</label><input id="q" type="search" placeholder="নাম, ফোন বা নম্বর দিয়ে খুঁজুন" value="${esc(q)}"></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${s.cols.length + 1}" class="empty">কিছু পাওয়া যায়নি</td></tr>`}</tbody></table></div>`;
+  }
+
+  function render(focusQ){
+    nav();
+    const s = A.sections.find(x => x.id === view);
+    $("main").innerHTML = s ? section(s) : overview();
+    if (s) {
+      $("q").addEventListener("input", e => { q = e.target.value; render(true); });
+      $("csv").addEventListener("click", () => csv(s));
+      if (focusQ) { const el = $("q"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
+  }
+
+  function csv(s){
+    const rows = [s.cols.map(c => c[1]).concat("Status")].concat(load(s).map(x => s.cols.map(c => c[2] === "time" ? new Date(x.t).toLocaleString() : (x[c[0]] ?? "")).concat(statusOf(s, x.status)[1])));
+    const txt = "﻿" + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv" })); a.download = A.prefix + "-" + s.id + ".csv"; a.click();
+    toast("CSV file download হয়েছে — Excel-এ খোলা যাবে");
+  }
+
+  function detail(sid, id){
+    const s = A.sections.find(x => x.id === sid), all = load(s), x = all.find(r => r.id === id); if (!x) return;
+    $("dtitle").textContent = (x[s.title] || "") + (x.mine ? " (আপনার demo)" : "");
+    $("dsub").textContent = s.label + " · " + x.id + " · " + new Date(x.t).toLocaleString("bn-BD");
+    const kv = s.detail.map(([f, l, t]) => `<dt>${l}</dt><dd>${esc(t === "money" ? tk(+x[f] || 0) : (x[f] == null || x[f] === "" ? "—" : x[f]))}</dd>`).join("");
+    const phone = String(x.phone || "").replace(/\D/g, "");
+    $("dbody").innerHTML = `<dl class="kv">${kv}</dl><label for="dst">Status বদলান</label><select id="dst">${s.statuses.map(st => `<option value="${st[0]}"${st[0] === x.status ? " selected" : ""}>${st[1]}</option>`).join("")}</select>
+      <div class="row2">${phone ? `<a class="btn btn-l" href="tel:${phone}">📞 কল করুন</a><a class="btn btn-l" href="https://wa.me/88${phone}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="btn btn-p" type="button" data-close>ঠিক আছে</button></div>`;
+    $("dst").addEventListener("change", e => { x.status = e.target.value; store(s, all); render(); toast(`"${statusOf(s, x.status)[1]}" করা হয়েছে`); });
+    const d = $("det"); d.showModal ? d.showModal() : d.setAttribute("open", "");
+  }
+
+  let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+
+  document.addEventListener("click", e => {
+    const v = e.target.closest("[data-v]"); if (v) { view = v.dataset.v; filter = "all"; q = ""; render(); window.scrollTo(0, 0); return; }
+    const f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; render(); return; }
+    const row = e.target.closest("[data-id]"); if (row && !e.target.closest("dialog")) { detail(row.dataset.s, row.dataset.id); return; }
+    if (e.target.closest("[data-close]") || e.target === $("det")) $("det").close();
+  });
+  document.addEventListener("keydown", e => { const row = e.target.closest && e.target.closest("[data-id]"); if (row && e.key === "Enter") detail(row.dataset.s, row.dataset.id); });
+  $("reset").addEventListener("click", () => { seed(true); known = new Set(); A.sections.forEach(s => load(s).forEach(x => known.add(s.id + x.id))); render(); toast("Demo data আবার শুরু থেকে"); });
+
+  // live: website থেকে নতুন তথ্য (অন্য tab-এ) এলে
+  function check(){
+    let fresh = 0; A.sections.forEach(s => load(s).forEach(x => { if (!known.has(s.id + x.id)) fresh++; }));
+    if (fresh) { toast(`🔔 নতুন ${bn(fresh)}টা এসেছে!`); render(); if (view === "overview") A.sections.forEach(s => load(s).forEach(x => known.add(s.id + x.id))); }
+  }
+  window.addEventListener("storage", check); setInterval(check, 4000);
+
+  function enter(){ $("login").hidden = true; $("app").hidden = false; try { sessionStorage.setItem("adm:" + A.prefix, "1"); } catch (e) {} render(); }
+  $("lgo").addEventListener("click", enter);
+  let ok = false; try { ok = sessionStorage.getItem("adm:" + A.prefix) === "1"; } catch (e) {}
+  if (ok || location.hash === "#demo") enter();
+})();
+</script>

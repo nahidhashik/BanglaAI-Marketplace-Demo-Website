@@ -19,9 +19,9 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | মধুবন — F-commerce single-product order page (বাংলা) | [`demos/modhubon-fcommerce/`](demos/modhubon-fcommerce/index.html) |
 | আরোগ্য — Doctor / Clinic, অনলাইন সিরিয়াল (বাংলা) | [`demos/arogya-clinic/`](demos/arogya-clinic/index.html) |
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
-| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
-| Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
-| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms (বাংলা) | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
+| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Owner panel demo** (`admin.html`) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
+| Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Owner panel demo** | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
+| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Owner panel demo** | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
@@ -72,6 +72,10 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
+      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Owner panel demo admin.html<br/>site-এর order localStorage → live feed, status, CSV]
+      I2c -.-> I3
+      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json → build]
+      I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
@@ -130,6 +134,25 @@ Demo-তে visitor নিজে রঙ বদলে দেখতে পার�
 - প্রতিটা demo-র `logo.svg`, `logo-mark.svg`, favicon (`tools/brand_assets.py`) আর share ছবি `og.jpg` (`tools/make_og.py`)।
 - বিস্তারিত: `LEARNINGS.md` → 0.5।
 - **Export/download-এর জন্য** `dist/<demo>/index.html` ব্যবহার করুন — সব ছবি HTML-এর ভেতরেই (`python3 tools/standalone.py` দিয়ে বানানো)। বিস্তারিত: `LEARNINGS.md` → 0.6।
+
+## Owner panel demo (admin.html)
+
+Client-কে দেখানো যায় order/booking/lead **মালিক কোথায় দেখবেন**। Site-এ form submit করলে `adminSave()` browser-এর localStorage-এ রাখে → `admin.html` live দেখায় ("আপনার" badge, ৪ সেকেন্ডে নতুন toast), status বদলানো, search, CSV export। Login screen আছে; `admin.html#demo` সরাসরি ঢোকে। কোথাও data পাঠানো হয় না।
+
+```
+python3 tools/build_admin.py <demo>      # demos/<demo>/admin.config.js → admin.html
+```
+Engine: `templates/admin/admin-engine.html`। এখন আছে: BiteBari, Toastiwala, Sarathi।
+
+## বাংলা/English toggle (i18n kit)
+
+Header-এ **EN / বাং** বোতাম — পুরো site ইংরেজিতে, ভাষা সব page-এ মনে থাকে (`?lang=en` দিয়েও খোলা যায়)। JS দিয়ে বানানো লেখাও (health check ফল, দাম, popup) বদলায়।
+
+```
+python3 tools/i18n_extract.py sarathi-consulting   # নতুন বাংলা লেখা → src/i18n.en.json ("" = অনুবাদ বাকি)
+python3 demos/sarathi-consulting/src/build.py      # dict + kit সব page-এ বসে
+```
+Kit: `templates/i18n/i18n.js` (dict, regex নিয়ম, heading block, বাংলা অঙ্ক → 0-9)।
 
 ## Quality check
 ```bash

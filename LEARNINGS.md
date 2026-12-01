@@ -33,6 +33,10 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
+      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Owner panel demo admin.html<br/>site-এর order localStorage → live feed, status, CSV]
+      I2c -.-> I3
+      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json → build]
+      I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
     end
@@ -255,6 +259,20 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **শেখা:** inner page-এ hero-র h1-এর পরে সরাসরি card-এর h3 → Lighthouse "heading order" (৯৮)। প্রতিটা page-এ h1 → h2 → h3 রাখা (দরকারে `.sr-only` h2)।
 - **শেখা:** `standalone.py` আগে "HTML-এ নাম নেই এমন সব ছবি" map-এ ঢোকাত → multi-page-এ প্রতিটা page-এ সব ছবি (৯৫৫KB করে)। এখন শুধু `img/...${` template থাকলে map; page প্রতি ৫০–৬৩০KB।
 
+## 0.8 Owner panel demo (admin.html)
+- উদ্দেশ্য: client বুঝবে order/booking/lead **কোথায় যায়** — demo-তে নিজে order দিয়ে admin-এ সাথে সাথে দেখতে পায়।
+- Engine `templates/admin/admin-engine.html` + প্রতিটা demo-র `admin.config.js` (`window.ADMIN`: storage key, status, column, detail, seed data, chart) → `tools/build_admin.py <demo>` → `admin.html`।
+- Site-এ `adminSave(key, rec)` — localStorage-এ `{t, status:"new", mine:true}` সহ। Admin: seed + "আপনার" badge, ৪ সেকেন্ডে poll + `storage` event (live toast), status বদল, search, CSV, login (`#demo` সরাসরি ঢোকে), two-column layout, `noindex`।
+- ক্রম: build_admin → brand_assets (favicon) → standalone (এখন admin.html-ও dist-এ)।
+- সততা: সব data browser-এর ভেতরে, কোথাও পাঠানো হয় না — admin-এ আর popup-এ লেখা থাকে। আসল project-এ backend (Supabase ইত্যাদি) লাগবে — Real-use checklist।
+
+## 0.9 বাংলা/English toggle (i18n kit)
+- Kit `templates/i18n/i18n.js`: text node + placeholder/aria-label/alt/title + title + meta description বদলায়; `MutationObserver` দিয়ে JS-এর লেখাও; dict-এ না পেলে regex নিয়ম (সংখ্যা-সহ লেখা), তারপর বাংলা অঙ্ক → 0-9; মূল বাংলা WeakMap-এ, তাই ফেরত যাওয়া যায়।
+- **Heading block:** যেখানে `<em>` দিয়ে heading টুকরো, সেখানে পুরো innerHTML → English HTML (শব্দের ক্রম ঠিক রাখতে)।
+- ভাষা localStorage-এ (`sarathi-lang`), সব page-এ মনে থাকে; `?lang=en` link দিয়ে client-কে সরাসরি English পাঠানো যায়। Header-এ "EN / বাং" বোতাম (`data-i18n-skip`, নিজে অনুবাদ হয় না)।
+- কাজের ধারা: `tools/i18n_extract.py <demo>` (browser-এ render করে সব বাংলা → `src/i18n.en.json`, পুরনো অনুবাদ রাখে) → `""` গুলো অনুবাদ → JS-এ তৈরি লেখা হাতে যোগ → `build.py`।
+- Test: দুই ভাষায় coverage (বাকি বাংলা ০), responsive, Lighthouse, contrast, dynamic flow।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -461,3 +479,8 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - User: landing page নয়, business website — footer-এর প্রতিটা লিংক আলাদা page। ১৭ page: হোম, আমাদের কথা, টিম, সেবা + ৬টা সেবার page, Health Check, Case Study, প্যাকেজ (তুলনা টেবিল), FAQ (৮টা), যোগাযোগ (map জায়গা), গোপনীয়তা নীতি, শর্তাবলি।
 - নতুন: `src/build.py`, ThemeKit `site` key, tool-গুলো multi-page। Diagram-এ "Business website হলে" শাখা।
 - User: "perfect, কিছু content ফাঁকা — demo নাম দিয়ে ভরে দিন"। **নতুন নিয়ম:** demo-তে `[নাম]`, `[ঠিকানা]`, "Client logo ১"-এর মতো ফাঁকা জায়গা রাখা যাবে না — কাল্পনিক নাম/ঠিকানা/ইমেইল দিয়ে ভরা, আর পাশে ছোট করে "(demo)" / "কাল্পনিক" লেখা। Team: আরিফুর রহমান, নুসরাত জাহান FCA, তানভীর হাসান, সাবরিনা আক্তার; client wordmark: Kashful Textiles, Jhinuk Foods, Dheu Retail, Shalik IT, Nokshi Exports; ঠিকানা ধানমন্ডি; info@ / careers@sarathiadvisory.com। ফোন নম্বর placeholder (01XXX) থাকে — আসল কারো নম্বর যেন না হয়।
+
+### 2026-12-01 — Owner panel demo + বাংলা/English toggle (v3.1)
+- User-এর বাছাই: Owner panel — BiteBari, Toastiwala, Sarathi; ভাষা toggle — Sarathi business website।
+- নতুন: `templates/admin/`, `tools/build_admin.py`, `templates/i18n/i18n.js`, `tools/i18n_extract.py`; standalone-এ admin.html; ThemeKit-এর মতো দুইটাই reusable।
+- শেখা: টুকরো অনুবাদে heading-এর ক্রম ভুল → heading block; ইংরেজি লম্বা তাই EN-এ button wrap; admin status chip-এর রঙ `color-mix()` দিয়ে contrast ঠিক।

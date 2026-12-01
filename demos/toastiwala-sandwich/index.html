@@ -289,7 +289,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
     <span class="eyebrow">আড্ডার কম্বো</span>
     <h2>ভালো খাবার, ঠান্ডা পানীয় আর জমজমাট আড্ডা</h2>
     <p>যেকোনো ২টা স্যান্ডউইচ + ২টা কোল্ড কফি নিলে ফ্রাই একদম ফ্রি। বন্ধুদের নিয়ে চলে আসুন, বা বাসায় বসেই অর্ডার করুন।</p>
-    <div class="row"><button class="btn btn-sun" type="button" data-order="আড্ডার কম্বো — ২টা স্যান্ডউইচ + ২টা কোল্ড কফি + ফ্রি ফ্রাই">কম্বো অর্ডার করুন</button></div>
+    <div class="row"><button class="btn btn-sun" type="button" data-order="আড্ডার কম্বো — ২টা স্যান্ডউইচ + ২টা কোল্ড কফি + ফ্রি ফ্রাই" data-type="কম্বো" data-price="780" data-item="আড্ডার কম্বো">কম্বো অর্ডার করুন</button></div>
   </div>
   <div class="ph"><span class="pi"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/></svg></span><img src="img/club.webp" alt="প্লেটে ক্লাব স্যান্ডউইচ" width="800" height="800" loading="lazy" onerror="this.remove()"></div>
 </div></div></section>
@@ -338,7 +338,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
     <p style="margin:12px 0 0;color:var(--muted)">১২ ইঞ্চি সাব রোলে ধোঁয়াটে বিফ, গলানো চিজ, ক্যারামেলাইজড পেঁয়াজ আর ক্যাপসিকাম — সাথে ফ্রাই আর কোল্ড ড্রিংক।</p>
     <div class="price-big"><b>৳৪৯০</b><s>৳৬২০</s></div>
     <div class="cd" id="cd" aria-label="অফার শেষ হতে বাকি"><div><b id="cdD">০</b><span>দিন</span></div><div><b id="cdH">০</b><span>ঘণ্টা</span></div><div><b id="cdM">০</b><span>মিনিট</span></div><div><b id="cdS">০</b><span>সেকেন্ড</span></div></div>
-    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><button class="btn btn-leaf" type="button" data-order="সপ্তাহের স্পেশাল — লোডেড বিফ সাব + ফ্রাই + ড্রিংক (৳৪৯০)">অফারটা নিন</button><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a></div>
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><button class="btn btn-leaf" type="button" data-order="সপ্তাহের স্পেশাল — লোডেড বিফ সাব + ফ্রাই + ড্রিংক (৳৪৯০)" data-type="সপ্তাহের অফার" data-price="490" data-item="লোডেড বিফ সাব">অফারটা নিন</button><a class="btn btn-line" href="tel:+8801XXXXXXXXX" data-tel>কল করুন</a></div>
   </div>
 </div></section>
 
@@ -364,7 +364,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
         <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h3>লিংক</h3><ul><li><a href="#menu">মেনু</a></li><li><a href="#build">নিজে বানান</a></li><li><a href="#delivery">ডেলিভারি</a></li><li><a href="#special">সপ্তাহের অফার</a></li></ul></div>
+    <div><h3>লিংক</h3><ul><li><a href="#menu">মেনু</a></li><li><a href="#build">নিজে বানান</a></li><li><a href="#delivery">ডেলিভারি</a></li><li><a href="#special">সপ্তাহের অফার</a></li><li><a href="admin.html">Owner panel (demo)</a></li></ul></div>
     <div><h3>যোগাযোগ</h3><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[দোকানের ঠিকানা]</li><li>প্রতিদিন সকাল ৯টা – রাত ১১টা</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">২০২৬</span> <span data-brand-name>Toastiwala</span>। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
@@ -383,6 +383,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
     <div class="msg" id="waMsg"></div>
     <a class="btn btn-leaf" id="waGo" href="#" target="_blank" rel="noopener">WhatsApp খুলুন</a>
     <button class="btn btn-line" type="button" data-close>পরে করব</button>
+    <a class="btn btn-sun" href="admin.html#demo">🔐 দোকানের মালিক অর্ডার কোথায় দেখবেন? →</a>
     <p class="demo-note">Demo: আসল website-এ দোকানের WhatsApp নম্বর বসবে।</p>
   </div>
 </dialog>
@@ -406,6 +407,8 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
   document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
   document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
 
+  // demo owner panel (admin.html) — শুধু এই browser-এর localStorage-এ জমা, কোথাও পাঠানো হয় না
+  const adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
   const PIC = '<span class="pi"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L12 5l8 14z"/><path d="M6.5 15h11"/></svg></span>';
   const MENU = [
     { id: "club", name: "ক্লাসিক ক্লাব", d: "চিকেন, ডিম, চিজ, টমেটো — তিন স্তরের টোস্ট", p: 320 },
@@ -413,7 +416,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
     { id: "veggie", name: "ফ্রেশ ভেজি", d: "শসা, টমেটো, লেটুস, ক্যাপসিকাম, চিজ", p: 220 },
     { id: "egg", name: "ডিম-চিজ ব্রেকফাস্ট", d: "ব্রিওশ বানে ভাজা ডিম আর গলানো চিজ", p: 190 }
   ];
-  $("mgrid").innerHTML = MENU.map(m => `<article class="mc reveal"><div class="ph">${PIC}<img src="img/${m.id}.webp" alt="${m.name} স্যান্ডউইচ" loading="lazy" onerror="this.remove()"></div><h3>${m.name}</h3><p>${m.d}</p><span class="pr">${tk(m.p)}</span><button class="btn btn-sun" type="button" data-order="${m.name} (${tk(m.p)}) × ১">অর্ডার</button></article>`).join("");
+  $("mgrid").innerHTML = MENU.map(m => `<article class="mc reveal"><div class="ph">${PIC}<img src="img/${m.id}.webp" alt="${m.name} স্যান্ডউইচ" loading="lazy" onerror="this.remove()"></div><h3>${m.name}</h3><p>${m.d}</p><span class="pr">${tk(m.p)}</span><button class="btn btn-sun" type="button" data-order="${m.name} (${tk(m.p)}) × ১" data-type="মেনু" data-price="${m.p}" data-item="${m.name}">অর্ডার</button></article>`).join("");
 
   // builder
   const OPT = {
@@ -437,18 +440,19 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
   document.addEventListener("click", e => {
     const c = e.target.closest(".chip");
     if (c) { const k = c.dataset.k, i = +c.dataset.i; if (OPT[k].multi) { const j = sel[k].indexOf(i); j >= 0 ? sel[k].splice(j, 1) : sel[k].push(i); } else sel[k] = [i]; render(); return; }
-    const o = e.target.closest("[data-order]"); if (o) { openWA("অর্ডার:\n" + o.dataset.order); }
+    const o = e.target.closest("[data-order]"); if (o) { const pr = +o.dataset.price || 0; openWA("অর্ডার:\n" + o.dataset.order, { type: o.dataset.type, summary: o.dataset.order, total: pr + (pr >= CONFIG.freeOver ? 0 : CONFIG.delivery), itemsArr: [[o.dataset.item, 1]] }); }
   });
   $("qMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); render(); });
   $("qPlus").addEventListener("click", () => { qty = Math.min(20, qty + 1); render(); });
   $("bOrder").addEventListener("click", () => {
     const pick = k => sel[k].map(i => OPT[k].items[i][0]).join(", ") || "নেই";
     const sub = unit() * qty, del = sub >= CONFIG.freeOver ? 0 : CONFIG.delivery;
-    openWA(`নিজের বানানো স্যান্ডউইচ × ${bn(qty)}\nরুটি: ${pick("bread")}\nফিলিং: ${pick("fill")}\nExtra: ${pick("extra")}\nসাইজ: ${pick("size")}\nদাম: ${tk(sub)} + ডেলিভারি ${del ? tk(del) : "ফ্রি"} = ${tk(sub + del)}`);
+    openWA(`নিজের বানানো স্যান্ডউইচ × ${bn(qty)}\nরুটি: ${pick("bread")}\nফিলিং: ${pick("fill")}\nExtra: ${pick("extra")}\nসাইজ: ${pick("size")}\nদাম: ${tk(sub)} + ডেলিভারি ${del ? tk(del) : "ফ্রি"} = ${tk(sub + del)}`, { type: "নিজে বানানো", summary: `${pick("bread")} + ${pick("fill")}${sel.extra.length ? " + " + pick("extra") : ""}, ${pick("size")} × ${bn(qty)}`, total: sub + del, itemsArr: [[pick("fill"), qty]].concat(sel.extra.map(i => [OPT.extra.items[i][0], qty])) });
   });
 
   const dWA = $("wa"), dSub = $("subOk");
-  function openWA(body){
+  function openWA(body, meta){
+    if (meta) adminSave("toastiwala-admin:orders", Object.assign({ id: "TW-" + String(Date.now()).slice(-5), name: "আপনি (demo)", phone: "" }, meta));
     const t = "আসসালামু আলাইকুম, " + body + "\nঠিকানা: ";
     $("waMsg").textContent = t; $("waGo").href = wa(t);
     dWA.showModal ? dWA.showModal() : dWA.setAttribute("open", "");
@@ -458,7 +462,7 @@ dialog.mod::backdrop{background:rgba(30,22,4,.55);backdrop-filter:blur(4px)}
   $("subBtn").addEventListener("click", () => {
     const v = $("subPhone").value.trim();
     if (!v) { $("subErr").hidden = false; return; }
-    $("subErr").hidden = true; $("subPhone").value = "";
+    $("subErr").hidden = true; adminSave("toastiwala-admin:subs", { id: "SB-" + String(Date.now()).slice(-5), phone: v, source: "Website — অফার form" }); $("subPhone").value = "";
     dSub.showModal ? dSub.showModal() : dSub.setAttribute("open", "");
   });
 
