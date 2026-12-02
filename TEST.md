@@ -32,6 +32,7 @@
 | Lighthouse | index, contact, calculator, case, index-EN, careers-EN: Accessibility ১০০ · BP ১০০ · SEO ১০০ · Performance ৯১–৯৬ ✅ |
 | Contrast | প্রথমে demo ribbon-এর "AI" ৩.০৬ (`.pill` class সংঘর্ষ) ❌ → সব page ০ ✅ |
 | ছবি | ১২টা ছবিতে brand logo blur, crop দিয়ে আগে-পরে যাচাই ✅ |
+| User review | Prosar Consulting — "perfect" ✅ |
 
 ### 2026-12-01 — Admin panel v2 (BiteBari, Toastiwala, Sarathi)
 | Gate | ফল |

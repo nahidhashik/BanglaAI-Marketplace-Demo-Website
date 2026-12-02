@@ -506,3 +506,4 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 ### 2026-12-02 — Prosar Consulting (v3.3)
 - User: blue consulting reference দিয়ে "make this type of business site" → ২৩ page business website + Admin panel + বাংলা/English।
 - শেখা: ThemeKit class নামের সংঘর্ষ (`.pill`); inline `style="grid-template-columns:…"` media query-কে আটকে দেয় → class দিয়ে; Admin feed-এর grid-এ `minmax(0,1fr)` না দিলে ৩২০px-এ overflow (সব demo-র admin-এ ঠিক করা)।
+- User: Prosar Consulting (২৩ page + Admin + বাংলা/English) — "perfect" ✅
