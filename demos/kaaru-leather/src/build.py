@@ -237,7 +237,7 @@ def page(fname, title, desc, body, js=""):
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 {CSS}
 </style>
@@ -268,7 +268,7 @@ PAGES["index.html"] = ("হাতে বানানো চামড়ার �
     <p class="lead">একটা ভালো ব্যাগ বছরের পর বছর সঙ্গী হয়। ঢাকার atelier-এ একজন কারিগরের হাতে শুরু থেকে শেষ পর্যন্ত সেলাই করা — দিনের পর দিন আরও সুন্দর হয়।</p>
     <div class="row"><a class="btn btn-green" href="shop.html">এখনই কিনুন →</a><a class="btn btn-line" href="about.html">Atelier দেখুন</a></div>
     <div class="perks"><span><i>{ic("truck", 18)}</i>৳৫,০০০+ ফ্রি ডেলিভারি</span><span><i>{ic("shield", 18)}</i>১ বছরের warranty</span><span><i>{ic("hand", 18)}</i>হাতে সেলাই</span></div></div>
-  <div class="hv">{ph("hero", "Cream লিনেন পোশাকে একজন নারী হাতে cognac রঙের চামড়ার tote ধরে আছেন", 1400, 1540, lazy=False)}
+  <div class="hv">{ph("hero", "Cream লিনেন পোশাকে একজন নারী কাঁধে cognac রঙের চামড়ার tote নিয়ে দাঁড়িয়ে", 1400, 763, lazy=False)}
     <div class="side-ic">{"".join(f'<a href="product-{i}.html" aria-label="{PI[i]["n"]}">{ph(i, "", 120, 120)}</a>' for i in ["tote", "cross", "clutch"])}</div>
     <div class="stamp"><b>-১০%</b><span>প্রথম অর্ডারে</span></div></div>
 </div></section>
