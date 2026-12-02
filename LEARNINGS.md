@@ -35,7 +35,7 @@ flowchart TD
       I2b -.-> I3
       I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
-      I2b -.->|E-commerce shop হলে| I2e[shop · product page · cart drawer · wishlist<br/>checkout + coupon + order track<br/>localStorage → Admin অর্ডার]
+      I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
@@ -296,6 +296,12 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **i18n:** কেনাকাটার dynamic লেখা অনেক — product-এর নাম dict-এ রেখে regex দিয়ে জোড়া (`Cart-এ যোগ করুন: (.+)`, `(.+) · (.+)`, `(.+) ×(\S+)`, `✓ (.+)`), meta description-ও regex (`নাম — বিবরণ দাম ৳…`)। Test-এ `৳` (U+09F3) বাংলা block-এ পড়ে — বাকি-বাংলা খোঁজার regex থেকে বাদ দিন। `""` অনুবাদ dict-এ গেলে kit লেখা মুছে দেয় → build-এ খালি value বাদ।
 - **dist:** JS দিয়ে বানানো `img/${…}` path base64 হয় না আর প্রতিটা page-এ সব ছবি ঢুকে ৩ MB হয় (মোট ৯৬ MB) → এই shop-এর dist = HTML + `img/` copy (৫.৬ MB), artifact-ও সেভাবে publish।
 
+## 0.13 Kaaru — দ্বিতীয় e-commerce (চামড়ার ব্যাগ), আগের shop-এর engine থেকে
+- Reference: সাদা/ivory luxury handbag shop — পেছনে বড় serif watermark, কালো pill বোতাম, Shop by Category, "Designed to Last Beyond Trends", "Signature Pieces", "Crafted to Be Carried", রিভিউ।
+- **দ্রুত বানানোর উপায়:** Mrinmoy-র `build.py` একটা script দিয়ে কপি করে শুধু data (পণ্য, category, রং, FAQ, রিভিউ), home page, gifts/about/care page আর লেখা বদল (`/tmp`-এর transform script, assert দিয়ে প্রতিটা replace একবার)। Cart/checkout/track/wishlist JS হুবহু — তাই পুরো flow প্রথম চেষ্টাতেই চলেছে। i18n-এ Mrinmoy-র ২৩৯টা অনুবাদ আবার কাজে লেগেছে।
+- Style: CSS variable-এর নাম একই রেখে মান বদল (`--green` = প্রায় কালো, `--clay` = caramel), font Cormorant Garamond; নিচে "Kaaru overrides" অংশ।
+- **শেখা:** (১) override-এ `.hero .wrap>*{position:relative}` দিলে watermark-এর `position:absolute`-ও মুছে যায় → `>*:not(.wm)`। (২) override নিচে লিখলে আগের media query হেরে যায় (mobile-এ hero ২ column থেকে যায়) → override-এর জন্য নিজের media query। (৩) মাপ অনুযায়ী দাম আগে "দামের ৪৫% × ধাপ" ছিল (crockery সেটের জন্য) — বেল্টের মাপে ভুল দাম হতো → পণ্যপ্রতি `sa` (প্রতি ধাপে কত টাকা বাড়ে)। (৪) Watermark-এর ছোট font ৩২০px-এ বাইরে যায় → `clamp(60px,…)`।
+
 ## 0.12 Admin panel v3 — সব demo-তে, নতুন feature
 - User: "সব demo-তে admin panel আছে কিনা দেখুন, না থাকলে বানান; আগেরগুলো বিশ্লেষণ করে দরকারি feature যোগ করুন।" Audit: ১৬টার মধ্যে ৫টায় ছিল, ১১টায় ছিল না।
 - **বিশ্লেষণে যা কম ছিল → যোগ হলো (engine v3, সব admin-এ একসাথে):** (১) **গ্রাহক** page — সব section ফোন নম্বর দিয়ে এক করে কতবার, মোট কেনাকাটা, নতুন/ফিরে আসা/VIP, history + কল/WhatsApp, CSV। (২) তালিকায় **তারিখ filter** (আজ / ৭ দিন / এই মাস) আর সেই সময়ের মোট। (৩) প্রতিটা record-এ **ভেতরের নোট** (📝 চিহ্ন)। (৪) টাকার section-এ **রসিদ print** (`#prt` + `body.printing`)। (৫) config-এ `stock` থাকলে **স্টক** page — শুরু + নতুন মাল − website বিক্রি, "＋ মাল এসেছে", কম স্টকের সতর্কতা ড্যাশবোর্ডে। (৬) মাসের প্রথম ৬ দিন ড্যাশবোর্ডের KPI-তে গত পুরো মাস (আগে ২ তারিখে "খরচ ৳০, margin ১০০%" দেখাত)।
@@ -519,6 +525,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-02 — Kaaru চামড়ার ব্যাগ e-commerce (v3.6)
+- User: সাদা luxury handbag reference দিয়ে "now make this type of e-commerce site" → ২৬ page shop + Admin (স্টক) + বাংলা/English; Gemini prompt দেওয়া হয়েছে, ছবি আসার আগে placeholder দিয়ে বানানো।
 
 ### 2026-12-02 — Admin panel v3 সব demo-তে (v3.5)
 - User: "সব demo-তে admin panel দিন, আগেরগুলো বিশ্লেষণ করে আরও feature যোগ করুন" → ১১টা নতুন admin + engine v3 (গ্রাহক, স্টক, তারিখ filter, নোট, রসিদ)।

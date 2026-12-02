@@ -20,6 +20,17 @@
 
 ## Test result
 
+### 2026-12-02 — Kaaru (চামড়ার ব্যাগ e-commerce, ২৬ page + Admin)
+| Gate | ফল |
+|---|---|
+| JS error | ২৬ page + admin — ০ ✅ (ছবি এখনো placeholder) |
+| Shop flow | Filter: সব ১২, ওয়ালেট ও ছোট ৩, ≤৳৫,০০০ ৪, `#cat-work` ৩, header search ✅ · Cart toast + badge, wishlist, স্টক শেষে বোতাম বন্ধ, zoom ✅ · মাপের দাম প্রথমে ভুল (১৬ ইঞ্চি = ৳১৫,২২৫) ❌ → পণ্যপ্রতি `sa` (৳১১,৫০০) ✅ |
+| Checkout → Admin → Track | ভুল ফর্মে error, ভুল coupon, KAARU10 −১০%, bKash অর্ডার KR-xxxxx, Admin-এ status বদল → ট্র্যাক বদলায়, KR-DEMO ✅ |
+| Admin | গ্রাহক, তারিখ filter, নোট, রসিদ, স্টক (১২ পণ্য, "মাল এসেছে"), হিসাব ২০২৫ margin ২০% ✅ |
+| বাংলা/English | ২৬ page + toast/drawer/checkout/track-এ বাকি বাংলা ০ ✅ (`(.+) \((.+)\)` regex যোগ) |
+| Responsive | ২ ভাষা × ৯ width × ২৭ page — প্রথমে watermark ৩২০px-এ বাইরে ❌ → ০ ✅ |
+| Contrast | সব ThemeKit রঙে ০ ✅ |
+
 ### 2026-12-02 — Admin panel v3 (১৬টা demo)
 | Gate | ফল |
 |---|---|
