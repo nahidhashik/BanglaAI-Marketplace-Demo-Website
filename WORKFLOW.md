@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v3.3 · **শেষ update:** 2026-12-02
+> **Workflow version:** v3.4 · **শেষ update:** 2026-12-02
 
 ---
 
@@ -74,10 +74,12 @@ flowchart TD
       I2b -.-> I3
       I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
       I2c -.-> I3
+      I2b -.->|E-commerce shop হলে| I2e[shop · product page · cart drawer · wishlist<br/>checkout + coupon + order track<br/>localStorage → Admin অর্ডার]
+      I2e -.-> I2c
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
-      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
+      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়<br/>JS দিয়ে ছবি বসানো shop হলে: HTML + img/ copy]
     end
 
     I4 --> J
@@ -339,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v3.4 | 2026-12-02 | **Mrinmoy** — প্রথম e-commerce shop (২৫ page): shop filter, product variant, cart drawer, wishlist, checkout + coupon, অর্ডার ট্র্যাক ↔ Admin status; diagram-এ "E-commerce shop" শাখা; shop-এর dist = HTML + img/ |
 | v3.3 | 2026-12-02 | **Prosar Consulting** (২৩ page, light/blue design): Growth Calculator, calendar booking + .ics, case detail page; i18n-এ `i18n.blocks.json`; admin feed overflow fix; ThemeKit ribbon-এর `.pill` class-এর সাথে নাম মিলে যাওয়ার শিক্ষা |
 | v3.2 | 2026-12-01 | **Admin panel v2** (নাম Owner → Admin): পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি (P&L), মাসিক/বাৎসরিক হিসাব, লক্ষ্য + forecast, ২৪ মাসের demo ledger (`finance` config, retail / invoice) |
 | v3.1 | 2026-12-01 | **Admin panel** (`build_admin.py`, BiteBari/Toastiwala/Sarathi) + **বাংলা/English toggle** (i18n kit, Sarathi); standalone-এ admin.html; diagram-এ দুইটা নতুন শাখা |

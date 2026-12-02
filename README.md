@@ -21,6 +21,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
 | BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
 | Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
+| Mrinmoy — **E-commerce shop (২৫ page)**, crockery reference: All Products (category chip, দাম slider, sort, search), ১২টা product page (রঙ/সেট variant, gallery zoom, stock), cart drawer, wishlist, checkout (এলাকা অনুযায়ী ডেলিভারি, coupon MATI15/GIFT200, COD/bKash/Nagad), অর্ডার ট্র্যাক — **বাংলা/English** + **Admin panel** (অর্ডার status → ট্র্যাক page, retail হিসাব) | [`demos/mrinmoy-crockery/`](demos/mrinmoy-crockery/index.html) |
 | Prosar Consulting — **Business website (২৩ page)**, blue corporate reference: Growth Calculator, calendar booking + .ics, case study (আগে-পরে), Insights, Careers, Industries — **বাংলা/English toggle** + **Admin panel** (বুকিং, আবেদন, calculator lead, subscriber + হিসাব) | [`demos/prosar-consulting/`](demos/prosar-consulting/index.html) |
 | Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Admin panel** | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
 
@@ -75,10 +76,12 @@ flowchart TD
       I2b -.-> I3
       I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
       I2c -.-> I3
+      I2b -.->|E-commerce shop হলে| I2e[shop · product page · cart drawer · wishlist<br/>checkout + coupon + order track<br/>localStorage → Admin অর্ডার]
+      I2e -.-> I2c
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
-      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
+      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়<br/>JS দিয়ে ছবি বসানো shop হলে: HTML + img/ copy]
     end
 
     I4 --> J

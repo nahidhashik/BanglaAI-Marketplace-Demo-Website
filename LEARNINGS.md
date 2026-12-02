@@ -35,10 +35,12 @@ flowchart TD
       I2b -.-> I3
       I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
       I2c -.-> I3
+      I2b -.->|E-commerce shop হলে| I2e[shop · product page · cart drawer · wishlist<br/>checkout + coupon + order track<br/>localStorage → Admin অর্ডার]
+      I2e -.-> I2c
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
-      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
+      I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়<br/>JS দিয়ে ছবি বসানো shop হলে: HTML + img/ copy]
     end
 
     I4 --> J
@@ -285,6 +287,15 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - ছবি: user-এর ১২টা Gemini ছবি — hp/Apple/Dell logo, "MacBook Pro" লেখা আর supermarket কর্মীর apron-এর লেখা blur; crop করে আগে-পরে দেখে নিশ্চিত (প্রথম চেষ্টায় ভুল জায়গায় blur হয়েছিল, ২টা logo বাদ পড়েছিল)।
 - Admin `finance` (invoice mode, বড় corporate fee): প্রথম চেষ্টায় margin ৩–৪% আর অর্ধেক মাস ক্ষতি → বেতন/ভাড়া কমিয়ে, প্রজেক্ট base বাড়িয়ে ১৩% → ২১%, ক্ষতি শুধু রমজান/ঈদের মাসে।
 
+## 0.11 Mrinmoy — প্রথম e-commerce shop (multi-page)
+- Reference: cream + গাঢ় সবুজ crockery shop-এর "All Products" page (category chip + product grid)। নতুন `style.css` (Fraunces + Hind Siliguri), রঙ: সবুজ `#1F3B2D`, clay `#A85A22`, cream `#F6F1E9`।
+- **২৫ page:** home, shop, ১২টা product page, cart, wishlist, checkout, track, gifts, about, contact, faq, shipping, privacy, terms + admin।
+- **Shop engine (`window.MR`):** পণ্যের data একবার `build.py`-এ → HTML card আর JS দুটোতেই। Cart `mrinmoy-cart` [{id,q,c,s}], wishlist `mrinmoy-wish` (localStorage); সেটের দাম `p + round(p*0.45*index)`; ৳৩,০০০-এ ফ্রি ডেলিভারি bar; coupon MATI15 (১৫%) / GIFT200 (৳২০০, min ৳২,০০০)।
+- **Checkout → Admin → Track:** অর্ডার `adminSave("orders", …)`; ট্র্যাক page Admin-এর status পড়ে timeline দেখায় (new → confirmed → packed → shipped → done; cancel আলাদা)। Client-কে দেখানোর সময় সবচেয়ে বেশি কাজের: অর্ডার দিন → Admin-এ status বদলান → ট্র্যাক page বদলে যায়।
+- **শেখা:** (১) একই page-এ `shop.html#cat-x` link চাপলে page reload হয় না → `hashchange` listener লাগে। (২) `.optc span:last-child` দামের জন্য লেখা ছিল, কিন্তু payment option-এ একটাই span → লেখা ডানে সরে গিয়েছিল; `span+span` দিন। (৩) বন্ধ off-canvas drawer-এ `aria-hidden` + ভেতরে বোতাম = Lighthouse fail → `inert`। (৪) ThemeKit-এর হালকা accent-এ সাদা লেখা fail → map-এ `U.readable(accent, "#FFFFFF", 4.6)`।
+- **i18n:** কেনাকাটার dynamic লেখা অনেক — product-এর নাম dict-এ রেখে regex দিয়ে জোড়া (`Cart-এ যোগ করুন: (.+)`, `(.+) · (.+)`, `(.+) ×(\S+)`, `✓ (.+)`), meta description-ও regex (`নাম — বিবরণ দাম ৳…`)। Test-এ `৳` (U+09F3) বাংলা block-এ পড়ে — বাকি-বাংলা খোঁজার regex থেকে বাদ দিন। `""` অনুবাদ dict-এ গেলে kit লেখা মুছে দেয় → build-এ খালি value বাদ।
+- **dist:** JS দিয়ে বানানো `img/${…}` path base64 হয় না আর প্রতিটা page-এ সব ছবি ঢুকে ৩ MB হয় (মোট ৯৬ MB) → এই shop-এর dist = HTML + `img/` copy (৫.৬ MB), artifact-ও সেভাবে publish।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -502,6 +513,10 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-02 — Mrinmoy crockery e-commerce (v3.4)
+- User: crockery shop "All Products" reference দিয়ে "now make this type of e commerce site" → ২৫ page shop + cart/checkout/track + Admin + বাংলা/English; ২০টা Gemini ছবি বসানো।
+- শেখা: hashchange, `inert` drawer, ThemeKit accent readable, shop-এর dist-এ base64 নয়।
 
 ### 2026-12-02 — Prosar Consulting (v3.3)
 - User: blue consulting reference দিয়ে "make this type of business site" → ২৩ page business website + Admin panel + বাংলা/English।

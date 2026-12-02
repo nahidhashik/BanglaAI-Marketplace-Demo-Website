@@ -20,6 +20,20 @@
 
 ## Test result
 
+### 2026-12-02 — Mrinmoy (নতুন e-commerce shop, ২৫ page + Admin)
+| Gate | ফল |
+|---|---|
+| JS error / ভাঙা ছবি | ২৫ page + admin — ০ ✅ |
+| Shop flow | Filter: সব ১২, মগ ২, ≤৳১,০০০ ৪, `#cat-mug` link ২ (একই page-এ hash বদলালেও — প্রথমে কাজ করেনি ❌ → hashchange ✅), header search ✅ · Cart: toast + badge, ৬টার সেটের দাম, স্টক শেষ পণ্যে বোতাম বন্ধ, পরিমাণ +/− ✅ · Wishlist যোগ/সরানো ✅ |
+| Checkout | খালি ফর্মে error, ঢাকার বাইরে ৳১৫০ / ৳৩,০০০+ ফ্রি, ভুল coupon বার্তা, MATI15 −১৫%, GIFT200 (min ৳২,০০০), bKash-এ অর্ডার → নম্বর MR-xxxxx, cart খালি ✅ |
+| Site → Admin → Track | অর্ডার Admin-এ "আপনার"; Admin-এ status "পথে আছে" করলে ট্র্যাক page-এ সাথে সাথে বদলায় ✅ · MR-DEMO ✅ · যোগাযোগ form ও newsletter → Admin ✅ |
+| Admin হিসাব | retail mode: ২০২৫ margin ১২%, ২০২৬ ১৮%, প্রবৃদ্ধি ২০%, ক্ষতি শুধু জুলাই ২০২৫ ✅ |
+| বাংলা/English | ৪৪৭টা dict string + ২৫ heading block + ১১০-এর বেশি লেখা regex দিয়ে (রিভিউ সংখ্যা, "Cart-এ যোগ করুন: …", meta description, স্টক, ছাড়, ✓ coupon); toast, cart drawer, checkout, coupon, ট্র্যাক status-সহ বাকি বাংলা ০ ✅ |
+| Responsive | ২ ভাষা × ৯ width × ২৬ page — ০ ✅ (cart drawer, chip-scroll, zoom করা gallery বাদ দিয়ে মাপা) |
+| Lighthouse | index ৮৪/১০০/১০০/১০০ · product ৮৯/১০০/১০০/১০০ · shop ৮০/১০০/১০০/১০০ (প্রথমে h1→h3 ❌ → লুকানো h2 ✅) · checkout ৯৭/১০০/১০০/১০০ · index-EN ৮৪/১০০/১০০/১০০ ✅ · বন্ধ cart drawer-এ focusable ❌ → `inert` ✅ |
+| Contrast | প্রথমে clay বোতাম ৪.৩২ ❌ → `#A85A22` (৫.০৬); ThemeKit-এর ৫টা preset-এ ৩.৭ ❌ → `U.readable(…,"#FFFFFF",4.6)` → সব রঙে ০ ✅ |
+| ছবি | User-এর ২০টা Gemini ছবি → ১৮টা webp (২টা duplicate বাদ); প্রথমে ৪টা ভুল মিলানো (মগ/gift/potter/hero) → contact sheet দেখে ঠিক ✅ |
+
 ### 2026-12-02 — Prosar Consulting (নতুন business website, ২৩ page + Admin)
 | Gate | ফল |
 |---|---|
