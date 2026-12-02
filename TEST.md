@@ -20,6 +20,19 @@
 
 ## Test result
 
+### 2026-12-02 — Prosar Consulting (নতুন business website, ২৩ page + Admin)
+| Gate | ফল |
+|---|---|
+| JS error / ভাঙা ছবি | ২৩ page — ০ ✅ |
+| Click flow | Calculator: slider → chart/টেবিল বদলায়, খালি lead-এ error, lead সেভ ✅ · Booking: তারিখ ছাড়া submit-এ error, তারিখ → খালি slot ২/৫, সময় + online → সারাংশ, confirm, `.ics` download (সঠিক সময়) ✅ · Careers আবেদন ✅ · Insights filter + popup ✅ · Newsletter (ভুল ইমেইলে বার্তা) ✅ · Case filter ✅ |
+| Site → Admin | বুকিং → Admin feed-এ "আপনার", বুকিং টেবিলে তারিখ/সময়/অফিস ✅; ৪টা section (বুকিং, calculator lead, আবেদন, subscriber) ✅ |
+| Admin হিসাব | ২০২৫ margin ১৩%, ২০২৬ ২১%, প্রবৃদ্ধি ৭%; প্রথম চেষ্টায় ৩–৪% আর ৬টা ক্ষতির মাস ❌ → ঠিক ✅ |
+| বাংলা/English | ২৩ page `?lang=en`-এ বাকি বাংলা ০ ✅ · ৪৭টা heading block · তারিখ/সময়/কোটি-লাখ regex ✅ · "বুক হয়ে গেছে" aria প্রথমে বাংলা থেকে গিয়েছিল ❌ → ঠিক ✅ |
+| Responsive | ২ ভাষা × ৯ width × ২৪ page — প্রথমে case page (inline ২ column) আর admin feed (৩২০px) overflow ❌ → ০ ✅ |
+| Lighthouse | index, contact, calculator, case, index-EN, careers-EN: Accessibility ১০০ · BP ১০০ · SEO ১০০ · Performance ৯১–৯৬ ✅ |
+| Contrast | প্রথমে demo ribbon-এর "AI" ৩.০৬ (`.pill` class সংঘর্ষ) ❌ → সব page ০ ✅ |
+| ছবি | ১২টা ছবিতে brand logo blur, crop দিয়ে আগে-পরে যাচাই ✅ |
+
 ### 2026-12-01 — Admin panel v2 (BiteBari, Toastiwala, Sarathi)
 | Gate | ফল |
 |---|---|

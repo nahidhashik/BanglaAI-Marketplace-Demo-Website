@@ -35,7 +35,7 @@ flowchart TD
       I2b -.-> I3
       I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
       I2c -.-> I3
-      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json → build]
+      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
@@ -277,6 +277,14 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - কাজের ধারা: `tools/i18n_extract.py <demo>` (browser-এ render করে সব বাংলা → `src/i18n.en.json`, পুরনো অনুবাদ রাখে) → `""` গুলো অনুবাদ → JS-এ তৈরি লেখা হাতে যোগ → `build.py`।
 - Test: দুই ভাষায় coverage (বাকি বাংলা ০), responsive, Lighthouse, contrast, dynamic flow।
 
+## 0.10 Prosar Consulting — দ্বিতীয় business website (light corporate design)
+- Reference: সাদা + royal blue corporate consulting template। Sarathi-র (গাঢ় wine) CSS নেওয়া হয়নি — নতুন `style.css` (Plus Jakarta Sans + Hind Siliguri), শুধু tool আর kit একই: ThemeKit, i18n kit, adminSave, Admin engine, standalone।
+- **নতুন feature:** Growth Calculator (slider → ৩ বছরের SVG chart + টেবিল + lead form), calendar booking (পরের ১০ কর্মদিবস, রবি–বৃহস্পতি; কিছু slot demo-তে "বুক হয়ে গেছে"; confirm-এ `.ics` file), case study-র আলাদা page (৪ ধাপ + আগে-পরে bar), Insights (filter + পড়ার popup), Careers (আবেদন popup → Admin), footer newsletter → Admin।
+- **Class নামের সংঘর্ষ:** ThemeKit-এর demo ribbon `.pill` class ব্যবহার করে — site-এর `.pill b{background:var(--blue)}` ribbon-এর "AI" লেখার পেছনে নীল বসিয়ে contrast ৩.০৬ করেছিল। Site CSS-এ ribbon/ThemeKit-এর class নাম (`pill`, `wa`, `rx`, `hide-sm`) ব্যবহার করবেন না।
+- **i18n:** ৪৭টা heading `<em>` দিয়ে টুকরো — সেগুলো `src/i18n.blocks.json`-এ পুরো heading হিসেবে; JS-এর তারিখ/সময়/টাকা regex নিয়মে (`বৃহস্পতিবার, ৩ ডিসেম্বর` → `Thursday, 3 December`, `৳১৭.৩ কোটি` → `৳17.3 crore`)। kit regex-এর group আবার অনুবাদ করে, তাই বার/মাসের নাম dict-এ রাখলেই চলে।
+- ছবি: user-এর ১২টা Gemini ছবি — hp/Apple/Dell logo, "MacBook Pro" লেখা আর supermarket কর্মীর apron-এর লেখা blur; crop করে আগে-পরে দেখে নিশ্চিত (প্রথম চেষ্টায় ভুল জায়গায় blur হয়েছিল, ২টা logo বাদ পড়েছিল)।
+- Admin `finance` (invoice mode, বড় corporate fee): প্রথম চেষ্টায় margin ৩–৪% আর অর্ধেক মাস ক্ষতি → বেতন/ভাড়া কমিয়ে, প্রজেক্ট base বাড়িয়ে ১৩% → ২১%, ক্ষতি শুধু রমজান/ঈদের মাসে।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -494,3 +502,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-02 — Prosar Consulting (v3.3)
+- User: blue consulting reference দিয়ে "make this type of business site" → ২৩ page business website + Admin panel + বাংলা/English।
+- শেখা: ThemeKit class নামের সংঘর্ষ (`.pill`); inline `style="grid-template-columns:…"` media query-কে আটকে দেয় → class দিয়ে; Admin feed-এর grid-এ `minmax(0,1fr)` না দিলে ৩২০px-এ overflow (সব demo-র admin-এ ঠিক করা)।

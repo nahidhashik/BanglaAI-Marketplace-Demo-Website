@@ -21,6 +21,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
 | BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
 | Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
+| Prosar Consulting — **Business website (২৩ page)**, blue corporate reference: Growth Calculator, calendar booking + .ics, case study (আগে-পরে), Insights, Careers, Industries — **বাংলা/English toggle** + **Admin panel** (বুকিং, আবেদন, calculator lead, subscriber + হিসাব) | [`demos/prosar-consulting/`](demos/prosar-consulting/index.html) |
 | Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Admin panel** | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
@@ -74,7 +75,7 @@ flowchart TD
       I2b -.-> I3
       I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
       I2c -.-> I3
-      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json → build]
+      I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
       I2 --> I3[brand_assets.py — logo.svg + favicon<br/>make_og.py — share ছবি + gallery thumbnail]
       I3 --> I4[standalone.py — ছবি base64 করে HTML-এর ভেতরে<br/>dist/ — export/download করলেও সব দেখায়]
@@ -162,6 +163,7 @@ Header-এ **EN / বাং** বোতাম — পুরো site ইংরে
 ```
 python3 tools/i18n_extract.py sarathi-consulting   # নতুন বাংলা লেখা → src/i18n.en.json ("" = অনুবাদ বাকি)
 python3 demos/sarathi-consulting/src/build.py      # dict + kit সব page-এ বসে
+# heading টুকরো (<em>) হলে পুরো heading-এর অনুবাদ: src/i18n.blocks.json (Prosar)
 ```
 Kit: `templates/i18n/i18n.js` (dict, regex নিয়ম, heading block, বাংলা অঙ্ক → 0-9)।
 
