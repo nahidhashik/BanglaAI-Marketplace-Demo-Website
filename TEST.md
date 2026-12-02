@@ -33,6 +33,7 @@
 | Lighthouse | index ৮৪/১০০/১০০/১০০ · product ৮৯/১০০/১০০/১০০ · shop ৮০/১০০/১০০/১০০ (প্রথমে h1→h3 ❌ → লুকানো h2 ✅) · checkout ৯৭/১০০/১০০/১০০ · index-EN ৮৪/১০০/১০০/১০০ ✅ · বন্ধ cart drawer-এ focusable ❌ → `inert` ✅ |
 | Contrast | প্রথমে clay বোতাম ৪.৩২ ❌ → `#A85A22` (৫.০৬); ThemeKit-এর ৫টা preset-এ ৩.৭ ❌ → `U.readable(…,"#FFFFFF",4.6)` → সব রঙে ০ ✅ |
 | ছবি | User-এর ২০টা Gemini ছবি → ১৮টা webp (২টা duplicate বাদ); প্রথমে ৪টা ভুল মিলানো (মগ/gift/potter/hero) → contact sheet দেখে ঠিক ✅ |
+| User review | Mrinmoy — "perfect" ✅ |
 
 ### 2026-12-02 — Prosar Consulting (নতুন business website, ২৩ page + Admin)
 | Gate | ফল |

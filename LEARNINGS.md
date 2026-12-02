@@ -517,6 +517,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 ### 2026-12-02 — Mrinmoy crockery e-commerce (v3.4)
 - User: crockery shop "All Products" reference দিয়ে "now make this type of e commerce site" → ২৫ page shop + cart/checkout/track + Admin + বাংলা/English; ২০টা Gemini ছবি বসানো।
 - শেখা: hashchange, `inert` drawer, ThemeKit accent readable, shop-এর dist-এ base64 নয়।
+- User: Mrinmoy (২৫ page shop + Admin + বাংলা/English) — "perfect" ✅
 
 ### 2026-12-02 — Prosar Consulting (v3.3)
 - User: blue consulting reference দিয়ে "make this type of business site" → ২৩ page business website + Admin panel + বাংলা/English।
