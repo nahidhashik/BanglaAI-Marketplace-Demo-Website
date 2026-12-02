@@ -31,6 +31,7 @@
 | Responsive | ২ ভাষা × ৯ width × ২৭ page — প্রথমে watermark ৩২০px-এ বাইরে ❌ → ০ ✅ |
 | Contrast | সব ThemeKit রঙে ০ ✅ |
 | v2 (ছবি + font) | User-এর ১০টা product + ৮টা lifestyle ছবি (contact sheet থেকে কাটা, নম্বর মোছা, emblem/খোদাই blur) · Noto Sans Bengali + Cormorant Garamond + Plus Jakarta Sans · EN-এ ছবির alt-ও অনুবাদ (প্রথমে ৮টা বাংলা alt ❌ → ০ ✅) · Lighthouse index/product/checkout/index-EN ৯৫/১০০/১০০/১০০, shop ৯৪/১০০/৯৬/১০০ (duffel/hobo ছবি নেই বলে console 404) · responsive ০ ✅ |
+| User review | Kaaru (চামড়ার ব্যাগ e-commerce + নতুন font + ছবি) — "perfect" ✅ |
 
 ### 2026-12-02 — Admin panel v3 (১৬টা demo)
 | Gate | ফল |

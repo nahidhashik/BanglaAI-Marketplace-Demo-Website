@@ -529,6 +529,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
 
 ### 2026-12-02 — Kaaru চামড়ার ব্যাগ e-commerce (v3.6)
+- User: Kaaru (ছবি + Noto Sans Bengali / Cormorant Garamond / Plus Jakarta Sans) — "perfect" ✅
 - User: সাদা luxury handbag reference দিয়ে "now make this type of e-commerce site" → ২৬ page shop + Admin (স্টক) + বাংলা/English; Gemini prompt দেওয়া হয়েছে, ছবি আসার আগে placeholder দিয়ে বানানো।
 
 ### 2026-12-02 — Admin panel v3 সব demo-তে (v3.5)
