@@ -522,6 +522,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 
 ### 2026-12-02 — Admin panel v3 সব demo-তে (v3.5)
 - User: "সব demo-তে admin panel দিন, আগেরগুলো বিশ্লেষণ করে আরও feature যোগ করুন" → ১১টা নতুন admin + engine v3 (গ্রাহক, স্টক, তারিখ filter, নোট, রসিদ)।
+- User: Admin panel v3 সব demo-তে — "perfect" ✅
 
 ### 2026-12-02 — Mrinmoy crockery e-commerce (v3.4)
 - User: crockery shop "All Products" reference দিয়ে "now make this type of e commerce site" → ২৫ page shop + cart/checkout/track + Admin + বাংলা/English; ২০টা Gemini ছবি বসানো।

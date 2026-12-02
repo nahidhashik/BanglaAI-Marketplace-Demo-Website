@@ -31,6 +31,7 @@
 | Responsive | ১৬ admin × সব page (৫০০ view) × ৪ width (৩২০–১৩৬৬) — ০ ✅ · ১১টা site ৩ width — ০ ✅ |
 | Lighthouse (admin) | Accessibility ১০০ · BP ১০০ · Performance ৯৮ · SEO ৬০ (ইচ্ছা করে `noindex`) · প্রথমে Reelora nav (৩.৪) আর BrightNest hero ▲ contrast ❌ → ঠিক ✅ |
 | Publish | ১৬টা artifact republish (১১টায় index + admin, ৫টায় admin) ✅ |
+| User review | Admin panel v3 (১৬ demo) — "perfect" ✅ |
 
 ### 2026-12-02 — Mrinmoy (নতুন e-commerce shop, ২৫ page + Admin)
 | Gate | ফল |
