@@ -6,7 +6,7 @@
 <title>Admin Panel (Demo)</title>
 <meta name="description" content="Demo admin panel — অর্ডার, পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি আর মাসিক/বাৎসরিক হিসাব এক জায়গায়।">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3B2D'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23F3D9BF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3.8h6'/%3E%3Cpath d='M10 3.8v2.6C6.6 7.7 5 10.3 5 13.4a7 7 0 0 0 14 0c0-3.1-1.6-5.7-5-7V3.8'/%3E%3Cpath d='M5.6 11.6h12.8'/%3E%3Cpath d='M6.2 15.6h11.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,20 @@ window.ADMIN = {
   colors: { line: "#0F766E", p: "#1F3B2D", p2: "#2E5641", a: "#A85A22", onA: "#FFFFFF" },
   mark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1.2 8.2A3 3 0 0 1 14.8 20H9.2a3 3 0 0 1-3-2.8z"/><path d="M8 9c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>',
   chart: { section: "orders", field: "itemsArr", title: "কোন পণ্য বেশি বিক্রি" },
+  // স্টক: [পণ্য, শুরুর স্টক, সর্বনিম্ন সীমা] — website অর্ডারের itemsArr থেকে বিক্রি বাদ যায়
+  stock: { section: "orders", field: "itemsArr", hint: "গুদামের স্টক — শুরুর স্টক + নতুন মাল − website বিক্রি (বাতিল বাদে)। কোনোটা কম হলে কারিগরকে আগেই অর্ডার দিন।", items: [
+      ["Sage মাটির মগ", 36, 6],
+      ["Forest stoneware প্লেট সেট", 21, 6],
+      ["বাঁশের বাটি সেট (৩টা)", 42, 6],
+      ["Mustard enamel ডাচ ওভেন", 16, 6],
+      ["টেরাকোটা জগ ও ২টা কাপ", 27, 6],
+      ["সোনালি রিমের চা সেট", 19, 6],
+      ["নীল-সাদা হাতে আঁকা বাটি", 0, 6],
+      ["Ribbed গ্লাস সেট ও জগ", 30, 6],
+      ["Brass রঙের কাটলারি সেট (১৬ পিস)", 24, 6],
+      ["আমকাঠের সার্ভিং প্লেটার", 32, 6],
+      ["২৪ পিস ডিনার সেট", 18, 6],
+      ["মাটির ফুলদানি", 38, 6]] },
   finance: {
     mode: "retail", months: 24, base: 680000, growth: 0.025, inflation: 0.004, target: 1100000, avgOrder: 2100,
     // ঈদ আর বিয়ের মৌসুমে (শীত) বিক্রি বেশি; বর্ষায় কম
@@ -45,9 +59,9 @@ window.ADMIN = {
         { ago: 18, status: "new", name: "রুবিনা ইয়াসমিন", phone: "01712000001", area: "ঢাকার ভেতরে", address: "বাড়ি ৪, রোড ২, মোহাম্মদপুর", items: "Sage মাটির মগ (Sage) ×4", itemsArr: [["Sage মাটির মগ", 4]], sub: 1800, disc: 0, ship: 80, total: 1880, pay: "bKash", coupon: "—" },
         { ago: 95, status: "confirmed", name: "আসিফ মাহমুদ", phone: "01712000002", area: "ঢাকার বাইরে", address: "কাজীপাড়া, রাজশাহী", items: "২৪ পিস ডিনার সেট (Cream) ×1", itemsArr: [["২৪ পিস ডিনার সেট", 1]], sub: 7990, disc: 1199, ship: 0, total: 6791, pay: "Cash on Delivery", coupon: "MATI15" },
         { ago: 380, status: "packed", name: "শারমিন আক্তার", phone: "01712000003", area: "ঢাকার ভেতরে", address: "সেক্টর ৭, উত্তরা", items: "সোনালি রিমের চা সেট (৪ কাপ) ×1, মাটির ফুলদানি ×2", itemsArr: [["সোনালি রিমের চা সেট", 1], ["মাটির ফুলদানি", 2]], sub: 5250, disc: 0, ship: 0, total: 5250, pay: "Nagad", coupon: "—" },
-        { ago: 1500, status: "shipped", name: "মো. হাবিবুর রহমান", phone: "01712000004", area: "ঢাকার বাইরে", address: "আগ্রাবাদ, চট্টগ্রাম", items: "Forest stoneware প্লেট সেট (৬টা) ×1", itemsArr: [["Forest stoneware প্লেট সেট", 1]], sub: 3610, disc: 200, ship: 0, total: 3410, pay: "Cash on Delivery", coupon: "GIFT200" },
+        { ago: 1500, status: "shipped", name: "রুবিনা ইয়াসমিন", phone: "01712000001", area: "ঢাকার বাইরে", address: "আগ্রাবাদ, চট্টগ্রাম", items: "Forest stoneware প্লেট সেট (৬টা) ×1", itemsArr: [["Forest stoneware প্লেট সেট", 1]], sub: 3610, disc: 200, ship: 0, total: 3410, pay: "Cash on Delivery", coupon: "GIFT200" },
         { ago: 2900, status: "done", name: "ফারিহা চৌধুরী", phone: "01712000005", area: "ঢাকার ভেতরে", address: "গুলশান-১", items: "Ribbed গ্লাস সেট ও জগ ×1, বাঁশের বাটি সেট (৩টা) ×1", itemsArr: [["Ribbed গ্লাস সেট ও জগ", 1], ["বাঁশের বাটি সেট (৩টা)", 1]], sub: 2740, disc: 0, ship: 80, total: 2820, pay: "bKash", coupon: "—" },
-        { ago: 4300, status: "done", name: "নাসির উদ্দিন", phone: "01712000006", area: "ঢাকার বাইরে", address: "জিন্দাবাজার, সিলেট", items: "Sage মাটির মগ (Terracotta) ×2, টেরাকোটা জগ ও ২টা কাপ ×1", itemsArr: [["Sage মাটির মগ", 2], ["টেরাকোটা জগ ও ২টা কাপ", 1]], sub: 1850, disc: 0, ship: 150, total: 2000, pay: "Cash on Delivery", coupon: "—" },
+        { ago: 4300, status: "done", name: "আসিফ মাহমুদ", phone: "01712000002", area: "ঢাকার বাইরে", address: "জিন্দাবাজার, সিলেট", items: "Sage মাটির মগ (Terracotta) ×2, টেরাকোটা জগ ও ২টা কাপ ×1", itemsArr: [["Sage মাটির মগ", 2], ["টেরাকোটা জগ ও ২টা কাপ", 1]], sub: 1850, disc: 0, ship: 150, total: 2000, pay: "Cash on Delivery", coupon: "—" },
         { ago: 6100, status: "cancel", name: "তাহসিন আলম", phone: "01712000007", area: "ঢাকার ভেতরে", address: "মিরপুর-১০", items: "Mustard enamel ডাচ ওভেন (৪ লিটার) ×1", itemsArr: [["Mustard enamel ডাচ ওভেন", 1]], sub: 7975, disc: 0, ship: 0, total: 7975, pay: "Cash on Delivery", coupon: "—" }
       ] },
     { id: "msgs", key: "mrinmoy-admin:msgs", prefix: "MS", emoji: "💬", label: "ক্রেতার বার্তা", kpiLabel: "আজকের বার্তা", title: "name",
@@ -69,10 +83,12 @@ window.ADMIN = {
 };
 
 </script>
-<!-- ADMIN ENGINE v2 — demo Admin Panel (অর্ডার + হিসাব)। ব্যবহার: tools/build_admin.py <demo> (demos/<demo>/admin.config.js থেকে admin.html)
+<!-- ADMIN ENGINE v3 — demo Admin Panel (অর্ডার + গ্রাহক + স্টক + হিসাব)। ব্যবহার: tools/build_admin.py <demo> (demos/<demo>/admin.config.js থেকে admin.html)
      • Site-এর form/অর্ডার localStorage-এ (config-এর key) জমা হয় → এখানে live দেখায়
      • হিসাব (finance): config-এর finance অংশ থেকে ২৪ মাসের demo লেনদেন ও খরচ তৈরি হয় (একই seed = সবসময় একই সংখ্যা)
        + user-এর নিজে যোগ করা পেমেন্ট/খরচ + site-এর অর্ডার → পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক হিসাব
+     • v3: গ্রাহক তালিকা (ফোন নম্বর দিয়ে সব section এক করে — কতবার, মোট খরচ, ফিরে আসা/VIP), তারিখ filter (আজ/৭ দিন/এই মাস),
+       প্রতিটা record-এ ভেতরের নোট, টাকার section-এ রসিদ print, config-এ stock থাকলে স্টক page (বিক্রি বাদ দিয়ে বাকি + কম স্টকের সতর্কতা)
      • সব কিছু শুধু এই browser-এ, কোথাও পাঠানো হয় না। -->
 <style>
 :root{--p:#333;--p2:#555;--a:#f5a524;--on-a:#1a1a1a;--bg:#F5F4F1;--card:#fff;--ink:#1F1D1A;--muted:#625D56;--line:#E5E1DA;--ok:#15803D;--bad:#B91C1C;--warn:#A16207}
@@ -138,7 +154,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kpi small{color:var(--muted);font-size:13px;display:block}
 .kpi .dl{font-weight:700}
 .kpi.hero{background:var(--p);color:#fff;border-color:var(--p)}.kpi.hero span,.kpi.hero small{color:rgba(255,255,255,.85)}
-.kpi.hero .dl.pos{color:#86EFAC}.kpi.hero .dl.neg{color:#FCA5A5}
+.kpi.hero .dl.pos,.kpi.hero .dl.neg{color:#fff}
 .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:16px;margin-top:16px}
 .grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -229,6 +245,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .db .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .db .row2{display:flex;gap:8px;flex-wrap:wrap}.db .row2 .btn{flex:1}
 .db .err{color:var(--bad);font-weight:600;font-size:14px;margin:0}
+.db textarea{min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;background:#fff;resize:vertical}
+.alert{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--warn) 9%,white);border:1px solid color-mix(in srgb,var(--warn) 30%,white);color:color-mix(in srgb,var(--warn) 75%,black);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.hist small{color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;background:var(--bg);color:var(--muted)}.tag.vip{background:color-mix(in srgb,var(--a) 22%,white);color:var(--ink)}.tag.rep{background:color-mix(in srgb,var(--ok) 12%,white);color:color-mix(in srgb,var(--ok) 70%,black)}
+.qty{display:inline-flex;align-items:center;gap:8px}
+#prt{display:none}
+.rc{max-width:560px;margin:0 auto;font-size:14px}.rc h1{font-size:22px;margin:0}.rc table{width:100%;border-collapse:collapse;margin:12px 0}.rc td,.rc th{border-bottom:1px solid #ccc;padding:6px 4px;text-align:left}.rc .r{text-align:right}
 
 .toast{position:fixed;right:20px;bottom:20px;z-index:99;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:translateY(160%);transition:transform .25s;max-width:calc(100% - 40px)}
 .toast:not(.show){visibility:hidden;transition:transform .25s,visibility 0s .25s}.toast.show{transform:none}
@@ -245,7 +268,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   .callout{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){.kpis,.mini{gap:10px}.kpi{padding:12px}.kpi b{font-size:20px}.top h1{font-size:22px}.sum{gap:8px}.sum b{font-size:16px}.donut{grid-template-columns:minmax(0,1fr);justify-items:center}.donut .lg{width:100%}.db .f2{grid-template-columns:minmax(0,1fr)}.tbl{font-size:14px}.tbl th,.tbl td{padding:8px}}
-@media print{.side,.acts,.tools,.chips,.toast,.more,.seg{display:none!important}.app{display:block}.main{padding:0}.card,.kpi{break-inside:avoid}body{background:#fff}}
+@media print{body.printing>*:not(#prt){display:none!important}body.printing #prt{display:block}.side,.acts,.tools,.chips,.toast,.more,.seg{display:none!important}.app{display:block}.main{padding:0}.card,.kpi{break-inside:avoid}body{background:#fff}}
 </style>
 
 <div class="login" id="login">
@@ -253,7 +276,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div class="brandrow"><span class="mk" id="lmk"></span><span id="lbrand"></span></div>
     <h1>Admin Panel-এ ঢুকুন</h1>
     <p>এটা demo — যেকোনো কিছু লিখলেই চলবে, বা নিচের বাটন চাপুন।</p>
-    <div class="lfeat" aria-label="যা যা আছে"><span>অর্ডার</span><span>পেমেন্ট হিস্টরি</span><span>খরচ</span><span>লাভ-ক্ষতি</span><span>মাসিক / বাৎসরিক হিসাব</span></div>
+    <div class="lfeat" aria-label="যা যা আছে"><span>অর্ডার</span><span>পেমেন্ট হিস্টরি</span><span>খরচ</span><span>লাভ-ক্ষতি</span><span>গ্রাহক</span><span>মাসিক / বাৎসরিক হিসাব</span></div>
     <label for="lu">ইমেইল / মোবাইল</label><input id="lu" autocomplete="username" value="admin@demo">
     <label for="lp">পাসওয়ার্ড</label><input id="lp" type="password" autocomplete="current-password" value="demo1234">
     <button class="btn btn-p" type="button" id="lgo">Demo হিসেবে ঢুকুন</button>
@@ -275,6 +298,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <dialog id="det" aria-labelledby="dtitle"><div class="dh"><h2 id="dtitle"></h2><p id="dsub"></p><button class="x" type="button" data-close aria-label="বন্ধ করুন">×</button></div><div class="db" id="dbody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="prt"></div>
 
 <script>
 (function(){
@@ -405,12 +429,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   const years = () => { const a = []; for (let y = Math.floor(firstMK() / 12); y <= NOW.getFullYear(); y++) a.push(y); return a; };
 
   // ---------- state ----------
-  let view = "dash", filter = "all", q = "", known = new Set(), page = 1;
+  let view = "dash", filter = "all", q = "", known = new Set(), page = 1, dr = "all", cseg = "all";
   const DEF = NOW.getDate() >= 5 ? CUR : CUR - 1; // মাসের প্রথম কয়েক দিনে আগের পুরো মাস দেখায়
   let pm = DEF, pmeth = "all", pst = "all", em = DEF, ecat = "all", plT = "m", plM = DEF, plY = NOW.getFullYear(), rpT = "m", rpY = NOW.getFullYear();
   A.sections.forEach(s => load(s).forEach(x => known.add(s.id + x.id)));
 
   const PAGES = () => [["grp", "ব্যবসা"], ["dash", "📊", "ড্যাশবোর্ড"]].concat(A.sections.map(s => [s.id, s.emoji, s.label]))
+    .concat([["cus", "👥", "গ্রাহক"]]).concat(A.stock ? [["stk", "📦", "স্টক"]] : [])
     .concat(F ? [["grp", "হিসাব"], ["pay", "💳", "পেমেন্ট হিস্টরি"], ["exp", "🧾", "খরচ"], ["pl", "⚖️", "লাভ-ক্ষতি"], ["rep", "📅", "মাসিক / বাৎসরিক"]] : []);
   function nav(){
     const L = F ? ledger() : null;
@@ -419,6 +444,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       const [id, e, l] = it, s = A.sections.find(x => x.id === id);
       let n = s ? load(s).filter(x => x.status === s.statuses[0][0]).length : 0, lab = "টা নতুন";
       if (id === "pay") { n = L.pays.filter(p => p.status === "due" || p.status === "overdue").length; lab = "টা বকেয়া"; }
+      if (id === "stk") { n = stockRows().filter(r => r.left <= r.min).length; lab = "টার স্টক কম"; }
       return `<button class="nv" type="button" data-v="${id}"${view === id ? ' aria-current="page"' : ""}><span aria-hidden="true">${e}</span>${l}${n ? `<span class="cnt" aria-label="${bn(n)}${lab}">${bn(n)}</span>` : ""}</button>`;
     }).join("");
   }
@@ -463,30 +489,33 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       const tp = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = tp.length ? tp[0][1] : 1;
       top = `<div class="card"><h2>${A.chart.title}</h2><div class="bars">${tp.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><b>${bn(v)}</b><i style="--w:${Math.round(v / mx * 100)}%"></i></div>`).join("") || '<p class="empty">এখনো তথ্য নেই</p>'}</div></div>`;
     }
-    const head = `<div class="top"><div><h1>ড্যাশবোর্ড</h1><p>${NOW.toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${A.brand}-এর ব্যবসা এক নজরে</p></div><div class="acts"><span class="live">Website থেকে live</span></div></div>`;
+    const lowS = stockRows().filter(r => r.left <= r.min), alert = lowS.length ? `<div class="alert" role="status"><span>⚠ ${bn(lowS.length)}টা পণ্যের স্টক কম: ${lowS.slice(0, 3).map(r => esc(r.name)).join(", ")}${lowS.length > 3 ? " …" : ""}</span><button class="btn btn-l btn-sm" type="button" data-v="stk">স্টক দেখুন →</button></div>` : "";
+    const head = alert + `<div class="top"><div><h1>ড্যাশবোর্ড</h1><p>${NOW.toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${A.brand}-এর ব্যবসা এক নজরে</p></div><div class="acts"><span class="live">Website থেকে live</span></div></div>`;
     if (!F) return head + `<div class="kpis">${sec.slice(0, 4).join("")}</div><div class="grid2">${feedHtml}${top}</div>`;
     const L = ledger(), d0 = mStart(CUR), nowT = Date.now();
     const lastSame = new Date(NOW.getFullYear(), NOW.getMonth() - 1, Math.min(NOW.getDate(), new Date(NOW.getFullYear(), NOW.getMonth(), 0).getDate()), 23, 59).getTime();
-    const c = agg(d0, nowT), p = agg(mStart(CUR - 1), lastSame), pf = aggM(CUR - 1);
+    const early = NOW.getDate() < 7, cm = agg(d0, nowT); // মাসের প্রথম সপ্তাহে বেশিরভাগ বিল আসেনি → KPI-তে গত পুরো মাস
+    const c = early ? aggM(CUR - 1) : cm, p = early ? aggM(CUR - 2) : agg(mStart(CUR - 1), lastSame), pf = early ? aggM(CUR - 2) : aggM(CUR - 1);
+    const kL = early ? mName(CUR - 1) + "-এর" : "এই মাসের", kC = early ? "আগের মাসের চেয়ে" : "গত মাসের একই সময়ের চেয়ে";
     const dueAll = L.pays.filter(x => x.status === "due" || x.status === "overdue"), dueSum = dueAll.reduce((a, b) => a + b.amount, 0), over = dueAll.filter(x => x.status === "overdue").length;
-    const tgt = L.U.target || F.target, tp = Math.min(100, Math.round(c.net / tgt * 100));
-    const dim = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0).getDate(), fc = Math.round(c.net / NOW.getDate() * dim);
+    const tgt = L.U.target || F.target, tp = Math.min(100, Math.round(cm.net / tgt * 100));
+    const dim = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0).getDate(), fc = Math.round(cm.net / NOW.getDate() * dim);
     const yr = aggY(NOW.getFullYear()), td = agg(new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()).getTime(), nowT);
     return head + `
       <div class="kpis">
-        <div class="kpi hero"><span>এই মাসের আয় (${mName(CUR)} ${bn(1)}–${bn(NOW.getDate())})</span><b>${tk(c.net)}</b><small>${dl(pct(c.net, p.net))} গত মাসের একই সময়ের চেয়ে</small></div>
-        <div class="kpi"><span>এই মাসের খরচ</span><b>${tk(c.exp)}</b><small>${dl(pct(c.exp, p.exp), true)} গত মাসের একই সময়ের চেয়ে</small></div>
-        <div class="kpi"><span>এই মাসের নিট ${c.profit >= 0 ? "লাভ" : "ক্ষতি"}</span><b class="${c.profit >= 0 ? "pos" : "neg"}">${tk(c.profit)}</b><small>Margin ${c.mtxt} · গত মাস পুরো: ${tk(pf.profit)}</small></div>
+        <div class="kpi hero"><span>${early ? kL + " আয় (পুরো মাস)" : `এই মাসের আয় (${mName(CUR)} ${bn(1)}–${bn(NOW.getDate())})`}</span><b>${tk(c.net)}</b><small>${dl(pct(c.net, p.net))} ${kC}</small></div>
+        <div class="kpi"><span>${kL} খরচ</span><b>${tk(c.exp)}</b><small>${dl(pct(c.exp, p.exp), true)} ${kC}</small></div>
+        <div class="kpi"><span>${kL} নিট ${c.profit >= 0 ? "লাভ" : "ক্ষতি"}</span><b class="${c.profit >= 0 ? "pos" : "neg"}">${tk(c.profit)}</b><small>Margin ${c.mtxt} · ${early ? "তার আগের মাস" : "গত মাস পুরো"}: ${tk(pf.profit)}</small></div>
         <div class="kpi"><span>বকেয়া পাওনা</span><b class="${dueSum ? "neg" : ""}">${tk(dueSum)}</b><small>${bn(dueAll.length)}টা বিল${over ? ` · <span class="neg" style="font-weight:700">${bn(over)}টা মেয়াদোত্তীর্ণ</span>` : ""}</small></div>
       </div>
       <div class="mini">${sec.slice(0, 2).join("")}<div class="kpi"><span>আজকের আয়</span><b>${tk(td.net)}</b><small>${bn(td.n)}টা পেমেন্ট</small></div><div class="kpi"><span>${yName(NOW.getFullYear())}-এর মোট লাভ</span><b class="${yr.profit >= 0 ? "pos" : "neg"}">${short(yr.profit)}</b><small>আয় ${short(yr.net)} · খরচ ${short(yr.exp)}</small></div></div>
       <div class="grid2">
         <div class="card"><h2>শেষ ১২ মাস: আয়, খরচ আর লাভ <button class="btn btn-l btn-sm" type="button" data-v="rep">বিস্তারিত →</button></h2>${combo(last12())}</div>
         <div class="card"><h2>মাসিক লক্ষ্য <button class="btn btn-l btn-sm" type="button" id="tgtBtn">✎ বদলান</button></h2>
-          <b style="font-size:24px" class="num">${tk(c.net)}</b> <span style="color:var(--muted)">/ ${tk(tgt)}</span>
+          <b style="font-size:24px" class="num">${tk(cm.net)}</b> <span style="color:var(--muted)">/ ${tk(tgt)}</span>
           <div class="prog" role="progressbar" aria-label="মাসিক লক্ষ্য" aria-valuenow="${tp}" aria-valuemin="0" aria-valuemax="100"><i style="width:${tp}%"></i></div>
           <small style="color:var(--muted)">${bn(tp)}% পূরণ · এই গতিতে মাস শেষে আনুমানিক <b>${tk(fc)}</b> ${fc >= tgt ? '<span class="pos">— লক্ষ্য পূরণ হবে ✓</span>' : '<span class="neg">— লক্ষ্যের চেয়ে ' + tk(tgt - fc) + ' কম</span>'}</small>
-          <h2 style="margin-top:18px">এই মাসের খরচ কোথায় গেল</h2>${donut(c.cat, "এই মাসের খরচের ভাগ")}
+          <h2 style="margin-top:18px">${kL} খরচ কোথায় গেল</h2>${donut(c.cat, kL + " খরচের ভাগ")}
         </div>
       </div>
       <div class="grid2">${feedHtml}${top || `<div class="card"><h2>পেমেন্ট মাধ্যম (এই মাস)</h2>${methBars(c)}</div>`}</div>`;
@@ -499,14 +528,15 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   function section(s){
     let all = load(s).sort((a, b) => b.t - a.t);
     const counts = Object.fromEntries(s.statuses.map(x => [x[0], all.filter(r => r.status === x[0]).length]));
-    const rows = all.filter(x => (filter === "all" || x.status === filter) && (!q || JSON.stringify(x).toLowerCase().includes(q.toLowerCase())));
+    const rows = all.filter(x => (filter === "all" || x.status === filter) && inRange(x.t) && (!q || JSON.stringify(x).toLowerCase().includes(q.toLowerCase())));
     const head = s.cols.map(c => `<th${c[3] ? ' class="hide-m"' : ""}>${c[1]}</th>`).join("") + "<th>Status</th>";
-    const body = rows.map(x => { const st = statusOf(s, x.status); return `<tr class="row${known.has(s.id + x.id) ? "" : " fresh"}" data-s="${s.id}" data-id="${esc(x.id)}" tabindex="0">${s.cols.map(c => `<td class="${c[2] ? "mono" : ""}${c[3] ? " hide-m" : ""}">${esc(fmt(c, x[c[0]], x))}${c[0] === s.title && x.mine ? '<span class="mine">আপনার</span>' : ""}</td>`).join("")}<td><span class="st" style="--c:${st[2]}">${st[1]}</span></td></tr>`; }).join("");
+    const body = rows.map(x => { const st = statusOf(s, x.status); return `<tr class="row${known.has(s.id + x.id) ? "" : " fresh"}" data-s="${s.id}" data-id="${esc(x.id)}" tabindex="0">${s.cols.map(c => `<td class="${c[2] ? "mono" : ""}${c[3] ? " hide-m" : ""}">${esc(fmt(c, x[c[0]], x))}${c[0] === s.title && x.mine ? '<span class="mine">আপনার</span>' : ""}${c[0] === s.title && x.note ? ' <span title="নোট আছে" aria-label="নোট আছে">📝</span>' : ""}</td>`).join("")}<td><span class="st" style="--c:${st[2]}">${st[1]}</span></td></tr>`; }).join("");
     rows.forEach(x => known.add(s.id + x.id));
     const money = s.amount ? `<div class="sum"><div><span>মোট ${s.label}</span><b>${bn(all.length)}</b></div><div><span>মোট টাকা (বাতিল বাদে)</span><b>${tk(all.filter(x => x.status !== s.cancel).reduce((a, x) => a + (+x[s.amount] || 0), 0))}</b></div><div><span>গড় অর্ডার</span><b>${tk(all.length ? all.reduce((a, x) => a + (+x[s.amount] || 0), 0) / all.length : 0)}</b></div><div><span>বাতিল</span><b>${bn(counts[s.cancel] || 0)}</b></div></div>` : "";
     return `<div class="top"><div><h1>${s.label}</h1><p>${s.hint}</p></div><div class="acts"><button class="btn btn-l btn-sm" type="button" data-csv="${s.id}">⬇ CSV</button></div></div>${money}
       <div class="chips" role="group" aria-label="Status filter"><button class="chip" type="button" data-f="all" aria-pressed="${filter === "all"}">সব (${bn(all.length)})</button>${s.statuses.map(x => `<button class="chip" type="button" data-f="${x[0]}" aria-pressed="${filter === x[0]}">${x[1]} (${bn(counts[x[0]])})</button>`).join("")}</div>
-      <div class="tools"><label class="sr-only" for="q">খুঁজুন</label><input id="q" type="search" placeholder="নাম, ফোন বা নম্বর দিয়ে খুঁজুন" value="${esc(q)}"></div>
+      <div class="tools"><div class="seg" role="group" aria-label="সময়">${DR.map(([k, l]) => `<button type="button" data-dr="${k}" aria-pressed="${dr === k}">${l}</button>`).join("")}</div><label class="sr-only" for="q">খুঁজুন</label><input id="q" type="search" placeholder="নাম, ফোন বা নম্বর দিয়ে খুঁজুন" value="${esc(q)}"></div>
+      ${dr !== "all" ? `<p class="note" style="margin:0 0 10px">${DR.find(x => x[0] === dr)[1]}: ${bn(rows.length)}টা${s.amount ? " · " + tk(rows.filter(x => x.status !== s.cancel).reduce((a, x) => a + (+x[s.amount] || 0), 0)) : ""}</p>` : ""}
       <div class="tbl-wrap"><table class="tbl"><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${s.cols.length + 1}" class="empty">কিছু পাওয়া যায়নি</td></tr>`}</tbody></table></div>`;
   }
 
@@ -594,13 +624,86 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   }
 
   // ---------- render ----------
+  // ---------- v3: তারিখ filter ----------
+  const DR = [["all", "সব সময়"], ["today", "আজ"], ["7", "৭ দিন"], ["month", "এই মাস"]];
+  const inRange = t => dr === "all" ? true : dr === "today" ? today(t) : dr === "7" ? Date.now() - t <= 7 * 864e5 : t >= mStart(CUR);
+
+  // ---------- v3: গ্রাহক (সব section, ফোন নম্বর দিয়ে এক করা) ----------
+  function customers(){
+    const M = {};
+    A.sections.forEach(s => load(s).forEach(x => {
+      const ph = String(x.phone || "").replace(/\D/g, "").slice(-11); if (ph.length < 10) return;
+      const c = M[ph] || (M[ph] = { ph, name: "", n: 0, spend: 0, last: 0, first: Infinity, recs: [], mine: false });
+      c.n++; if (x.t > c.last) { c.last = x.t; c.name = x.name || x[s.title] || c.name; } c.first = Math.min(c.first, x.t);
+      if (s.amount && x.status !== s.cancel) c.spend += +x[s.amount] || 0;
+      c.recs.push({ s, x }); if (x.mine) c.mine = true;
+    }));
+    const list = Object.values(M), sp = list.map(c => c.spend).sort((a, b) => b - a), vipCut = sp.length ? sp[Math.max(0, Math.ceil(sp.length * 0.2) - 1)] : 0;
+    list.forEach(c => { c.seg = (c.n >= 3 || (c.spend > 0 && c.spend >= vipCut && list.length >= 5)) ? "vip" : c.n >= 2 ? "rep" : "new"; c.recs.sort((a, b) => b.x.t - a.x.t); });
+    return list.sort((a, b) => b.last - a.last);
+  }
+  const SEG = { new: ["নতুন", ""], rep: ["ফিরে এসেছেন", "rep"], vip: ["VIP", "vip"] };
+  function cus(){
+    const all = customers(), hasAmt = A.sections.some(s => s.amount);
+    const rows = all.filter(c => (cseg === "all" || c.seg === cseg) && (!q || (c.name + c.ph).toLowerCase().includes(q.toLowerCase())));
+    const rep = all.filter(c => c.n >= 2).length, tot = all.reduce((a, c) => a + c.spend, 0);
+    return `<div class="top"><div><h1>গ্রাহক</h1><p>Website-এর সব ফর্ম আর অর্ডার ফোন নম্বর দিয়ে এক করা — কে কতবার এসেছেন${hasAmt ? ", কত টাকার কিনেছেন" : ""}, কে ফিরে আসা গ্রাহক।</p></div><div class="acts"><button class="btn btn-l btn-sm" type="button" id="csvCus">⬇ CSV</button></div></div>
+      <div class="sum"><div><span>মোট গ্রাহক</span><b>${bn(all.length)}</b></div><div><span>ফিরে আসা গ্রাহক</span><b>${bn(all.length ? Math.round(rep / all.length * 100) : 0)}%</b></div><div><span>${hasAmt ? "গ্রাহকপ্রতি গড় কেনাকাটা" : "গ্রাহকপ্রতি গড় যোগাযোগ"}</span><b>${hasAmt ? tk(all.length ? tot / all.length : 0) : bn((all.reduce((a, c) => a + c.n, 0) / (all.length || 1)).toFixed(1))}</b></div><div><span>VIP</span><b>${bn(all.filter(c => c.seg === "vip").length)}</b></div></div>
+      <div class="chips" role="group" aria-label="গ্রাহকের ধরন">${[["all", "সব"], ["new", "নতুন"], ["rep", "ফিরে এসেছেন"], ["vip", "VIP"]].map(([k, l]) => `<button class="chip" type="button" data-cseg="${k}" aria-pressed="${cseg === k}">${l} (${bn(k === "all" ? all.length : all.filter(c => c.seg === k).length)})</button>`).join("")}</div>
+      <div class="tools"><label class="sr-only" for="q">খুঁজুন</label><input id="q" type="search" placeholder="নাম বা ফোন দিয়ে খুঁজুন" value="${esc(q)}"></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>গ্রাহক</th><th class="hide-m">ফোন</th><th>কতবার</th>${hasAmt ? '<th class="r">মোট কেনাকাটা</th>' : ""}<th class="hide-m">শেষ যোগাযোগ</th><th>ধরন</th></tr></thead><tbody>
+      ${rows.map(c => `<tr class="row" data-cus="${c.ph}" tabindex="0"><td><b style="font-weight:600">${esc(c.name || "—")}</b>${c.mine ? '<span class="mine">আপনার</span>' : ""}</td><td class="mono hide-m">${bn(c.ph)}</td><td class="mono">${bn(c.n)}</td>${hasAmt ? `<td class="mono r">${tk(c.spend)}</td>` : ""}<td class="hide-m">${ago(c.last)}</td><td><span class="tag ${SEG[c.seg][1]}">${SEG[c.seg][0]}</span></td></tr>`).join("") || `<tr><td colspan="6" class="empty">কিছু পাওয়া যায়নি</td></tr>`}
+      </tbody></table></div><p class="note">VIP = ৩ বার বা তার বেশি, অথবা কেনাকাটায় উপরের ২০%। ফোন নম্বর মিললে একই গ্রাহক ধরা হয়।</p>`;
+  }
+  function cusDetail(ph){
+    const c = customers().find(x => x.ph === ph); if (!c) return;
+    openDlg(c.name || bn(ph), `${SEG[c.seg][0]} · প্রথম যোগাযোগ ${dStr(c.first)}`,
+      `<dl class="kv"><dt>ফোন</dt><dd>${bn(c.ph)}</dd><dt>কতবার</dt><dd>${bn(c.n)}</dd>${c.spend ? `<dt>মোট কেনাকাটা</dt><dd><b>${tk(c.spend)}</b></dd>` : ""}</dl>
+      <ul class="hist">${c.recs.map(({ s, x }) => `<li><span>${s.emoji} ${esc(s.label)} · ${esc(x.id)}<br><small>${new Date(x.t).toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" })}${s.amount && +x[s.amount] ? " · " + tk(+x[s.amount]) : ""}</small></span><span class="st" style="--c:${statusOf(s, x.status)[2]}">${statusOf(s, x.status)[1]}</span></li>`).join("")}</ul>
+      <div class="row2"><a class="btn btn-l" href="tel:${c.ph}">📞 কল</a><a class="btn btn-l" href="https://wa.me/88${c.ph}" target="_blank" rel="noopener">WhatsApp</a><button class="btn btn-p" type="button" data-close>ঠিক আছে</button></div>`);
+  }
+
+  // ---------- v3: রসিদ print ----------
+  function receipt(s, x){
+    const items = Array.isArray(x[A.stock && A.stock.field || "itemsArr"]) ? x[A.stock && A.stock.field || "itemsArr"] : null;
+    $("prt").innerHTML = `<div class="rc"><h1>${esc(A.brand)}</h1><p>রসিদ / Invoice · ${esc(x.id)} · ${new Date(x.t).toLocaleString("bn-BD")}</p>
+      <dl class="kv">${s.detail.filter(d => d[2] !== "money").map(([f, l]) => x[f] ? `<dt>${l}</dt><dd>${esc(x[f])}</dd>` : "").join("")}</dl>
+      ${items ? `<table><thead><tr><th>পণ্য</th><th class="r">পরিমাণ</th></tr></thead><tbody>${items.map(([n, qn]) => `<tr><td>${esc(n)}</td><td class="r">${bn(qn)}</td></tr>`).join("")}</tbody></table>` : ""}
+      <p style="font-size:18px"><b>মোট: ${tk(+x[s.amount] || 0)}</b></p><p>Status: ${statusOf(s, x.status)[1]}</p><p style="color:#666">ধন্যবাদ! — ${esc(A.brand)} (demo রসিদ)</p></div>`;
+    document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500);
+  }
+
+  // ---------- v3: স্টক ----------
+  const SK = A.prefix + "-admin:stock";
+  const sload = () => { try { return JSON.parse(localStorage.getItem(SK) || "{}"); } catch (e) { return {}; } };
+  function stockRows(){
+    if (!A.stock) return [];
+    const S = A.sections.find(x => x.id === A.stock.section), sold = {}, add = sload();
+    if (S) load(S).forEach(x => { if (x.status === S.cancel) return; (x[A.stock.field] || []).forEach(([n, qn]) => { const k = A.stock.key ? A.stock.key(n) : n; sold[k] = (sold[k] || 0) + (+qn || 1); }); });
+    return A.stock.items.map(([name, start, min, unit]) => { const s0 = sold[name] || 0, ad = add[name] || 0; return { name, start, min, unit: unit || "পিস", sold: s0, added: ad, left: Math.max(0, start + ad - s0) }; });
+  }
+  function stk(){
+    const rows = stockRows(), low = rows.filter(r => r.left <= r.min), out = rows.filter(r => r.left <= 0);
+    return `<div class="top"><div><h1>স্টক</h1><p>${A.stock.hint || "শুরুর স্টক + নতুন মাল − বিক্রি (website অর্ডার, বাতিল বাদে) = বাকি। কম হলে সময়মতো অর্ডার দিন।"}</p></div></div>
+      ${low.length ? `<div class="alert" role="status">⚠ ${bn(low.length)}টা পণ্যের স্টক কম${out.length ? ` (${bn(out.length)}টা শেষ)` : ""} — "＋ মাল এসেছে" দিয়ে যোগ করুন</div>` : ""}
+      <div class="sum"><div><span>পণ্য</span><b>${bn(rows.length)}</b></div><div><span>মোট বাকি</span><b>${bn(rows.reduce((a, r) => a + Math.max(0, r.left), 0))}</b></div><div><span>বিক্রি (website)</span><b>${bn(rows.reduce((a, r) => a + r.sold, 0))}</b></div><div><span>কম স্টক</span><b class="${low.length ? "neg" : ""}">${bn(low.length)}</b></div></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>পণ্য</th><th class="r hide-m">শুরু</th><th class="r hide-m">নতুন মাল</th><th class="r">বিক্রি</th><th class="r">বাকি</th><th>Status</th><th></th></tr></thead><tbody>
+      ${rows.map(r => { const st = r.left <= 0 ? ["শেষ", "#B91C1C"] : r.left <= r.min ? ["কম", "#A16207"] : ["ঠিক আছে", "#15803D"]; return `<tr><td><b style="font-weight:600">${esc(r.name)}</b></td><td class="mono r hide-m">${bn(r.start)}</td><td class="mono r hide-m">${bn(r.added)}</td><td class="mono r">${bn(r.sold)}</td><td class="mono r"><b>${bn(r.left)}</b> <small style="color:var(--muted)">${esc(r.unit)}</small></td><td><span class="st" style="--c:${st[1]}">${st[0]}</span></td><td><button class="btn btn-l btn-sm" type="button" data-restock="${esc(r.name)}">＋ মাল এসেছে</button></td></tr>`; }).join("")}
+      </tbody></table></div><p class="note">সর্বনিম্ন সীমার (min) নিচে নামলে "কম" দেখায়। Website-এ অর্ডার এলে বিক্রি নিজে থেকে বাড়ে।</p>`;
+  }
+  function restock(name){
+    openDlg(name, "নতুন মাল যোগ করুন", `<div><label for="rq">কত ${esc((A.stock.items.find(i => i[0] === name) || [])[3] || "পিস")} এসেছে</label><input id="rq" type="number" min="1" inputmode="numeric" value="20"></div><div class="row2"><button class="btn btn-a" type="button" id="rsave">যোগ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    $("rsave").addEventListener("click", () => { const v = Math.round(+$("rq").value); if (!(v > 0)) return; const o = sload(); o[name] = (o[name] || 0) + v; try { localStorage.setItem(SK, JSON.stringify(o)); } catch (e) {} $("det").close(); render(); toast(`${name}: ${bn(v)}টা যোগ হয়েছে ✓`); });
+    $("rq").focus();
+  }
+
   function render(focusQ){
     nav();
     const s = A.sections.find(x => x.id === view);
-    $("main").innerHTML = s ? section(s) : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
+    $("main").innerHTML = s ? section(s) : view === "cus" ? cus() : view === "stk" && A.stock ? stk() : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
     const qi = $("q"); if (qi) { qi.addEventListener("input", e => { q = e.target.value; page = 1; render(true); }); if (focusQ) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
   }
-  const go = v => { view = v; filter = "all"; q = ""; page = 1; render(); window.scrollTo(0, 0); };
+  const go = v => { view = v; filter = "all"; q = ""; page = 1; dr = "all"; cseg = "all"; render(); window.scrollTo(0, 0); };
 
   function download(name, rows){
     const txt = "﻿" + rows.map(r => r.map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\n");
@@ -616,8 +719,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const phone = String(x.phone || "").replace(/\D/g, "");
     const payNote = F && F.source && F.source.section === sid && +x[F.source.amount] ? `<p class="note" style="margin:0">💳 পেমেন্ট: ${F.source.paid.includes(x.status) ? '<b class="pos">পরিশোধিত — আয়ে যোগ হয়েছে</b>' : F.source.due.includes(x.status) ? '<b class="neg">বকেয়া</b> — "' + statusOf(s, F.source.paid[0])[1] + '" করলে আয়ে যোগ হবে' : "বাতিল — আয়ে ধরা হয়নি"}</p>` : "";
     openDlg((x[s.title] || "") + (x.mine ? " (আপনার demo)" : ""), s.label + " · " + x.id + " · " + new Date(x.t).toLocaleString("bn-BD"),
-      `<dl class="kv">${kv}</dl>${payNote}<div><label for="dst">Status বদলান</label><select id="dst">${s.statuses.map(st => `<option value="${st[0]}"${st[0] === x.status ? " selected" : ""}>${st[1]}</option>`).join("")}</select></div>
-      <div class="row2">${phone ? `<a class="btn btn-l" href="tel:${phone}">📞 কল</a><a class="btn btn-l" href="https://wa.me/88${phone}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="btn btn-p" type="button" data-close>ঠিক আছে</button></div>`);
+      `<dl class="kv">${kv}</dl>${payNote}<div><label for="dnote">ভেতরের নোট (শুধু admin দেখবেন)</label><textarea id="dnote" placeholder="যেমন: বিকেলে কল করতে বলেছেন">${esc(x.note || "")}</textarea><button class="btn btn-l btn-sm" type="button" id="dnsave" style="margin-top:6px">নোট সেভ</button></div><div><label for="dst">Status বদলান</label><select id="dst">${s.statuses.map(st => `<option value="${st[0]}"${st[0] === x.status ? " selected" : ""}>${st[1]}</option>`).join("")}</select></div>
+      <div class="row2">${phone ? `<a class="btn btn-l" href="tel:${phone}">📞 কল</a><a class="btn btn-l" href="https://wa.me/88${phone}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${s.amount ? `<button class="btn btn-l" type="button" id="dprint">🧾 রসিদ print</button>` : ""}<button class="btn btn-p" type="button" data-close>ঠিক আছে</button></div>`);
+    $("dnsave").addEventListener("click", () => { x.note = $("dnote").value.trim(); store(s, all); render(); toast(x.note ? "নোট সেভ হয়েছে 📝" : "নোট মুছে ফেলা হয়েছে"); });
+    if ($("dprint")) $("dprint").addEventListener("click", () => { $("det").close(); receipt(s, x); });
     $("dst").addEventListener("change", e => { x.status = e.target.value; store(s, all); dirty(); render(); toast(`"${statusOf(s, x.status)[1]}" করা হয়েছে`); });
   }
   function payDetail(id){
@@ -670,6 +775,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     if (c("dialog")) return;
     const v = c("[data-v]"); if (v) return go(v.dataset.v);
     const f = c("[data-f]"); if (f) { filter = f.dataset.f; return render(); }
+    const drb = c("[data-dr]"); if (drb) { dr = drb.dataset.dr; return render(); }
+    const cs = c("[data-cseg]"); if (cs) { cseg = cs.dataset.cseg; return render(); }
+    const cu = c("[data-cus]"); if (cu) return cusDetail(cu.dataset.cus);
+    const rs = c("[data-restock]"); if (rs) return restock(rs.dataset.restock);
     const ps = c("[data-pst]"); if (ps) { pst = ps.dataset.pst; page = 1; return render(); }
     const pt = c("[data-plt]"); if (pt) { plT = pt.dataset.plt; return render(); }
     const rt = c("[data-rpt]"); if (rt) { rpT = rt.dataset.rpt; return render(); }
@@ -683,6 +792,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     if (id === "addPay") return form("pay"); if (id === "addExp") return form("exp"); if (id === "tgtBtn") return target();
     if (id === "morePay" || id === "moreExp") { page++; return render(); }
     if (id === "print") return window.print();
+    if (id === "csvCus") return download("customers", [["নাম", "ফোন", "কতবার", "মোট কেনাকাটা", "শেষ যোগাযোগ", "ধরন"]].concat(customers().map(c => [c.name, c.ph, c.n, c.spend, iso(c.last), SEG[c.seg][0]])));
     if (id === "csvPay") return download("payments", [["তারিখ", "নং", "গ্রাহক", "বিবরণ", "মাধ্যম", "পরিমাণ", "Status"]].concat(payRows().map(p => [iso(p.t), p.ref || p.id, p.who, p.desc, METH[p.method] || p.method, p.status === "refund" ? -p.amount : p.amount, PST[p.status][0]])));
     if (id === "csvExp") return download("expenses", [["তারিখ", "নং", "খাত", "বিবরণ", "মাধ্যম", "পরিমাণ"]].concat(expRows().map(x => [iso(x.t), x.id, (CAT[x.cat] || {}).label, x.label, METH[x.method] || x.method, x.amount])));
     if (id === "csvRep") { const rows = [["সময়", "আয়", F.cogsName, "পরিচালন খরচ", "মোট খরচ", "লাভ/ক্ষতি", "Margin %"]]; if (rpT === "m") { for (let m = 0; m < 12; m++) { const mk = rpY * 12 + m; if (mk < firstMK() || mk > CUR) continue; const o = aggM(mk); rows.push([mName(mk, true), o.net, o.cogs, o.opex, o.exp, o.profit, o.margin]); } } else years().forEach(y => { const o = aggY(y); rows.push([y, o.net, o.cogs, o.opex, o.exp, o.profit, o.margin]); }); return download(rpT === "m" ? "monthly-" + rpY : "yearly", rows); }
@@ -706,7 +816,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   $("lgo").addEventListener("click", enter);
   let ok = false; try { ok = sessionStorage.getItem("adm:" + A.prefix) === "1"; } catch (e) {}
   const h = location.hash.slice(1);
-  if (ok || h === "demo" || /^(dash|pay|exp|pl|rep)$/.test(h)) { if (/^(pay|exp|pl|rep)$/.test(h) && F) view = h; enter(); }
+  if (ok || h === "demo" || /^(dash|pay|exp|pl|rep|cus|stk)$/.test(h) || A.sections.some(s => s.id === h)) { if (/^(pay|exp|pl|rep)$/.test(h) && F) view = h; if (h === "cus" || (h === "stk" && A.stock) || A.sections.some(s => s.id === h)) view = h; enter(); }
 })();
 </script>
 

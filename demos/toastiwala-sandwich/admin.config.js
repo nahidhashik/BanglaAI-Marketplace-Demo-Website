@@ -29,9 +29,9 @@ window.ADMIN = {
         { ago: 4, status: "new", name: "রিয়াদ হোসেন", phone: "01811000001", type: "নিজে বানানো", summary: "ব্রিওশ বান + গ্রিলড চিকেন + এক্সট্রা চিজ, লার্জ × ২", itemsArr: [["গ্রিলড চিকেন", 2], ["এক্সট্রা চিজ", 2]], total: 700 },
         { ago: 18, status: "making", name: "সাদিয়া পারভীন", phone: "01811000002", type: "মেনু", summary: "ক্লাসিক ক্লাব × ২", itemsArr: [["ক্লাসিক ক্লাব", 2]], total: 680 },
         { ago: 35, status: "confirmed", name: "তৌহিদ রহমান", phone: "01811000003", type: "সপ্তাহের অফার", summary: "লোডেড বিফ সাব + ফ্রাই + ড্রিংক", itemsArr: [["স্মোকি বিফ", 1], ["ফ্রাই", 1]], total: 530 },
-        { ago: 62, status: "done", name: "নুসরাত জাহান মিম", phone: "01811000004", type: "কম্বো", summary: "আড্ডার কম্বো — ২ স্যান্ডউইচ + ২ কোল্ড কফি + ফ্রি ফ্রাই", itemsArr: [["চিকেন টিক্কা", 2], ["ফ্রাই", 1]], total: 780 },
+        { ago: 62, status: "done", name: "রিয়াদ হোসেন", phone: "01811000001", type: "কম্বো", summary: "আড্ডার কম্বো — ২ স্যান্ডউইচ + ২ কোল্ড কফি + ফ্রি ফ্রাই", itemsArr: [["চিকেন টিক্কা", 2], ["ফ্রাই", 1]], total: 780 },
         { ago: 90, status: "done", name: "আরমান খান", phone: "01811000005", type: "নিজে বানানো", summary: "মাল্টিগ্রেন + ভেজি + ডিম, রেগুলার × ১", itemsArr: [["ভেজি", 1], ["ডিম", 1]], total: 240 },
-        { ago: 140, status: "done", name: "মাহফুজা আক্তার", phone: "01811000006", type: "মেনু", summary: "চিকেন টিক্কা গ্রিল × ৩", itemsArr: [["চিকেন টিক্কা", 3]], total: 870 },
+        { ago: 140, status: "done", name: "সাদিয়া পারভীন", phone: "01811000002", type: "মেনু", summary: "চিকেন টিক্কা গ্রিল × ৩", itemsArr: [["চিকেন টিক্কা", 3]], total: 870 },
         { ago: 200, status: "cancel", name: "সাকিব আহমেদ", phone: "01811000007", type: "মেনু", summary: "ডিম-চিজ ব্রেকফাস্ট × ১", itemsArr: [["ডিম-চিজ", 1]], total: 230 }
       ] },
     { id: "subs", key: "toastiwala-admin:subs", prefix: "SB", emoji: "📩", label: "অফার subscriber", kpiLabel: "আজ নতুন subscriber", title: "phone",

@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v3.4 · **শেষ update:** 2026-12-02
+> **Workflow version:** v3.5 · **শেষ update:** 2026-12-02
 
 ---
 
@@ -72,7 +72,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[shop · product page · cart drawer · wishlist<br/>checkout + coupon + order track<br/>localStorage → Admin অর্ডার]
       I2e -.-> I2c
@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v3.5 | 2026-12-02 | **Admin panel v3, সব ১৬ demo-তে:** গ্রাহক page, স্টক page, তারিখ filter, নোট, রসিদ print, মাসের শুরুতে গত পুরো মাসের KPI; ১১টা নতুন admin (`tools/admin_setup/`); diagram-এ Admin এখন বাধ্যতামূলক ধাপ |
 | v3.4 | 2026-12-02 | **Mrinmoy** — প্রথম e-commerce shop (২৫ page): shop filter, product variant, cart drawer, wishlist, checkout + coupon, অর্ডার ট্র্যাক ↔ Admin status; diagram-এ "E-commerce shop" শাখা; shop-এর dist = HTML + img/ |
 | v3.3 | 2026-12-02 | **Prosar Consulting** (২৩ page, light/blue design): Growth Calculator, calendar booking + .ics, case detail page; i18n-এ `i18n.blocks.json`; admin feed overflow fix; ThemeKit ribbon-এর `.pill` class-এর সাথে নাম মিলে যাওয়ার শিক্ষা |
 | v3.2 | 2026-12-01 | **Admin panel v2** (নাম Owner → Admin): পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি (P&L), মাসিক/বাৎসরিক হিসাব, লক্ষ্য + forecast, ২৪ মাসের demo ledger (`finance` config, retail / invoice) |

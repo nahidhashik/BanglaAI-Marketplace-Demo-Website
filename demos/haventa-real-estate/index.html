@@ -213,6 +213,13 @@ dialog.mod[open]{animation:pop .25s ease}
 }
 @media (max-width:420px){.sub{flex-direction:column;border-radius:20px}.sub .btn{width:100%}.stats b{font-size:28px}}
 </style>
+<script>
+/* Demo admin panel (admin.html): form-এর তথ্য শুধু এই browser-এর localStorage-এ জমা হয়, কোথাও পাঠানো হয় না */
+window.adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+window.fv = id => { const e = document.getElementById(id); if (!e) return ""; return e.tagName === "SELECT" ? (e.value === "" ? "" : ((e.options[e.selectedIndex] || {}).text || "").trim()) : (e.value || "").trim(); };
+window.aid = p => p + "-" + String(Date.now()).slice(-5);
+window.fdate = id => { const v = fv(id); return v ? new Date(v + "T00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "—"; };
+</script>
 </head>
 <body>
 
@@ -313,7 +320,7 @@ dialog.mod[open]{animation:pop .25s ease}
         <a class="s-yt" href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 7.8v8.4L16.8 12z"/></svg></a>
       </div>
     </div>
-    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#projects">Projects</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#projects">Projects</a></li><li><a href="#faq">FAQ</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
     <div><h3>Services</h3><ul><li><a href="#easy">Buy a home</a></li><li><a href="#easy">Sell property</a></li><li><a href="#easy">Rental management</a></li></ul></div>
     <div><h3>Contact</h3><ul><li>[Office address], Dhaka</li><li>+880 1XXX-XXXXXX</li><li>hello@haventa.com</li></ul></div>
   </div>
@@ -340,6 +347,7 @@ dialog.mod[open]{animation:pop .25s ease}
     <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3>Thank you<span id="d-name"></span>!</h3>
     <p>Your request is received. Our property advisor will call you shortly.</p>
+    <a href="admin.html#demo" class="adm-go" style="display:inline-block;font-weight:700;text-decoration:underline;margin:4px 0">🔐 See it in the Admin panel →</a>
     <button class="btn btn-green" type="button" data-close>Done</button>
   </div>
 </dialog>
@@ -378,11 +386,12 @@ dialog.mod[open]{animation:pop .25s ease}
   submit.addEventListener("click", () => {
     submit.disabled = true; submit.textContent = "Sending…";
     const name = $("b-name").value.trim();
+    adminSave("haventa-admin:visits", { id: aid("HV"), name: name || "নাম দেওয়া হয়নি", phone: fv("b-phone"), type: fv("b-type"), typeArr: [[fv("b-type"), 1]], project: $("m-proj").textContent, date: fdate("b-date"), msg: fv("b-msg") || "—" });
     setTimeout(() => { thanks(name); form.reset(); submit.disabled = false; submit.textContent = "Request Visit"; }, 700);
   });
   ["heroSub","newsSub"].forEach(id => $(id).addEventListener("submit", e => e.preventDefault()));
-  $("h-go").addEventListener("click", () => { $("m-proj").textContent = "site visit"; thanks(""); open(); $("h-mail").value = ""; });
-  $("n-go").addEventListener("click", () => { $("newsOk").hidden = false; $("n-mail").value = ""; });
+  $("h-go").addEventListener("click", () => { if (fv("h-mail")) adminSave("haventa-admin:subs", { id: aid("NL"), email: fv("h-mail"), from: "Hero form" }); $("m-proj").textContent = "site visit"; thanks(""); open(); $("h-mail").value = ""; });
+  $("n-go").addEventListener("click", () => { if (fv("n-mail")) adminSave("haventa-admin:subs", { id: aid("NL"), email: fv("n-mail"), from: "Newsletter" }); $("newsOk").hidden = false; $("n-mail").value = ""; });
 
   $("yr").textContent = new Date().getFullYear();
   const burger = $("burger"), menu = $("menu");
@@ -517,7 +526,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -571,7 +582,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();

@@ -20,6 +20,18 @@
 
 ## Test result
 
+### 2026-12-02 — Admin panel v3 (১৬টা demo)
+| Gate | ফল |
+|---|---|
+| Audit | আগে ৫টায় admin (BiteBari, Toastiwala, Sarathi, Prosar, Mrinmoy), ১১টায় ছিল না → এখন ১৬/১৬ ✅ |
+| Site → Admin (১১ নতুন) | প্রতিটা form পূরণ → submit → record + Admin-এ "আপনার" badge + গ্রাহক page — ১১/১১ (BrightNest, Haventa, TripNest-এ ২টা করে form) ✅ · প্রথমে Arogya-তে modal না খুলে submit-এ error (test-এর ভুল), Masterclass-এ "বেছে নিন" জমা হচ্ছিল ❌, Rydora-য় "your car" ❌ → ঠিক ✅ |
+| নতুন feature | গ্রাহক (ফিরে আসা ২০–৫০%, VIP), তারিখ filter (আজ/৭ দিন/এই মাস), নোট সেভ + 📝, রসিদ বোতাম, স্টক (Mrinmoy ১২ পণ্য, মধুবন ৩ প্যাকেজ) + "মাল এসেছে" + ড্যাশবোর্ড সতর্কতা ✅ |
+| হিসাব | ১১টা নতুন ব্যবসা: ২০২৫ margin ১০–৩৯% (Nexora প্রথমে ০% ❌ → বেতন কমিয়ে, base বাড়িয়ে ঠিক ✅) |
+| JS error | ১৬ admin × সব page — ০ ✅ |
+| Responsive | ১৬ admin × সব page (৫০০ view) × ৪ width (৩২০–১৩৬৬) — ০ ✅ · ১১টা site ৩ width — ০ ✅ |
+| Lighthouse (admin) | Accessibility ১০০ · BP ১০০ · Performance ৯৮ · SEO ৬০ (ইচ্ছা করে `noindex`) · প্রথমে Reelora nav (৩.৪) আর BrightNest hero ▲ contrast ❌ → ঠিক ✅ |
+| Publish | ১৬টা artifact republish (১১টায় index + admin, ৫টায় admin) ✅ |
+
 ### 2026-12-02 — Mrinmoy (নতুন e-commerce shop, ২৫ page + Admin)
 | Gate | ফল |
 |---|---|

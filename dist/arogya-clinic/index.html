@@ -302,6 +302,13 @@ dialog.mod[open]{animation:pop .25s ease}
   .topbar .hide-sm{display:none}
 }
 </style>
+<script>
+/* Demo admin panel (admin.html): form-এর তথ্য শুধু এই browser-এর localStorage-এ জমা হয়, কোথাও পাঠানো হয় না */
+window.adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+window.fv = id => { const e = document.getElementById(id); if (!e) return ""; return e.tagName === "SELECT" ? (e.value === "" ? "" : ((e.options[e.selectedIndex] || {}).text || "").trim()) : (e.value || "").trim(); };
+window.aid = p => p + "-" + String(Date.now()).slice(-5);
+window.fdate = id => { const v = fv(id); return v ? new Date(v + "T00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "—"; };
+</script>
 </head>
 <body>
 
@@ -441,7 +448,7 @@ dialog.mod[open]{animation:pop .25s ease}
         <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h4>সেবাসমূহ</h4><ul><li><a href="#depts">বিভাগসমূহ</a></li><li><a href="#doctors">ডাক্তারদের তালিকা</a></li><li><a href="#packages">হেলথ চেকআপ</a></li><li><a href="#tele">টেলিমেডিসিন</a></li></ul></div>
+    <div><h4>সেবাসমূহ</h4><ul><li><a href="#depts">বিভাগসমূহ</a></li><li><a href="#doctors">ডাক্তারদের তালিকা</a></li><li><a href="#packages">হেলথ চেকআপ</a></li><li><a href="#tele">টেলিমেডিসিন</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
     <div><h4>সময়সূচি</h4><ul><li>শনি – বৃহস্পতি: সকাল ৯টা – রাত ১০টা</li><li>শুক্রবার: বিকাল ৩টা – রাত ১০টা</li><li>ইমার্জেন্সি: ২৪ ঘণ্টা</li></ul></div>
     <div><h4>যোগাযোগ</h4><ul><li>হটলাইন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[ঠিকানা], ঢাকা</li><li><a href="#" data-wa>WhatsApp-এ মেসেজ দিন</a></li></ul></div>
   </div>
@@ -471,6 +478,7 @@ dialog.mod[open]{animation:pop .25s ease}
     <div class="okc"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3>ধন্যবাদ<span id="ok-name"></span>!</h3>
     <p>আপনার সিরিয়াল বুক হয়েছে। নির্ধারিত সময়ের ১৫ মিনিট আগে চলে আসুন।</p>
+    <a href="admin.html#demo" class="adm-go" style="display:inline-block;font-weight:700;text-decoration:underline;margin:4px 0">🔐 Admin panel-এ দেখুন →</a>
     <span class="serial" id="ok-serial"></span>
     <div class="box" id="ok-box"></div>
     <button class="btn btn-blue" type="button" data-close>ঠিক আছে</button>
@@ -557,6 +565,7 @@ dialog.mod[open]{animation:pop .25s ease}
     const docSel = $("b-doc"), docTxt = docSel.options[docSel.selectedIndex].text;
     const doc = DOCS.find(d => d.id === docSel.value);
     const dt = $("b-date").value ? new Date($("b-date").value + "T00:00").toLocaleDateString("bn-BD", { day:"numeric", month:"long", weekday:"long" }) : "";
+    adminSave("arogya-admin:appts", { id: aid("AP"), name: name || "নাম দেওয়া হয়নি", phone: fv("b-phone"), dept: pkg || fv("b-dept"), deptArr: [[pkg || fv("b-dept"), 1]], doc: docTxt, date: dt || "—", slot, type: fv("b-type"), fee: doc && !pkg ? doc.fee : 0 });
     $("ok-name").textContent = name ? ", " + name : "";
     $("ok-serial").textContent = "সিরিয়াল নম্বর: " + bn(Math.floor(Math.random()*30) + 5);
     const rows = [
@@ -698,7 +707,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -752,7 +763,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();

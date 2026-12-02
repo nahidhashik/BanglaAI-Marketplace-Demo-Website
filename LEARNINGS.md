@@ -33,7 +33,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -.->|Order/booking/lead থাকলে| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার live + পেমেন্ট হিস্টরি + খরচ<br/>লাভ-ক্ষতি + মাসিক/বাৎসরিক হিসাব]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[shop · product page · cart drawer · wishlist<br/>checkout + coupon + order track<br/>localStorage → Admin অর্ডার]
       I2e -.-> I2c
@@ -296,6 +296,12 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **i18n:** কেনাকাটার dynamic লেখা অনেক — product-এর নাম dict-এ রেখে regex দিয়ে জোড়া (`Cart-এ যোগ করুন: (.+)`, `(.+) · (.+)`, `(.+) ×(\S+)`, `✓ (.+)`), meta description-ও regex (`নাম — বিবরণ দাম ৳…`)। Test-এ `৳` (U+09F3) বাংলা block-এ পড়ে — বাকি-বাংলা খোঁজার regex থেকে বাদ দিন। `""` অনুবাদ dict-এ গেলে kit লেখা মুছে দেয় → build-এ খালি value বাদ।
 - **dist:** JS দিয়ে বানানো `img/${…}` path base64 হয় না আর প্রতিটা page-এ সব ছবি ঢুকে ৩ MB হয় (মোট ৯৬ MB) → এই shop-এর dist = HTML + `img/` copy (৫.৬ MB), artifact-ও সেভাবে publish।
 
+## 0.12 Admin panel v3 — সব demo-তে, নতুন feature
+- User: "সব demo-তে admin panel আছে কিনা দেখুন, না থাকলে বানান; আগেরগুলো বিশ্লেষণ করে দরকারি feature যোগ করুন।" Audit: ১৬টার মধ্যে ৫টায় ছিল, ১১টায় ছিল না।
+- **বিশ্লেষণে যা কম ছিল → যোগ হলো (engine v3, সব admin-এ একসাথে):** (১) **গ্রাহক** page — সব section ফোন নম্বর দিয়ে এক করে কতবার, মোট কেনাকাটা, নতুন/ফিরে আসা/VIP, history + কল/WhatsApp, CSV। (২) তালিকায় **তারিখ filter** (আজ / ৭ দিন / এই মাস) আর সেই সময়ের মোট। (৩) প্রতিটা record-এ **ভেতরের নোট** (📝 চিহ্ন)। (৪) টাকার section-এ **রসিদ print** (`#prt` + `body.printing`)। (৫) config-এ `stock` থাকলে **স্টক** page — শুরু + নতুন মাল − website বিক্রি, "＋ মাল এসেছে", কম স্টকের সতর্কতা ড্যাশবোর্ডে। (৬) মাসের প্রথম ৬ দিন ড্যাশবোর্ডের KPI-তে গত পুরো মাস (আগে ২ তারিখে "খরচ ৳০, margin ১০০%" দেখাত)।
+- ১১টা single-page demo: `tools/admin_setup/specs.py` দিয়ে config (প্রতিটা ব্যবসার নিজস্ব খরচের খাত, মৌসুম, retail/invoice), `wire.py` দিয়ে form → `adminSave`। Seed-এ কয়েকজন ফিরে আসা গ্রাহক (`tools/seed_repeat.py`), নইলে গ্রাহক page-এ "ফিরে আসা ০%"।
+- **শেখা:** (১) select-এর placeholder ("বেছে নিন") value "" হলে record-এ "—" রাখুন (`fv`)। (২) Admin-এর accent-এর ওপর লেখার রং luminance threshold দিয়ে নয়, সাদা আর কালো দুটোর contrast তুলনা করে বাছুন (Reelora-র গোলাপিতে সাদা ৩.৪ ছিল)। (৩) Hero KPI-র সবুজ/লাল ▲▼ হালকা বেগুনি (BrightNest) background-এ fail → সাদা। (৪) Form submit `setTimeout`-এ `form.reset()` করে — তাই `adminSave` click-এর শুরুতেই। (৫) Dialog খোলা থাকলে পেছনের বোতাম click হয় না (test-এ আগে বন্ধ করুন)।
+
 ## 1. Project-এর উদ্দেশ্য
 
 - এই landing page-গুলো **শুধু demo** — business promotion আর client-দের showcase করার জন্য।
@@ -513,6 +519,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-02 — Admin panel v3 সব demo-তে (v3.5)
+- User: "সব demo-তে admin panel দিন, আগেরগুলো বিশ্লেষণ করে আরও feature যোগ করুন" → ১১টা নতুন admin + engine v3 (গ্রাহক, স্টক, তারিখ filter, নোট, রসিদ)।
 
 ### 2026-12-02 — Mrinmoy crockery e-commerce (v3.4)
 - User: crockery shop "All Products" reference দিয়ে "now make this type of e commerce site" → ২৫ page shop + cart/checkout/track + Admin + বাংলা/English; ২০টা Gemini ছবি বসানো।

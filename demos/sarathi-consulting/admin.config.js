@@ -30,9 +30,9 @@ window.ADMIN = {
         { ago: 25, status: "new", name: "কামরুল ইসলাম", company: "Kashful Textiles", phone: "01611000001", service: "ISO ও Quality System", svcArr: [["ISO ও Quality System", 1]], msg: "আগামী মাসে buyer audit — ISO 9001 লাগবে।", source: "সেবার page: ISO" },
         { ago: 130, status: "called", name: "ফারজানা হক", company: "Jhinuk Foods", phone: "01611000002", service: "Finance ও Tax Compliance", svcArr: [["Finance ও Tax Compliance", 1]], msg: "VAT রিটার্নে দেরি হচ্ছে, মাসিক বুককিপিং দরকার।", source: "প্যাকেজ: Starter" },
         { ago: 400, status: "meeting", name: "রাশেদুল করিম", company: "Dheu Retail", phone: "01611000003", service: "Digital Transformation", svcArr: [["Digital Transformation", 1]], msg: "৩ শাখার stock মেলে না — POS চাই।", source: "Health Check (৩৩%)" },
-        { ago: 1500, status: "won", name: "তাহমিনা চৌধুরী", company: "Shalik IT", phone: "01611000004", service: "HR ও Policy", svcArr: [["HR ও Policy", 1]], msg: "Salary band আর handbook।", source: "Contact page" },
+        { ago: 1500, status: "won", name: "কামরুল ইসলাম", company: "Shalik IT", phone: "01611000001", service: "HR ও Policy", svcArr: [["HR ও Policy", 1]], msg: "Salary band আর handbook।", source: "Contact page" },
         { ago: 2900, status: "lost", name: "মাসুদ রানা", company: "Nokshi Exports", phone: "01611000005", service: "Export Readiness", svcArr: [["Export Readiness", 1]], msg: "প্রথম export order-এর কাগজপত্র।", source: "সেবার page: Export" },
-        { ago: 3100, status: "won", name: "সেলিনা পারভীন", company: "Jhinuk Foods", phone: "01611000006", service: "Business Strategy", svcArr: [["Business Strategy", 1]], msg: "নতুন শাখা খোলার পরিকল্পনা।", source: "Contact page" }
+        { ago: 3100, status: "won", name: "ফারজানা হক", company: "Jhinuk Foods", phone: "01611000002", service: "Business Strategy", svcArr: [["Business Strategy", 1]], msg: "নতুন শাখা খোলার পরিকল্পনা।", source: "Contact page" }
       ] },
     { id: "checks", key: "sarathi-admin:checks", prefix: "HC", emoji: "🩺", label: "Health Check ফলাফল", kpiLabel: "আজকের Health Check", title: "label",
       hint: "Website-এ যারা Business Health Check পুরো করেছেন — কম score মানে সম্ভাব্য client।",

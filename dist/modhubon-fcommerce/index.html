@@ -279,6 +279,13 @@ dialog.mod[open]{animation:pop .25s ease}
   .drip{height:60px}
 }
 </style>
+<script>
+/* Demo admin panel (admin.html): form-এর তথ্য শুধু এই browser-এর localStorage-এ জমা হয়, কোথাও পাঠানো হয় না */
+window.adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+window.fv = id => { const e = document.getElementById(id); if (!e) return ""; return e.tagName === "SELECT" ? (e.value === "" ? "" : ((e.options[e.selectedIndex] || {}).text || "").trim()) : (e.value || "").trim(); };
+window.aid = p => p + "-" + String(Date.now()).slice(-5);
+window.fdate = id => { const v = fv(id); return v ? new Date(v + "T00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "—"; };
+</script>
 </head>
 <body>
 
@@ -430,7 +437,7 @@ dialog.mod[open]{animation:pop .25s ease}
         <a class="s-wa" href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
       </div>
     </div>
-    <div><h4>দরকারি লিংক</h4><ul><li><a href="#packages">প্যাকেজ ও দাম</a></li><li><a href="#order">অর্ডার করুন</a></li><li><a href="#top">রিটার্ন পলিসি</a></li></ul></div>
+    <div><h4>দরকারি লিংক</h4><ul><li><a href="#packages">প্যাকেজ ও দাম</a></li><li><a href="#order">অর্ডার করুন</a></li><li><a href="#top">রিটার্ন পলিসি</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
     <div><h4>যোগাযোগ</h4><ul><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><span data-phone>01XXX-XXXXXX</span></a></li><li>[ঠিকানা], খুলনা</li><li>সকাল ৯টা – রাত ১০টা</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> মধুবন। সর্বস্বত্ব সংরক্ষিত।</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
@@ -446,6 +453,7 @@ dialog.mod[open]{animation:pop .25s ease}
     <h3 id="t-title">ধন্যবাদ<span id="t-name"></span>!</h3>
     <p>আপনার অর্ডারটি গ্রহণ করা হয়েছে। খুব শীঘ্রই আমাদের প্রতিনিধি কল করে কনফার্ম করবেন।</p>
     <div class="box" id="t-box"></div>
+    <a href="admin.html#demo" class="adm-go" style="display:inline-block;font-weight:700;text-decoration:underline;margin:4px 0">🔐 Admin panel-এ দেখুন →</a>
     <button class="btn btn-green" type="button" data-close>ঠিক আছে</button>
   </div>
 </dialog>
@@ -488,6 +496,7 @@ dialog.mod[open]{animation:pop .25s ease}
   $("o-submit").addEventListener("click", () => {
     const name = $("o-name").value.trim(), phone = $("o-phone").value.trim(), addr = $("o-addr").value.trim();
     const r = calc();
+    adminSave("modhubon-admin:orders", { id: aid("MD"), name: name || "নাম দেওয়া হয়নি", phone, addr: addr || "—", pkg: r.p.name + " × " + bn(qty), itemsArr: [[r.p.name, qty]], total: r.tot, pay: "ক্যাশ অন ডেলিভারি" });
     $("o-err").textContent = "";
     $("t-name").textContent = name ? ", " + name : "";
     $("t-box").innerHTML = `<div><span>প্যাকেজ</span><b>${r.p.name} × ${bn(qty)}</b></div><div><span>ডেলিভারি</span><b>${r.del ? tk(r.del) : "ফ্রি"}</b></div><div><span>সর্বমোট (COD)</span><b style="color:var(--red)">${tk(r.tot)}</b></div>`;
@@ -640,7 +649,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -694,7 +705,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();

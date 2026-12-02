@@ -206,6 +206,13 @@ dialog.enroll[open]{animation:pop .25s ease}
 @media (max-width:980px){.who-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.who-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>
+/* Demo admin panel (admin.html): form-এর তথ্য শুধু এই browser-এর localStorage-এ জমা হয়, কোথাও পাঠানো হয় না */
+window.adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+window.fv = id => { const e = document.getElementById(id); if (!e) return ""; return e.tagName === "SELECT" ? (e.value === "" ? "" : ((e.options[e.selectedIndex] || {}).text || "").trim()) : (e.value || "").trim(); };
+window.aid = p => p + "-" + String(Date.now()).slice(-5);
+window.fdate = id => { const v = fv(id); return v ? new Date(v + "T00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "—"; };
+</script>
 </head>
 <body>
 <a class="skip" href="#main">মূল অংশে যান</a>
@@ -351,7 +358,7 @@ dialog.enroll[open]{animation:pop .25s ease}
   <div class="foot">
     <div>
       <a class="logo" href="#top" style="font-size:24px"><span data-brand-name>Bangla<span>AI</span></span></a>
-      <small><a href="https://www.banglaai.io">www.banglaai.io</a> · WhatsApp: <a data-wa href="https://wa.me/8801400857305">01400857305</a></small>
+      <small><a href="https://www.banglaai.io">www.banglaai.io</a> · <a href="admin.html">Admin panel (demo)</a> · WhatsApp: <a data-wa href="https://wa.me/8801400857305">01400857305</a></small>
     </div>
     <div class="social" aria-label="Social media">
       <a class="s-fb" href="#" data-social="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
@@ -425,6 +432,7 @@ dialog.enroll[open]{animation:pop .25s ease}
   <div class="done" id="enrollDone" hidden>
     <div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3>ধন্যবাদ<span id="d-name"></span>!</h3>
+    <a href="admin.html#demo" class="adm-go" style="display:inline-block;font-weight:700;text-decoration:underline;margin:4px 0">🔐 Admin panel-এ দেখুন →</a>
     <p>আপনার Enroll request সফলভাবে জমা হয়েছে। খুব শীঘ্রই আমরা আপনার সাথে যোগাযোগ করবো।</p>
     <button class="btn btn-primary" type="button" data-close style="width:100%">ঠিক আছে</button>
   </div>
@@ -502,6 +510,7 @@ const CONFIG = {
     // Demo: কোনো check নেই — সবসময় ধন্যবাদ popup দেখাবে
     submit.disabled = true; submit.textContent = "পাঠানো হচ্ছে…";
     const name = val("name").value.trim();
+    adminSave("masterclass-admin:enroll", { id: aid("EN"), name: name || "নাম দেওয়া হয়নি", phone: fv("f-phone"), email: fv("f-email") || "—", job: fv("f-job") || "—", src: fv("f-src") || "—", srcArr: [[fv("f-src") || "অন্যান্য", 1]], msg: fv("f-msg") || "—", fee: 199 });
     setTimeout(() => {
       document.getElementById("d-name").textContent = name ? ", " + name : "";
       form.hidden = true; done.hidden = false; form.reset(); dlg.scrollTop = 0;
@@ -655,7 +664,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -709,7 +720,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();

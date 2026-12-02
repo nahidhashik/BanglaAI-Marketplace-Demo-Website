@@ -204,6 +204,13 @@ dialog.mod[open]{animation:pop .25s ease}
 @media (max-width:560px){.wrap{padding-left:18px;padding-right:18px}.fgrid{grid-template-columns:1fr}.devices .r{grid-template-columns:1fr}}
 .plan .tag{background:var(--mag-deep);color:var(--on-mag-deep)}
 </style>
+<script>
+/* Demo admin panel (admin.html): form-এর তথ্য শুধু এই browser-এর localStorage-এ জমা হয়, কোথাও পাঠানো হয় না */
+window.adminSave = (key, rec) => { try { const a = JSON.parse(localStorage.getItem(key) || "[]"); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+window.fv = id => { const e = document.getElementById(id); if (!e) return ""; return e.tagName === "SELECT" ? (e.value === "" ? "" : ((e.options[e.selectedIndex] || {}).text || "").trim()) : (e.value || "").trim(); };
+window.aid = p => p + "-" + String(Date.now()).slice(-5);
+window.fdate = id => { const v = fv(id); return v ? new Date(v + "T00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "—"; };
+</script>
 </head>
 <body>
 
@@ -300,7 +307,7 @@ dialog.mod[open]{animation:pop .25s ease}
       </div>
     </div>
     <div><h3>Browse</h3><ul><li><a href="#top">New Movies</a></li><li><a href="#genres">Genres</a></li><li><a href="#top10">Top 10</a></li></ul></div>
-    <div><h3>Account</h3><ul><li><a href="#plans">Plans</a></li><li><a href="#" data-signup>Sign up</a></li><li><a href="#faq">Help Center</a></li></ul></div>
+    <div><h3>Account</h3><ul><li><a href="#plans">Plans</a></li><li><a href="#" data-signup>Sign up</a></li><li><a href="#faq">Help Center</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
     <div><h3>Contact</h3><ul><li>support@reelora.tv</li><li>+880 1XXX-XXXXXX</li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> Reelora. All movie titles and posters are fictional samples.</span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">www.banglaai.io</a></span></div>
@@ -320,6 +327,7 @@ dialog.mod[open]{animation:pop .25s ease}
     <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3 class="disp">Thank you<span id="d-name"></span>!</h3>
     <p>Your free trial is ready. Enjoy unlimited movies for the next 7 days.</p>
+    <a href="admin.html#demo" class="adm-go" style="display:inline-block;font-weight:700;text-decoration:underline;margin:4px 0">🔐 See it in the Admin panel →</a>
     <button class="btn btn-mag" type="button" data-close>Start Exploring</button>
   </div>
 </dialog>
@@ -399,6 +407,7 @@ dialog.mod[open]{animation:pop .25s ease}
   sBtn.addEventListener("click", () => {
     sBtn.disabled = true; sBtn.textContent = "Creating account…";
     const name = $("s-name").value.trim();
+    { const pl = fv("s-plan"), k = (pl.match(/Mobile|Standard|Premium/) || ["Standard"])[0]; adminSave("reelora-admin:signups", { id: aid("RL"), status: "trial", name: name || "নাম দেওয়া হয়নি", phone: fv("s-phone"), plan: k, planArr: [[k, 1]], price: { Mobile: 149, Standard: 299, Premium: 449 }[k] }); }
     setTimeout(() => { $("d-name").textContent = name ? ", " + name : ""; suForm.hidden = true; suDone.hidden = false; suForm.reset(); sBtn.disabled = false; sBtn.textContent = "Start Watching"; }, 700);
   });
 
@@ -533,7 +542,9 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
   const root = document.documentElement; let applied = [];
   const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
   const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
-  const KEY = 'themekit:' + location.pathname;
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   let cur = 0;
@@ -587,7 +598,7 @@ img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertica
       else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
     }
   }
-  const BKEY = "themekit-brand:" + location.pathname;
+  const BKEY = "themekit-brand:" + SCOPE;
   $("tkLogo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();
