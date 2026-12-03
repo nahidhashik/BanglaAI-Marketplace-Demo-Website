@@ -7,7 +7,8 @@ on:
     branches: [main]
     paths:
       - '*/index.html'      # a demo added or changed
-      - '*/og.jpg'          # a demo thumbnail added or changed
+      - '*/preview.jpg'     # a clean screenshot added or changed
+      - '*/og.jpg'          # fallback thumbnail
       - 'build-manifest.mjs'
   workflow_dispatch:         # allow manual run from the Actions tab
 

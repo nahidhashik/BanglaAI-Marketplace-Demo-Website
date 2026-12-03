@@ -95,7 +95,10 @@ const demos = entries.map((name) => {
     try { title = titleFromHtml(readFileSync(join(ROOT, name, 'index.html'), 'utf8'), name) }
     catch { title = prettify(name) }
   }
+  // prefer a clean homepage screenshot (preview.jpg) over the marketing og.jpg
+  const hasPreview = existsSync(join(ROOT, name, 'preview.jpg'))
   const hasOg = existsSync(join(ROOT, name, 'og.jpg'))
+  const thumbFile = hasPreview ? 'preview.jpg' : hasOg ? 'og.jpg' : null
   return {
     name,
     title,
@@ -104,7 +107,7 @@ const demos = entries.map((name) => {
     old_price: ov.old_price ?? null,
     tag: t.tag,
     icon: ov.icon || t.icon,
-    thumbnail: hasOg ? `https://demos.banglaai.io/${name}/og.jpg` : null,
+    thumbnail: thumbFile ? `https://demos.banglaai.io/${name}/${thumbFile}` : null,
     url: `https://demos.banglaai.io/${name}/`,
   }
 })
