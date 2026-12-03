@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:07:58.109Z",
+  "generated_at": "2026-12-03T07:22:12.604Z",
   "count": 17,
   "demos": [
     {
@@ -10,6 +10,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🩺",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/arogya-clinic/preview.jpg",
       "url": "https://demos.banglaai.io/arogya-clinic/"
     },
@@ -21,6 +28,13 @@
       "old_price": 40000,
       "tag": "ই-কমার্স",
       "icon": "🍔",
+      "description": "রেস্টুরেন্ট/ফাস্ট-ফুড — মেনু, কার্ট, COD, টেবিল রিজার্ভেশন + Admin।",
+      "features": [
+        "মেনু + কার্ট",
+        "COD চেকআউট",
+        "টেবিল রিজার্ভেশন",
+        "বাংলা + Admin প্যানেল"
+      ],
       "thumbnail": "https://demos.banglaai.io/bitebari-restaurant/preview.jpg",
       "url": "https://demos.banglaai.io/bitebari-restaurant/"
     },
@@ -32,6 +46,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🧹",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/brightnest-cleaning/preview.jpg",
       "url": "https://demos.banglaai.io/brightnest-cleaning/"
     },
@@ -43,6 +64,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🎓",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/claude-masterclass/preview.jpg",
       "url": "https://demos.banglaai.io/claude-masterclass/"
     },
@@ -54,6 +82,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🔧",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/fixflow-plumbing/preview.jpg",
       "url": "https://demos.banglaai.io/fixflow-plumbing/"
     },
@@ -65,6 +100,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🏠",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/haventa-real-estate/preview.jpg",
       "url": "https://demos.banglaai.io/haventa-real-estate/"
     },
@@ -76,6 +118,13 @@
       "old_price": 40000,
       "tag": "ই-কমার্স",
       "icon": "🛍️",
+      "description": "ফুল e-commerce — ১২ প্রোডাক্ট (রং+মাপ), cart/wishlist/checkout, কুপন + Admin v3।",
+      "features": [
+        "২৬ পেজ, ফুল শপ",
+        "১২ প্রোডাক্ট + ভ্যারিয়েন্ট",
+        "cart/wishlist/checkout + কুপন",
+        "বাংলা/English + Admin প্যানেল"
+      ],
       "thumbnail": "https://demos.banglaai.io/kaaru-leather/preview.jpg",
       "url": "https://demos.banglaai.io/kaaru-leather/"
     },
@@ -87,6 +136,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "💄",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/labonno-beauty/preview.jpg",
       "url": "https://demos.banglaai.io/labonno-beauty/"
     },
@@ -98,6 +154,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🍯",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/modhubon-fcommerce/preview.jpg",
       "url": "https://demos.banglaai.io/modhubon-fcommerce/"
     },
@@ -109,6 +172,13 @@
       "old_price": 40000,
       "tag": "ই-কমার্স",
       "icon": "🍽️",
+      "description": "ফুল e-commerce — ফিল্টার/সর্ট/সার্চ, এলাকা ডেলিভারি, COD/bKash/Nagad + Admin।",
+      "features": [
+        "২৫ পেজ, ফুল শপ",
+        "ফিল্টার/সর্ট/সার্চ",
+        "এলাকা ডেলিভারি + COD/bKash/Nagad",
+        "বাংলা/English + Admin প্যানেল"
+      ],
       "thumbnail": "https://demos.banglaai.io/mrinmoy-crockery/preview.jpg",
       "url": "https://demos.banglaai.io/mrinmoy-crockery/"
     },
@@ -120,6 +190,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🚀",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/nexora-agency/preview.jpg",
       "url": "https://demos.banglaai.io/nexora-agency/"
     },
@@ -131,6 +208,13 @@
       "old_price": 15000,
       "tag": "বিজনেস",
       "icon": "🏢",
+      "description": "ফুল বিজনেস ওয়েবসাইট — Growth Calculator, ক্যালেন্ডার বুকিং, কেস স্টাডি + Admin।",
+      "features": [
+        "২৩ পেজ, মাল্টি-পেজ",
+        "Growth Calculator + বুকিং",
+        "কেস স্টাডি + ইনসাইটস",
+        "বাংলা/English + Admin প্যানেল"
+      ],
       "thumbnail": "https://demos.banglaai.io/prosar-consulting/preview.jpg",
       "url": "https://demos.banglaai.io/prosar-consulting/"
     },
@@ -142,6 +226,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🎞️",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/reelora-streaming/preview.jpg",
       "url": "https://demos.banglaai.io/reelora-streaming/"
     },
@@ -153,6 +244,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🚗",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/rydora-car-rental/preview.jpg",
       "url": "https://demos.banglaai.io/rydora-car-rental/"
     },
@@ -164,6 +262,13 @@
       "old_price": 15000,
       "tag": "বিজনেস",
       "icon": "🏢",
+      "description": "কনসাল্টিং বিজনেস ওয়েবসাইট — ৬টা সেবার পেজ, প্রাইসিং, FAQ + Admin।",
+      "features": [
+        "১৭ পেজ, মাল্টি-পেজ",
+        "৬টা সেবার আলাদা পেজ",
+        "প্রাইসিং + FAQ",
+        "বাংলা/English + Admin প্যানেল"
+      ],
       "thumbnail": "https://demos.banglaai.io/sarathi-consulting/preview.jpg",
       "url": "https://demos.banglaai.io/sarathi-consulting/"
     },
@@ -175,6 +280,13 @@
       "old_price": 40000,
       "tag": "ই-কমার্স",
       "icon": "🥪",
+      "description": "স্যান্ডউইচ ক্যাফে — স্যান্ডউইচ বিল্ডার, WhatsApp অর্ডার, কাউন্টডাউন + Admin।",
+      "features": [
+        "স্যান্ডউইচ বিল্ডার",
+        "WhatsApp অর্ডার",
+        "কাউন্টডাউন অফার",
+        "বাংলা + Admin প্যানেল"
+      ],
       "thumbnail": "https://demos.banglaai.io/toastiwala-sandwich/preview.jpg",
       "url": "https://demos.banglaai.io/toastiwala-sandwich/"
     },
@@ -186,6 +298,13 @@
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "✈️",
+      "description": "ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।",
+      "features": [
+        "১ পেজ, দ্রুত লোড",
+        "লিড / অর্ডার ফর্ম",
+        "মোবাইল অপটিমাইজড",
+        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+      ],
       "thumbnail": "https://demos.banglaai.io/tripnest-travel/preview.jpg",
       "url": "https://demos.banglaai.io/tripnest-travel/"
     }

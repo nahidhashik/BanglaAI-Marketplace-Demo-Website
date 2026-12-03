@@ -23,9 +23,15 @@ const ROOT = dirname(fileURLToPath(import.meta.url))
 
 // ---- pricing + labels by type ---------------------------------------------
 const TYPE = {
-  landing:   { price: 4000,  tag: 'ল্যান্ডিং পেজ', icon: '🚀' },
-  business:  { price: 8000,  tag: 'বিজনেস',        icon: '🏢' },
-  ecommerce: { price: 25000, tag: 'ই-কমার্স',      icon: '🛒' },
+  landing:   { price: 4000,  tag: 'ল্যান্ডিং পেজ', icon: '🚀',
+    desc: 'ব্যবসার জন্য হাই-কনভার্টিং ল্যান্ডিং পেজ।',
+    features: ['১ পেজ, দ্রুত লোড', 'লিড / অর্ডার ফর্ম', 'মোবাইল অপটিমাইজড', 'আপনার ব্র্যান্ডে কাস্টমাইজ'] },
+  business:  { price: 8000,  tag: 'বিজনেস',        icon: '🏢',
+    desc: 'মাল্টি-পেজ ফুল বিজনেস ওয়েবসাইট + Admin প্যানেল।',
+    features: ['অনেক পেজ (হোম, সেবা, যোগাযোগ…)', 'বাংলা/English টগল', 'Admin প্যানেল', 'মোবাইল অপটিমাইজড'] },
+  ecommerce: { price: 25000, tag: 'ই-কমার্স',      icon: '🛒',
+    desc: 'ফুল অনলাইন শপ — কার্ট, চেকআউট, অর্ডার ট্র্যাক + Admin।',
+    features: ['প্রোডাক্ট + কার্ট + চেকআউট', 'COD / bKash / Nagad', 'অর্ডার ট্র্যাক + Admin প্যানেল', 'বাংলা/English'] },
 }
 
 // Folders to skip (not demos)
@@ -45,12 +51,24 @@ const OVERRIDES = {
   'rydora-car-rental':   { type: 'landing', title: 'Rydora — কার রেন্টাল', icon: '🚗' },
   'reelora-streaming':   { type: 'landing', title: 'Reelora — স্ট্রিমিং', icon: '🎞️' },
   'haventa-real-estate': { type: 'landing', title: 'Haventa — রিয়েল এস্টেট', icon: '🏠' },
-  'prosar-consulting':   { type: 'business', title: 'Prosar — কনসাল্টিং (২৩ পেজ)', icon: '🏢', old_price: 15000 },
-  'sarathi-consulting':  { type: 'business', title: 'Sarathi — অ্যাডভাইজরি (১৭ পেজ)', icon: '🏢', old_price: 15000 },
-  'kaaru-leather':       { type: 'ecommerce', title: 'Kaaru — লাক্সারি চামড়ার ব্যাগ (২৬ পেজ)', icon: '🛍️', old_price: 40000 },
-  'mrinmoy-crockery':    { type: 'ecommerce', title: 'Mrinmoy — ক্রোকারিজ শপ (২৫ পেজ)', icon: '🍽️', old_price: 40000 },
-  'bitebari-restaurant': { type: 'ecommerce', title: 'BiteBari — রেস্টুরেন্ট (কার্ট+COD)', icon: '🍔', old_price: 40000 },
-  'toastiwala-sandwich': { type: 'ecommerce', title: 'Toastiwala — স্যান্ডউইচ ক্যাফে', icon: '🥪', old_price: 40000 },
+  'prosar-consulting':   { type: 'business', title: 'Prosar — কনসাল্টিং (২৩ পেজ)', icon: '🏢', old_price: 15000,
+    description: 'ফুল বিজনেস ওয়েবসাইট — Growth Calculator, ক্যালেন্ডার বুকিং, কেস স্টাডি + Admin।',
+    features: ['২৩ পেজ, মাল্টি-পেজ', 'Growth Calculator + বুকিং', 'কেস স্টাডি + ইনসাইটস', 'বাংলা/English + Admin প্যানেল'] },
+  'sarathi-consulting':  { type: 'business', title: 'Sarathi — অ্যাডভাইজরি (১৭ পেজ)', icon: '🏢', old_price: 15000,
+    description: 'কনসাল্টিং বিজনেস ওয়েবসাইট — ৬টা সেবার পেজ, প্রাইসিং, FAQ + Admin।',
+    features: ['১৭ পেজ, মাল্টি-পেজ', '৬টা সেবার আলাদা পেজ', 'প্রাইসিং + FAQ', 'বাংলা/English + Admin প্যানেল'] },
+  'kaaru-leather':       { type: 'ecommerce', title: 'Kaaru — লাক্সারি চামড়ার ব্যাগ (২৬ পেজ)', icon: '🛍️', old_price: 40000,
+    description: 'ফুল e-commerce — ১২ প্রোডাক্ট (রং+মাপ), cart/wishlist/checkout, কুপন + Admin v3।',
+    features: ['২৬ পেজ, ফুল শপ', '১২ প্রোডাক্ট + ভ্যারিয়েন্ট', 'cart/wishlist/checkout + কুপন', 'বাংলা/English + Admin প্যানেল'] },
+  'mrinmoy-crockery':    { type: 'ecommerce', title: 'Mrinmoy — ক্রোকারিজ শপ (২৫ পেজ)', icon: '🍽️', old_price: 40000,
+    description: 'ফুল e-commerce — ফিল্টার/সর্ট/সার্চ, এলাকা ডেলিভারি, COD/bKash/Nagad + Admin।',
+    features: ['২৫ পেজ, ফুল শপ', 'ফিল্টার/সর্ট/সার্চ', 'এলাকা ডেলিভারি + COD/bKash/Nagad', 'বাংলা/English + Admin প্যানেল'] },
+  'bitebari-restaurant': { type: 'ecommerce', title: 'BiteBari — রেস্টুরেন্ট (কার্ট+COD)', icon: '🍔', old_price: 40000,
+    description: 'রেস্টুরেন্ট/ফাস্ট-ফুড — মেনু, কার্ট, COD, টেবিল রিজার্ভেশন + Admin।',
+    features: ['মেনু + কার্ট', 'COD চেকআউট', 'টেবিল রিজার্ভেশন', 'বাংলা + Admin প্যানেল'] },
+  'toastiwala-sandwich': { type: 'ecommerce', title: 'Toastiwala — স্যান্ডউইচ ক্যাফে', icon: '🥪', old_price: 40000,
+    description: 'স্যান্ডউইচ ক্যাফে — স্যান্ডউইচ বিল্ডার, WhatsApp অর্ডার, কাউন্টডাউন + Admin।',
+    features: ['স্যান্ডউইচ বিল্ডার', 'WhatsApp অর্ডার', 'কাউন্টডাউন অফার', 'বাংলা + Admin প্যানেল'] },
 }
 
 // ---- helpers ---------------------------------------------------------------
@@ -107,6 +125,8 @@ const demos = entries.map((name) => {
     old_price: ov.old_price ?? null,
     tag: t.tag,
     icon: ov.icon || t.icon,
+    description: ov.description || t.desc,
+    features: ov.features || t.features,
     thumbnail: thumbFile ? `https://demos.banglaai.io/${name}/${thumbFile}` : null,
     url: `https://demos.banglaai.io/${name}/`,
   }
