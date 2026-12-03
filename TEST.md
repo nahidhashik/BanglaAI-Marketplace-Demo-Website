@@ -20,6 +20,16 @@
 
 ## Test result
 
+### 2026-12-03 — Search fix (রঙিলা + নকশিঘর)
+
+| Test | Result |
+|---|---|
+| Header search, desktop (`/tmp/search_t.py`) — ৩টা page থেকে (home, product, shop), বাংলা + English mode | নকশিঘর ৩২টা query, রঙিলা ১৩টা query সব ঠিক সংখ্যা দেখায় ✅ — বাংলা (শাড়ি, পাঞ্জাবি, চুড়ি, নকশিকাঁথা), Banglish (sari/saree/shari, punjabi, chudi, gohona, nokshi katha, lal sada, akashi, holud), English (bangle, jewellery, hand fan, sky blue, yellow), কোড (NG-401, ng401, NG-৪০১), না মেলা (xyzq → ০) |
+| Shop-এর ভেতরের search box | "punjabi" → ৩টা ✅ |
+| Mobile menu-র search (৩৯০px) | panjabi, শাড়ি, bangle → shop.html#q=… সঠিক ফল ✅ |
+| আগে কী ভাঙা ছিল | header search sessionStorage দিয়ে q পাঠাত → file:// / কিছু browser-এ হারিয়ে যেত, Shop-এ সব পণ্য দেখাত; Banglish/English মিলত না ❌ |
+| Regression | flow test, English check (বাংলা বাকি ০), JS error ০ ✅ |
+
 ### 2026-12-03 — নকশিঘর (বৈশাখী F-commerce, ২৭ page + Admin)
 
 | Test | Result |

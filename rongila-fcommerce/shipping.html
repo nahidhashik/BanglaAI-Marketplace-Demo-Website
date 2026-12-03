@@ -694,7 +694,7 @@ if (LIVE) { (LIVE.added || []).forEach(a => { if (!P[a.id]) P[a.id] = { n: a.n, 
     const q = t.closest("[data-q]"); if (q) { const i = +q.dataset.q; setQ(i, cart()[i].q + +q.dataset.d); return; }
     const rm = t.closest("[data-rm]"); if (rm) { setQ(+rm.dataset.rm, 0); return; } });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && dr.classList.contains("open")) closeCart(); });
-  document.querySelectorAll("[data-search]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); try { sessionStorage.setItem("rongila-q", v); } catch (x) {} location.href = "shop.html"; }));
+  document.querySelectorAll("[data-search]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); try { sessionStorage.setItem("rongila-q", v); } catch (x) {} const u = "shop.html" + (v ? "#q=" + encodeURIComponent(v) : ""); if (/shop\.html$/.test(location.pathname) && v) { location.hash = "q=" + encodeURIComponent(v); } else location.href = u; }));
 
   // ---- stock v4: admin-এর স্টক website-এ ----
   const vOK = (id, s) => { const p = P[id]; return !(p.vleft && s && p.vleft[s] != null && p.vleft[s] <= 0); };

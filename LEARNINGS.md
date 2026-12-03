@@ -33,7 +33,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে — রঙিলা, নকশিঘর: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে — রঙিলা, নকশিঘর: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN, search বাংলা/Banglish/English<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -311,6 +311,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - Font: বাংলা Noto Sans Bengali, English UI Plus Jakarta Sans, মাঝের script logo Cormorant Garamond italic।
 - ছবি: plan-এর সময় ২৪টা Gemini prompt; placeholder দিয়ে build, তারপর user-এর ২৪টা ছবি বসানো (নকল brand লেখা ছিল না)। ২টা ১:১ ছবির চারপাশে আর শাড়ির ৪টা ছবির দুই পাশে সাদা frame ছিল → কেটে ফেলা।
 - **শেখা:** (১) দাম-slider-এর max (৭,০০০) জামদানির দামের (৭,২০০) চেয়ে কম হলে Shop-এ প্রথমবার একটা পণ্য লুকিয়ে যায় ("১১টা পণ্য") → max সবচেয়ে দামি পণ্যের ওপরে। (২) Free delivery-র বার্তা ("🎉 আপনি ফ্রি ডেলিভারি পাচ্ছেন", "ফ্রি") রঙিলার EN test ধরেনি কারণ test cart ৳৩,০০০-এর কম ছিল → test-এ বড় cart দিয়ে চালানো; রঙিলাতেও ঠিক করা। (৩) Theme-এর গাঢ় সোনালি accent cream background-এ ৪.৪৪ → ThemeKit map-এ readable-এর তুলনা রঙ #FAF5EC। (৪) Mobile-এ Messenger badge EN বোতামের ওপরে পড়ছিল → ≤৪৮০px-এ badge লুকানো (fab তো আছেই)। (৫) Responsive check-এ product thumbnail-এর zoom (`transform: scale`) আর scroll হওয়া chip-কে overflow ধরছিল → এগুলো আসলে clip হয়, check থেকে বাদ।
+- **Search fix (user: "search button is not working … বাংলা, Banglish, English")** — `tools/shop_clone/search_patch.py`, রঙিলা আর নকশিঘর দুটোতেই: (১) header-এর search আগে `sessionStorage`-এ লিখে shop.html-এ যেত — file:// আর কিছু browser/iframe-এ page বদলালে হারিয়ে যায়, তাই কিছুই খুঁজত না ❌ → এখন `shop.html#q=…` (shop-এ থাকলে শুধু hash বদলায়, `hashchange` ধরে)। (২) আগে শুধু বাংলা নাম/কোড মিলত → প্রতিটা card-এ `data-s`: বাংলা নাম + কোড + English নাম (i18n dict থেকে) + Banglish শব্দ + ক্যাটাগরির শব্দ। (৩) `FOLD()`: ছোট হাতের, বাংলা সংখ্যা → 0-9, ী→ি, ূ→ু, sh→s, ee→i, z→j, y→i, দুটো একই অক্ষর → একটা, space/hyphen বাদ — তাই sari/saree/shari, punjabi/panjabi, chudi/churi, NG-401/ng401/NG-৪০১ সব মেলে; একাধিক শব্দ হলে সব শব্দ মিলতে হয় ("lal sada", "sky blue")।
 
 ## 0.16 রঙিলা — প্রথম F-commerce পোশাকের দোকান (Facebook-based shop)
 - Reference: Rang Bangladesh-ধাঁচের F-commerce site — teal topbar + Messenger badge, কমলা search বোতাম আর menubar, slider + পাশে "আজকের সেরা দাম" grid, বড় footer + Messenger fab। Brand fictional: **রঙিলা**, নিউ মার্কেটের দোকান (demo)।
@@ -569,6 +570,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-03 — Search fix: বাংলা + Banglish + English (v4.1)
+- User: "search button is not working, make sure it works for Bangla, Banglish and English" → `search_patch.py` রঙিলা + নকশিঘরে; ৪৫টা query × ২ ভাষা × desktop/mobile test pass।
 
 ### 2026-12-03 — নকশিঘর F-commerce (v4.0)
 - User: Rang Bangladesh-এর নতুন screenshot + "now make this website" → নকশিঘর (২৭ page, Admin)। Plan-এ ২৪টা Gemini prompt, placeholder দিয়ে build, তারপর user-এর ২৪টা ছবি বসানো। রঙিলায় free-delivery বার্তার English অনুবাদ যোগ। Artifact `136c3364`।
