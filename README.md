@@ -4,27 +4,31 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 
 > ⚠️ এগুলো **demo only**। Form-এর data কোথাও জমা হয় না — submit করলে শুধু ধন্যবাদ popup দেখায়। Client পছন্দ করলে real-use version আলাদা করে বানানো হবে।
 
+> 🌐 **Live:** প্রতিটা demo নিজের নামে আলাদা path-এ live — `https://demos.banglaai.io/<নাম>/` (যেমন `https://demos.banglaai.io/nexora-agency/`)। Root (`https://demos.banglaai.io/`) হলো সব demo-র portfolio gallery। Cloudflare Pages auto-deploy হয় এই repo-র `main` branch থেকে।
+>
+> 📁 **Structure:** প্রতিটা demo folder এখন repo-র root-এ (`nexora-agency/`, `kaaru-leather/`…), আর `index.html` হলো gallery landing। নিচের dev-workflow অংশগুলোতে পুরনো `demos/<নাম>/` path লেখা থাকতে পারে (history reference) — deploy হওয়া repo-তে demo-গুলো root-এ।
+
 ## Demos
 
 | Demo | Path |
 |---|---|
-| Claude মাস্টারক্লাস — BanglaAI course | [`demos/claude-masterclass/`](demos/claude-masterclass/index.html) |
-| FixFlow Plumbing — home service | [`demos/fixflow-plumbing/`](demos/fixflow-plumbing/index.html) |
-| TripNest Travel — travel agency | [`demos/tripnest-travel/`](demos/tripnest-travel/index.html) |
-| BrightNest Cleaning — cleaning service | [`demos/brightnest-cleaning/`](demos/brightnest-cleaning/index.html) |
-| Nexora Agency — digital marketing agency | [`demos/nexora-agency/`](demos/nexora-agency/index.html) |
-| Rydora Car Rental — car rental | [`demos/rydora-car-rental/`](demos/rydora-car-rental/index.html) |
-| Reelora Streaming — movie streaming | [`demos/reelora-streaming/`](demos/reelora-streaming/index.html) |
-| Haventa Real Estate — property / builder | [`demos/haventa-real-estate/`](demos/haventa-real-estate/index.html) |
-| মধুবন — F-commerce single-product order page (বাংলা) | [`demos/modhubon-fcommerce/`](demos/modhubon-fcommerce/index.html) |
-| আরোগ্য — Doctor / Clinic, অনলাইন সিরিয়াল (বাংলা) | [`demos/arogya-clinic/`](demos/arogya-clinic/index.html) |
-| লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`demos/labonno-beauty/`](demos/labonno-beauty/index.html) |
-| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`demos/bitebari-restaurant/`](demos/bitebari-restaurant/index.html) |
-| Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`demos/toastiwala-sandwich/`](demos/toastiwala-sandwich/index.html) |
-| Kaaru — **Luxury চামড়ার ব্যাগ e-commerce (২৬ page)**, সাদা/ivory handbag reference: বড় "KAARU" watermark hero, Shop by Category, "ট্রেন্ড পেরিয়েও টিকে থাকে", Signature, "বহন করার জন্যই বানানো" mosaic, ১২টা product (রং + মাপ, মাপ অনুযায়ী দাম), cart/wishlist/checkout (KAARU10, GIFT500), অর্ডার ট্র্যাক, যত্নের নিয়ম page — **বাংলা/English** + **Admin panel v3** (স্টক, গ্রাহক, হিসাব) | [`demos/kaaru-leather/`](demos/kaaru-leather/index.html) |
-| Mrinmoy — **E-commerce shop (২৫ page)**, crockery reference: All Products (category chip, দাম slider, sort, search), ১২টা product page (রঙ/সেট variant, gallery zoom, stock), cart drawer, wishlist, checkout (এলাকা অনুযায়ী ডেলিভারি, coupon MATI15/GIFT200, COD/bKash/Nagad), অর্ডার ট্র্যাক — **বাংলা/English** + **Admin panel** (অর্ডার status → ট্র্যাক page, retail হিসাব) | [`demos/mrinmoy-crockery/`](demos/mrinmoy-crockery/index.html) |
-| Prosar Consulting — **Business website (২৩ page)**, blue corporate reference: Growth Calculator, calendar booking + .ics, case study (আগে-পরে), Insights, Careers, Industries — **বাংলা/English toggle** + **Admin panel** (বুকিং, আবেদন, calculator lead, subscriber + হিসাব) | [`demos/prosar-consulting/`](demos/prosar-consulting/index.html) |
-| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Admin panel** | [`demos/sarathi-consulting/`](demos/sarathi-consulting/index.html) |
+| Claude মাস্টারক্লাস — BanglaAI course | [`claude-masterclass/`](claude-masterclass/index.html) |
+| FixFlow Plumbing — home service | [`fixflow-plumbing/`](fixflow-plumbing/index.html) |
+| TripNest Travel — travel agency | [`tripnest-travel/`](tripnest-travel/index.html) |
+| BrightNest Cleaning — cleaning service | [`brightnest-cleaning/`](brightnest-cleaning/index.html) |
+| Nexora Agency — digital marketing agency | [`nexora-agency/`](nexora-agency/index.html) |
+| Rydora Car Rental — car rental | [`rydora-car-rental/`](rydora-car-rental/index.html) |
+| Reelora Streaming — movie streaming | [`reelora-streaming/`](reelora-streaming/index.html) |
+| Haventa Real Estate — property / builder | [`haventa-real-estate/`](haventa-real-estate/index.html) |
+| মধুবন — F-commerce single-product order page (বাংলা) | [`modhubon-fcommerce/`](modhubon-fcommerce/index.html) |
+| আরোগ্য — Doctor / Clinic, অনলাইন সিরিয়াল (বাংলা) | [`arogya-clinic/`](arogya-clinic/index.html) |
+| লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`labonno-beauty/`](labonno-beauty/index.html) |
+| BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`bitebari-restaurant/`](bitebari-restaurant/index.html) |
+| Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`toastiwala-sandwich/`](toastiwala-sandwich/index.html) |
+| Kaaru — **Luxury চামড়ার ব্যাগ e-commerce (২৬ page)**, সাদা/ivory handbag reference: বড় "KAARU" watermark hero, Shop by Category, "ট্রেন্ড পেরিয়েও টিকে থাকে", Signature, "বহন করার জন্যই বানানো" mosaic, ১২টা product (রং + মাপ, মাপ অনুযায়ী দাম), cart/wishlist/checkout (KAARU10, GIFT500), অর্ডার ট্র্যাক, যত্নের নিয়ম page — **বাংলা/English** + **Admin panel v3** (স্টক, গ্রাহক, হিসাব) | [`kaaru-leather/`](kaaru-leather/index.html) |
+| Mrinmoy — **E-commerce shop (২৫ page)**, crockery reference: All Products (category chip, দাম slider, sort, search), ১২টা product page (রঙ/সেট variant, gallery zoom, stock), cart drawer, wishlist, checkout (এলাকা অনুযায়ী ডেলিভারি, coupon MATI15/GIFT200, COD/bKash/Nagad), অর্ডার ট্র্যাক — **বাংলা/English** + **Admin panel** (অর্ডার status → ট্র্যাক page, retail হিসাব) | [`mrinmoy-crockery/`](mrinmoy-crockery/index.html) |
+| Prosar Consulting — **Business website (২৩ page)**, blue corporate reference: Growth Calculator, calendar booking + .ics, case study (আগে-পরে), Insights, Careers, Industries — **বাংলা/English toggle** + **Admin panel** (বুকিং, আবেদন, calculator lead, subscriber + হিসাব) | [`prosar-consulting/`](prosar-consulting/index.html) |
+| Sarathi Advisory — **Business website (১৭ page)**: consulting, ৬টা সেবার আলাদা page, health check, case study, pricing, FAQ, contact, privacy/terms — **বাংলা/English toggle** + **Admin panel** | [`sarathi-consulting/`](sarathi-consulting/index.html) |
 
 Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
