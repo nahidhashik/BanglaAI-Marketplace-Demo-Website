@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T09:20:23.505Z",
-  "count": 18,
+  "generated_at": "2026-12-03T09:55:48.798Z",
+  "count": 19,
   "demos": [
     {
       "name": "arogya-clinic",
@@ -281,6 +281,26 @@
       ],
       "thumbnail": "https://demos.banglaai.io/reelora-streaming/preview.jpg",
       "url": "https://demos.banglaai.io/reelora-streaming/"
+    },
+    {
+      "name": "rongila-fcommerce",
+      "title": "রঙিলা — F-commerce পোশাকের দোকান (২৭ পেজ)",
+      "type": "ecommerce",
+      "price": 15000,
+      "old_price": 20000,
+      "tag": "ই-কমার্স",
+      "icon": "👗",
+      "description": "Facebook-based শপ — পণ্যের কোড, Messenger/WhatsApp অর্ডার, ঈদ অফার + কম্বো, অগ্রিম চার্জ + COD, courier tracking + Admin।",
+      "features": [
+        "২৭ পেজ, ফুল শপ",
+        "কোড + Messenger/WhatsApp অর্ডার",
+        "অগ্রিম + COD, courier tracking",
+        "ঝুঁকিপূর্ণ গ্রাহক + সাইজ স্টক Admin",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
+      ],
+      "thumbnail": "https://demos.banglaai.io/rongila-fcommerce/preview.jpg",
+      "url": "https://demos.banglaai.io/rongila-fcommerce/"
     },
     {
       "name": "rydora-car-rental",

@@ -25,6 +25,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`labonno-beauty/`](labonno-beauty/index.html) |
 | BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`bitebari-restaurant/`](bitebari-restaurant/index.html) |
 | Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`toastiwala-sandwich/`](toastiwala-sandwich/index.html) |
+| রঙিলা — **F-commerce পোশাকের দোকান (২৭ page)**, Rang Bangladesh-ধাঁচের reference: teal topbar + Messenger badge, কমলা search/menubar, slider + "আজকের সেরা দাম", প্রতিটা পণ্যে কোড (RG-201) + Messenger/WhatsApp অর্ডার, ঈদ অফার countdown + কম্বো + coupon, সাইজ চার্ট, ৪ উপায়ে অর্ডার, অগ্রিম ডেলিভারি চার্জ + COD, courier tracking, বাংলা/English + **Admin** (ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier/CN, সাইজভিত্তিক স্টক) | [`rongila-fcommerce/`](rongila-fcommerce/index.html) |
 | AUREN — **Premium চামড়ার ব্যাগ ও জুতা e-commerce (২৯ page)**, VELORA-ধাঁচের reference: কালো header-এ মাঝখানে serif logo + নিচে menu, full-bleed "চিরকালের রুচি" hero, ৪টা collection tile, "+ Cart-এ যোগ করুন" card, Story split, Bespoke CTA, Instagram feed, ৩ কলামের footer + ১৫% sign-up + payment badge · ১২টা product (briefcase ১৪″/১৬″, জুতা EU ৪০–৪৪) · `bespoke.html` form → admin · Journal + ৩টা লেখা · checkout (AUREN15, SAVE1000) · **বাংলা/English** + **Admin panel v3** (Bespoke request, স্টক, গ্রাহক) · ছবি আসার আগে placeholder | [`auren-leather/`](auren-leather/index.html) |
 | Kaaru — **Luxury চামড়ার ব্যাগ e-commerce (২৬ page)**, সাদা/ivory handbag reference: বড় "KAARU" watermark hero, Shop by Category, "ট্রেন্ড পেরিয়েও টিকে থাকে", Signature, "বহন করার জন্যই বানানো" mosaic, ১২টা product (রং + মাপ, মাপ অনুযায়ী দাম), cart/wishlist/checkout (KAARU10, GIFT500), অর্ডার ট্র্যাক, যত্নের নিয়ম page — **বাংলা/English** + **Admin panel v3** (স্টক, গ্রাহক, হিসাব) | [`kaaru-leather/`](kaaru-leather/index.html) |
 | Mrinmoy — **E-commerce shop (২৫ page)**, crockery reference: All Products (category chip, দাম slider, sort, search), ১২টা product page (রঙ/সেট variant, gallery zoom, stock), cart drawer, wishlist, checkout (এলাকা অনুযায়ী ডেলিভারি, coupon MATI15/GIFT200, COD/bKash/Nagad), অর্ডার ট্র্যাক — **বাংলা/English** + **Admin panel** (অর্ডার status → ট্র্যাক page, retail হিসাব) | [`mrinmoy-crockery/`](mrinmoy-crockery/index.html) |
@@ -35,7 +36,7 @@ Root-এর `index.html` হলো সব demo-র একটা gallery page।
 
 ### Admin panel — সব ১৬টা demo-তে (v3)
 
-**Stock v4 (e-commerce shop — Kaaru, Mrinmoy, AUREN):** নতুন পণ্য যোগ, দাম/লুকানো, সাইজ-ভিত্তিক স্টক, কাঁচামাল + বানানো, packaging প্রতি অর্ডারে, ফেরত/ভাঙা/গুনে ঠিক/সাইজ বদল, চলাচলের হিসাব, কেনার তালিকা — আর সব website-এ live। বিস্তারিত: `LEARNINGS.md` → 0.15।
+**Stock v4 (e-commerce shop — Kaaru, Mrinmoy, AUREN, রঙিলা):** নতুন পণ্য যোগ, দাম/লুকানো, সাইজ-ভিত্তিক স্টক, কাঁচামাল + বানানো, packaging প্রতি অর্ডারে, ফেরত/ভাঙা/গুনে ঠিক/সাইজ বদল, চলাচলের হিসাব, কেনার তালিকা — আর সব website-এ live। বিস্তারিত: `LEARNINGS.md` → 0.15।
 প্রতিটা demo-র পাশে `admin.html` (footer-এর "Admin panel (demo)" link, বা form জমা দেওয়ার পর ধন্যবাদ popup-এর "🔐 Admin panel-এ দেখুন")।
 Website-এর form/অর্ডার → Admin-এ live ("আপনার" badge)। Page: ড্যাশবোর্ড, প্রতিটা form-এর তালিকা (status, তারিখ filter আজ/৭ দিন/এই মাস, ভেতরের নোট, রসিদ print, CSV), **গ্রাহক** (ফোন দিয়ে এক করা — কতবার, মোট কেনাকাটা, ফিরে আসা/VIP), **স্টক** (Mrinmoy, মধুবন — বিক্রি বাদ দিয়ে বাকি + কম স্টকের সতর্কতা), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক হিসাব।
 নতুন demo-তে যোগ করতে: `admin.config.js` লিখুন (নমুনা: `tools/admin_setup/specs.py`) → `python3 tools/build_admin.py <demo>`।
@@ -87,7 +88,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c

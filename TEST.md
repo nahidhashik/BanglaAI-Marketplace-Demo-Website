@@ -20,6 +20,19 @@
 
 ## Test result
 
+### 2026-12-03 — রঙিলা (F-commerce পোশাকের দোকান, ২৭ page + Admin)
+
+| Test | Result |
+|---|---|
+| Flow (`/tmp/rg_flow.py`) | ২৭ page-এ JS error ০ · কোড "RG-201" দিয়ে খোঁজা → ১টা · `#new` · XL সাইজ cart-এ · Messenger/WhatsApp link-এ নাম+কোড · চুড়ি (স্টক ০) বোতাম বন্ধ · countdown চলে · কম্বো cart-এ · RONG10 −১০% · অগ্রিম: "৳১৩০ এখন · বাকি হাতে" · RG-DEMO-তে courier + CN · admin-এ status বদল → track বদলায় ✅ |
+| Admin F-commerce (`/tmp/rg_adm.py`) | manual অর্ডার (XL ×২) → স্টক থেকে বাদ · ঝুঁকিপূর্ণ নম্বরে সতর্কতা · courier/CN edit → track-এ দেখায় · গ্রাহক page-এ "⚠ ঝুঁকিপূর্ণ (১)" ✅ (প্রথমে test `#cus` hash দিয়ে খুলছিল — admin-এ hash route নেই, nav click) |
+| Stock live (`/tmp/rg_stk.py`) | চুড়ি ＋ মাল ১০ → website-এ আবার কেনা যায় ✅ |
+| Admin regression (`adm_v3 rongila-fcommerce`) | ৮ অর্ডার, স্টক, restock, ৩২০px overflow ০, errors ০ ✅ |
+| English (`/tmp/rg_en.py`) | বাংলা বাকি ০ ✅ (প্রথমে ১৭টা dynamic লেখা — track ধাপ, toast, "৳X থেকে", "এখন · হাতে" rx-এর ক্রম) |
+| Responsive (৩২০–১৪৪০, বাংলা + EN) | ০ issue ✅ (প্রথমে size.html-এর টেবিল ৩২০–৩৯০-এ ৩৯৫px → mobile-এ padding/font ছোট) · mobile topbar ৩ লাইন → শুধু কল নম্বর |
+| Lighthouse (mobile) | Performance 85 · Accessibility 100 · Best Practices 100 · SEO 100 ✅ (প্রথমে ৯০: icon link-এ নাম নেই, heading লাফ) |
+| Contrast (সব theme) | ০ problem ✅ (প্রথমে অফার banner-এর কমলা বোতাম ৩.৩ → সাদা বোতাম, teal লেখা) |
+
 ### 2026-12-03 — Stock v4 (Kaaru, Mrinmoy, AUREN, মধুবন admin + ৩টা shop website)
 
 | Test | Result |
