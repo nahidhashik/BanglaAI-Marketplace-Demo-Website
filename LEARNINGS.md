@@ -310,7 +310,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **Admin (engine-এ নতুন, config দিয়ে চালু):** `A.risk` — আগে ফেরত/বাতিল থাকা ফোন নম্বর "⚠ ঝুঁকিপূর্ণ" (গ্রাহক page-এ chip, অর্ডারে সতর্কতা) · `section.edit` — অর্ডারে courier, CN, TrxID বদলানো → website-এর track-এ দেখায় · `section.manual` — Messenger/ফোনের অর্ডার হাতে লেখা (পণ্য + সাইজ + পরিমাণ, এলাকার চার্জ, অগ্রিম) → স্টক থেকে বাদ · `stock.notSold:["rto"]` — ফেরত আসা পার্সেল স্টকে ফেরে · stock v4 সাইজ ধরে (M–XXL / S–XXL) + packaging উপকরণ।
 - Font: বাংলা Noto Sans Bengali + English Plus Jakarta Sans (mass-market F-commerce-এ serif লাগে না)।
 - i18n: ৬২৬টা লেখা — ১৭৪টা আগের shop-এর dict থেকে, ৪৫২টা নতুন; ২৫টা `<em>` heading-এর block অনুবাদ।
-- **শেখা:** (১) cut marker "VIEWS = " খুঁজলে "REVIEWS = "-এর ভেতরেও মেলে → marker-এর আগে newline। (২) নতুন class নাম আগের CSS-এর সাথে ধাক্কা খায় (`.mini` = checkout row, `.code` = dashed coupon pill) → `.pcm`, `.sku`। (৩) i18n rx-এর ক্রম জরুরি: সাধারণ `^(.+) · (.+)$` আগে থাকলে "৳X এখন · ৳Y হাতে" অনুবাদ হয় না → নির্দিষ্ট rule আগে। (৪) `</body>` sed দিয়ে বদলালে ThemeKit-এর comment-এর ভেতরের `</body>`-ও বদলায় → শুধু শেষেরটা (`rindex`)। (৫) Lighthouse: label লুকানো icon link-এ `aria-label`, side grid-এর শিরোনাম `<h2>` (h1 → h3 লাফ ছিল)। (৬) Contact sheet থেকে কাটা ছবি ছোট (≈৩০০px) — আলাদা full-size ছবি লাগবে।
+- **শেখা:** (১) cut marker "VIEWS = " খুঁজলে "REVIEWS = "-এর ভেতরেও মেলে → marker-এর আগে newline। (২) নতুন class নাম আগের CSS-এর সাথে ধাক্কা খায় (`.mini` = checkout row, `.code` = dashed coupon pill) → `.pcm`, `.sku`। (৩) i18n rx-এর ক্রম জরুরি: সাধারণ `^(.+) · (.+)$` আগে থাকলে "৳X এখন · ৳Y হাতে" অনুবাদ হয় না → নির্দিষ্ট rule আগে। (৪) `</body>` sed দিয়ে বদলালে ThemeKit-এর comment-এর ভেতরের `</body>`-ও বদলায় → শুধু শেষেরটা (`rindex`)। (৫) Lighthouse: label লুকানো icon link-এ `aria-label`, side grid-এর শিরোনাম `<h2>` (h1 → h3 লাফ ছিল)। (৬) Contact sheet থেকে কাটা ছবি ছোট (≈৩০০px) ছিল → user পরে ১২টা full-size (২০৪৮px) ছবি পাঠালেন, ১০০০px WebP-এ বদলানো (নকল brand লেখা ছিল না, blur লাগেনি)। (৭) `img/new.webp` (admin-এ যোগ করা পণ্যের placeholder) AUREN কপির সময় আসেনি → template কপির পর img-এর রেফারেন্স মিলিয়ে দেখা।
 
 ## 0.15 Stock v4 — e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (ব্যবসা অনুযায়ী)
 - User: "স্টক যোগ করার ব্যবস্থা নেই, প্রতিটা ব্যবসার আলাদা tool লাগে — আগে বিশ্লেষণ করুন"। আগে শুধু "＋ মাল এসেছে" ছিল।
@@ -562,6 +562,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 
 ### 2026-12-03 — রঙিলা F-commerce পোশাকের দোকান (v3.9)
 - User: "now i will make ecommerce site for f commerce based business" + Rang Bangladesh screenshot → রঙিলা (২৭ page): কোড + Messenger/WhatsApp অর্ডার, অফার countdown, কম্বো, সাইজ চার্ট, অগ্রিম + COD, courier tracking; Admin-এ ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier/CN edit, সাইজভিত্তিক stock v4। Artifact `cbb5e281`।
+- User ১২টা full-size product ছবি পাঠালেন → সব product ছবি বদলানো (ঝাপসা contact-sheet ছবি বাদ)।
 
 ### 2026-12-03 — Stock v4: e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (v3.8)
 - User: "e-commerce admin panel আরও সমৃদ্ধ করুন, স্টক যোগের ব্যবস্থা নেই, প্রতিটা ব্যবসা আলাদা — আগে বিশ্লেষণ করে যোগ করুন" → Kaaru, Mrinmoy, AUREN (আর মধুবন)-এ stock v4 + website-এ live স্টক।

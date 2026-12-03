@@ -31,6 +31,7 @@
 | English (`/tmp/rg_en.py`) | বাংলা বাকি ০ ✅ (প্রথমে ১৭টা dynamic লেখা — track ধাপ, toast, "৳X থেকে", "এখন · হাতে" rx-এর ক্রম) |
 | Responsive (৩২০–১৪৪০, বাংলা + EN) | ০ issue ✅ (প্রথমে size.html-এর টেবিল ৩২০–৩৯০-এ ৩৯৫px → mobile-এ padding/font ছোট) · mobile topbar ৩ লাইন → শুধু কল নম্বর |
 | Lighthouse (mobile) | Performance 85 · Accessibility 100 · Best Practices 100 · SEO 100 ✅ (প্রথমে ৯০: icon link-এ নাম নেই, heading লাফ) |
+| ছবি v2 (full-size) | ১২টা product ছবি ১০০০px WebP · shop grid আর product gallery-র ৪টা zoom view screenshot-এ ঠিক ✅ · `img/new.webp` ছিল না → যোগ |
 | Contrast (সব theme) | ০ problem ✅ (প্রথমে অফার banner-এর কমলা বোতাম ৩.৩ → সাদা বোতাম, teal লেখা) |
 
 ### 2026-12-03 — Stock v4 (Kaaru, Mrinmoy, AUREN, মধুবন admin + ৩টা shop website)
