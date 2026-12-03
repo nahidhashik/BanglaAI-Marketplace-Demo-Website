@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1280px; height:720px; overflow:hidden; }
+  .stage {
+    position:relative; width:1280px; height:720px;
+    background:
+      radial-gradient(1200px 700px at 78% 30%, #1b63d6 0%, rgba(27,99,214,0) 55%),
+      linear-gradient(135deg, #001440 0%, #012262 45%, #0a3fa0 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow:hidden;
+  }
+  /* flowing wave shapes */
+  .wave { position:absolute; opacity:.5; }
+  .wave1 { top:-120px; right:-140px; width:900px; height:900px;
+    background:radial-gradient(circle at 40% 40%, rgba(90,150,255,.35), transparent 60%);
+    border-radius:45%; transform:rotate(18deg); }
+  .wave2 { bottom:-260px; left:-180px; width:1000px; height:700px;
+    background:radial-gradient(circle at 50% 50%, rgba(40,110,230,.45), transparent 62%);
+    border-radius:50%; }
+  .wave3 { position:absolute; bottom:-6px; left:0; width:1280px; height:220px;
+    background:linear-gradient(90deg, rgba(60,130,240,.55), rgba(20,70,180,.25));
+    clip-path: path('M0,120 C 320,40 640,200 960,110 C 1120,66 1220,120 1280,90 L1280,220 L0,220 Z');
+    opacity:.6; }
+  /* corner dot grids */
+  .dots { position:absolute; width:120px; height:80px;
+    background-image:radial-gradient(rgba(140,180,255,.45) 2px, transparent 2px);
+    background-size:16px 16px; }
+  .dots.tl { top:34px; left:34px; }
+  .dots.br { bottom:40px; right:46px; }
+
+  /* devices */
+  .devices { position:absolute; right:60px; top:50%; transform:translateY(-50%); width:740px; height:560px; }
+  .laptop { position:absolute; left:0; top:40px; width:640px; }
+  .laptop .screen {
+    width:640px; height:400px; border:10px solid #0f1830; border-radius:14px 14px 0 0;
+    background:#fff; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.45);
+  }
+  .laptop .bar { height:26px; background:linear-gradient(#f3f5f9,#e7ebf2);
+    display:flex; align-items:center; gap:6px; padding:0 12px; border-bottom:1px solid #dfe4ec; }
+  .laptop .bar i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .laptop .bar .r{background:#ff5f57}.laptop .bar .y{background:#febc2e}.laptop .bar .g{background:#28c840}
+  .laptop .bar .url { flex:1; height:12px; margin-left:8px; background:#fff; border-radius:6px; }
+  .laptop .shot { width:100%; height:calc(100% - 26px); object-fit:cover; object-position:top; display:block; }
+  .laptop .base { width:720px; height:22px; margin-left:-40px; margin-top:-2px;
+    background:linear-gradient(#c9d2e2,#9fb0c8); border-radius:0 0 16px 16px; position:relative;
+    box-shadow:0 20px 40px rgba(0,0,0,.4); }
+  .laptop .base::after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:120px;height:8px;background:#8294b0;border-radius:0 0 10px 10px;}
+
+  .phone { position:absolute; right:10px; top:120px; width:185px; height:390px;
+    border:9px solid #0f1830; border-radius:34px; background:#fff; overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.5); }
+  .phone .notch { position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:80px; height:18px; background:#0f1830; border-radius:0 0 12px 12px; z-index:2; }
+  .phone .shot { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+
+  /* generic left zone — NO text, just abstract brand marks */
+  .brandmark { position:absolute; left:70px; top:120px; width:88px; height:88px; border-radius:22px;
+    background:linear-gradient(135deg, var(--accent,#2f7bf0), #1b4fd0);
+    box-shadow:0 14px 30px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; }
+  .brandmark .ic { font-size:44px; }
+  .headbars { position:absolute; left:70px; top:250px; }
+  .headbars .b { height:26px; border-radius:7px; background:rgba(255,255,255,.9); margin-bottom:14px; }
+  .headbars .b.b1{width:420px}.headbars .b.b2{width:340px;background:var(--accent,#FD8C0F)}
+  .subbars { position:absolute; left:70px; top:360px; }
+  .subbars .s { height:12px; border-radius:6px; background:rgba(200,215,255,.5); margin-bottom:10px; }
+  .subbars .s.s1{width:380px}.subbars .s.s2{width:300px}
+  .cta { position:absolute; left:70px; top:430px; width:220px; height:52px; border-radius:30px;
+    background:linear-gradient(90deg,#FD8C0F,#ffa534); box-shadow:0 12px 26px rgba(253,140,15,.45); }
+  .feat { position:absolute; left:70px; top:520px; display:flex; gap:26px; }
+  .feat .f { width:58px; height:58px; border-radius:16px; background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; }
+  .feat .f .dot{width:26px;height:26px;border-radius:50%;background:var(--accent,#2f7bf0);}
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave3"></div>
+    <div class="dots tl"></div>
+    <div class="dots br"></div>
+
+    <!-- generic, textless left zone -->
+    <div class="brandmark"><span class="ic" id="ic">🌐</span></div>
+    <div class="headbars"><div class="b b1"></div><div class="b b2"></div></div>
+    <div class="subbars"><div class="s s1"></div><div class="s s2"></div></div>
+    <div class="cta"></div>
+    <div class="feat"><div class="f"><span class="dot"></span></div><div class="f"><span class="dot"></span></div><div class="f"><span class="dot"></span></div></div>
+
+    <!-- devices with real screenshots -->
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen">
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="url"></span></div>
+          <img class="shot" id="laptopShot" src="">
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="phone">
+        <div class="notch"></div>
+        <img class="shot" id="phoneShot" src="">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
