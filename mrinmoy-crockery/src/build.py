@@ -130,7 +130,7 @@ FOOT = f'''<footer class="ft"><div class="wrap">
       <p style="margin:14px 0 0;max-width:330px">দেশি কারিগরের হাতে বানানো মাটি, কাঠ আর ceramic-এর তৈজসপত্র — আপনার টেবিলের জন্য।</p>
       <p style="margin:8px 0 0">📍 বাড়ি ২১, রোড ১১ (demo), বনানী, ঢাকা-১২১৩</p>
       {SOCIAL}
-      <div class="pay" aria-label="Payment মাধ্যম"><span>Cash on Delivery</span><span>bKash</span><span>Nagad</span></div></div>
+      <div class="pay" aria-label="Payment মাধ্যম"><span class="cod">Cash on Delivery</span><span class="pl"><img src="img/pay-bkash.webp" alt="bKash" width="158" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-nagad.webp" alt="Nagad" width="164" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-visa.webp" alt="VISA" width="219" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-mastercard.webp" alt="Mastercard" width="115" height="72" loading="lazy"></span></div></div>
     <div><h3>কেনাকাটা</h3><ul><li><a href="shop.html">সব পণ্য</a></li>{"".join(f'<li><a href="shop.html#cat-{c}">{n}</a></li>' for c, n, _ in CATS[:4])}<li><a href="gifts.html">Gift সেট</a></li></ul></div>
     <div><h3>সহায়তা</h3><ul><li><a href="track.html">অর্ডার ট্র্যাক করুন</a></li><li><a href="shipping.html">Shipping ও Return</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="cart.html">Cart</a></li><li><a href="wishlist.html">পছন্দের তালিকা</a></li></ul></div>
     <div><h3>Mrinmoy</h3><ul><li><a href="about.html">আমাদের গল্প</a></li><li><a href="contact.html">যোগাযোগ</a></li><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
@@ -422,7 +422,7 @@ CO_JS = r'''
     else { coupon = v; $("cpmsg").textContent = "✓ " + c.l; $("cpmsg").style.color = "var(--ok)"; } sum(); });
   $("place").addEventListener("click", () => { const a = MR.cart(); if (!a.length) return; const c = calc(), id = "MR-" + String(Date.now()).slice(-5);
     const items = a.map(it => MR.P[it.id].n + (MR.vlabel(it) ? " (" + MR.vlabel(it) + ")" : "") + " ×" + MR.bn(it.q)).join(", ");
-    const pm = { COD: "Cash on Delivery", bKash: "bKash", Nagad: "Nagad" }[pay()];
+    const pm = { COD: "Cash on Delivery", bKash: "bKash", Nagad: "Nagad", Card: "Card" }[pay()];
     MR.adminSave("mrinmoy-admin:orders", { id, name: $("c-name").value.trim(), phone: $("c-phone").value.trim(), area: area() === "in" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে", address: $("c-addr").value.trim(), note: $("c-note").value.trim(), items, itemsArr: a.map(it => [MR.P[it.id].n, it.q]), sub: c.s, disc: c.d, ship: c.sh, total: c.t, pay: pm, coupon: coupon || "—" });
     MR.put("mrinmoy-cart", []); MR.badges(); $("ok-id").textContent = id; $("ok-tot").textContent = MR.tk(c.t) + " · " + pm; $("ok-track").href = "track.html#" + id;
     const d = $("ok"); d.showModal ? d.showModal() : d.setAttribute("open", ""); sum(); });
@@ -446,7 +446,8 @@ PAGES["checkout.html"] = ("Checkout", "Mrinmoy checkout — ঠিকানা �
     <div id="st2" hidden><h2>Payment মাধ্যম</h2><div class="opts" role="radiogroup" aria-label="Payment মাধ্যম">
       <label class="optc"><input type="radio" name="pay" value="COD" checked><span><b>Cash on Delivery</b><small>পণ্য হাতে পেয়ে টাকা দিন</small></span></label>
       <label class="optc"><input type="radio" name="pay" value="bKash"><span><b>bKash</b><small>অর্ডারের পর পাঠানো নম্বরে পেমেন্ট (demo)</small></span></label>
-      <label class="optc"><input type="radio" name="pay" value="Nagad"><span><b>Nagad</b><small>অর্ডারের পর পাঠানো নম্বরে পেমেন্ট (demo)</small></span></label></div>
+      <label class="optc"><input type="radio" name="pay" value="Nagad"><span><b>Nagad</b><small>অর্ডারের পর পাঠানো নম্বরে পেমেন্ট (demo)</small></span></label>
+      <label class="optc"><input type="radio" name="pay" value="Card"><span><b>Card (Visa / Mastercard)</b><small>অর্ডারের পর নিরাপদ payment link পাঠানো হবে (demo)</small></span></label></div>
       <p class="demo-tag" style="margin:12px 0 0">Demo — কোনো টাকা কাটা হবে না, কোথাও কিছু পাঠানো হয় না।</p>
       <div class="nav-btns"><button class="btn btn-line btn-sm" type="button" id="back">← ঠিকানা</button><button class="btn btn-clay" type="button" id="place">অর্ডার নিশ্চিত করুন</button></div></div>
   </div>

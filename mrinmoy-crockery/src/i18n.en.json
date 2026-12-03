@@ -70,7 +70,7 @@
  "Mustard enamel ডাচ ওভেন": "Mustard enamel Dutch oven",
  "Mustard enamel ডাচ ওভেন | Mrinmoy (Demo)": "",
  "Mustard enamel ডাচ ওভেন — ভারী cast iron-এর উপর enamel — ধীরে রান্না, বিরিয়ানি বা কষা মাংসে তাপ সমানভাবে ছড়ায়। চুলা থেকে সরাসরি টেবিলে। দাম ৳৫,৫০০। Mrinmoy, Cash on Delivery।": "",
- "Payment মাধ্যম": "Payment method",
+ "Payment মাধ্যম": "Payment methods",
  "Payment-এ যান →": "Continue to payment →",
  "Plastic-মুক্ত packaging": "Plastic-free packaging",
  "Ribbed গ্লাস সেট ও জগ": "Ribbed glass set & jug",
@@ -556,5 +556,6 @@
  "♥ পছন্দের তালিকায় রাখা হলো": "♥ Added to wishlist",
  "🎉 আপনি ফ্রি ডেলিভারি পাচ্ছেন": "🎉 You get free delivery",
  "বাতিল": "Cancelled",
- "পণ্যের তালিকা": "Product list"
+ "পণ্যের তালিকা": "Product list",
+ "অর্ডারের পর নিরাপদ payment link পাঠানো হবে (demo)": "A secure payment link is sent after you order (demo)"
 }

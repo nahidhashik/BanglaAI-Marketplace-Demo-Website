@@ -539,6 +539,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
 
 ### 2026-12-03 — AUREN চামড়ার ব্যাগ + জুতা e-commerce (v3.7)
+- User: "yes do it" → একই payment logo Kaaru আর Mrinmoy-র footer-এও; footer-এ card logo থাকায় তিনটা shop-এর checkout-এ নতুন "Card (Visa / Mastercard)" option (card নম্বর নেওয়া হয় না — অর্ডারের পর payment link, demo)।
 - User: "add footer" + bKash/Nagad/Visa/Mastercard logo → AUREN footer-এ লেখার badge-এর বদলে আসল payment logo (সাদা chip, ২৪px উঁচু), COD লেখা রাখা।
 - User ২২টা ছবি পাঠালেন → বসানো, নকল brand লেখা blur, hero গাঢ় overlay + সাদা লেখা, mobile header ঠিক।
 - User: VELORA leather e-commerce reference দিয়ে "make this ecommerce site" → AUREN, ২৯ page + Admin (Bespoke request + স্টক) + বাংলা/English; ২২টা Gemini prompt দেওয়া, ছবি আসার আগে placeholder।

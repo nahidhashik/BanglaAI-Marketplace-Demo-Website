@@ -94,7 +94,7 @@
  "Messenger ব্যাগ | AUREN (Demo)": "",
  "Messenger ব্যাগ — রিকশা, বাস বা মোটরসাইকেল — কাঁধে আড়াআড়ি, হাত খালি। ১৩″ ল্যাপটপ ধরে। দাম ৳১০,৫০০। AUREN, Cash on Delivery।": "",
  "Mini Satchel — ছোট structured satchel — হাতে ধরুন বা কাঁধে নিন, দুই রকম strap। দাম ৳৭,২০০। AUREN, Cash on Delivery।": "",
- "Payment মাধ্যম": "Payment method",
+ "Payment মাধ্যম": "Payment methods",
  "Payment-এ যান →": "Continue to payment →",
  "Pebble grain (দানাদার)": "Pebble grain",
  "Request পাঠান": "Send request",
@@ -932,5 +932,6 @@
  "লিনেনের উপর চামড়ার ওয়ালেট, কার্ড হোল্ডার, বেল্ট আর চাবি": "A leather wallet, card holder, belt and keys on linen",
  "সাদা তাকে সাজানো বিভিন্ন রঙের চামড়ার ব্যাগ": "Leather bags in different colours on a white shelf",
  "টিস্যু পেপার আর শুকনো ফুলসহ kraft উপহারের বাক্সে চামড়ার ব্যাগ": "A leather bag in a kraft gift box with tissue paper and dried flowers",
- "ঢাকার ছোট কর্মশালায় চামড়া কাটার টেবিলে কাজ করছেন কারিগর": "An artisan at the leather-cutting table in a small Dhaka workshop"
+ "ঢাকার ছোট কর্মশালায় চামড়া কাটার টেবিলে কাজ করছেন কারিগর": "An artisan at the leather-cutting table in a small Dhaka workshop",
+ "অর্ডারের পর নিরাপদ payment link পাঠানো হবে (demo)": "A secure payment link is sent after you order (demo)"
 }
