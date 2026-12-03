@@ -33,7 +33,7 @@
   .dots.br { bottom:40px; right:46px; }
 
   /* devices */
-  .devices { position:absolute; right:44px; top:50%; transform:translateY(-50%); width:700px; height:540px; }
+  .devices { position:absolute; right:44px; top:46%; transform:translateY(-50%); width:680px; height:520px; }
   .laptop { position:absolute; left:0; top:44px; width:600px; }
   .laptop .screen {
     width:600px; height:375px; border:10px solid #0f1830; border-radius:14px 14px 0 0;
@@ -43,7 +43,9 @@
     display:flex; align-items:center; gap:6px; padding:0 12px; border-bottom:1px solid #dfe4ec; }
   .laptop .bar i { width:10px; height:10px; border-radius:50%; display:inline-block; }
   .laptop .bar .r{background:#ff5f57}.laptop .bar .y{background:#febc2e}.laptop .bar .g{background:#28c840}
-  .laptop .bar .url { flex:1; height:12px; margin-left:8px; background:#fff; border-radius:6px; }
+  .laptop .bar .url { flex:1; margin-left:8px; height:16px; background:#fff; border-radius:8px;
+    display:flex; align-items:center; justify-content:center; font-size:9px; color:#6b7890;
+    font-family:'Segoe UI',system-ui,sans-serif; letter-spacing:.2px; }
   .laptop .shot { width:100%; height:calc(100% - 26px); object-fit:cover; object-position:top; display:block; }
   .laptop .base { width:680px; height:22px; margin-left:-40px; margin-top:-2px;
     background:linear-gradient(#c9d2e2,#9fb0c8); border-radius:0 0 16px 16px; position:relative;
@@ -59,7 +61,7 @@
   .phone .shot { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
 
   /* left zone — real text, generic BanglaAI wording */
-  .left { position:absolute; left:60px; top:92px; width:490px; color:#fff;
+  .left { position:absolute; left:60px; top:80px; width:490px; color:#fff;
     font-family:'Hind Siliguri', system-ui, sans-serif; }
   .brandrow { display:flex; align-items:center; gap:13px; margin-bottom:30px; }
   .brandmark { width:62px; height:62px; border-radius:17px;
@@ -78,6 +80,18 @@
   .feat .f { display:flex; align-items:center; gap:10px; font-size:16px; color:#dbe6ff; }
   .feat .f .dot{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);
     border:1px solid rgba(255,255,255,.2); display:flex;align-items:center;justify-content:center;font-size:17px;}
+
+  /* bottom footer strip: web url + whatsapp */
+  .footer { position:absolute; left:0; bottom:0; width:1280px; height:54px; z-index:5;
+    background:linear-gradient(90deg, rgba(0,12,40,.92), rgba(1,34,98,.92));
+    border-top:1px solid rgba(120,160,255,.2);
+    display:flex; align-items:center; gap:26px; padding:0 60px;
+    font-family:'Hind Siliguri', system-ui, sans-serif; color:#eaf1ff; font-size:18px; }
+  .footer .item { display:flex; align-items:center; gap:9px; }
+  .footer .ic2 { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.12);
+    display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .footer .sep { width:1px; height:24px; background:rgba(255,255,255,.22); }
+  .footer .wa { color:#FDBA4A; font-weight:700; }
 </style>
 </head>
 <body>
@@ -108,7 +122,7 @@
     <div class="devices">
       <div class="laptop">
         <div class="screen">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="url"></span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="url" id="urlbar">demos.banglaai.io</span></div>
           <img class="shot" id="laptopShot" src="">
         </div>
         <div class="base"></div>
@@ -117,6 +131,13 @@
         <div class="notch"></div>
         <img class="shot" id="phoneShot" src="">
       </div>
+    </div>
+
+    <!-- bottom footer: web url + whatsapp -->
+    <div class="footer">
+      <div class="item"><span class="ic2">🌐</span> www.banglaai.io</div>
+      <div class="sep"></div>
+      <div class="item"><span class="ic2">📞</span> WhatsApp <span class="wa">01400857305</span></div>
     </div>
   </div>
 </body>
