@@ -30,6 +30,7 @@
 | Admin regression (`adm_v3`, `adm_num`) | ৪টা admin-এ স্টক, restock, ৩২০px overflow ০, হিসাব ঠিক, errors ০ ✅ (প্রথমে সব পণ্যে "নতুন" tag ❌ → `isNew` ✅; নতুন card-এ ভুল পণ্য cart-এ ❌ → id ঠিক ✅) |
 | Shop regression | ৩টা shop-এর flow, EN, responsive (৩২০–১৪৪০) errors ০ ✅ |
 | Mobile (৩৯০px) | স্টক page, সাইজ chip, "＋ মাল / ⋯ / ✎" বোতাম, সাইজ বদলের dialog — কিছু বাইরে যায় না ✅ |
+| User review | Stock v4 (Kaaru, Mrinmoy, AUREN, মধুবন admin + website-এ live স্টক) — "perfect" ✅ |
 
 ### 2026-12-03 — AUREN (চামড়ার ব্যাগ + জুতা e-commerce, ২৯ page + Admin)
 
