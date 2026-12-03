@@ -557,5 +557,10 @@
  "🎉 আপনি ফ্রি ডেলিভারি পাচ্ছেন": "🎉 You get free delivery",
  "বাতিল": "Cancelled",
  "পণ্যের তালিকা": "Product list",
- "অর্ডারের পর নিরাপদ payment link পাঠানো হবে (demo)": "A secure payment link is sent after you order (demo)"
+ "অর্ডারের পর নিরাপদ payment link পাঠানো হবে (demo)": "A secure payment link is sent after you order (demo)",
+ "দুঃখিত, এটা এখন স্টকে নেই": "Sorry, this is out of stock right now",
+ "এই পণ্যটা এখন বিক্রি বন্ধ আছে।": "This product is not on sale right now.",
+ "এই মাপ/সাইজ এখন শেষ — অন্যটা বেছে নিন।": "This size is sold out — please pick another.",
+ "(শেষ)": "(sold out)",
+ "শেষ": "Sold out"
 }

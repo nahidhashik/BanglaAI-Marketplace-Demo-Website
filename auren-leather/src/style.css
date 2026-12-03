@@ -548,3 +548,6 @@ header .menu a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #E6C3A2
 .pay .pl img{height:24px;width:auto;display:block}
 .pay .cod{display:inline-flex;align-items:center;height:34px;background:#fff;color:#1E1D1B;border-radius:4px;padding:0 10px;font-size:13px}
 @media (max-width:400px){.pay .pl{height:30px;padding:3px 6px}.pay .pl img{height:20px}.pay .cod{height:30px;font-size:12px}}
+
+/* stock v4: শেষ হওয়া সাইজ */
+[data-set].vout{opacity:.5;text-decoration:line-through;cursor:not-allowed}[data-set] .vx{font-size:.8em;text-decoration:none}
