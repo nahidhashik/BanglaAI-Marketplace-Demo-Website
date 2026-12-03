@@ -32,6 +32,7 @@
 | Lighthouse (mobile) | Performance ৯৫ · Accessibility ১০০ · Best Practices ৯৬ (ছবি এখনো আসেনি — 404) · SEO ১০০ |
 | Contrast (সব theme) | custom হলুদ accent-এ hero eyebrow ৪.৪৩ ❌ → `--clay-text` তুলনা রঙ বদল → ০ ✅ |
 | v2 (ছবি) | ২২টা ছবি বসানো, ১৩ জায়গায় নকল brand/ID blur · hero-র লেখা ছবির ওপর পড়া যাচ্ছিল না ❌ → গাঢ় overlay ✅ · collection label ছবির নিচে চাপা ❌ → z-index ✅ · ৩৯০px-এ logo স্ক্রিনের বাইরে ❌ → ২ কলাম header ✅ · flow/EN/responsive errors ০ · Lighthouse ৮৫/১০০/১০০/১০০ (ছবির 404 গিয়ে BP ৯৬→১০০) ✅ |
+| v3 (payment logo) | footer-এ bKash, Nagad, VISA, Mastercard আসল logo + Cash on Delivery · ১৩৬৬ আর ৩৯০px-এ এক সারিতে/wrap ঠিক · responsive ০, EN ০ ✅ |
 
 ### 2026-12-02 — Kaaru (চামড়ার ব্যাগ e-commerce, ২৬ page + Admin)
 | Gate | ফল |

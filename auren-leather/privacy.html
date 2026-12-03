@@ -555,6 +555,12 @@ header .menu a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #E6C3A2
   header .logo{justify-self:start}
 }
 @media (max-width:400px){ header .logo{font-size:24px;letter-spacing:.08em} }
+/* payment logos (footer) */
+.fbar .pay{align-items:center;gap:8px}
+.pay .pl{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;height:34px;padding:4px 8px}
+.pay .pl img{height:24px;width:auto;display:block}
+.pay .cod{display:inline-flex;align-items:center;height:34px;background:#fff;color:#1E1D1B;border-radius:4px;padding:0 10px;font-size:13px}
+@media (max-width:400px){.pay .pl{height:30px;padding:3px 6px}.pay .pl img{height:20px}.pay .cod{height:30px;font-size:12px}}
 
 </style>
 </head>
@@ -595,7 +601,7 @@ header .menu a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #E6C3A2
       <p style="margin:12px 0 0">📍 বাড়ি ১৪, রোড ৭ (demo), ধানমন্ডি, ঢাকা-১২০৫</p></div>
   </div>
   <div class="fbar"><span>© <span id="yr">২০২৬</span> <span data-brand-name>AUREN</span>। সর্বস্বত্ব সংরক্ষিত। · Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">www.banglaai.io</a></span>
-    <div class="pay" aria-label="Payment মাধ্যম"><span>COD</span><span>bKash</span><span>Nagad</span><span>VISA</span><span>Mastercard</span></div><div class="social" aria-label="Social media">
+    <div class="pay" aria-label="Payment মাধ্যম"><span class="cod">Cash on Delivery</span><span class="pl"><img src="img/pay-bkash.webp" alt="bKash" width="158" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-nagad.webp" alt="Nagad" width="164" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-visa.webp" alt="VISA" width="219" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-mastercard.webp" alt="Mastercard" width="115" height="72" loading="lazy"></span></div><div class="social" aria-label="Social media">
   <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
   <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
   <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>

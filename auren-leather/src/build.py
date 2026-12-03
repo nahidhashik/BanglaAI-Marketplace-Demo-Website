@@ -133,7 +133,7 @@ FOOT = f'''<footer class="ft"><div class="wrap">
       <p style="margin:12px 0 0">📍 বাড়ি ১৪, রোড ৭ (demo), ধানমন্ডি, ঢাকা-১২০৫</p></div>
   </div>
   <div class="fbar"><span>© <span id="yr">২০২৬</span> <span data-brand-name>{BRAND}</span>। সর্বস্বত্ব সংরক্ষিত। · Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">www.banglaai.io</a></span>
-    <div class="pay" aria-label="Payment মাধ্যম"><span>COD</span><span>bKash</span><span>Nagad</span><span>VISA</span><span>Mastercard</span></div>{SOCIAL}</div>
+    <div class="pay" aria-label="Payment মাধ্যম"><span class="cod">Cash on Delivery</span><span class="pl"><img src="img/pay-bkash.webp" alt="bKash" width="158" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-nagad.webp" alt="Nagad" width="164" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-visa.webp" alt="VISA" width="219" height="72" loading="lazy"></span><span class="pl"><img src="img/pay-mastercard.webp" alt="Mastercard" width="115" height="72" loading="lazy"></span></div>{SOCIAL}</div>
 </div></footer>
 <a class="fab" href="#" data-wa aria-label="WhatsApp-এ অর্ডার করুন">{ic("wa", 26)}</a>
 <div class="drawer" id="drawer" aria-hidden="true" inert><div class="bg" data-close-cart></div>
