@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v4.0 · **শেষ update:** 2026-12-03
+> **Workflow version:** v4.1 · **শেষ update:** 2026-12-03
 
 ---
 
@@ -72,7 +72,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে — রঙিলা, নকশিঘর: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে — রঙিলা, নকশিঘর: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN, search বাংলা/Banglish/English<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v4.1 | 2026-12-03 | **Search fix** — F-commerce shop-এ header search `shop.html#q=` দিয়ে (sessionStorage নয়); বাংলা + Banglish + English + কোড মেলে (`search_patch.py`, `FOLD()`); নতুন shop-এ বাধ্যতামূলক |
 | v4.0 | 2026-12-03 | **নকশিঘর** — দ্বিতীয় F-commerce (২৭ page): রঙিলার engine থেকে `nokshi_make.py`, cream layout + script logo + Follow Us grid, পহেলা বৈশাখ theme; F-commerce shop বানানোর নিয়ম: রঙিলা ভিত্তি |
 | v3.9 | 2026-12-03 | **রঙিলা** — প্রথম F-commerce shop (২৭ page): পণ্যের কোড + Messenger/WhatsApp অর্ডার, অফার/কম্বো, অগ্রিম + COD, courier tracking; admin engine-এ `risk`, `edit`, `manual`, `notSold` |
 | v3.8 | 2026-12-03 | **Stock v4** — e-commerce admin-এ পণ্য যোগ/দাম/লুকানো, সাইজ-ভিত্তিক স্টক, সেট = পিস, কাঁচামাল + বানানো (BOM), packaging প্রতি অর্ডারে, ফেরত/ভাঙা/গুনে ঠিক/সাইজ বদল, চলাচলের হিসাব, কেনার তালিকা; website-এ live স্টক; diagram-এর Admin node-এ "Shop হলে স্টক v4" |

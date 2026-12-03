@@ -223,6 +223,9 @@ s = s.replace("MAXP = 7000", "MAXP = 8000")
 R('[r"^কার্টে যোগ করুন: (.+)$", "Add to cart: $1"],', '[r"^কার্টে যোগ করুন: (.+)$", "Add to cart: $1"], [r"^বার্তা পাঠান — Messenger-এ অর্ডার: (.+)$", "Send a message — order on Messenger: $1"], [r"^Instagram post (\\S+)$", "Instagram post $1"],')
 
 (DST / "src" / "build.py").write_text(s, encoding="utf-8")
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from search_patch import patch as search_patch, NOKSHI_KW, NOKSHI_CAT
+search_patch(DST / "src" / "build.py", NOKSHI_KW, NOKSHI_CAT)
 
 # ---------------- CSS ----------------
 css = (SRC / "src" / "style.css").read_text(encoding="utf-8")

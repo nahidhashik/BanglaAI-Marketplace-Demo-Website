@@ -198,7 +198,7 @@ if (LIVE) { (LIVE.added || []).forEach(a => { if (!P[a.id]) P[a.id] = { n: a.n, 
     const q = t.closest("[data-q]"); if (q) { const i = +q.dataset.q; setQ(i, cart()[i].q + +q.dataset.d); return; }
     const rm = t.closest("[data-rm]"); if (rm) { setQ(+rm.dataset.rm, 0); return; } });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && dr.classList.contains("open")) closeCart(); });
-  document.querySelectorAll("[data-search]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); try { sessionStorage.setItem("rongila-q", v); } catch (x) {} location.href = "shop.html"; }));
+  document.querySelectorAll("[data-search]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); try { sessionStorage.setItem("rongila-q", v); } catch (x) {} const u = "shop.html" + (v ? "#q=" + encodeURIComponent(v) : ""); if (/shop\.html$/.test(location.pathname) && v) { location.hash = "q=" + encodeURIComponent(v); } else location.href = u; }));
 
   // ---- stock v4: admin-এর স্টক website-এ ----
   const vOK = (id, s) => { const p = P[id]; return !(p.vleft && s && p.vleft[s] != null && p.vleft[s] <= 0); };
@@ -270,12 +270,19 @@ if (LIVE) { (LIVE.added || []).forEach(a => { if (!P[a.id]) P[a.id] = { n: a.n, 
 '''
 
 def stars(r): return "★" * round(r) + "☆" * (5 - round(r))
+SKW = {"jamdani": "jamdani jamdhani dhakai nil neel blue", "halfsilk": "half silk halfsilk eid magenta", "tangail": "tangail tangail suti cotton green", "pcream": "embroidery embroidered cream krim kurta", "pnavy": "suti cotton navy nebi kurta", "psilk": "eid silk maroon meroon kurta", "kblock": "block print indigo blue", "kchikan": "chikan chikonkari chikankari white sada", "threepiece": "three piece 3 piece thri pis salwar kameez maroon", "necklace": "necklace neklace bridal rupali silver set mala", "jhumka": "jhumka jumka oxidised oxidized earring dul", "churi": "churi chudi kacher glass bangle bangles"}
+SCAT = {"saree": "sari saree shari sharee", "panjabi": "panjabi punjabi panjabee", "kurti": "kurti kurta three piece", "jewel": "gohona gayna gahona jewellery jewelry jewel"}
+_ENP = SRC / "i18n.en.json"
+_EN = json.loads(_ENP.read_text(encoding="utf-8")) if _ENP.exists() else {}
+def sidx(p):
+    parts = [p["n"], p["code"], _EN.get(p["n"], ""), SKW.get(p["id"], ""), CN.get(p["cat"], ""), _EN.get(CN.get(p["cat"], ""), ""), SCAT.get(p["cat"], "")]
+    return html.escape(" ".join(x for x in parts if x).lower())
 def card(p, lazy=True):
     b = f'<span class="badge{" sale" if p["badge"] and p["badge"].startswith("-") else ""}">{p["badge"]}</span>' if p["badge"] else ""
     if p["stock"] == 0: b = '<span class="badge" style="background:#6B6B6B">স্টক শেষ</span>'
     add = f'<button class="add" type="button" data-add="{p["id"]}" aria-label="Cart-এ যোগ করুন: {p["n"]}">{ic("cart", 20, 2.2)}</button>' if p["stock"] else '<span class="oos">শীঘ্রই আসছে</span>'
     msg = f'অর্ডার করতে চাই: {p["n"]} (কোড {p["code"]}) — দাম {tk(p["p"])}'
-    return f'''<article class="pc reveal" data-id="{p["id"]}" data-cat="{p["cat"]}" data-price="{p["p"]}" data-pop="{ORDER_POP.index(p["id"])}" data-new="{ORDER_NEW.index(p["id"])}" data-name="{html.escape(p["n"].lower() + " " + p["code"].lower())}">
+    return f'''<article class="pc reveal" data-id="{p["id"]}" data-cat="{p["cat"]}" data-price="{p["p"]}" data-pop="{ORDER_POP.index(p["id"])}" data-new="{ORDER_NEW.index(p["id"])}" data-name="{html.escape(p["n"].lower() + " " + p["code"].lower())}" data-s="{sidx(p)}">
   {b}<button class="wish" type="button" data-wish="{p["id"]}" aria-pressed="false" aria-label="পছন্দের তালিকায় রাখুন">{ic("heart", 20)}</button>
   <div class="pimg"><a href="product-{p["id"]}.html" tabindex="-1" aria-hidden="true">{ph(p["img"], p["n"], lazy=lazy)}</a><a class="cmsg" href="#" data-msg="{msg}" aria-label="Messenger-এ অর্ডার: {p["n"]}">{msgr(20)}</a></div>
   <div class="pb"><h3><a href="product-{p["id"]}.html">{p["n"]}</a></h3><span class="sku">কোড: {p["code"]}</span>
@@ -384,13 +391,19 @@ PAGES["index.html"] = ("শাড়ি, পাঞ্জাবি, কুর্�
 
 # ---- shop (All Products) ----
 SHOP_JS = r'''
+
+const FOLD = s => { s = String(s || "").toLowerCase().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ৎ/g, "ত").replace(/য়/g, "য");
+  [["sh", "s"], ["ph", "f"], ["bh", "b"], ["dh", "d"], ["th", "t"], ["kh", "k"], ["gh", "g"], ["ch", "c"], ["jh", "j"], ["ck", "k"], ["ee", "i"], ["oo", "u"], ["aa", "a"], ["ou", "o"], ["z", "j"], ["w", "o"], ["y", "i"], ["v", "b"], ["q", "k"]].forEach(([a, b]) => { s = s.split(a).join(b); });
+  return s.replace(/([a-z])\1+/g, "$1").replace(/[^a-z0-9ঀ-৿]+/g, ""); };
+const QTOK = q => String(q || "").split(/[\s,]+/).map(FOLD).filter(Boolean);
 (function(){ const $ = id => document.getElementById(id), g = $("pgrid"), cards = [...g.querySelectorAll(".pc")];
+  const IX = new Map(cards.map(c => [c, FOLD((c.dataset.s || c.dataset.name || "") + " " + c.textContent)]));
   let cat = "all", max = +$("pmax").max, sort = "pop", q = "";
   try { q = sessionStorage.getItem("rongila-q") || ""; sessionStorage.removeItem("rongila-q"); } catch (e) {}
-  const h = location.hash.slice(1); if (h.startsWith("cat-")) cat = h.slice(4); if (h === "new") { sort = "new"; $("psort").value = "new"; }
+  const h = location.hash.slice(1); if (h.startsWith("q=")) { try { q = decodeURIComponent(h.slice(2)); } catch (e) { q = h.slice(2); } } if (h.startsWith("cat-")) cat = h.slice(4); if (h === "new") { sort = "new"; $("psort").value = "new"; }
   $("q").value = q;
-  function run(){ let n = 0; const ql = q.toLowerCase();
-    cards.forEach(c => { const ok = (cat === "all" || c.dataset.cat === cat) && +c.dataset.price <= max && (!ql || c.dataset.name.includes(ql) || c.textContent.toLowerCase().includes(ql)); c.hidden = !ok; if (ok) n++; c.classList.add("in"); });
+  function run(){ let n = 0; const qt = QTOK(q);
+    cards.forEach(c => { const ok = (cat === "all" || c.dataset.cat === cat) && +c.dataset.price <= max && (!qt.length || qt.every(t => (IX.get(c) || FOLD((c.dataset.s || c.dataset.name || "") + " " + c.textContent)).includes(t))); c.hidden = !ok; if (ok) n++; c.classList.add("in"); });
     const key = { pop: c => +c.dataset.pop, new: c => +c.dataset.new, low: c => +c.dataset.price, high: c => -c.dataset.price }[sort];
     cards.slice().sort((a, b) => key(a) - key(b)).forEach(c => g.appendChild(c));
     $("pcount").textContent = MR.bn(n) + "টা পণ্য"; $("pempty").hidden = n > 0; $("o-max").textContent = MR.tk(max);
@@ -400,7 +413,7 @@ SHOP_JS = r'''
   $("psort").addEventListener("change", e => { sort = e.target.value; run(); });
   $("q").addEventListener("input", e => { q = e.target.value.trim(); run(); });
   $("preset").addEventListener("click", () => { cat = "all"; q = ""; $("q").value = ""; max = +$("pmax").max; $("pmax").value = max; run(); });
-  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("cat-")) { cat = h.slice(4); run(); window.scrollTo({ top: 0 }); } if (h === "new") { cat = "all"; sort = "new"; $("psort").value = "new"; run(); window.scrollTo({ top: 0 }); } });
+  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("q=")) { try { q = decodeURIComponent(h.slice(2)); } catch (e) { q = h.slice(2); } $("q").value = q; cat = "all"; run(); window.scrollTo({ top: 0 }); } if (h.startsWith("cat-")) { cat = h.slice(4); run(); window.scrollTo({ top: 0 }); } if (h === "new") { cat = "all"; sort = "new"; $("psort").value = "new"; run(); window.scrollTo({ top: 0 }); } });
   run();
 })();'''
 MAXP = 7000
