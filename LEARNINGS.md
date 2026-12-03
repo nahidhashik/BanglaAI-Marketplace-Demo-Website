@@ -314,6 +314,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
   - মধুবন (F-commerce) — একই engine-এ চলাচল/history পেয়েছে (দাম না থাকায় মূল্যের card-এর বদলে "নতুন মাল")।
 - **Website-এ live:** admin `<prefix>-admin:live` snapshot লেখে; shop পড়ে — স্টক শেষ হলে "স্টক শেষ/শীঘ্রই আসছে", আবার মাল এলে বোতাম ফিরে আসে; শেষ সাইজ বন্ধ ("শেষ"), অন্য সাইজ বেছে নেয়; দাম বদল; লুকানো পণ্য সরে যায়; admin-এ যোগ করা পণ্য Shop-এ "নতুন" card (cart/checkout-এ কেনা যায়)। অর্ডারে এখন সাইজও যায় (`[নাম, পরিমাণ, সাইজ]`) আর snapshot থেকে বিক্রি বাদ যায়।
 - **শেখা:** (১) row object-এ `added` নামে দুটো জিনিস (নতুন মালের যোগফল আর "admin-এ যোগ করা পণ্য") রাখায় সব পণ্যে "নতুন" ট্যাগ দেখাচ্ছিল ❌ → flag-এর নাম `isNew`। (২) নতুন পণ্যের card আগের card clone করে বানালে `data-add` পুরনো id থেকে যায় — cart-এ ভুল পণ্য ঢুকছিল ❌ → clone-এর বোতামে নতুন id। (৩) ভাঙার হার শুধু demo অর্ডার দিয়ে ২০% দেখাচ্ছিল (অর্ডার কম) ❌ → `soldBefore` (৩ মাসের বিক্রি) যোগ করে বাস্তব হার। (৪) সেটের পণ্যে বিক্রয়মূল্যে স্টকের হিসাব পিস × সেটের দাম হয়ে ফুলে যাচ্ছিল ❌ → দাম ÷ সেটের পিস।
+- User: "perfect" ✅ — নতুন e-commerce shop-এ এখন থেকে stock v4 (ব্যবসা অনুযায়ী বিশ্লেষণ করে) বাধ্যতামূলক।
 - Tool: `tools/shop_clone/stock_v4_config.py` (প্রতি shop-এর stock config) আর `tools/shop_clone/live_stock_patch.py` (website অংশ) — `dev-tools` branch-এ।
 
 ## 0.14 AUREN — তৃতীয় e-commerce (চামড়ার ব্যাগ + জুতা), VELORA-ধাঁচের reference
@@ -552,6 +553,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 
 ### 2026-12-03 — Stock v4: e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (v3.8)
 - User: "e-commerce admin panel আরও সমৃদ্ধ করুন, স্টক যোগের ব্যবস্থা নেই, প্রতিটা ব্যবসা আলাদা — আগে বিশ্লেষণ করে যোগ করুন" → Kaaru, Mrinmoy, AUREN (আর মধুবন)-এ stock v4 + website-এ live স্টক।
+- User: Stock v4 — "perfect" ✅
 
 ### 2026-12-03 — AUREN চামড়ার ব্যাগ + জুতা e-commerce (v3.7)
 - User: "yes do it" → একই payment logo Kaaru আর Mrinmoy-র footer-এও; footer-এ card logo থাকায় তিনটা shop-এর checkout-এ নতুন "Card (Visa / Mastercard)" option (card নম্বর নেওয়া হয় না — অর্ডারের পর payment link, demo)।
