@@ -33,7 +33,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে (রঙিলা, নকশিঘর): ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -304,6 +304,14 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **ছবি:** ১০টা product ছবি আলাদা + lifestyle ছবি একটা contact sheet-এ (নম্বর লেখা tile) — সাদা gutter খুঁজে tile কাটা (প্রতি সারির সাদা কলাম), কোণের নম্বর `cv2.inpaint` দিয়ে মোছা; laptop ব্যাগের emblem, চাবির রিঙের খোদাই আর দেয়ালের poster feathered blur (প্রথমে চৌকো blur দেখা যাচ্ছিল ❌ → gaussian mask ✅)। Duffel আর Hobo-র ছবি আসেনি — placeholder।
 - **শেখা:** (১) override-এ `.hero .wrap>*{position:relative}` দিলে watermark-এর `position:absolute`-ও মুছে যায় → `>*:not(.wm)`। (২) override নিচে লিখলে আগের media query হেরে যায় (mobile-এ hero ২ column থেকে যায়) → override-এর জন্য নিজের media query। (৩) মাপ অনুযায়ী দাম আগে "দামের ৪৫% × ধাপ" ছিল (crockery সেটের জন্য) — বেল্টের মাপে ভুল দাম হতো → পণ্যপ্রতি `sa` (প্রতি ধাপে কত টাকা বাড়ে)। (৪) Watermark-এর ছোট font ৩২০px-এ বাইরে যায় → `clamp(60px,…)`।
 
+## 0.17 নকশিঘর — দ্বিতীয় F-commerce (Rang Bangladesh-এর cream layout, পহেলা বৈশাখ)
+- Reference: Rang Bangladesh-এর নতুন layout — cream background, বাঁয়ে logo + Messenger, **মাঝখানে script logo**, ডানে search + Account/Wishlist/Bag; নিচে সাধারণ menu (নতুন আগমন, শাড়ি, পাঞ্জাবি, গয়না, জীবনধারা, বিশেষ সংগ্রহ); বড় hero + পাশে ২টা tile; ৪টা রঙিন banner (teal/green/teal/brown); ৫টা পণ্যের সারি + পাশে **Follow Us** Instagram grid; card-এ "বার্তা পাঠান" pill + পুরো চওড়া "কার্টে যোগ করুন"। Brand fictional: **নকশিঘর (Nokshighor)**, ধানমন্ডির showroom (demo)।
+- **রঙিলার `build.py` থেকে** (`tools/shop_clone/nokshi_make.py`): data, header, footer (side widget বাদ), card, home, offers/size/about লেখা বদল + CSS override; admin config (পণ্য, seed অর্ডার, supplier, বৈশাখের season) script দিয়ে তৈরি। একই engine — কোড, Messenger অর্ডার, অগ্রিম + COD, courier tracking, ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, সাইজভিত্তিক stock v4, website-এ live স্টক সব কাজ করে।
+- ব্যবসা অনুযায়ী: ক্যাটাগরি শাড়ি / পাঞ্জাবি / গয়না / **জীবনধারা** (নকশিকাঁথা, হাতপাখা); countdown পহেলা বৈশাখ (১৪ এপ্রিল) পর্যন্ত; coupon NOKSHI10, BOISHAKH200; কম্বো: বৈশাখী কাপল, জামদানি + গয়না, ঘর সাজানো; FAQ-তে "বৈশাখের আগে পাব তো?"।
+- Font: বাংলা Noto Sans Bengali, English UI Plus Jakarta Sans, মাঝের script logo Cormorant Garamond italic।
+- ছবি: plan-এর সময় ২৪টা Gemini prompt; placeholder দিয়ে build, তারপর user-এর ২৪টা ছবি বসানো (নকল brand লেখা ছিল না)। ২টা ১:১ ছবির চারপাশে আর শাড়ির ৪টা ছবির দুই পাশে সাদা frame ছিল → কেটে ফেলা।
+- **শেখা:** (১) দাম-slider-এর max (৭,০০০) জামদানির দামের (৭,২০০) চেয়ে কম হলে Shop-এ প্রথমবার একটা পণ্য লুকিয়ে যায় ("১১টা পণ্য") → max সবচেয়ে দামি পণ্যের ওপরে। (২) Free delivery-র বার্তা ("🎉 আপনি ফ্রি ডেলিভারি পাচ্ছেন", "ফ্রি") রঙিলার EN test ধরেনি কারণ test cart ৳৩,০০০-এর কম ছিল → test-এ বড় cart দিয়ে চালানো; রঙিলাতেও ঠিক করা। (৩) Theme-এর গাঢ় সোনালি accent cream background-এ ৪.৪৪ → ThemeKit map-এ readable-এর তুলনা রঙ #FAF5EC। (৪) Mobile-এ Messenger badge EN বোতামের ওপরে পড়ছিল → ≤৪৮০px-এ badge লুকানো (fab তো আছেই)। (৫) Responsive check-এ product thumbnail-এর zoom (`transform: scale`) আর scroll হওয়া chip-কে overflow ধরছিল → এগুলো আসলে clip হয়, check থেকে বাদ।
+
 ## 0.16 রঙিলা — প্রথম F-commerce পোশাকের দোকান (Facebook-based shop)
 - Reference: Rang Bangladesh-ধাঁচের F-commerce site — teal topbar + Messenger badge, কমলা search বোতাম আর menubar, slider + পাশে "আজকের সেরা দাম" grid, বড় footer + Messenger fab। Brand fictional: **রঙিলা**, নিউ মার্কেটের দোকান (demo)।
 - **বিশ্লেষণ (Facebook থেকে বিক্রি করা দোকানের যা লাগে):** প্রতিটা পণ্যে কোড (RG-201) — Messenger/Live-এ কোড লিখে অর্ডার · card আর product page-এ Messenger/WhatsApp বোতাম (নাম + কোড + সাইজ আগে থেকে লেখা) · `order.html` (৪ উপায়: Messenger, WhatsApp, website, Live) · ঈদ অফার countdown + কম্বো + coupon (RONG10, EID200) · `size.html` সাইজ চার্ট · checkout-এ "অগ্রিম ডেলিভারি চার্জ + COD" (ঢাকার বাইরে fake order ঠেকাতে) · track-এ courier + consignment নম্বর।
@@ -429,6 +437,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
 | Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ শেষ — business website, ১৭ page, user: "perfect" |
+| নকশিঘর F-commerce (artifact `136c3364`) | `nokshighor-fcommerce/` | Rang Bangladesh-এর cream layout (মাঝখানে script logo, Follow Us grid) | Cream #FAF5EC + teal #1F6E6E + কমলা #E2622B + বাদামি #5A3A26 | ✅ শেষ |
 | রঙিলা F-commerce (artifact `cbb5e281`) | `rongila-fcommerce/` | Rang Bangladesh-ধাঁচের F-commerce পোশাকের দোকান | Teal #0C6F73 + কমলা #E8632A + Messenger নীল | ✅ শেষ |
 | AUREN Leather (artifact `019ad3a1`) | `auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | ✅ ২৯ page + Admin (Bespoke) + ২২টা ছবি বসানো (logo blur) |
 
@@ -560,6 +569,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-03 — নকশিঘর F-commerce (v4.0)
+- User: Rang Bangladesh-এর নতুন screenshot + "now make this website" → নকশিঘর (২৭ page, Admin)। Plan-এ ২৪টা Gemini prompt, placeholder দিয়ে build, তারপর user-এর ২৪টা ছবি বসানো। রঙিলায় free-delivery বার্তার English অনুবাদ যোগ। Artifact `136c3364`।
 
 ### 2026-12-03 — রঙিলা F-commerce পোশাকের দোকান (v3.9)
 - User: "now i will make ecommerce site for f commerce based business" + Rang Bangladesh screenshot → রঙিলা (২৭ page): কোড + Messenger/WhatsApp অর্ডার, অফার countdown, কম্বো, সাইজ চার্ট, অগ্রিম + COD, courier tracking; Admin-এ ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier/CN edit, সাইজভিত্তিক stock v4। Artifact `cbb5e281`।

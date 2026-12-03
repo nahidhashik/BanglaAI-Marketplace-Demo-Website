@@ -20,6 +20,17 @@
 
 ## Test result
 
+### 2026-12-03 — নকশিঘর (বৈশাখী F-commerce, ২৭ page + Admin)
+
+| Test | Result |
+|---|---|
+| Flow (`/tmp/ng_flow.py`) | ২৭ page-এ JS error ০ · home-এর সারি থেকে কার্টে যোগ · "বার্তা পাঠান"-এ নাম + কোড · কোড "NG-401" দিয়ে খোঁজা → ১টা · `#cat-life` → ২টা · সাদা পাঞ্জাবি XL · চুড়ি (স্টক ০) বোতাম বন্ধ · বৈশাখ countdown চলে · কাপল কম্বো · NOKSHI10 −১০% · অগ্রিম + COD অর্ডার · admin-এ status বদল → track বদলায় · ঝুঁকিপূর্ণ গ্রাহক chip · চুড়ি ＋ মাল ১০ → website-এ কেনা যায় · যোগাযোগ form ✅ (প্রথমে Shop-এ "১১টা পণ্য" — দামের slider max ৭,০০০ < জামদানি ৭,২০০ → ৮,০০০) |
+| English (`/tmp/ng_en.py`, cart ৳৩,০০০+ সহ) | বাংলা বাকি ০ ✅ (প্রথমে free-delivery বার্তা আর ৪টা ছবির alt বাকি — রঙিলাতেও একই বার্তা ঠিক করা) |
+| Responsive (৩২০–১৪৪০, বাংলা + EN, ২৬ page) | ০ issue ✅ (mobile-এ Messenger badge EN বোতামের ওপরে পড়ছিল → ≤৪৮০px-এ লুকানো) |
+| Lighthouse (mobile) | Performance 84 · Accessibility 100 · Best Practices 100 · SEO 100 ✅ |
+| Contrast (সব theme) | ০ problem ✅ (প্রথমে মেরুন/সোনালি theme-এ "ক্রেতাদের কথা" ৪.৪৪ → readable তুলনা cream-এর সাথে) |
+| ছবি | user-এর ২৪টা ছবি WebP-এ (মোট ~১.৪MB); সাদা frame কেটে ফেলা; desktop + mobile screenshot-এ hero, tile, banner, Follow Us grid ঠিক ✅ |
+
 ### 2026-12-03 — রঙিলা (F-commerce পোশাকের দোকান, ২৭ page + Admin)
 
 | Test | Result |
