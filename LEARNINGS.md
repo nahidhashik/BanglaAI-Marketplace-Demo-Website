@@ -573,6 +573,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 
 ### 2026-12-03 — Search fix: বাংলা + Banglish + English (v4.1)
 - User: "search button is not working, make sure it works for Bangla, Banglish and English" → `search_patch.py` রঙিলা + নকশিঘরে; ৪৫টা query × ২ ভাষা × desktop/mobile test pass।
+- User: নকশিঘর + search fix — "perfect" ✅ — নতুন F-commerce shop-এ এখন থেকে নকশিঘরের মতো বাংলা/Banglish/English search বাধ্যতামূলক।
 
 ### 2026-12-03 — নকশিঘর F-commerce (v4.0)
 - User: Rang Bangladesh-এর নতুন screenshot + "now make this website" → নকশিঘর (২৭ page, Admin)। Plan-এ ২৪টা Gemini prompt, placeholder দিয়ে build, তারপর user-এর ২৪টা ছবি বসানো। রঙিলায় free-delivery বার্তার English অনুবাদ যোগ। Artifact `136c3364`।
