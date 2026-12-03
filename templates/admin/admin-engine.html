@@ -165,6 +165,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .hist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.hist small{color:var(--muted)}
 .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;background:var(--bg);color:var(--muted)}.tag.vip{background:color-mix(in srgb,var(--a) 22%,white);color:var(--ink)}.tag.rep{background:color-mix(in srgb,var(--ok) 12%,white);color:color-mix(in srgb,var(--ok) 70%,black)}
 .qty{display:inline-flex;align-items:center;gap:8px}
+.tag.risk{background:#FEE2E2;color:#991B1B}.edf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;background:var(--bg);border-radius:10px;padding:10px}.mline{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) 80px;gap:8px}@media (max-width:640px){.edf{grid-template-columns:1fr}.mline{grid-template-columns:1fr 1fr}.mline>div:first-child{grid-column:1/-1}}
 .stabs{margin:4px 0 14px}.stbl td{vertical-align:top}.stbl .act{white-space:nowrap;text-align:right}.stbl .act .btn{margin-left:4px}
 .vl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.vch{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:#fff}.vch.z{border-color:#FCA5A5;background:#FEF2F2;color:#991B1B}
 .sum small{display:block;font-size:12px;color:var(--muted);margin-top:2px}.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}.chk input{width:18px;height:18px}
@@ -453,7 +454,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const body = rows.map(x => { const st = statusOf(s, x.status); return `<tr class="row${known.has(s.id + x.id) ? "" : " fresh"}" data-s="${s.id}" data-id="${esc(x.id)}" tabindex="0">${s.cols.map(c => `<td class="${c[2] ? "mono" : ""}${c[3] ? " hide-m" : ""}">${esc(fmt(c, x[c[0]], x))}${c[0] === s.title && x.mine ? '<span class="mine">আপনার</span>' : ""}${c[0] === s.title && x.note ? ' <span title="নোট আছে" aria-label="নোট আছে">📝</span>' : ""}</td>`).join("")}<td><span class="st" style="--c:${st[2]}">${st[1]}</span></td></tr>`; }).join("");
     rows.forEach(x => known.add(s.id + x.id));
     const money = s.amount ? `<div class="sum"><div><span>মোট ${s.label}</span><b>${bn(all.length)}</b></div><div><span>মোট টাকা (বাতিল বাদে)</span><b>${tk(all.filter(x => x.status !== s.cancel).reduce((a, x) => a + (+x[s.amount] || 0), 0))}</b></div><div><span>গড় অর্ডার</span><b>${tk(all.length ? all.reduce((a, x) => a + (+x[s.amount] || 0), 0) / all.length : 0)}</b></div><div><span>বাতিল</span><b>${bn(counts[s.cancel] || 0)}</b></div></div>` : "";
-    return `<div class="top"><div><h1>${s.label}</h1><p>${s.hint}</p></div><div class="acts"><button class="btn btn-l btn-sm" type="button" data-csv="${s.id}">⬇ CSV</button></div></div>${money}
+    return `<div class="top"><div><h1>${s.label}</h1><p>${s.hint}</p></div><div class="acts">${s.manual ? `<button class="btn btn-a btn-sm" type="button" data-man="${s.id}">${esc(s.manual.label || "＋ হাতে যোগ করুন")}</button>` : ""}<button class="btn btn-l btn-sm" type="button" data-csv="${s.id}">⬇ CSV</button></div></div>${money}
       <div class="chips" role="group" aria-label="Status filter"><button class="chip" type="button" data-f="all" aria-pressed="${filter === "all"}">সব (${bn(all.length)})</button>${s.statuses.map(x => `<button class="chip" type="button" data-f="${x[0]}" aria-pressed="${filter === x[0]}">${x[1]} (${bn(counts[x[0]])})</button>`).join("")}</div>
       <div class="tools"><div class="seg" role="group" aria-label="সময়">${DR.map(([k, l]) => `<button type="button" data-dr="${k}" aria-pressed="${dr === k}">${l}</button>`).join("")}</div><label class="sr-only" for="q">খুঁজুন</label><input id="q" type="search" placeholder="নাম, ফোন বা নম্বর দিয়ে খুঁজুন" value="${esc(q)}"></div>
       ${dr !== "all" ? `<p class="note" style="margin:0 0 10px">${DR.find(x => x[0] === dr)[1]}: ${bn(rows.length)}টা${s.amount ? " · " + tk(rows.filter(x => x.status !== s.cancel).reduce((a, x) => a + (+x[s.amount] || 0), 0)) : ""}</p>` : ""}
@@ -559,17 +560,17 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       c.recs.push({ s, x }); if (x.mine) c.mine = true;
     }));
     const list = Object.values(M), sp = list.map(c => c.spend).sort((a, b) => b - a), vipCut = sp.length ? sp[Math.max(0, Math.ceil(sp.length * 0.2) - 1)] : 0;
-    list.forEach(c => { c.seg = (c.n >= 3 || (c.spend > 0 && c.spend >= vipCut && list.length >= 5)) ? "vip" : c.n >= 2 ? "rep" : "new"; c.recs.sort((a, b) => b.x.t - a.x.t); });
+    list.forEach(c => { c.bad = A.risk ? c.recs.filter(r => r.s.id === A.risk.section && A.risk.status.includes(r.x.status)).length : 0; c.seg = A.risk && c.bad >= (A.risk.min || 2) ? "risk" : (c.n >= 3 || (c.spend > 0 && c.spend >= vipCut && list.length >= 5)) ? "vip" : c.n >= 2 ? "rep" : "new"; c.recs.sort((a, b) => b.x.t - a.x.t); });
     return list.sort((a, b) => b.last - a.last);
   }
-  const SEG = { new: ["নতুন", ""], rep: ["ফিরে এসেছেন", "rep"], vip: ["VIP", "vip"] };
+  const SEG = { new: ["নতুন", ""], rep: ["ফিরে এসেছেন", "rep"], vip: ["VIP", "vip"], risk: ["⚠ ঝুঁকিপূর্ণ", "risk"] };
   function cus(){
     const all = customers(), hasAmt = A.sections.some(s => s.amount);
     const rows = all.filter(c => (cseg === "all" || c.seg === cseg) && (!q || (c.name + c.ph).toLowerCase().includes(q.toLowerCase())));
     const rep = all.filter(c => c.n >= 2).length, tot = all.reduce((a, c) => a + c.spend, 0);
     return `<div class="top"><div><h1>গ্রাহক</h1><p>Website-এর সব ফর্ম আর অর্ডার ফোন নম্বর দিয়ে এক করা — কে কতবার এসেছেন${hasAmt ? ", কত টাকার কিনেছেন" : ""}, কে ফিরে আসা গ্রাহক।</p></div><div class="acts"><button class="btn btn-l btn-sm" type="button" id="csvCus">⬇ CSV</button></div></div>
       <div class="sum"><div><span>মোট গ্রাহক</span><b>${bn(all.length)}</b></div><div><span>ফিরে আসা গ্রাহক</span><b>${bn(all.length ? Math.round(rep / all.length * 100) : 0)}%</b></div><div><span>${hasAmt ? "গ্রাহকপ্রতি গড় কেনাকাটা" : "গ্রাহকপ্রতি গড় যোগাযোগ"}</span><b>${hasAmt ? tk(all.length ? tot / all.length : 0) : bn((all.reduce((a, c) => a + c.n, 0) / (all.length || 1)).toFixed(1))}</b></div><div><span>VIP</span><b>${bn(all.filter(c => c.seg === "vip").length)}</b></div></div>
-      <div class="chips" role="group" aria-label="গ্রাহকের ধরন">${[["all", "সব"], ["new", "নতুন"], ["rep", "ফিরে এসেছেন"], ["vip", "VIP"]].map(([k, l]) => `<button class="chip" type="button" data-cseg="${k}" aria-pressed="${cseg === k}">${l} (${bn(k === "all" ? all.length : all.filter(c => c.seg === k).length)})</button>`).join("")}</div>
+      <div class="chips" role="group" aria-label="গ্রাহকের ধরন">${[["all", "সব"], ["new", "নতুন"], ["rep", "ফিরে এসেছেন"], ["vip", "VIP"]].concat(A.risk ? [["risk", "⚠ ঝুঁকিপূর্ণ"]] : []).map(([k, l]) => `<button class="chip" type="button" data-cseg="${k}" aria-pressed="${cseg === k}">${l} (${bn(k === "all" ? all.length : all.filter(c => c.seg === k).length)})</button>`).join("")}</div>
       <div class="tools"><label class="sr-only" for="q">খুঁজুন</label><input id="q" type="search" placeholder="নাম বা ফোন দিয়ে খুঁজুন" value="${esc(q)}"></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>গ্রাহক</th><th class="hide-m">ফোন</th><th>কতবার</th>${hasAmt ? '<th class="r">মোট কেনাকাটা</th>' : ""}<th class="hide-m">শেষ যোগাযোগ</th><th>ধরন</th></tr></thead><tbody>
       ${rows.map(c => `<tr class="row" data-cus="${c.ph}" tabindex="0"><td><b style="font-weight:600">${esc(c.name || "—")}</b>${c.mine ? '<span class="mine">আপনার</span>' : ""}</td><td class="mono hide-m">${bn(c.ph)}</td><td class="mono">${bn(c.n)}</td>${hasAmt ? `<td class="mono r">${tk(c.spend)}</td>` : ""}<td class="hide-m">${ago(c.last)}</td><td><span class="tag ${SEG[c.seg][1]}">${SEG[c.seg][0]}</span></td></tr>`).join("") || `<tr><td colspan="6" class="empty">কিছু পাওয়া যায়নি</td></tr>`}
@@ -622,7 +623,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   function soldMap(){
     const S = A.sections.find(x => x.id === ST.section), sold = {}, by = {}; let orders = 0;
     baseItems().forEach(i => by[i.name] = i);
-    if (S) load(S).forEach(x => { if (x.status === S.cancel) return; orders++;
+    if (S) load(S).forEach(x => { if (x.status === S.cancel || (ST.notSold || []).includes(x.status)) return; orders++;
       (x[ST.field] || []).forEach(([n, qn, v]) => { const it = by[ST.key ? ST.key(n) : n]; if (!it) return; const q = +qn || 1;
         if (it.vars) { const vv = it.vars.some(z => z[0] === v) ? v : it.vars[0][0], k = it.name + "||" + vv; sold[k] = (sold[k] || 0) + q; }
         else { const pcs = it.per ? q * (it.per[v] || Object.values(it.per)[0]) : q; sold[it.name] = (sold[it.name] || 0) + pcs; } }); });
@@ -797,6 +798,32 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500);
   }
   function restock(name){ mvDlg(name, "buy"); }
+  // ---------- F-commerce: Inbox / Live / WhatsApp-এর অর্ডার হাতে যোগ ----------
+  function manDlg(sid){
+    const s = A.sections.find(x => x.id === sid), M = s.manual, items = stockRows().filter(r => !r.hidden), N = M.lines || 3;
+    const opt = r => `<option value="${esc(r.name)}">${esc(r.name)}${r.code ? " · " + esc(r.code) : ""} — ${tk(r.price)}${r.left <= 0 ? " (স্টক শেষ)" : ""}</option>`;
+    const line = i => `<div class="mline"><div><label for="ml-p${i}">পণ্য ${bn(i + 1)}</label><select id="ml-p${i}" data-ml="${i}"><option value="">${i ? "— (ঐচ্ছিক)" : "— বাছুন"}</option>${items.map(opt).join("")}</select></div><div><label for="ml-v${i}">সাইজ</label><select id="ml-v${i}"><option value="">—</option></select></div><div><label for="ml-q${i}">পরিমাণ</label><input id="ml-q${i}" type="number" min="1" value="1" inputmode="numeric"></div></div>`;
+    openDlg(M.title || "হাতে অর্ডার যোগ", M.sub || "Messenger, WhatsApp, Facebook Live বা ফোনে আসা অর্ডার", `<div class="f2">${M.fields.map(([f, l, t, o]) => `<div${t === "textarea" ? ' style="grid-column:1/-1"' : ""}><label for="mf-${f}">${l}</label>${t === "select" ? `<select id="mf-${f}">${o.map(v => `<option>${esc(v)}</option>`).join("")}</select>` : t === "textarea" ? `<textarea id="mf-${f}" placeholder="${esc(o || "")}"></textarea>` : `<input id="mf-${f}" ${t === "tel" ? 'type="tel" inputmode="tel" placeholder="01XXXXXXXXX"' : t === "number" ? 'type="number" min="0" inputmode="numeric" value="0"' : `placeholder="${esc(o || "")}"`}>`}</div>`).join("")}</div>
+      ${[...Array(N).keys()].map(line).join("")}<p class="note" id="mwarn" hidden style="margin:0"></p><div class="need" id="mtot"></div><p class="err" id="merr2" hidden>নাম, সঠিক মোবাইল নম্বর আর অন্তত একটা পণ্য দিন।</p>
+      <div class="row2"><button class="btn btn-a" type="button" id="msave2">অর্ডার যোগ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    const byN = Object.fromEntries(items.map(r => [r.name, r]));
+    const lines = () => [...Array(N).keys()].map(i => { const r = byN[$("ml-p" + i).value]; if (!r) return null; const v = $("ml-v" + i).value, q = Math.max(1, Math.round(+$("ml-q" + i).value || 1)); const k = r.per && v ? r.per[v] / Object.values(r.per)[0] : 1; return { r, v, q, price: Math.round(r.price * k + (r.sa || 0) * Math.max(0, (r.vrows || []).findIndex(z => z.v === v))) }; }).filter(Boolean);
+    const calc = () => { const L = lines(), sub = L.reduce((a, l) => a + l.price * l.q, 0), ship = M.ship ? (M.ship[$("mf-" + M.areaField).value] || 0) : 0, adv = M.advField ? Math.round(+$("mf-" + M.advField).value || 0) : 0;
+      $("mtot").innerHTML = L.length ? `পণ্য ${tk(sub)} + ডেলিভারি ${tk(ship)} = <b>${tk(sub + ship)}</b>${adv ? ` · অগ্রিম ${tk(adv)} · courier-এ নেবে ${tk(Math.max(0, sub + ship - adv))}` : ""}` : "পণ্য বাছলে মোট দেখাবে";
+      const ph = $("mf-phone") ? $("mf-phone").value.replace(/\D/g, "").slice(-11) : "", c = A.risk && ph.length === 11 ? customers().find(z => z.ph === ph) : null;
+      $("mwarn").hidden = !(c && (c.seg === "risk" || c.n)); if (c) $("mwarn").innerHTML = c.seg === "risk" ? `<b class="neg">⚠ ঝুঁকিপূর্ণ গ্রাহক</b> — আগে ${bn(c.bad)}টা অর্ডার ${esc(A.risk.label || "ফেরত/বাতিল")}। অগ্রিম নিয়ে পাঠান।` : `পুরনো গ্রাহক — আগে ${bn(c.n)} বার (${esc(c.name || "")})`;
+      return { L, sub, ship, adv }; };
+    [...Array(N).keys()].forEach(i => $("ml-p" + i).addEventListener("change", () => { const r = byN[$("ml-p" + i).value]; $("ml-v" + i).innerHTML = r && r.vrows ? r.vrows.map(z => `<option value="${esc(z.v)}"${z.left <= 0 ? " disabled" : ""}>${esc(z.v)}${z.left <= 0 ? " (শেষ)" : ` — বাকি ${bn(z.left)}`}</option>`).join("") : '<option value="">—</option>'; const f = $("ml-v" + i).querySelector("option:not([disabled])"); if (f) f.selected = true; calc(); }));
+    $("dbody").oninput = calc; calc();
+    $("msave2").addEventListener("click", () => { const c = calc(), nm = ($("mf-name") || {}).value || "", ph = (($("mf-phone") || {}).value || "").replace(/\D/g, "").replace(/^88/, "");
+      if (!nm.trim() || !/^01\d{9}$/.test(ph) || !c.L.length) { $("merr2").hidden = false; return; }
+      const rec = { t: Date.now(), status: s.statuses[0][0], mine: true, id: (s.prefix || "OR") + "-" + String(Date.now()).slice(-5) };
+      M.fields.forEach(([f, , t]) => rec[f] = t === "number" ? Math.round(+$("mf-" + f).value || 0) : $("mf-" + f).value.trim()); rec.phone = ph;
+      rec.items = c.L.map(l => l.r.name + (l.v ? " (" + l.v + ")" : "") + " ×" + bn(l.q)).join(", "); rec.itemsArr = c.L.map(l => [l.r.name, l.q, l.v]);
+      rec.sub = c.sub; rec.disc = 0; rec.ship = c.ship; rec.total = c.sub + c.ship; if (M.payField && c.adv && !rec[M.payField]) rec[M.payField] = "অগ্রিম + COD";
+      const all = load(s); all.unshift(rec); store(s, all); dirty(); $("det").close(); go(s.id); toast(`${rec.id} যোগ হয়েছে — স্টক থেকে বাদ গেছে ✓`); });
+    ($("mf-" + M.fields[0][0]) || {}).focus && $("mf-" + M.fields[0][0]).focus();
+  }
 
   function render(focusQ){
     if (ST.live && view !== "stk") writeLive(stockRows());
@@ -814,16 +841,19 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   }
   const iso = t => new Date(t).toISOString().slice(0, 10);
 
-  function openDlg(title, sub, html){ $("dtitle").textContent = title; $("dsub").textContent = sub; $("dbody").innerHTML = html; const d = $("det"); d.showModal ? d.showModal() : d.setAttribute("open", ""); }
+  function openDlg(title, sub, html){ $("dbody").oninput = null; $("dtitle").textContent = title; $("dsub").textContent = sub; $("dbody").innerHTML = html; const d = $("det"); d.showModal ? d.showModal() : d.setAttribute("open", ""); }
   function detail(sid, id){
     const s = A.sections.find(x => x.id === sid), all = load(s), x = all.find(r => r.id === id); if (!x) return;
     const kv = s.detail.map(([f, l, t]) => `<dt>${l}</dt><dd>${esc(t === "money" ? tk(+x[f] || 0) : (x[f] == null || x[f] === "" ? "—" : x[f]))}</dd>`).join("");
     const phone = String(x.phone || "").replace(/\D/g, "");
     const payNote = F && F.source && F.source.section === sid && +x[F.source.amount] ? `<p class="note" style="margin:0">💳 পেমেন্ট: ${F.source.paid.includes(x.status) ? '<b class="pos">পরিশোধিত — আয়ে যোগ হয়েছে</b>' : F.source.due.includes(x.status) ? '<b class="neg">বকেয়া</b> — "' + statusOf(s, F.source.paid[0])[1] + '" করলে আয়ে যোগ হবে' : "বাতিল — আয়ে ধরা হয়নি"}</p>` : "";
+    const rc = A.risk && phone ? customers().find(c => c.ph === phone.slice(-11)) : null, risk = rc && rc.seg === "risk" ? `<p class="alert" style="margin:0">⚠ এই নম্বরের ${bn(rc.bad)}টা অর্ডার আগে ${esc(A.risk.label || "ফেরত/বাতিল")} হয়েছে — পাঠানোর আগে ফোনে নিশ্চিত করুন বা অগ্রিম নিন।</p>` : "";
+    const ed = s.edit ? `<div class="edf">${s.edit.map(([f, l, t, o]) => `<div><label for="ed-${f}">${l}</label>${t === "select" ? `<select id="ed-${f}"><option value="">—</option>${o.map(v => `<option${x[f] === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>` : `<input id="ed-${f}" value="${esc(x[f] || "")}" placeholder="${esc(o || "")}">`}</div>`).join("")}<button class="btn btn-l btn-sm" type="button" id="edsave">সেভ</button></div>` : "";
     openDlg((x[s.title] || "") + (x.mine ? " (আপনার demo)" : ""), s.label + " · " + x.id + " · " + new Date(x.t).toLocaleString("bn-BD"),
-      `<dl class="kv">${kv}</dl>${payNote}<div><label for="dnote">ভেতরের নোট (শুধু admin দেখবেন)</label><textarea id="dnote" placeholder="যেমন: বিকেলে কল করতে বলেছেন">${esc(x.note || "")}</textarea><button class="btn btn-l btn-sm" type="button" id="dnsave" style="margin-top:6px">নোট সেভ</button></div><div><label for="dst">Status বদলান</label><select id="dst">${s.statuses.map(st => `<option value="${st[0]}"${st[0] === x.status ? " selected" : ""}>${st[1]}</option>`).join("")}</select></div>
+      `${risk}<dl class="kv">${kv}</dl>${ed}${payNote}<div><label for="dnote">ভেতরের নোট (শুধু admin দেখবেন)</label><textarea id="dnote" placeholder="যেমন: বিকেলে কল করতে বলেছেন">${esc(x.note || "")}</textarea><button class="btn btn-l btn-sm" type="button" id="dnsave" style="margin-top:6px">নোট সেভ</button></div><div><label for="dst">Status বদলান</label><select id="dst">${s.statuses.map(st => `<option value="${st[0]}"${st[0] === x.status ? " selected" : ""}>${st[1]}</option>`).join("")}</select></div>
       <div class="row2">${phone ? `<a class="btn btn-l" href="tel:${phone}">📞 কল</a><a class="btn btn-l" href="https://wa.me/88${phone}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${s.amount ? `<button class="btn btn-l" type="button" id="dprint">🧾 রসিদ print</button>` : ""}<button class="btn btn-p" type="button" data-close>ঠিক আছে</button></div>`);
     $("dnsave").addEventListener("click", () => { x.note = $("dnote").value.trim(); store(s, all); render(); toast(x.note ? "নোট সেভ হয়েছে 📝" : "নোট মুছে ফেলা হয়েছে"); });
+    if ($("edsave")) $("edsave").addEventListener("click", () => { s.edit.forEach(([f]) => x[f] = $("ed-" + f).value.trim()); store(s, all); render(); toast("সেভ হয়েছে — tracking page-এও দেখা যাবে ✓"); });
     if ($("dprint")) $("dprint").addEventListener("click", () => { $("det").close(); receipt(s, x); });
     $("dst").addEventListener("change", e => { x.status = e.target.value; store(s, all); dirty(); render(); toast(`"${statusOf(s, x.status)[1]}" করা হয়েছে`); });
   }
@@ -884,6 +914,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const mvb = c("[data-mv]"); if (mvb) return mvDlg(mvb.dataset.mv, mvb.dataset.mt);
     const mmb = c("[data-mm]"); if (mmb) return mvDlg(mmb.dataset.mm, mmb.dataset.mt, true);
     const edb = c("[data-ed]"); if (edb) return edDlg(edb.dataset.ed);
+    const mnb = c("[data-man]"); if (mnb) return manDlg(mnb.dataset.man);
     const stb = c("[data-stab]"); if (stb) { stab = stb.dataset.stab; q = ""; page = 1; return render(); }
     const sfb = c("[data-sf]"); if (sfb) { sf = sfb.dataset.sf; return render(); }
     const mvf2 = c("[data-mvf]"); if (mvf2) { mvf = mvf2.dataset.mvf; page = 1; return render(); }

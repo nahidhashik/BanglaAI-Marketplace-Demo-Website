@@ -33,7 +33,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -304,6 +304,14 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **ছবি:** ১০টা product ছবি আলাদা + lifestyle ছবি একটা contact sheet-এ (নম্বর লেখা tile) — সাদা gutter খুঁজে tile কাটা (প্রতি সারির সাদা কলাম), কোণের নম্বর `cv2.inpaint` দিয়ে মোছা; laptop ব্যাগের emblem, চাবির রিঙের খোদাই আর দেয়ালের poster feathered blur (প্রথমে চৌকো blur দেখা যাচ্ছিল ❌ → gaussian mask ✅)। Duffel আর Hobo-র ছবি আসেনি — placeholder।
 - **শেখা:** (১) override-এ `.hero .wrap>*{position:relative}` দিলে watermark-এর `position:absolute`-ও মুছে যায় → `>*:not(.wm)`। (২) override নিচে লিখলে আগের media query হেরে যায় (mobile-এ hero ২ column থেকে যায়) → override-এর জন্য নিজের media query। (৩) মাপ অনুযায়ী দাম আগে "দামের ৪৫% × ধাপ" ছিল (crockery সেটের জন্য) — বেল্টের মাপে ভুল দাম হতো → পণ্যপ্রতি `sa` (প্রতি ধাপে কত টাকা বাড়ে)। (৪) Watermark-এর ছোট font ৩২০px-এ বাইরে যায় → `clamp(60px,…)`।
 
+## 0.16 রঙিলা — প্রথম F-commerce পোশাকের দোকান (Facebook-based shop)
+- Reference: Rang Bangladesh-ধাঁচের F-commerce site — teal topbar + Messenger badge, কমলা search বোতাম আর menubar, slider + পাশে "আজকের সেরা দাম" grid, বড় footer + Messenger fab। Brand fictional: **রঙিলা**, নিউ মার্কেটের দোকান (demo)।
+- **বিশ্লেষণ (Facebook থেকে বিক্রি করা দোকানের যা লাগে):** প্রতিটা পণ্যে কোড (RG-201) — Messenger/Live-এ কোড লিখে অর্ডার · card আর product page-এ Messenger/WhatsApp বোতাম (নাম + কোড + সাইজ আগে থেকে লেখা) · `order.html` (৪ উপায়: Messenger, WhatsApp, website, Live) · ঈদ অফার countdown + কম্বো + coupon (RONG10, EID200) · `size.html` সাইজ চার্ট · checkout-এ "অগ্রিম ডেলিভারি চার্জ + COD" (ঢাকার বাইরে fake order ঠেকাতে) · track-এ courier + consignment নম্বর।
+- **Admin (engine-এ নতুন, config দিয়ে চালু):** `A.risk` — আগে ফেরত/বাতিল থাকা ফোন নম্বর "⚠ ঝুঁকিপূর্ণ" (গ্রাহক page-এ chip, অর্ডারে সতর্কতা) · `section.edit` — অর্ডারে courier, CN, TrxID বদলানো → website-এর track-এ দেখায় · `section.manual` — Messenger/ফোনের অর্ডার হাতে লেখা (পণ্য + সাইজ + পরিমাণ, এলাকার চার্জ, অগ্রিম) → স্টক থেকে বাদ · `stock.notSold:["rto"]` — ফেরত আসা পার্সেল স্টকে ফেরে · stock v4 সাইজ ধরে (M–XXL / S–XXL) + packaging উপকরণ।
+- Font: বাংলা Noto Sans Bengali + English Plus Jakarta Sans (mass-market F-commerce-এ serif লাগে না)।
+- i18n: ৬২৬টা লেখা — ১৭৪টা আগের shop-এর dict থেকে, ৪৫২টা নতুন; ২৫টা `<em>` heading-এর block অনুবাদ।
+- **শেখা:** (১) cut marker "VIEWS = " খুঁজলে "REVIEWS = "-এর ভেতরেও মেলে → marker-এর আগে newline। (২) নতুন class নাম আগের CSS-এর সাথে ধাক্কা খায় (`.mini` = checkout row, `.code` = dashed coupon pill) → `.pcm`, `.sku`। (৩) i18n rx-এর ক্রম জরুরি: সাধারণ `^(.+) · (.+)$` আগে থাকলে "৳X এখন · ৳Y হাতে" অনুবাদ হয় না → নির্দিষ্ট rule আগে। (৪) `</body>` sed দিয়ে বদলালে ThemeKit-এর comment-এর ভেতরের `</body>`-ও বদলায় → শুধু শেষেরটা (`rindex`)। (৫) Lighthouse: label লুকানো icon link-এ `aria-label`, side grid-এর শিরোনাম `<h2>` (h1 → h3 লাফ ছিল)। (৬) Contact sheet থেকে কাটা ছবি ছোট (≈৩০০px) — আলাদা full-size ছবি লাগবে।
+
 ## 0.15 Stock v4 — e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (ব্যবসা অনুযায়ী)
 - User: "স্টক যোগ করার ব্যবস্থা নেই, প্রতিটা ব্যবসার আলাদা tool লাগে — আগে বিশ্লেষণ করুন"। আগে শুধু "＋ মাল এসেছে" ছিল।
 - **সব shop-এ (engine-এ, config দিয়ে চালু):** নতুন পণ্য যোগ · দাম/কেনা দাম/সর্বনিম্ন সীমা বদল · website-এ লুকানো · মাল এসেছে (supplier, কেনা দাম, চাইলে খরচে যোগ → লাভ-ক্ষতি) · ফেরত · নষ্ট/ভাঙা (কারণসহ, বাকির বেশি বাদ দেওয়া যায় না) · গুনে ঠিক করা (গোনা সংখ্যা দিলে পার্থক্য লেখা হয়) · চলাচলের হিসাব (history, filter, CSV) · স্টকের মূল্য (কেনা দামে আর বিক্রয়মূল্যে) · কেনার তালিকা print (কম স্টক + প্রস্তাবিত পরিমাণ) · CSV।
@@ -420,6 +428,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
 | Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ শেষ — business website, ১৭ page, user: "perfect" |
+| রঙিলা F-commerce (artifact `cbb5e281`) | `rongila-fcommerce/` | Rang Bangladesh-ধাঁচের F-commerce পোশাকের দোকান | Teal #0C6F73 + কমলা #E8632A + Messenger নীল | ✅ শেষ |
 | AUREN Leather (artifact `019ad3a1`) | `auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | ✅ ২৯ page + Admin (Bespoke) + ২২টা ছবি বসানো (logo blur) |
 
 ## 6. Change log
@@ -550,6 +559,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-03 — রঙিলা F-commerce পোশাকের দোকান (v3.9)
+- User: "now i will make ecommerce site for f commerce based business" + Rang Bangladesh screenshot → রঙিলা (২৭ page): কোড + Messenger/WhatsApp অর্ডার, অফার countdown, কম্বো, সাইজ চার্ট, অগ্রিম + COD, courier tracking; Admin-এ ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier/CN edit, সাইজভিত্তিক stock v4। Artifact `cbb5e281`।
 
 ### 2026-12-03 — Stock v4: e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (v3.8)
 - User: "e-commerce admin panel আরও সমৃদ্ধ করুন, স্টক যোগের ব্যবস্থা নেই, প্রতিটা ব্যবসা আলাদা — আগে বিশ্লেষণ করে যোগ করুন" → Kaaru, Mrinmoy, AUREN (আর মধুবন)-এ stock v4 + website-এ live স্টক।
