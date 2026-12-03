@@ -29,6 +29,7 @@
 | Mobile menu-র search (৩৯০px) | panjabi, শাড়ি, bangle → shop.html#q=… সঠিক ফল ✅ |
 | আগে কী ভাঙা ছিল | header search sessionStorage দিয়ে q পাঠাত → file:// / কিছু browser-এ হারিয়ে যেত, Shop-এ সব পণ্য দেখাত; Banglish/English মিলত না ❌ |
 | Regression | flow test, English check (বাংলা বাকি ০), JS error ০ ✅ |
+| User review | নকশিঘর + search fix — "perfect" ✅ (2026-12-03) |
 
 ### 2026-12-03 — নকশিঘর (বৈশাখী F-commerce, ২৭ page + Admin)
 
