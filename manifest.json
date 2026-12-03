@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T07:29:36.846Z",
+  "generated_at": "2026-12-03T07:30:35.705Z",
   "count": 17,
   "demos": [
     {
       "name": "arogya-clinic",
       "title": "আরোগ্য — ডাক্তার/ক্লিনিক",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🩺",
@@ -15,7 +15,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/arogya-clinic/preview.jpg",
       "url": "https://demos.banglaai.io/arogya-clinic/"
@@ -24,8 +26,8 @@
       "name": "bitebari-restaurant",
       "title": "BiteBari — রেস্টুরেন্ট (কার্ট+COD)",
       "type": "ecommerce",
-      "price": 25000,
-      "old_price": 40000,
+      "price": 15000,
+      "old_price": 20000,
       "tag": "ই-কমার্স",
       "icon": "🍔",
       "description": "রেস্টুরেন্ট/ফাস্ট-ফুড — মেনু, কার্ট, COD, টেবিল রিজার্ভেশন + Admin।",
@@ -33,7 +35,9 @@
         "মেনু + কার্ট",
         "COD চেকআউট",
         "টেবিল রিজার্ভেশন",
-        "বাংলা + Admin প্যানেল"
+        "বাংলা + Admin প্যানেল",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/bitebari-restaurant/preview.jpg",
       "url": "https://demos.banglaai.io/bitebari-restaurant/"
@@ -42,7 +46,7 @@
       "name": "brightnest-cleaning",
       "title": "BrightNest — ক্লিনিং সার্ভিস",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🧹",
@@ -51,7 +55,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/brightnest-cleaning/preview.jpg",
       "url": "https://demos.banglaai.io/brightnest-cleaning/"
@@ -60,7 +66,7 @@
       "name": "claude-masterclass",
       "title": "Claude মাস্টারক্লাস — কোর্স",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🎓",
@@ -69,7 +75,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/claude-masterclass/preview.jpg",
       "url": "https://demos.banglaai.io/claude-masterclass/"
@@ -78,7 +86,7 @@
       "name": "fixflow-plumbing",
       "title": "FixFlow — হোম সার্ভিস",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🔧",
@@ -87,7 +95,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/fixflow-plumbing/preview.jpg",
       "url": "https://demos.banglaai.io/fixflow-plumbing/"
@@ -96,7 +106,7 @@
       "name": "haventa-real-estate",
       "title": "Haventa — রিয়েল এস্টেট",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🏠",
@@ -105,7 +115,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/haventa-real-estate/preview.jpg",
       "url": "https://demos.banglaai.io/haventa-real-estate/"
@@ -114,8 +126,8 @@
       "name": "kaaru-leather",
       "title": "Kaaru — লাক্সারি চামড়ার ব্যাগ (২৬ পেজ)",
       "type": "ecommerce",
-      "price": 25000,
-      "old_price": 40000,
+      "price": 15000,
+      "old_price": 20000,
       "tag": "ই-কমার্স",
       "icon": "🛍️",
       "description": "ফুল e-commerce — ১২ প্রোডাক্ট (রং+মাপ), cart/wishlist/checkout, কুপন + Admin v3।",
@@ -123,7 +135,9 @@
         "২৬ পেজ, ফুল শপ",
         "১২ প্রোডাক্ট + ভ্যারিয়েন্ট",
         "cart/wishlist/checkout + কুপন",
-        "বাংলা/English + Admin প্যানেল"
+        "বাংলা/English + Admin প্যানেল",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/kaaru-leather/preview.jpg",
       "url": "https://demos.banglaai.io/kaaru-leather/"
@@ -132,7 +146,7 @@
       "name": "labonno-beauty",
       "title": "লাবণ্য — বিউটি পার্লার",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "💄",
@@ -141,7 +155,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/labonno-beauty/preview.jpg",
       "url": "https://demos.banglaai.io/labonno-beauty/"
@@ -150,7 +166,7 @@
       "name": "modhubon-fcommerce",
       "title": "মধুবন — F-commerce অর্ডার পেজ",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🍯",
@@ -159,7 +175,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/modhubon-fcommerce/preview.jpg",
       "url": "https://demos.banglaai.io/modhubon-fcommerce/"
@@ -168,8 +186,8 @@
       "name": "mrinmoy-crockery",
       "title": "Mrinmoy — ক্রোকারিজ শপ (২৫ পেজ)",
       "type": "ecommerce",
-      "price": 25000,
-      "old_price": 40000,
+      "price": 15000,
+      "old_price": 20000,
       "tag": "ই-কমার্স",
       "icon": "🍽️",
       "description": "ফুল e-commerce — ফিল্টার/সর্ট/সার্চ, এলাকা ডেলিভারি, COD/bKash/Nagad + Admin।",
@@ -177,7 +195,9 @@
         "২৫ পেজ, ফুল শপ",
         "ফিল্টার/সর্ট/সার্চ",
         "এলাকা ডেলিভারি + COD/bKash/Nagad",
-        "বাংলা/English + Admin প্যানেল"
+        "বাংলা/English + Admin প্যানেল",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/mrinmoy-crockery/preview.jpg",
       "url": "https://demos.banglaai.io/mrinmoy-crockery/"
@@ -186,7 +206,7 @@
       "name": "nexora-agency",
       "title": "Nexora — ডিজিটাল এজেন্সি",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🚀",
@@ -195,7 +215,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/nexora-agency/preview.jpg",
       "url": "https://demos.banglaai.io/nexora-agency/"
@@ -204,8 +226,8 @@
       "name": "prosar-consulting",
       "title": "Prosar — কনসাল্টিং (২৩ পেজ)",
       "type": "business",
-      "price": 8000,
-      "old_price": 15000,
+      "price": 10000,
+      "old_price": 14000,
       "tag": "বিজনেস",
       "icon": "🏢",
       "description": "ফুল বিজনেস ওয়েবসাইট — Growth Calculator, ক্যালেন্ডার বুকিং, কেস স্টাডি + Admin।",
@@ -213,7 +235,9 @@
         "২৩ পেজ, মাল্টি-পেজ",
         "Growth Calculator + বুকিং",
         "কেস স্টাডি + ইনসাইটস",
-        "বাংলা/English + Admin প্যানেল"
+        "বাংলা/English + Admin প্যানেল",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/prosar-consulting/preview.jpg",
       "url": "https://demos.banglaai.io/prosar-consulting/"
@@ -222,7 +246,7 @@
       "name": "reelora-streaming",
       "title": "Reelora — স্ট্রিমিং",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🎞️",
@@ -231,7 +255,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/reelora-streaming/preview.jpg",
       "url": "https://demos.banglaai.io/reelora-streaming/"
@@ -240,7 +266,7 @@
       "name": "rydora-car-rental",
       "title": "Rydora — কার রেন্টাল",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "🚗",
@@ -249,7 +275,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/rydora-car-rental/preview.jpg",
       "url": "https://demos.banglaai.io/rydora-car-rental/"
@@ -258,8 +286,8 @@
       "name": "sarathi-consulting",
       "title": "Sarathi — অ্যাডভাইজরি (১৭ পেজ)",
       "type": "business",
-      "price": 8000,
-      "old_price": 15000,
+      "price": 10000,
+      "old_price": 14000,
       "tag": "বিজনেস",
       "icon": "🏢",
       "description": "কনসাল্টিং বিজনেস ওয়েবসাইট — ৬টা সেবার পেজ, প্রাইসিং, FAQ + Admin।",
@@ -267,7 +295,9 @@
         "১৭ পেজ, মাল্টি-পেজ",
         "৬টা সেবার আলাদা পেজ",
         "প্রাইসিং + FAQ",
-        "বাংলা/English + Admin প্যানেল"
+        "বাংলা/English + Admin প্যানেল",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/sarathi-consulting/preview.jpg",
       "url": "https://demos.banglaai.io/sarathi-consulting/"
@@ -276,8 +306,8 @@
       "name": "toastiwala-sandwich",
       "title": "Toastiwala — স্যান্ডউইচ ক্যাফে",
       "type": "ecommerce",
-      "price": 25000,
-      "old_price": 40000,
+      "price": 15000,
+      "old_price": 20000,
       "tag": "ই-কমার্স",
       "icon": "🥪",
       "description": "স্যান্ডউইচ ক্যাফে — স্যান্ডউইচ বিল্ডার, WhatsApp অর্ডার, কাউন্টডাউন + Admin।",
@@ -285,7 +315,9 @@
         "স্যান্ডউইচ বিল্ডার",
         "WhatsApp অর্ডার",
         "কাউন্টডাউন অফার",
-        "বাংলা + Admin প্যানেল"
+        "বাংলা + Admin প্যানেল",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/toastiwala-sandwich/preview.jpg",
       "url": "https://demos.banglaai.io/toastiwala-sandwich/"
@@ -294,7 +326,7 @@
       "name": "tripnest-travel",
       "title": "TripNest — ট্রাভেল এজেন্সি",
       "type": "landing",
-      "price": 4000,
+      "price": 8500,
       "old_price": null,
       "tag": "ল্যান্ডিং পেজ",
       "icon": "✈️",
@@ -303,7 +335,9 @@
         "১ পেজ, দ্রুত লোড",
         "লিড / অর্ডার ফর্ম",
         "মোবাইল অপটিমাইজড",
-        "আপনার ব্র্যান্ডে কাস্টমাইজ"
+        "আপনার ব্র্যান্ডে কাস্টমাইজ",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/tripnest-travel/preview.jpg",
       "url": "https://demos.banglaai.io/tripnest-travel/"
