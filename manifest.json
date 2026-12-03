@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-03T05:44:47.950Z",
+  "count": 17,
+  "demos": [
+    {
+      "name": "arogya-clinic",
+      "title": "আরোগ্য — ডাক্তার/ক্লিনিক",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🩺",
+      "thumbnail": "https://demos.banglaai.io/arogya-clinic/og.jpg",
+      "url": "https://demos.banglaai.io/arogya-clinic/"
+    },
+    {
+      "name": "bitebari-restaurant",
+      "title": "BiteBari — রেস্টুরেন্ট (কার্ট+COD)",
+      "type": "ecommerce",
+      "price": 25000,
+      "old_price": 40000,
+      "tag": "ই-কমার্স",
+      "icon": "🍔",
+      "thumbnail": "https://demos.banglaai.io/bitebari-restaurant/og.jpg",
+      "url": "https://demos.banglaai.io/bitebari-restaurant/"
+    },
+    {
+      "name": "brightnest-cleaning",
+      "title": "BrightNest — ক্লিনিং সার্ভিস",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🧹",
+      "thumbnail": "https://demos.banglaai.io/brightnest-cleaning/og.jpg",
+      "url": "https://demos.banglaai.io/brightnest-cleaning/"
+    },
+    {
+      "name": "claude-masterclass",
+      "title": "Claude মাস্টারক্লাস — কোর্স",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🎓",
+      "thumbnail": "https://demos.banglaai.io/claude-masterclass/og.jpg",
+      "url": "https://demos.banglaai.io/claude-masterclass/"
+    },
+    {
+      "name": "fixflow-plumbing",
+      "title": "FixFlow — হোম সার্ভিস",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🔧",
+      "thumbnail": "https://demos.banglaai.io/fixflow-plumbing/og.jpg",
+      "url": "https://demos.banglaai.io/fixflow-plumbing/"
+    },
+    {
+      "name": "haventa-real-estate",
+      "title": "Haventa — রিয়েল এস্টেট",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🏠",
+      "thumbnail": "https://demos.banglaai.io/haventa-real-estate/og.jpg",
+      "url": "https://demos.banglaai.io/haventa-real-estate/"
+    },
+    {
+      "name": "kaaru-leather",
+      "title": "Kaaru — লাক্সারি চামড়ার ব্যাগ (২৬ পেজ)",
+      "type": "ecommerce",
+      "price": 25000,
+      "old_price": 40000,
+      "tag": "ই-কমার্স",
+      "icon": "🛍️",
+      "thumbnail": "https://demos.banglaai.io/kaaru-leather/og.jpg",
+      "url": "https://demos.banglaai.io/kaaru-leather/"
+    },
+    {
+      "name": "labonno-beauty",
+      "title": "লাবণ্য — বিউটি পার্লার",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "💄",
+      "thumbnail": "https://demos.banglaai.io/labonno-beauty/og.jpg",
+      "url": "https://demos.banglaai.io/labonno-beauty/"
+    },
+    {
+      "name": "modhubon-fcommerce",
+      "title": "মধুবন — F-commerce অর্ডার পেজ",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🍯",
+      "thumbnail": "https://demos.banglaai.io/modhubon-fcommerce/og.jpg",
+      "url": "https://demos.banglaai.io/modhubon-fcommerce/"
+    },
+    {
+      "name": "mrinmoy-crockery",
+      "title": "Mrinmoy — ক্রোকারিজ শপ (২৫ পেজ)",
+      "type": "ecommerce",
+      "price": 25000,
+      "old_price": 40000,
+      "tag": "ই-কমার্স",
+      "icon": "🍽️",
+      "thumbnail": "https://demos.banglaai.io/mrinmoy-crockery/og.jpg",
+      "url": "https://demos.banglaai.io/mrinmoy-crockery/"
+    },
+    {
+      "name": "nexora-agency",
+      "title": "Nexora — ডিজিটাল এজেন্সি",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🚀",
+      "thumbnail": "https://demos.banglaai.io/nexora-agency/og.jpg",
+      "url": "https://demos.banglaai.io/nexora-agency/"
+    },
+    {
+      "name": "prosar-consulting",
+      "title": "Prosar — কনসাল্টিং (২৩ পেজ)",
+      "type": "business",
+      "price": 8000,
+      "old_price": 15000,
+      "tag": "বিজনেস",
+      "icon": "🏢",
+      "thumbnail": "https://demos.banglaai.io/prosar-consulting/og.jpg",
+      "url": "https://demos.banglaai.io/prosar-consulting/"
+    },
+    {
+      "name": "reelora-streaming",
+      "title": "Reelora — স্ট্রিমিং",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🎞️",
+      "thumbnail": "https://demos.banglaai.io/reelora-streaming/og.jpg",
+      "url": "https://demos.banglaai.io/reelora-streaming/"
+    },
+    {
+      "name": "rydora-car-rental",
+      "title": "Rydora — কার রেন্টাল",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "🚗",
+      "thumbnail": "https://demos.banglaai.io/rydora-car-rental/og.jpg",
+      "url": "https://demos.banglaai.io/rydora-car-rental/"
+    },
+    {
+      "name": "sarathi-consulting",
+      "title": "Sarathi — অ্যাডভাইজরি (১৭ পেজ)",
+      "type": "business",
+      "price": 8000,
+      "old_price": 15000,
+      "tag": "বিজনেস",
+      "icon": "🏢",
+      "thumbnail": "https://demos.banglaai.io/sarathi-consulting/og.jpg",
+      "url": "https://demos.banglaai.io/sarathi-consulting/"
+    },
+    {
+      "name": "toastiwala-sandwich",
+      "title": "Toastiwala — স্যান্ডউইচ ক্যাফে",
+      "type": "ecommerce",
+      "price": 25000,
+      "old_price": 40000,
+      "tag": "ই-কমার্স",
+      "icon": "🥪",
+      "thumbnail": "https://demos.banglaai.io/toastiwala-sandwich/og.jpg",
+      "url": "https://demos.banglaai.io/toastiwala-sandwich/"
+    },
+    {
+      "name": "tripnest-travel",
+      "title": "TripNest — ট্রাভেল এজেন্সি",
+      "type": "landing",
+      "price": 4000,
+      "old_price": null,
+      "tag": "ল্যান্ডিং পেজ",
+      "icon": "✈️",
+      "thumbnail": "https://demos.banglaai.io/tripnest-travel/og.jpg",
+      "url": "https://demos.banglaai.io/tripnest-travel/"
+    }
+  ]
+}
