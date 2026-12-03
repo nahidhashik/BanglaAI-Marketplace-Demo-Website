@@ -1,0 +1,4 @@
+# Allow the BanglaAI marketplace (banglaai.io) to fetch the demo manifest cross-origin.
+/manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
