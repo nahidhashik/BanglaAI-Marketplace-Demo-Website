@@ -310,7 +310,8 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - Font একই নিয়মে: বাংলা Noto Sans Bengali, heading Cormorant Garamond, English UI Plus Jakarta Sans।
 - i18n: Mrinmoy + Kaaru-র dict থেকে ২৫৩টা অনুবাদ আবার কাজে লেগেছে, বাকি ~১৯০টা নতুন; নতুন rx: Instagram post, "— AUREN Journal।", "পড়তে N মিনিট"।
 - **শেখা:** (১) card-এ "★ ৪.৯ (… রিভিউ)" লাইন আর পাশে ৫টা তারা — দুটো একসাথে দ্বিগুণ লাগে আর ৩২০px-এ তারাগুলো বাইরে যায় → তারা বাদ, রিভিউ লাইন রাখা। (২) ThemeKit custom হলুদ accent-এ hero-র ছোট লেখা placeholder-এর গাঢ় ivory (#EFEAE3)-এ ৪.৪৩ → `--clay-text` readable-এর তুলনা রঙ #EAE4DC। (৩) Raw string-এর ভেতরে `\"…\"` বা `\\D` লিখলে generate করা script ভাঙে → curly quote আর `\D`।
-- ছবি: ১২টা product + ১০টা lifestyle (hero, story, insta1–5, bespoke, journal1–2) — Gemini prompt দেওয়া, আসার আগে placeholder (তাই Lighthouse BP ৯৬ — ছবির 404)।
+- **ছবি (v2):** user-এর ১২টা product + ১০টা lifestyle বসানো (WebP, মোট ~১.৫MB)। Gemini নিজে থেকে নকল brand নাম লিখে দেয় (AURORA, MAVEN, KINGSLEY & CO., KASPER & SONS, A.R.L.E.T., ALEXANDER WEST, ATELIER No.7, ট্রেনের GWR) — সব feathered blur। Wallet-এর ভেতরে মানুষের মুখসহ নকল driving licence ছিল → পুরো card window blur। Holdall ছবির কোণে studio-র softbox দেখা যাচ্ছিল → সারি ধরে background রঙের gradient দিয়ে ভরাট। Group shot → insta5।
+- **শেখা (ছবি আসার পর):** (১) আসল ছবিতে হালকা (cream) gradient-এর ওপর কালো লেখা পড়া যায় না → reference-এর মতো গাঢ় overlay + সাদা লেখা, সাদা/outline বোতাম। (২) `.ph img{z-index:1}` overlay (`::after`) আর collection label-এর ওপরে উঠে যায় → `.hbg{z-index:0}`, label-এ `z-index:2`। (৩) Mobile header-এ ৩ কলাম grid (`1fr auto 1fr`)-এ icon-এর ঘর চওড়া হয়ে logo স্ক্রিনের বাইরে চলে যায় → ≤৯৬০px-এ ২ কলাম, logo বাঁয়ে, search লুকানো।
 
 ## 0.12 Admin panel v3 — সব demo-তে, নতুন feature
 - User: "সব demo-তে admin panel আছে কিনা দেখুন, না থাকলে বানান; আগেরগুলো বিশ্লেষণ করে দরকারি feature যোগ করুন।" Audit: ১৬টার মধ্যে ৫টায় ছিল, ১১টায় ছিল না।
@@ -406,7 +407,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
 | Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ শেষ — business website, ১৭ page, user: "perfect" |
-| AUREN Leather (artifact `019ad3a1`) | `auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | 🟡 ২৯ page + Admin (Bespoke) তৈরি — ২২টা ছবির অপেক্ষা (placeholder) |
+| AUREN Leather (artifact `019ad3a1`) | `auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | ✅ ২৯ page + Admin (Bespoke) + ২২টা ছবি বসানো (logo blur) |
 
 ## 6. Change log
 
@@ -538,6 +539,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
 
 ### 2026-12-03 — AUREN চামড়ার ব্যাগ + জুতা e-commerce (v3.7)
+- User ২২টা ছবি পাঠালেন → বসানো, নকল brand লেখা blur, hero গাঢ় overlay + সাদা লেখা, mobile header ঠিক।
 - User: VELORA leather e-commerce reference দিয়ে "make this ecommerce site" → AUREN, ২৯ page + Admin (Bespoke request + স্টক) + বাংলা/English; ২২টা Gemini prompt দেওয়া, ছবি আসার আগে placeholder।
 
 ### 2026-12-02 — Kaaru চামড়ার ব্যাগ e-commerce (v3.6)
