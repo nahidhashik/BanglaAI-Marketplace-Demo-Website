@@ -48,8 +48,8 @@
     display:flex; align-items:center; gap:7px; padding:0 14px; border-bottom:1px solid #dfe4ec; }
   .laptop .bar i { width:11px; height:11px; border-radius:50%; display:inline-block; }
   .laptop .bar .r{background:#ff5f57}.laptop .bar .y{background:#febc2e}.laptop .bar .g{background:#28c840}
-  .laptop .bar .url { flex:1; margin-left:10px; height:19px; background:#fff; border-radius:9px;
-    display:flex; align-items:center; justify-content:center; font-size:11px; color:#5a6b86;
+  .laptop .bar .url { flex:1; margin-left:10px; height:21px; background:#fff; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; font-size:13px; color:#5a6b86;
     font-family:'Segoe UI',system-ui,sans-serif; letter-spacing:.2px; }
   .laptop .shot { width:100%; height:calc(100% - 30px); object-fit:cover; object-position:top; display:block; }
   .laptop .base { width:760px; height:24px; margin-left:-40px; margin-top:-2px;
@@ -65,37 +65,37 @@
     width:90px; height:20px; background:#0f1830; border-radius:0 0 13px 13px; z-index:2; }
   .phone .shot { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
 
-  /* left zone — real text, generic BanglaAI wording */
-  .left { position:absolute; left:60px; top:80px; width:490px; color:#fff;
+  /* left zone — real text, generic BanglaAI wording (LARGE so it survives card downscale) */
+  .left { position:absolute; left:58px; top:64px; width:560px; color:#fff;
     font-family:'Hind Siliguri', system-ui, sans-serif; }
-  .brandrow { display:flex; align-items:center; gap:13px; margin-bottom:30px; }
-  .brandmark { width:62px; height:62px; border-radius:17px;
+  .brandrow { display:flex; align-items:center; gap:16px; margin-bottom:30px; }
+  .brandmark { width:76px; height:76px; border-radius:20px;
     background:linear-gradient(135deg, var(--accent,#2f7bf0), #1b4fd0);
     box-shadow:0 14px 30px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; }
-  .brandmark .ic { font-size:31px; }
-  .brandrow .bn { font-size:28px; font-weight:700; letter-spacing:.3px; }
+  .brandmark .ic { font-size:40px; }
+  .brandrow .bn { font-size:40px; font-weight:800; letter-spacing:.3px; }
   .brandrow .bn span { color:var(--accent,#FD8C0F); }
-  .heading { font-size:44px; line-height:1.18; font-weight:700; margin-bottom:16px; max-width:480px; }
+  .heading { font-size:62px; line-height:1.14; font-weight:800; margin-bottom:20px; max-width:540px; }
   .heading .hl { color:#FDBA4A; }
-  .sub { font-size:19px; line-height:1.5; color:#cfe0ff; margin-bottom:28px; max-width:430px; }
-  .cta { display:inline-flex; align-items:center; gap:10px; padding:16px 34px; border-radius:40px;
-    background:linear-gradient(90deg,#FD8C0F,#ffa534); color:#111; font-size:20px; font-weight:700;
+  .sub { font-size:27px; line-height:1.45; color:#d8e6ff; margin-bottom:34px; max-width:500px; }
+  .cta { display:inline-flex; align-items:center; gap:12px; padding:20px 44px; border-radius:46px;
+    background:linear-gradient(90deg,#FD8C0F,#ffa534); color:#111; font-size:28px; font-weight:800;
     box-shadow:0 12px 26px rgba(253,140,15,.45); }
-  .feat { display:flex; gap:30px; margin-top:40px; }
-  .feat .f { display:flex; align-items:center; gap:10px; font-size:16px; color:#dbe6ff; }
-  .feat .f .dot{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.2); display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .feat { display:flex; gap:38px; margin-top:44px; }
+  .feat .f { display:flex; align-items:center; gap:12px; font-size:23px; font-weight:600; color:#e6eeff; }
+  .feat .f .dot{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22); display:flex;align-items:center;justify-content:center;font-size:24px;}
 
   /* bottom footer strip: web url + whatsapp */
-  .footer { position:absolute; left:0; bottom:0; width:1280px; height:66px; z-index:5;
+  .footer { position:absolute; left:0; bottom:0; width:1280px; height:76px; z-index:5;
     background:linear-gradient(90deg, rgba(0,8,28,.96), rgba(1,28,80,.96));
     border-top:1px solid rgba(120,160,255,.28);
-    display:flex; align-items:center; gap:34px; padding:0 64px;
-    font-family:'Hind Siliguri', system-ui, sans-serif; color:#fff; font-size:24px; font-weight:600; }
-  .footer .item { display:flex; align-items:center; gap:12px; }
-  .footer .ic2 { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.14);
-    display:flex; align-items:center; justify-content:center; font-size:20px; }
-  .footer .sep { width:2px; height:30px; background:rgba(255,255,255,.28); }
+    display:flex; align-items:center; gap:40px; padding:0 64px;
+    font-family:'Hind Siliguri', system-ui, sans-serif; color:#fff; font-size:30px; font-weight:700; }
+  .footer .item { display:flex; align-items:center; gap:14px; }
+  .footer .ic2 { width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.14);
+    display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .footer .sep { width:2px; height:38px; background:rgba(255,255,255,.28); }
   .footer .wa { color:#FDBA4A; font-weight:700; }
 </style>
 </head>
