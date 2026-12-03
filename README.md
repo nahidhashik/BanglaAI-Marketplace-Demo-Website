@@ -25,6 +25,7 @@ Business promotion আর client showcase-এর জন্য demo landing page-
 | লাবণ্য — Beauty Parlor / Salon (বাংলা) | [`labonno-beauty/`](labonno-beauty/index.html) |
 | BiteBari — Restaurant / Fast-food, cart + COD + reservation (বাংলা) + **Admin panel** (`admin.html`) | [`bitebari-restaurant/`](bitebari-restaurant/index.html) |
 | Toastiwala — Sandwich café, sandwich builder + WhatsApp order + countdown (বাংলা) + **Admin panel** | [`toastiwala-sandwich/`](toastiwala-sandwich/index.html) |
+| AUREN — **Premium চামড়ার ব্যাগ ও জুতা e-commerce (২৯ page)**, VELORA-ধাঁচের reference: কালো header-এ মাঝখানে serif logo + নিচে menu, full-bleed "চিরকালের রুচি" hero, ৪টা collection tile, "+ Cart-এ যোগ করুন" card, Story split, Bespoke CTA, Instagram feed, ৩ কলামের footer + ১৫% sign-up + payment badge · ১২টা product (briefcase ১৪″/১৬″, জুতা EU ৪০–৪৪) · `bespoke.html` form → admin · Journal + ৩টা লেখা · checkout (AUREN15, SAVE1000) · **বাংলা/English** + **Admin panel v3** (Bespoke request, স্টক, গ্রাহক) · ছবি আসার আগে placeholder | [`auren-leather/`](auren-leather/index.html) |
 | Kaaru — **Luxury চামড়ার ব্যাগ e-commerce (২৬ page)**, সাদা/ivory handbag reference: বড় "KAARU" watermark hero, Shop by Category, "ট্রেন্ড পেরিয়েও টিকে থাকে", Signature, "বহন করার জন্যই বানানো" mosaic, ১২টা product (রং + মাপ, মাপ অনুযায়ী দাম), cart/wishlist/checkout (KAARU10, GIFT500), অর্ডার ট্র্যাক, যত্নের নিয়ম page — **বাংলা/English** + **Admin panel v3** (স্টক, গ্রাহক, হিসাব) | [`kaaru-leather/`](kaaru-leather/index.html) |
 | Mrinmoy — **E-commerce shop (২৫ page)**, crockery reference: All Products (category chip, দাম slider, sort, search), ১২টা product page (রঙ/সেট variant, gallery zoom, stock), cart drawer, wishlist, checkout (এলাকা অনুযায়ী ডেলিভারি, coupon MATI15/GIFT200, COD/bKash/Nagad), অর্ডার ট্র্যাক — **বাংলা/English** + **Admin panel** (অর্ডার status → ট্র্যাক page, retail হিসাব) | [`mrinmoy-crockery/`](mrinmoy-crockery/index.html) |
 | Prosar Consulting — **Business website (২৩ page)**, blue corporate reference: Growth Calculator, calendar booking + .ics, case study (আগে-পরে), Insights, Careers, Industries — **বাংলা/English toggle** + **Admin panel** (বুকিং, আবেদন, calculator lead, subscriber + হিসাব) | [`prosar-consulting/`](prosar-consulting/index.html) |
@@ -86,7 +87,7 @@ flowchart TD
       I2b -.-> I3
       I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
-      I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · localStorage → Admin অর্ডার + স্টক]
+      I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
