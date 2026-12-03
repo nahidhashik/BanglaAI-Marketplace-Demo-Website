@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v3.7 · **শেষ update:** 2026-12-03
+> **Workflow version:** v3.8 · **শেষ update:** 2026-12-03
 
 ---
 
@@ -72,7 +72,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v3.8 | 2026-12-03 | **Stock v4** — e-commerce admin-এ পণ্য যোগ/দাম/লুকানো, সাইজ-ভিত্তিক স্টক, সেট = পিস, কাঁচামাল + বানানো (BOM), packaging প্রতি অর্ডারে, ফেরত/ভাঙা/গুনে ঠিক/সাইজ বদল, চলাচলের হিসাব, কেনার তালিকা; website-এ live স্টক; diagram-এর Admin node-এ "Shop হলে স্টক v4" |
 | v3.7 | 2026-12-03 | **AUREN** — তৃতীয় e-commerce (ব্যাগ + জুতা, ২৯ page): Kaaru-র engine কপি; নতুন header/footer/home; **Bespoke form → Admin section**; Journal; card-এ দ্বিগুণ তারা বাদ; diagram-এর e-commerce শাখায় "bespoke/custom order form → Admin" |
 | v3.6 | 2026-12-02 | **Kaaru** — দ্বিতীয় e-commerce (চামড়ার ব্যাগ, ২৬ page): Mrinmoy-র shop engine কপি করে data/home/style বদল; পণ্যপ্রতি মাপের দাম (`sa`); যত্নের নিয়ম page; diagram-এর e-commerce শাখায় "কপি → বদল" ধাপ |
 | v3.5 | 2026-12-02 | **Admin panel v3, সব ১৬ demo-তে:** গ্রাহক page, স্টক page, তারিখ filter, নোট, রসিদ print, মাসের শুরুতে গত পুরো মাসের KPI; ১১টা নতুন admin (`tools/admin_setup/`); diagram-এ Admin এখন বাধ্যতামূলক ধাপ |

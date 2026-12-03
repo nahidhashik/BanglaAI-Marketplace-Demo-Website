@@ -165,6 +165,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .hist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.hist small{color:var(--muted)}
 .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;background:var(--bg);color:var(--muted)}.tag.vip{background:color-mix(in srgb,var(--a) 22%,white);color:var(--ink)}.tag.rep{background:color-mix(in srgb,var(--ok) 12%,white);color:color-mix(in srgb,var(--ok) 70%,black)}
 .qty{display:inline-flex;align-items:center;gap:8px}
+.stabs{margin:4px 0 14px}.stbl td{vertical-align:top}.stbl .act{white-space:nowrap;text-align:right}.stbl .act .btn{margin-left:4px}
+.vl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.vch{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:#fff}.vch.z{border-color:#FCA5A5;background:#FEF2F2;color:#991B1B}
+.sum small{display:block;font-size:12px;color:var(--muted);margin-top:2px}.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}.chk input{width:18px;height:18px}
+.need{font-size:13.5px;background:var(--bg);border-radius:10px;padding:8px 10px;line-height:1.7}.need .neg{color:#B91C1C;font-weight:700}
+@media (max-width:640px){.stbl .act .btn{padding:6px 8px}.stbl .act{white-space:normal}}
 #prt{display:none}
 .rc{max-width:560px;margin:0 auto;font-size:14px}.rc h1{font-size:22px;margin:0}.rc table{width:100%;border-collapse:collapse;margin:12px 0}.rc td,.rc th{border-bottom:1px solid #ccc;padding:6px 4px;text-align:left}.rc .r{text-align:right}
 
@@ -588,37 +593,219 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500);
   }
 
-  // ---------- v3: স্টক ----------
-  const SK = A.prefix + "-admin:stock";
-  const sload = () => { try { return JSON.parse(localStorage.getItem(SK) || "{}"); } catch (e) { return {}; } };
+  // ---------- v4: স্টক ও পণ্য ব্যবস্থাপনা ----------
+  // config (A.stock): items = [নাম, শুরু, সীমা, একক] অথবা { id, name, cat, price, cost, start, min, unit, vars:[[সাইজ, শুরু]], per:{ "৬টা": 6 } }
+  // materials = [[নাম, শুরু, সীমা, একক, একক-খরচ, খরচের খাত]], bom = { পণ্য: [[কাঁচামাল, পরিমাণ]] }, perOrder = [[কাঁচামাল, প্রতি অর্ডারে]],
+  // sectionUse = [{ section, status:[...], use:[[কাঁচামাল, পরিমাণ]], label }], exchange (সাইজ বদল), breakage (ভাঙার হার), live (website-এ দেখানো)
+  const ST = A.stock || {};
+  const SK = A.prefix + "-admin:stock", MV = A.prefix + "-admin:stockmv", CT = A.prefix + "-admin:catalog", NP = A.prefix + "-admin:newprod", LV = A.prefix + "-admin:live";
+  const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const jput = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const sload = () => jget(SK, {});
+  const MVT = { buy: ["মাল এসেছে", "#15803D"], ret: ["ফেরত এসেছে", "#0F766E"], dmg: [ST.dmgLabel || "নষ্ট / বাতিল", "#B91C1C"], adj: ["গুনে ঠিক করা", "#6B7280"], make: ["বানানো হয়েছে", "#7C3AED"], xch: ["সাইজ বদল", "#1D4ED8"], use: ["ব্যবহার / অপচয়", "#A16207"] };
+  const n1 = v => Math.round(v * 10) / 10;
+  let stab = "p", sf = "all", mvf = "all";
+  function baseItems(){
+    const cat = jget(CT, {});
+    const raw = (ST.items || []).map(i => Array.isArray(i) ? { name: i[0], start: i[1], min: i[2], unit: i[3] } : Object.assign({}, i));
+    const added = jget(NP, []).map(x => Object.assign({ isNew: true }, x));
+    return raw.concat(added).map(i => { const o = cat[i.name] || {};
+      return Object.assign({ unit: "পিস", cost: 0, price: 0, vars: null, per: null, cat: "" }, i, { price: o.price != null ? o.price : (i.price || 0), cost: o.cost != null ? o.cost : (i.cost || 0), min: o.min != null ? o.min : i.min, hidden: !!o.hidden }); });
+  }
+  function moves(){
+    const now = Date.now();
+    const seed = (ST.seedMv || []).map((m, i) => Object.assign({ id: "SM-" + (101 + i), k: "p", v: "", note: "", sup: "", cost: 0, seed: true }, m, { t: now - m.ago * 60000 }));
+    const legacy = Object.entries(sload()).map(([name, q], i) => ({ id: "LG-" + (i + 1), t: now - 3600000, k: "p", name, v: "", type: "buy", q, note: "আগের restock", sup: "", cost: 0 }));
+    return seed.concat(legacy, jget(MV, [])).sort((a, b) => b.t - a.t);
+  }
+  function addMove(m){ const a = jget(MV, []); a.push(Object.assign({ id: "MV-" + String(Date.now()).slice(-6) + a.length, t: Date.now(), k: "p", v: "", note: "", sup: "", cost: 0 }, m)); jput(MV, a); }
+  function soldMap(){
+    const S = A.sections.find(x => x.id === ST.section), sold = {}, by = {}; let orders = 0;
+    baseItems().forEach(i => by[i.name] = i);
+    if (S) load(S).forEach(x => { if (x.status === S.cancel) return; orders++;
+      (x[ST.field] || []).forEach(([n, qn, v]) => { const it = by[ST.key ? ST.key(n) : n]; if (!it) return; const q = +qn || 1;
+        if (it.vars) { const vv = it.vars.some(z => z[0] === v) ? v : it.vars[0][0], k = it.name + "||" + vv; sold[k] = (sold[k] || 0) + q; }
+        else { const pcs = it.per ? q * (it.per[v] || Object.values(it.per)[0]) : q; sold[it.name] = (sold[it.name] || 0) + pcs; } }); });
+    return { sold, orders };
+  }
   function stockRows(){
     if (!A.stock) return [];
-    const S = A.sections.find(x => x.id === A.stock.section), sold = {}, add = sload();
-    if (S) load(S).forEach(x => { if (x.status === S.cancel) return; (x[A.stock.field] || []).forEach(([n, qn]) => { const k = A.stock.key ? A.stock.key(n) : n; sold[k] = (sold[k] || 0) + (+qn || 1); }); });
-    return A.stock.items.map(([name, start, min, unit]) => { const s0 = sold[name] || 0, ad = add[name] || 0; return { name, start, min, unit: unit || "পিস", sold: s0, added: ad, left: Math.max(0, start + ad - s0) }; });
+    const { sold } = soldMap(), M = moves().filter(m => m.k !== "m"), mv = {}, made = {}, dmg = {};
+    M.forEach(m => { const k = m.v ? m.name + "||" + m.v : m.name; mv[k] = (mv[k] || 0) + m.q; if (m.type === "make") made[m.name] = (made[m.name] || 0) + m.q; if (m.type === "dmg") dmg[m.name] = (dmg[m.name] || 0) - m.q; });
+    return baseItems().map(i => {
+      let vrows = null, left, s0, added, start;
+      if (i.vars) { vrows = i.vars.map(([v, st]) => { const k = i.name + "||" + v, sd = sold[k] || 0, a = mv[k] || 0; return { v, start: st, sold: sd, added: a, left: Math.max(0, st + a - sd) }; });
+        left = vrows.reduce((a, r) => a + r.left, 0); s0 = vrows.reduce((a, r) => a + r.sold, 0); added = vrows.reduce((a, r) => a + r.added, 0); start = i.vars.reduce((a, z) => a + z[1], 0); }
+      else { s0 = sold[i.name] || 0; added = mv[i.name] || 0; start = i.start; left = Math.max(0, start + added - s0); if (i.per) vrows = Object.entries(i.per).map(([v, k]) => ({ v, per: k, left: Math.floor(left / k) })); }
+      const gap = !!(i.vars && vrows.some(r => r.left <= 0) && left > 0);
+      const st = left <= 0 ? "out" : left <= i.min ? "low" : gap ? "gap" : "ok";
+      return Object.assign({}, i, { start, sold: s0, added, left, vrows, dmg: dmg[i.name] || 0, made: made[i.name] || 0, st });
+    });
+  }
+  function matRows(){
+    if (!ST.materials) return [];
+    const { orders } = soldMap(), M = moves(), mv = {}, use = {}, U = (n, q) => use[n] = (use[n] || 0) + q;
+    M.filter(m => m.k === "m").forEach(m => mv[m.name] = (mv[m.name] || 0) + m.q);
+    (ST.perOrder || []).forEach(([n, q]) => U(n, q * orders));
+    M.filter(m => m.type === "make" && m.k !== "m").forEach(m => ((ST.bom || {})[m.name] || []).forEach(([n, q]) => U(n, q * m.q)));
+    (ST.sectionUse || []).forEach(su => { const s2 = A.sections.find(x => x.id === su.section); if (s2) load(s2).forEach(x => { if (su.status.includes(x.status)) su.use.forEach(([n, q]) => U(n, q)); }); });
+    return ST.materials.map(([name, start, min, unit, cost, exp]) => { const a = mv[name] || 0, u = use[name] || 0, left = Math.max(0, n1(start + a - u));
+      return { name, start, min, unit: unit || "পিস", cost: cost || 0, exp, added: n1(a), used: n1(u), left, st: left <= 0 ? "out" : left <= min ? "low" : "ok" }; });
+  }
+  const STS = { out: ["শেষ", "#B91C1C"], low: ["কম", "#A16207"], gap: ["কিছু সাইজ শেষ", "#C2410C"], ok: ["ঠিক আছে", "#15803D"] };
+  function writeLive(rows){
+    if (!ST.live) return;
+    const items = {};
+    rows.forEach(r => { if (!r.id) return; items[r.id] = { left: r.left, hidden: r.hidden, price: r.price || null, vleft: r.vrows ? Object.fromEntries(r.vrows.map(z => [z.v, z.left])) : null }; });
+    const added = rows.filter(r => r.isNew).map(r => ({ id: r.id, n: r.name, p: r.price, cat: r.cat, stock: r.left, hidden: r.hidden }));
+    jput(LV, { t: Date.now(), items, added });
+  }
+  const unitOf = r => esc(r.unit || "পিস");
+  function vline(r){
+    if (!r.vrows) return "";
+    return `<span class="vl">${r.vrows.map(z => `<span class="vch${z.left <= 0 ? " z" : ""}">${esc(z.v)}: <b>${bn(z.left)}</b></span>`).join("")}${r.per ? `<small style="color:var(--muted)">সেট হিসেবে কয়টা দেওয়া যাবে</small>` : ""}</span>`;
   }
   function stk(){
-    const rows = stockRows(), low = rows.filter(r => r.left <= r.min), out = rows.filter(r => r.left <= 0);
-    return `<div class="top"><div><h1>স্টক</h1><p>${A.stock.hint || "শুরুর স্টক + নতুন মাল − বিক্রি (website অর্ডার, বাতিল বাদে) = বাকি। কম হলে সময়মতো অর্ডার দিন।"}</p></div></div>
-      ${low.length ? `<div class="alert" role="status">⚠ ${bn(low.length)}টা পণ্যের স্টক কম${out.length ? ` (${bn(out.length)}টা শেষ)` : ""} — "＋ মাল এসেছে" দিয়ে যোগ করুন</div>` : ""}
-      <div class="sum"><div><span>পণ্য</span><b>${bn(rows.length)}</b></div><div><span>মোট বাকি</span><b>${bn(rows.reduce((a, r) => a + Math.max(0, r.left), 0))}</b></div><div><span>বিক্রি (website)</span><b>${bn(rows.reduce((a, r) => a + r.sold, 0))}</b></div><div><span>কম স্টক</span><b class="${low.length ? "neg" : ""}">${bn(low.length)}</b></div></div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>পণ্য</th><th class="r hide-m">শুরু</th><th class="r hide-m">নতুন মাল</th><th class="r">বিক্রি</th><th class="r">বাকি</th><th>Status</th><th></th></tr></thead><tbody>
-      ${rows.map(r => { const st = r.left <= 0 ? ["শেষ", "#B91C1C"] : r.left <= r.min ? ["কম", "#A16207"] : ["ঠিক আছে", "#15803D"]; return `<tr><td><b style="font-weight:600">${esc(r.name)}</b></td><td class="mono r hide-m">${bn(r.start)}</td><td class="mono r hide-m">${bn(r.added)}</td><td class="mono r">${bn(r.sold)}</td><td class="mono r"><b>${bn(r.left)}</b> <small style="color:var(--muted)">${esc(r.unit)}</small></td><td><span class="st" style="--c:${st[1]}">${st[0]}</span></td><td><button class="btn btn-l btn-sm" type="button" data-restock="${esc(r.name)}">＋ মাল এসেছে</button></td></tr>`; }).join("")}
-      </tbody></table></div><p class="note">সর্বনিম্ন সীমার (min) নিচে নামলে "কম" দেখায়। Website-এ অর্ডার এলে বিক্রি নিজে থেকে বাড়ে।</p>`;
+    const rows = stockRows(), mats = matRows(); writeLive(rows);
+    const low = rows.filter(r => r.st === "out" || r.st === "low"), out = rows.filter(r => r.st === "out"), mlow = mats.filter(m => m.st !== "ok");
+    const val = rows.reduce((a, r) => a + r.left * (r.cost || 0), 0) + mats.reduce((a, m) => a + m.left * m.cost, 0), sval = rows.reduce((a, r) => a + r.left * (r.price || 0) / (r.per ? Object.values(r.per)[0] : 1), 0);
+    const hasCost = val > 0;
+    const sold = rows.reduce((a, r) => a + r.sold, 0), dmgN = rows.reduce((a, r) => a + r.dmg, 0);
+    const tabs = [["p", "📦 পণ্যের স্টক"]].concat(ST.materials ? [["m", "🧵 " + (ST.matLabel || "কাঁচামাল")]] : []).concat([["h", "🕘 চলাচলের হিসাব"]]);
+    const top = `<div class="top"><div><h1>স্টক ও পণ্য</h1><p>${ST.hint || "শুরুর স্টক + নতুন মাল − বিক্রি (website অর্ডার, বাতিল বাদে) = বাকি। কম হলে সময়মতো অর্ডার দিন।"}</p></div>
+      <div class="acts">${ST.catalog ? `<button class="btn btn-a btn-sm" type="button" id="newProd">＋ নতুন পণ্য</button>` : ""}<button class="btn btn-l btn-sm" type="button" id="reorder">🧾 কেনার তালিকা</button><button class="btn btn-l btn-sm" type="button" id="csvStk">⬇ CSV</button></div></div>`;
+    const alert = low.length || mlow.length ? `<div class="alert" role="status">⚠ ${low.length ? `${bn(low.length)}টা পণ্যের স্টক কম${out.length ? ` (${bn(out.length)}টা শেষ)` : ""}` : ""}${low.length && mlow.length ? " · " : ""}${mlow.length ? `${bn(mlow.length)}টা ${ST.matLabel || "কাঁচামাল"} কম` : ""} — "🧾 কেনার তালিকা" দিয়ে supplier-কে পাঠানোর তালিকা বানান</div>` : "";
+    const sum = `<div class="sum"><div><span>পণ্য</span><b>${bn(rows.length)}</b>${rows.some(r => r.hidden) ? `<small>${bn(rows.filter(r => r.hidden).length)}টা লুকানো</small>` : ""}</div><div><span>মোট বাকি</span><b>${bn(rows.reduce((a, r) => a + r.left, 0))}</b><small>বিক্রি হয়েছে ${bn(sold)}</small></div>
+      ${hasCost ? `<div><span>স্টকের মূল্য (কেনা দামে)</span><b>${tk(val)}</b><small>বিক্রয়মূল্যে ${tk(sval)}</small></div>` : sval ? `<div><span>বিক্রয়মূল্যে স্টক</span><b>${tk(sval)}</b></div>` : `<div><span>নতুন মাল এসেছে</span><b>${bn(rows.reduce((a, r) => a + Math.max(0, r.added), 0))}</b><small>চলাচলের হিসাবে বিস্তারিত</small></div>`}
+      ${ST.breakage ? (() => { const base = sold + (ST.soldBefore || 0) + dmgN, rt = dmgN / Math.max(1, base); return `<div><span>ভাঙা / নষ্টের হার${ST.soldBefore ? " (৩ মাসে)" : ""}</span><b class="${rt > 0.03 ? "neg" : "pos"}">${bn((rt * 100).toFixed(1))}%</b><small>${bn(dmgN)} পিস ভাঙা · লক্ষ্য ৩%-এর নিচে</small></div>`; })() : `<div><span>কম / শেষ</span><b class="${low.length ? "neg" : ""}">${bn(low.length)}</b></div>`}</div>`;
+    const tabH = `<div class="seg stabs" role="group" aria-label="স্টকের ভাগ">${tabs.map(([k, l]) => `<button type="button" data-stab="${k}" aria-pressed="${stab === k}">${l}</button>`).join("")}</div>`;
+    let body = "";
+    if (stab === "p") {
+      const ql = q.toLowerCase(), list = rows.filter(r => (sf === "all" || (sf === "low" ? (r.st === "low" || r.st === "out" || r.st === "gap") : sf === "hid" ? r.hidden : r.st === sf)) && (!ql || (r.name + " " + (r.cat || "")).toLowerCase().includes(ql)));
+      const cnt = k => rows.filter(r => k === "low" ? (r.st === "low" || r.st === "out" || r.st === "gap") : k === "hid" ? r.hidden : r.st === k).length;
+      body = `<div class="chips" role="group" aria-label="স্টক filter">${[["all", "সব", rows.length], ["low", "কম / শেষ", cnt("low")], ["out", "শেষ", cnt("out")]].concat(ST.catalog ? [["hid", "Website-এ লুকানো", cnt("hid")]] : []).map(([k, l, n]) => `<button class="chip" type="button" data-sf="${k}" aria-pressed="${sf === k}">${l} (${bn(n)})</button>`).join("")}</div>
+      <div class="tools"><label class="sr-only" for="q">পণ্য খুঁজুন</label><input id="q" type="search" placeholder="পণ্যের নাম দিয়ে খুঁজুন" value="${esc(q)}"></div>
+      <div class="tbl-wrap"><table class="tbl stbl"><thead><tr><th>পণ্য</th><th class="r hide-m">দাম</th><th class="r hide-m">বিক্রি</th><th class="r">বাকি</th>${hasCost ? `<th class="r hide-m">মূল্য</th>` : ""}<th>Status</th><th><span class="sr-only">কাজ</span></th></tr></thead><tbody>
+      ${list.map(r => `<tr><td><b style="font-weight:600">${esc(r.name)}</b>${r.isNew ? '<span class="mine">নতুন</span>' : ""}${r.hidden ? ' <span class="tag">লুকানো</span>' : ""}${r.cat ? `<br><small style="color:var(--muted)">${esc((ST.cats || []).reduce((a, c) => c[0] === r.cat ? c[1] : a, r.cat))}</small>` : ""}${vline(r)}</td>
+        <td class="mono r hide-m">${r.price ? tk(r.price) : "—"}</td><td class="mono r hide-m">${bn(r.sold)}</td><td class="mono r"><b>${bn(r.left)}</b> <small style="color:var(--muted)">${unitOf(r)}</small></td>${hasCost ? `<td class="mono r hide-m">${tk(r.left * r.cost)}</td>` : ""}
+        <td><span class="st" style="--c:${STS[r.st][1]}">${STS[r.st][0]}</span></td>
+        <td class="act"><button class="btn btn-l btn-sm" type="button" data-mv="${esc(r.name)}" data-mt="buy">＋ মাল</button><button class="btn btn-l btn-sm" type="button" data-mv="${esc(r.name)}" data-mt="${(ST.bom || {})[r.name] ? "make" : "dmg"}" aria-label="আরও: ${esc(r.name)}">⋯</button>${ST.catalog ? `<button class="btn btn-l btn-sm" type="button" data-ed="${esc(r.name)}" aria-label="দাম ও সীমা বদলান: ${esc(r.name)}">✎</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="7" class="empty">কিছু পাওয়া যায়নি</td></tr>`}
+      </tbody></table></div><p class="note">"＋ মাল" = নতুন মাল এসেছে · "⋯" = ${(ST.bom ? "বানানো হয়েছে, " : "")}ফেরত, ${MVT.dmg[0]}, গুনে ঠিক করা${ST.exchange ? ", সাইজ বদল" : ""} · ${ST.catalog ? "\"✎\" = দাম, কেনা দাম, সর্বনিম্ন সীমা, website-এ লুকানো। " : ""}${ST.live ? "সব পরিবর্তন সাথে সাথে website-এ দেখা যায় (স্টক শেষ হলে \"স্টক শেষ\", কোন সাইজ নেই)।" : ""}</p>`;
+    } else if (stab === "m") {
+      const notes = [(ST.perOrder || []).length ? `প্রতি অর্ডারে নিজে থেকে বাদ যায়: ${ST.perOrder.map(([n, x]) => `${esc(n)} ${bn(x)}`).join(", ")}` : "", ST.bom ? `পণ্যে "⋯ → বানানো হয়েছে" দিলে রেসিপি অনুযায়ী ${ST.matLabel || "কাঁচামাল"} বাদ যায়` : "", (ST.sectionUse || []).map(s => s.label).join(" · ")].filter(Boolean).join(" · ");
+      body = `<div class="tbl-wrap"><table class="tbl stbl"><thead><tr><th>${ST.matLabel || "কাঁচামাল"}</th><th class="r hide-m">কেনা</th><th class="r hide-m">ব্যবহার</th><th class="r">বাকি</th><th class="r hide-m">মূল্য</th><th>Status</th><th><span class="sr-only">কাজ</span></th></tr></thead><tbody>
+      ${mats.map(m => `<tr><td><b style="font-weight:600">${esc(m.name)}</b><br><small style="color:var(--muted)">সর্বনিম্ন ${bn(m.min)} ${esc(m.unit)}${m.cost ? ` · ${tk(m.cost)}/${esc(m.unit)}` : ""}</small></td><td class="mono r hide-m">${bn(m.added)}</td><td class="mono r hide-m">${bn(m.used)}</td><td class="mono r"><b>${bn(m.left)}</b> <small style="color:var(--muted)">${esc(m.unit)}</small></td><td class="mono r hide-m">${tk(m.left * m.cost)}</td><td><span class="st" style="--c:${STS[m.st][1]}">${STS[m.st][0]}</span></td>
+        <td class="act"><button class="btn btn-l btn-sm" type="button" data-mm="${esc(m.name)}" data-mt="buy">＋ কেনা</button><button class="btn btn-l btn-sm" type="button" data-mm="${esc(m.name)}" data-mt="use" aria-label="আরও: ${esc(m.name)}">⋯</button></td></tr>`).join("")}
+      </tbody></table></div><p class="note">${notes}</p>`;
+    } else {
+      const M = moves(), all = M.filter(m => mvf === "all" || m.type === mvf), byP = {}; baseItems().forEach(i => byP[i.name] = i);
+      const types = Object.keys(MVT).filter(k => M.some(m => m.type === k));
+      body = `<div class="chips" role="group" aria-label="ধরন filter"><button class="chip" type="button" data-mvf="all" aria-pressed="${mvf === "all"}">সব (${bn(M.length)})</button>${types.map(k => `<button class="chip" type="button" data-mvf="${k}" aria-pressed="${mvf === k}">${MVT[k][0]} (${bn(M.filter(m => m.type === k).length)})</button>`).join("")}<button class="chip" type="button" id="csvMv">⬇ CSV</button></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>তারিখ</th><th>পণ্য / উপকরণ</th><th>ধরন</th><th class="r">পরিমাণ</th><th class="hide-m">বিবরণ</th><th class="r hide-m">খরচ</th></tr></thead><tbody>
+      ${all.slice(0, page * 40).map(m => `<tr><td class="mono">${dStr(m.t)}</td><td><b style="font-weight:600">${esc(m.name)}</b>${m.v ? ` <small>(${esc(m.v)})</small>` : ""}${m.seed ? "" : '<span class="mine">আপনার</span>'}${m.k === "m" ? `<br><small style="color:var(--muted)">${ST.matLabel || "কাঁচামাল"}</small>` : ""}</td><td><span class="st" style="--c:${(MVT[m.type] || ["", "#666"])[1]}">${(MVT[m.type] || [m.type])[0]}</span></td>
+        <td class="mono r ${m.q < 0 ? "neg" : "pos"}">${m.q > 0 ? "+" : m.q < 0 ? "−" : ""}${bn(Math.abs(n1(m.q)))}</td><td class="hide-m">${esc([m.note, m.sup && "Supplier: " + m.sup].filter(Boolean).join(" · ") || "—")}</td><td class="mono r hide-m">${m.cost ? tk(m.cost) : "—"}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">এখনো কিছু নেই</td></tr>`}
+      </tbody></table></div>${all.length > page * 40 ? `<div class="more"><button class="btn btn-l" type="button" id="moreMv">আরও দেখুন</button></div>` : ""}`;
+    }
+    return top + alert + sum + tabH + body;
   }
-  function restock(name){
-    openDlg(name, "নতুন মাল যোগ করুন", `<div><label for="rq">কত ${esc((A.stock.items.find(i => i[0] === name) || [])[3] || "পিস")} এসেছে</label><input id="rq" type="number" min="1" inputmode="numeric" value="20"></div><div class="row2"><button class="btn btn-a" type="button" id="rsave">যোগ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
-    $("rsave").addEventListener("click", () => { const v = Math.round(+$("rq").value); if (!(v > 0)) return; const o = sload(); o[name] = (o[name] || 0) + v; try { localStorage.setItem(SK, JSON.stringify(o)); } catch (e) {} $("det").close(); render(); toast(`${name}: ${bn(v)}টা যোগ হয়েছে ✓`); });
-    $("rq").focus();
+  const cfgMat = n => (ST.materials || []).find(m => m[0] === n) || [];
+  function expAdd(label, amount, cat){
+    if (!F || !(amount > 0)) return false;
+    const U = fload(), c = F.cats.some(x => x[0] === cat) ? cat : (F.cats.find(x => x[3]) || F.cats[0])[0];
+    U.exps.push({ id: "ME-" + String(Date.now()).slice(-6), t: Date.now(), cat: c, label, method: F.methods.some(m => m[0] === "bank") ? "bank" : F.methods[0][0], amount: Math.round(amount) }); fsave(U); dirty(); return true;
   }
+  function mvDlg(name, type, isMat){
+    const r = isMat ? matRows().find(m => m.name === name) : stockRows().find(x => x.name === name); if (!r) return;
+    const bom = !isMat && (ST.bom || {})[name];
+    const opts = isMat ? [["buy", "কেনা হয়েছে"], ["use", "ব্যবহার / অপচয়"], ["adj", "গুনে ঠিক করা"]]
+      : [["buy", "মাল এসেছে (কেনা)"]].concat(bom ? [["make", "বানানো হয়েছে (workshop)"]] : [], [["ret", "ফেরত এসেছে (গ্রাহক)"], ["dmg", MVT.dmg[0]], ["adj", "গুনে ঠিক করা"]], r.vars && ST.exchange ? [["xch", "সাইজ বদল (গ্রাহক)"]] : []);
+    if (!opts.some(o => o[0] === type)) type = opts[0][0];
+    const vsel = (id, lab) => r.vars ? `<div><label for="${id}">${lab}</label><select id="${id}">${r.vrows.map(z => `<option value="${esc(z.v)}">${esc(z.v)} — বাকি ${bn(z.left)}</option>`).join("")}</select></div>` : "";
+    const unit = esc(r.unit || "পিস");
+    openDlg(name, `এখন বাকি ${bn(r.left)} ${unit}`, `<div><label for="mt">কী হয়েছে</label><select id="mt">${opts.map(o => `<option value="${o[0]}"${o[0] === type ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
+      <div id="mbox"></div><p class="err" id="merr" hidden>সঠিক পরিমাণ দিন।</p>
+      <div class="row2"><button class="btn btn-a" type="button" id="msave">সেভ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    const box = () => { const t = $("mt").value, sup = (ST.suppliers || []);
+      let h = "";
+      if (t === "xch") h = `<div class="f2">${vsel("mv1", "ফেরত এল কোন সাইজ")}${vsel("mv2", "দেওয়া হলো কোন সাইজ")}</div>`;
+      else if (t === "adj") h = `${vsel("mv1", "কোন সাইজ")}<div><label for="mq">গুনে আসলে কত পেলেন (${unit})</label><input id="mq" type="number" min="0" inputmode="numeric" value="${r.vars ? r.vrows[0].left : r.left}"></div><p class="note" style="margin:0">পার্থক্যটা চলাচলের হিসাবে লেখা থাকবে।</p>`;
+      else h = `${vsel("mv1", "কোন সাইজ")}<div><label for="mq">কত ${unit}</label><input id="mq" type="number" min="1" step="${isMat ? "0.5" : "1"}" inputmode="decimal" value="${t === "buy" ? (isMat ? Math.max(1, r.min * 2) : Math.max(5, r.min)) : t === "make" ? Math.max(2, Math.ceil(r.min / 2)) : 1}"></div>`;
+      if (t === "make") h += `<div class="need" id="need"></div>`;
+      if (t === "dmg" || (t === "use" && isMat)) h += `<div><label for="mr">কারণ</label><select id="mr">${(isMat ? (ST.matReasons || ["কাটার সময় অপচয়", "ত্রুটিপূর্ণ মাল", "অন্য কাজে ব্যবহার"]) : (ST.dmgReasons || ["ত্রুটিপূর্ণ", "গুদামে নষ্ট", "হারিয়ে গেছে"])).map(x => `<option>${esc(x)}</option>`).join("")}</select></div>`;
+      if (t === "ret") h += `<div><label for="mr">ফেরতের কারণ</label><select id="mr">${(ST.retReasons || ["পছন্দ হয়নি", "মাপ মেলেনি", "অর্ডার বাতিল"]).map(x => `<option>${esc(x)}</option>`).join("")}</select></div>`;
+      if (t === "buy") h += `<div class="f2"><div><label for="ms">${isMat ? "কার কাছ থেকে" : "Supplier / কারিগর"}</label><input id="ms" list="supl" placeholder="${esc(sup[0] || "নাম")}"><datalist id="supl">${sup.map(s => `<option value="${esc(s)}">`).join("")}</datalist></div><div><label for="mc">প্রতি ${unit} কেনা দাম (৳)</label><input id="mc" type="number" min="0" inputmode="numeric" value="${isMat ? (r.cost || "") : (r.cost || "")}"></div></div>${F ? `<label class="chk"><input id="me" type="checkbox" checked> খরচের হিসাবেও যোগ করুন (লাভ-ক্ষতিতে যাবে)</label>` : ""}`;
+      h += `<div><label for="mn">নোট (ঐচ্ছিক)</label><input id="mn" placeholder="${t === "buy" ? "যেমন invoice নং" : "যেমন অর্ডার নং"}"></div>`;
+      $("mbox").innerHTML = h;
+      if ($("mv2") && $("mv2").options.length > 1) $("mv2").selectedIndex = 1;
+      if (t === "make") { const upd = () => { const qq = Math.max(0, +$("mq").value || 0), M = matRows(); $("need").innerHTML = `<b>লাগবে:</b> ${bom.map(([n, x]) => { const m = M.find(z => z.name === n) || { left: 0, unit: "" }, nd = n1(x * qq); return `<span class="${nd > m.left ? "neg" : ""}">${esc(n)} ${bn(nd)} ${esc(m.unit)} <small>(আছে ${bn(m.left)})</small></span>`; }).join(" · ")}`; }; $("mq").addEventListener("input", upd); upd(); }
+    };
+    $("mt").addEventListener("change", box); box();
+    $("msave").addEventListener("click", () => {
+      const t = $("mt").value, note = ($("mn").value || "").trim(), rs = $("mr") ? $("mr").value : "", v1 = $("mv1") ? $("mv1").value : "";
+      const k = isMat ? "m" : "p";
+      if (t === "xch") { const v2 = $("mv2").value; if (v1 === v2) { $("merr").textContent = "দুটো আলাদা সাইজ বাছুন।"; $("merr").hidden = false; return; }
+        const z2 = r.vrows.find(z => z.v === v2); if (!z2 || z2.left < 1) { $("merr").textContent = `${v2} সাইজ স্টকে নেই।`; $("merr").hidden = false; return; }
+        addMove({ k, name, v: v1, type: "xch", q: 1, note: "ফেরত এল" + (note ? " · " + note : "") }); addMove({ k, name, v: v2, type: "xch", q: -1, note: "বদলে দেওয়া হলো" + (note ? " · " + note : "") });
+        $("det").close(); render(); return toast(`সাইজ বদল লেখা হলো: ${v1} ফেরত, ${v2} দেওয়া ✓`); }
+      const raw = +$("mq").value; if (!(raw >= 0) || (t !== "adj" && !(raw > 0))) { $("merr").hidden = false; return; }
+      const cur = r.vars ? (r.vrows.find(z => z.v === v1) || {}).left || 0 : r.left;
+      let qn = t === "adj" ? raw - cur : (t === "dmg" || t === "use") ? -raw : raw;
+      if ((t === "dmg" || t === "use") && raw > cur) { $("merr").textContent = `বাকি আছে ${bn(cur)} — এর বেশি বাদ দেওয়া যায় না।`; $("merr").hidden = false; return; }
+      if (t === "adj" && qn === 0) { $("det").close(); return toast("গোনা আর হিসাব মিলে গেছে — কিছু বদলায়নি ✓"); }
+      if (!isMat) qn = Math.round(qn);
+      const cost = t === "buy" ? Math.round((+$("mc").value || 0) * raw) : 0, sup = t === "buy" ? $("ms").value.trim() : "";
+      addMove({ k, name, v: r.vars ? v1 : "", type: t, q: qn, note: [rs, note].filter(Boolean).join(" · "), sup, cost });
+      let ex = false; if (t === "buy" && $("me") && $("me").checked && cost > 0) ex = expAdd(`${name} ${bn(raw)} ${r.unit || "পিস"}${sup ? " — " + sup : ""}`, cost, isMat ? (cfgMat(name)[5] || ST.expCat) : ST.expCat);
+      if (t === "buy" && !isMat && +$("mc").value > 0 && ST.catalog) { const c = jget(CT, {}); c[name] = Object.assign({}, c[name], { cost: +$("mc").value }); jput(CT, c); }
+      $("det").close(); render();
+      toast(`${name}: ${(MVT[t] || [t])[0]} — ${qn > 0 ? "+" : "−"}${bn(Math.abs(n1(qn)))} ${r.unit || "পিস"}${ex ? " · খরচে যোগ হয়েছে" : ""} ✓`);
+    });
+  }
+  function edDlg(name){
+    const r = stockRows().find(x => x.name === name); if (!r) return;
+    openDlg(name, "দাম, কেনা দাম আর সর্বনিম্ন সীমা", `<div class="f2"><div><label for="ep">বিক্রয়মূল্য (৳)</label><input id="ep" type="number" min="1" inputmode="numeric" value="${r.price || ""}"></div><div><label for="ec">কেনা / বানানোর খরচ (৳)</label><input id="ec" type="number" min="0" inputmode="numeric" value="${r.cost || ""}"></div></div>
+      <div><label for="em2">সর্বনিম্ন সীমা (এর নিচে নামলে সতর্কতা)</label><input id="em2" type="number" min="0" inputmode="numeric" value="${r.min}"></div>
+      ${r.price && r.cost ? `<p class="note" style="margin:0">লাভ প্রতি পিসে ${tk(r.price - r.cost)} (${bn(Math.round((r.price - r.cost) / r.price * 100))}%)</p>` : ""}
+      ${ST.live ? `<label class="chk"><input id="eh" type="checkbox"${r.hidden ? " checked" : ""}> Website-এ লুকিয়ে রাখুন (বিক্রি বন্ধ)</label>` : ""}
+      <div class="row2"><button class="btn btn-a" type="button" id="esave">সেভ করুন</button>${r.isNew ? `<button class="btn btn-d" type="button" id="edel">পণ্য মুছুন</button>` : ""}<button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    $("esave").addEventListener("click", () => { const c = jget(CT, {}), p = Math.round(+$("ep").value), co = Math.round(+$("ec").value), m = Math.round(+$("em2").value);
+      c[name] = Object.assign({}, c[name], p > 0 ? { price: p } : {}, co >= 0 ? { cost: co } : {}, m >= 0 ? { min: m } : {}, $("eh") ? { hidden: $("eh").checked } : {}); jput(CT, c); $("det").close(); render(); toast(`${name} — সেভ হয়েছে${ST.live ? ", website-এ দেখা যাবে" : ""} ✓`); });
+    if ($("edel")) $("edel").addEventListener("click", () => { jput(NP, jget(NP, []).filter(x => x.name !== name)); $("det").close(); render(); toast(`${name} মুছে ফেলা হয়েছে`); });
+  }
+  function newProd(){
+    openDlg("নতুন পণ্য যোগ করুন", "নতুন design এলে — স্টকে আর website-এর Shop-এ দেখাবে", `<div><label for="np">পণ্যের নাম</label><input id="np" placeholder="${esc(ST.newHint || "যেমন নতুন পণ্য")}"></div>
+      <div class="f2"><div><label for="nc">ধরন</label><select id="nc">${(ST.cats || [["", "অন্যান্য"]]).map(c => `<option value="${esc(c[0])}">${esc(c[1])}</option>`).join("")}</select></div><div><label for="nu">একক</label><input id="nu" value="পিস"></div></div>
+      <div class="f2"><div><label for="npr">বিক্রয়মূল্য (৳)</label><input id="npr" type="number" min="1" inputmode="numeric"></div><div><label for="nco">কেনা / বানানোর খরচ (৳)</label><input id="nco" type="number" min="0" inputmode="numeric"></div></div>
+      <div class="f2"><div><label for="ns">শুরুর স্টক</label><input id="ns" type="number" min="0" inputmode="numeric" value="10"></div><div><label for="nm">সর্বনিম্ন সীমা</label><input id="nm" type="number" min="0" inputmode="numeric" value="3"></div></div>
+      <p class="err" id="nerr" hidden>নাম আর দাম দিন (নামটা আগে থেকে থাকলে চলবে না)।</p>
+      <div class="row2"><button class="btn btn-a" type="button" id="nsave">যোগ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    $("nsave").addEventListener("click", () => { const n = $("np").value.trim(), p = Math.round(+$("npr").value);
+      if (!n || !(p > 0) || baseItems().some(i => i.name === n)) { $("nerr").hidden = false; return; }
+      const a = jget(NP, []); a.push({ id: "x" + String(Date.now()).slice(-6), name: n, cat: $("nc").value, unit: $("nu").value.trim() || "পিস", price: p, cost: Math.max(0, Math.round(+$("nco").value || 0)), start: Math.max(0, Math.round(+$("ns").value || 0)), min: Math.max(0, Math.round(+$("nm").value || 0)) });
+      jput(NP, a); $("det").close(); stab = "p"; sf = "all"; q = ""; render(); toast(`${n} যোগ হয়েছে${ST.live ? " — website-এর Shop-এ দেখা যাবে" : ""} ✓`); });
+    $("np").focus();
+  }
+  function reorderList(){
+    const rows = stockRows().filter(r => r.st !== "ok"), mats = matRows().filter(m => m.st !== "ok");
+    const sug = (left, min) => Math.max(min * 2 - left, min || 1);
+    const lines = rows.flatMap(r => r.vars ? r.vrows.filter(z => z.left <= Math.max(1, Math.floor(r.min / r.vrows.length))).map(z => [r.name + " — " + z.v, z.left, Math.max(2, Math.ceil(r.min / r.vrows.length) * 2 - z.left), r.unit]) : [[r.name, r.left, sug(r.left, r.min), r.unit]])
+      .concat(mats.map(m => [m.name, m.left, n1(sug(m.left, m.min)), m.unit]));
+    if (!lines.length) return toast("সব স্টক ঠিক আছে — এখন কিছু কেনার দরকার নেই ✓");
+    $("prt").innerHTML = `<div class="rc"><h1>${esc(A.brand)} — কেনার তালিকা</h1><p>${new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })} · কম স্টকের পণ্য (demo)</p>
+      <table><thead><tr><th>পণ্য / উপকরণ</th><th class="r">বাকি</th><th class="r">কিনতে হবে (প্রস্তাব)</th></tr></thead><tbody>${lines.map(l => `<tr><td>${esc(l[0])}</td><td class="r">${bn(l[1])} ${esc(l[3] || "")}</td><td class="r"><b>${bn(l[2])}</b> ${esc(l[3] || "")}</td></tr>`).join("")}</tbody></table>
+      <p style="color:#666">প্রস্তাবিত পরিমাণ = সর্বনিম্ন সীমার দ্বিগুণ পর্যন্ত। দরকার মতো বদলে supplier-কে পাঠান।</p></div>`;
+    document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500);
+  }
+  function restock(name){ mvDlg(name, "buy"); }
 
   function render(focusQ){
+    if (ST.live && view !== "stk") writeLive(stockRows());
     nav();
     const s = A.sections.find(x => x.id === view);
     $("main").innerHTML = s ? section(s) : view === "cus" ? cus() : view === "stk" && A.stock ? stk() : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
     const qi = $("q"); if (qi) { qi.addEventListener("input", e => { q = e.target.value; page = 1; render(true); }); if (focusQ) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
   }
-  const go = v => { view = v; filter = "all"; q = ""; page = 1; dr = "all"; cseg = "all"; render(); window.scrollTo(0, 0); };
+  const go = v => { view = v; filter = "all"; q = ""; page = 1; dr = "all"; cseg = "all"; sf = "all"; mvf = "all"; render(); window.scrollTo(0, 0); };
 
   function download(name, rows){
     const txt = "﻿" + rows.map(r => r.map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\n");
@@ -694,6 +881,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const cs = c("[data-cseg]"); if (cs) { cseg = cs.dataset.cseg; return render(); }
     const cu = c("[data-cus]"); if (cu) return cusDetail(cu.dataset.cus);
     const rs = c("[data-restock]"); if (rs) return restock(rs.dataset.restock);
+    const mvb = c("[data-mv]"); if (mvb) return mvDlg(mvb.dataset.mv, mvb.dataset.mt);
+    const mmb = c("[data-mm]"); if (mmb) return mvDlg(mmb.dataset.mm, mmb.dataset.mt, true);
+    const edb = c("[data-ed]"); if (edb) return edDlg(edb.dataset.ed);
+    const stb = c("[data-stab]"); if (stb) { stab = stb.dataset.stab; q = ""; page = 1; return render(); }
+    const sfb = c("[data-sf]"); if (sfb) { sf = sfb.dataset.sf; return render(); }
+    const mvf2 = c("[data-mvf]"); if (mvf2) { mvf = mvf2.dataset.mvf; page = 1; return render(); }
     const ps = c("[data-pst]"); if (ps) { pst = ps.dataset.pst; page = 1; return render(); }
     const pt = c("[data-plt]"); if (pt) { plT = pt.dataset.plt; return render(); }
     const rt = c("[data-rpt]"); if (rt) { rpT = rt.dataset.rpt; return render(); }
@@ -705,7 +898,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const cv = c("[data-csv]"); if (cv) { const s = A.sections.find(x => x.id === cv.dataset.csv); return download(s.id, [s.cols.map(x => x[1]).concat("Status")].concat(load(s).map(x => s.cols.map(k => k[2] === "time" ? new Date(x.t).toLocaleString() : (x[k[0]] ?? "")).concat(statusOf(s, x.status)[1])))); }
     const id = T.closest("button") && T.closest("button").id;
     if (id === "addPay") return form("pay"); if (id === "addExp") return form("exp"); if (id === "tgtBtn") return target();
-    if (id === "morePay" || id === "moreExp") { page++; return render(); }
+    if (id === "morePay" || id === "moreExp" || id === "moreMv") { page++; return render(); }
+    if (id === "newProd") return newProd(); if (id === "reorder") return reorderList();
+    if (id === "csvStk") return download("stock", [["পণ্য", "ধরন", "সাইজ/সেট", "বিক্রয়মূল্য", "কেনা দাম", "শুরু", "নতুন মাল/সমন্বয়", "বিক্রি", "বাকি", "একক", "Status", "Website-এ লুকানো"]].concat(stockRows().flatMap(r => r.vars ? r.vrows.map(z => [r.name, r.cat, z.v, r.price, r.cost, z.start, z.added, z.sold, z.left, r.unit, STS[r.st][0], r.hidden ? "হ্যাঁ" : ""]) : [[r.name, r.cat, "", r.price, r.cost, r.start, r.added, r.sold, r.left, r.unit, STS[r.st][0], r.hidden ? "হ্যাঁ" : ""]])).concat(matRows().map(m => [m.name, ST.matLabel || "কাঁচামাল", "", "", m.cost, m.start, m.added, m.used, m.left, m.unit, STS[m.st][0], ""])));
+    if (id === "csvMv") return download("stock-moves", [["তারিখ", "পণ্য / উপকরণ", "সাইজ", "ধরন", "পরিমাণ", "নোট", "Supplier", "খরচ"]].concat(moves().map(m => [iso(m.t), m.name, m.v, (MVT[m.type] || [m.type])[0], n1(m.q), m.note, m.sup, m.cost])));
     if (id === "print") return window.print();
     if (id === "csvCus") return download("customers", [["নাম", "ফোন", "কতবার", "মোট কেনাকাটা", "শেষ যোগাযোগ", "ধরন"]].concat(customers().map(c => [c.name, c.ph, c.n, c.spend, iso(c.last), SEG[c.seg][0]])));
     if (id === "csvPay") return download("payments", [["তারিখ", "নং", "গ্রাহক", "বিবরণ", "মাধ্যম", "পরিমাণ", "Status"]].concat(payRows().map(p => [iso(p.t), p.ref || p.id, p.who, p.desc, METH[p.method] || p.method, p.status === "refund" ? -p.amount : p.amount, PST[p.status][0]])));

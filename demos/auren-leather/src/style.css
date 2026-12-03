@@ -522,3 +522,32 @@ header .menu a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #E6C3A2
   .ctile span{font-size:14px;padding:6px 10px}
 }
 .insta{margin-top:18px}
+/* real photo hero: dark overlay + white text (reference style) */
+.hero.hx .hbg{z-index:0}
+.hero.hx::after{z-index:0;background:linear-gradient(90deg,rgba(18,16,14,.82) 0%,rgba(18,16,14,.62) 36%,rgba(18,16,14,.18) 60%,rgba(18,16,14,0) 75%)}
+.hero.hx .hbg img{object-position:60% 35%}
+.hero.hx h1,.hero.hx h1 em,.hero.hx .lead{color:#fff}
+.hero.hx .lead{color:rgba(255,255,255,.9)}
+.hero.hx .eyebrow{color:#F0CFA8}
+.hero.hx .btn-green{background:#fff;color:#111}
+.hero.hx .btn-line{border-color:#fff;color:#fff;background:transparent}
+.ctile span{z-index:2}
+@media (max-width:960px){
+  .hero.hx::after{background:linear-gradient(180deg,rgba(18,16,14,.8) 0%,rgba(18,16,14,.6) 50%,rgba(18,16,14,.25) 100%)}
+  .hero.hx .hbg img{object-position:62% 30%}
+}
+@media (max-width:960px){
+  header .nav{grid-template-columns:minmax(0,1fr) auto}
+  header .nav>.search{display:none}
+  header .logo{justify-self:start}
+}
+@media (max-width:400px){ header .logo{font-size:24px;letter-spacing:.08em} }
+/* payment logos (footer) */
+.fbar .pay{align-items:center;gap:8px}
+.pay .pl{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;height:34px;padding:4px 8px}
+.pay .pl img{height:24px;width:auto;display:block}
+.pay .cod{display:inline-flex;align-items:center;height:34px;background:#fff;color:#1E1D1B;border-radius:4px;padding:0 10px;font-size:13px}
+@media (max-width:400px){.pay .pl{height:30px;padding:3px 6px}.pay .pl img{height:20px}.pay .cod{height:30px;font-size:12px}}
+
+/* stock v4: শেষ হওয়া সাইজ */
+[data-set].vout{opacity:.5;text-decoration:line-through;cursor:not-allowed}[data-set] .vx{font-size:.8em;text-decoration:none}

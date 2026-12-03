@@ -33,7 +33,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -304,13 +304,26 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **ছবি:** ১০টা product ছবি আলাদা + lifestyle ছবি একটা contact sheet-এ (নম্বর লেখা tile) — সাদা gutter খুঁজে tile কাটা (প্রতি সারির সাদা কলাম), কোণের নম্বর `cv2.inpaint` দিয়ে মোছা; laptop ব্যাগের emblem, চাবির রিঙের খোদাই আর দেয়ালের poster feathered blur (প্রথমে চৌকো blur দেখা যাচ্ছিল ❌ → gaussian mask ✅)। Duffel আর Hobo-র ছবি আসেনি — placeholder।
 - **শেখা:** (১) override-এ `.hero .wrap>*{position:relative}` দিলে watermark-এর `position:absolute`-ও মুছে যায় → `>*:not(.wm)`। (২) override নিচে লিখলে আগের media query হেরে যায় (mobile-এ hero ২ column থেকে যায়) → override-এর জন্য নিজের media query। (৩) মাপ অনুযায়ী দাম আগে "দামের ৪৫% × ধাপ" ছিল (crockery সেটের জন্য) — বেল্টের মাপে ভুল দাম হতো → পণ্যপ্রতি `sa` (প্রতি ধাপে কত টাকা বাড়ে)। (৪) Watermark-এর ছোট font ৩২০px-এ বাইরে যায় → `clamp(60px,…)`।
 
+## 0.15 Stock v4 — e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (ব্যবসা অনুযায়ী)
+- User: "স্টক যোগ করার ব্যবস্থা নেই, প্রতিটা ব্যবসার আলাদা tool লাগে — আগে বিশ্লেষণ করুন"। আগে শুধু "＋ মাল এসেছে" ছিল।
+- **সব shop-এ (engine-এ, config দিয়ে চালু):** নতুন পণ্য যোগ · দাম/কেনা দাম/সর্বনিম্ন সীমা বদল · website-এ লুকানো · মাল এসেছে (supplier, কেনা দাম, চাইলে খরচে যোগ → লাভ-ক্ষতি) · ফেরত · নষ্ট/ভাঙা (কারণসহ, বাকির বেশি বাদ দেওয়া যায় না) · গুনে ঠিক করা (গোনা সংখ্যা দিলে পার্থক্য লেখা হয়) · চলাচলের হিসাব (history, filter, CSV) · স্টকের মূল্য (কেনা দামে আর বিক্রয়মূল্যে) · কেনার তালিকা print (কম স্টক + প্রস্তাবিত পরিমাণ) · CSV।
+- **ব্যবসা অনুযায়ী (বিশ্লেষণ):**
+  - Kaaru — নিজের atelier-এ বানায় → কাঁচামাল (চামড়া বর্গফুট, lining, hardware, zipper, সুতা, dust bag, বাক্স) + "বানানো হয়েছে" (রেসিপি/BOM অনুযায়ী কাঁচামাল বাদ, লাগবে/আছে দেখায়) · ল্যাপটপ ব্যাগ আর বেল্টের মাপ ধরে স্টক · বেল্টের সাইজ বদল · প্রতি অর্ডারে dust bag + বাক্স নিজে থেকে বাদ।
+  - Mrinmoy — কারিগরের কাছ থেকে কেনা crockery → ভাঙা/নষ্টের হার (লক্ষ্য ৩%-এর নিচে) · সেট বিক্রি হলে পিস হিসেবে বাদ (৬টার সেট = ৬ প্লেট; ৫টা থাকলে website-এ "৬টা" সেট বন্ধ) · মাপ-ভিত্তিক স্টক (ডাচ ওভেন, গ্লাস সেট, প্লেটার, ফুলদানি) · packaging উপকরণ (bubble wrap, carton, foam, "ভঙ্গুর" sticker) প্রতি অর্ডারে বাদ।
+  - AUREN — জুতার সাইজ (৪০–৪৪) ধরে স্টক + সাইজ বদল · কাঁচামাল (sole, elastic gusset-সহ) + বানানো · bespoke "বানানো চলছে" হলে চামড়া বাদ · প্রতি অর্ডারে dust bag + বাক্স।
+  - মধুবন (F-commerce) — একই engine-এ চলাচল/history পেয়েছে (দাম না থাকায় মূল্যের card-এর বদলে "নতুন মাল")।
+- **Website-এ live:** admin `<prefix>-admin:live` snapshot লেখে; shop পড়ে — স্টক শেষ হলে "স্টক শেষ/শীঘ্রই আসছে", আবার মাল এলে বোতাম ফিরে আসে; শেষ সাইজ বন্ধ ("শেষ"), অন্য সাইজ বেছে নেয়; দাম বদল; লুকানো পণ্য সরে যায়; admin-এ যোগ করা পণ্য Shop-এ "নতুন" card (cart/checkout-এ কেনা যায়)। অর্ডারে এখন সাইজও যায় (`[নাম, পরিমাণ, সাইজ]`) আর snapshot থেকে বিক্রি বাদ যায়।
+- **শেখা:** (১) row object-এ `added` নামে দুটো জিনিস (নতুন মালের যোগফল আর "admin-এ যোগ করা পণ্য") রাখায় সব পণ্যে "নতুন" ট্যাগ দেখাচ্ছিল ❌ → flag-এর নাম `isNew`। (২) নতুন পণ্যের card আগের card clone করে বানালে `data-add` পুরনো id থেকে যায় — cart-এ ভুল পণ্য ঢুকছিল ❌ → clone-এর বোতামে নতুন id। (৩) ভাঙার হার শুধু demo অর্ডার দিয়ে ২০% দেখাচ্ছিল (অর্ডার কম) ❌ → `soldBefore` (৩ মাসের বিক্রি) যোগ করে বাস্তব হার। (৪) সেটের পণ্যে বিক্রয়মূল্যে স্টকের হিসাব পিস × সেটের দাম হয়ে ফুলে যাচ্ছিল ❌ → দাম ÷ সেটের পিস।
+- Tool: `tools/shop_clone/stock_v4_config.py` (প্রতি shop-এর stock config) আর `tools/shop_clone/live_stock_patch.py` (website অংশ) — `dev-tools` branch-এ।
+
 ## 0.14 AUREN — তৃতীয় e-commerce (চামড়ার ব্যাগ + জুতা), VELORA-ধাঁচের reference
 - Reference: কালো header-এ মাঝখানে serif logo + নিচে menu, full-bleed lifestyle hero ("TIMELESS ELEGANCE"), ৪টা collection tile কালো label-সহ, "+ Add to Cart" card, Story split ("Crafted in Italy"), Instagram feed, ৩ কলামের কালো footer + "Sign up for 15% off" + payment badge। Brand fictional: **AUREN**, ঢাকার workshop।
 - **Kaaru-র `build.py` কপি** (`tools/shop_clone/auren_make.py` + `auren_data.py`) — header/footer/card/home/about নতুন; gifts → **`bespoke.html`** (form → `MR.adminSave("auren-admin:bespoke")` → Admin-এ "Bespoke request" section, status নতুন → মাপ নেওয়া → বানানো → ডেলিভারি); care → **Journal** + ৩টা লেখা। জুতার সাইজ EU ৪০–৪৪ (দাম একই), briefcase ১৪″/১৬″ (`sa`=১৫০০)।
 - Font একই নিয়মে: বাংলা Noto Sans Bengali, heading Cormorant Garamond, English UI Plus Jakarta Sans।
 - i18n: Mrinmoy + Kaaru-র dict থেকে ২৫৩টা অনুবাদ আবার কাজে লেগেছে, বাকি ~১৯০টা নতুন; নতুন rx: Instagram post, "— AUREN Journal।", "পড়তে N মিনিট"।
 - **শেখা:** (১) card-এ "★ ৪.৯ (… রিভিউ)" লাইন আর পাশে ৫টা তারা — দুটো একসাথে দ্বিগুণ লাগে আর ৩২০px-এ তারাগুলো বাইরে যায় → তারা বাদ, রিভিউ লাইন রাখা। (২) ThemeKit custom হলুদ accent-এ hero-র ছোট লেখা placeholder-এর গাঢ় ivory (#EFEAE3)-এ ৪.৪৩ → `--clay-text` readable-এর তুলনা রঙ #EAE4DC। (৩) Raw string-এর ভেতরে `\"…\"` বা `\\D` লিখলে generate করা script ভাঙে → curly quote আর `\D`।
-- ছবি: ১২টা product + ১০টা lifestyle (hero, story, insta1–5, bespoke, journal1–2) — Gemini prompt দেওয়া, আসার আগে placeholder (তাই Lighthouse BP ৯৬ — ছবির 404)।
+- **ছবি (v2):** user-এর ১২টা product + ১০টা lifestyle বসানো (WebP, মোট ~১.৫MB)। Gemini নিজে থেকে নকল brand নাম লিখে দেয় (AURORA, MAVEN, KINGSLEY & CO., KASPER & SONS, A.R.L.E.T., ALEXANDER WEST, ATELIER No.7, ট্রেনের GWR) — সব feathered blur। Wallet-এর ভেতরে মানুষের মুখসহ নকল driving licence ছিল → পুরো card window blur। Holdall ছবির কোণে studio-র softbox দেখা যাচ্ছিল → সারি ধরে background রঙের gradient দিয়ে ভরাট। Group shot → insta5।
+- **শেখা (ছবি আসার পর):** (১) আসল ছবিতে হালকা (cream) gradient-এর ওপর কালো লেখা পড়া যায় না → reference-এর মতো গাঢ় overlay + সাদা লেখা, সাদা/outline বোতাম। (২) `.ph img{z-index:1}` overlay (`::after`) আর collection label-এর ওপরে উঠে যায় → `.hbg{z-index:0}`, label-এ `z-index:2`। (৩) Mobile header-এ ৩ কলাম grid (`1fr auto 1fr`)-এ icon-এর ঘর চওড়া হয়ে logo স্ক্রিনের বাইরে চলে যায় → ≤৯৬০px-এ ২ কলাম, logo বাঁয়ে, search লুকানো।
 
 ## 0.12 Admin panel v3 — সব demo-তে, নতুন feature
 - User: "সব demo-তে admin panel আছে কিনা দেখুন, না থাকলে বানান; আগেরগুলো বিশ্লেষণ করে দরকারি feature যোগ করুন।" Audit: ১৬টার মধ্যে ৫টায় ছিল, ১১টায় ছিল না।
@@ -406,7 +419,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
 | Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ শেষ — business website, ১৭ page, user: "perfect" |
-| AUREN Leather (artifact `019ad3a1`) | `demos/auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | 🟡 ২৯ page + Admin (Bespoke) তৈরি — ২২টা ছবির অপেক্ষা (placeholder) |
+| AUREN Leather (artifact `019ad3a1`) | `auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | ✅ ২৯ page + Admin (Bespoke) + ২২টা ছবি বসানো (logo blur) |
 
 ## 6. Change log
 
@@ -537,7 +550,13 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
 
+### 2026-12-03 — Stock v4: e-commerce admin-এ পুরো স্টক ব্যবস্থাপনা (v3.8)
+- User: "e-commerce admin panel আরও সমৃদ্ধ করুন, স্টক যোগের ব্যবস্থা নেই, প্রতিটা ব্যবসা আলাদা — আগে বিশ্লেষণ করে যোগ করুন" → Kaaru, Mrinmoy, AUREN (আর মধুবন)-এ stock v4 + website-এ live স্টক।
+
 ### 2026-12-03 — AUREN চামড়ার ব্যাগ + জুতা e-commerce (v3.7)
+- User: "yes do it" → একই payment logo Kaaru আর Mrinmoy-র footer-এও; footer-এ card logo থাকায় তিনটা shop-এর checkout-এ নতুন "Card (Visa / Mastercard)" option (card নম্বর নেওয়া হয় না — অর্ডারের পর payment link, demo)।
+- User: "add footer" + bKash/Nagad/Visa/Mastercard logo → AUREN footer-এ লেখার badge-এর বদলে আসল payment logo (সাদা chip, ২৪px উঁচু), COD লেখা রাখা।
+- User ২২টা ছবি পাঠালেন → বসানো, নকল brand লেখা blur, hero গাঢ় overlay + সাদা লেখা, mobile header ঠিক।
 - User: VELORA leather e-commerce reference দিয়ে "make this ecommerce site" → AUREN, ২৯ page + Admin (Bespoke request + স্টক) + বাংলা/English; ২২টা Gemini prompt দেওয়া, ছবি আসার আগে placeholder।
 
 ### 2026-12-02 — Kaaru চামড়ার ব্যাগ e-commerce (v3.6)

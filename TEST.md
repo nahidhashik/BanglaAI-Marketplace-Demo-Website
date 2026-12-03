@@ -20,6 +20,17 @@
 
 ## Test result
 
+### 2026-12-03 — Stock v4 (Kaaru, Mrinmoy, AUREN, মধুবন admin + ৩টা shop website)
+
+| Test | Result |
+|---|---|
+| AUREN e2e (`/tmp/stk_e2e.py`) | Luna দাম ৳৯,৫০০ → shop-এ নতুন দাম · Mini Satchel লুকানো → shop থেকে সরে গেল, product page-এ "বিক্রি বন্ধ" · Derby ৪২ +৫ (খরচে যোগ) → card-এ "+ Cart" ফিরে এল, product page-এ ৪২ বাছাই, বাকি সাইজ বন্ধ · Chelsea ৪৪ গুনে ০ → ৪৪ বোতাম বন্ধ · Briefcase ১৬″ ×২ বানানো → কাঁচামাল লাগবে/আছে দেখাল · Loafer ৪০→৪৩ সাইজ বদল · বাকির বেশি নষ্ট দিলে error · নতুন পণ্য "Monk strap জুতা" → Shop-এ "নতুন" card, cart, checkout → admin-এ বিক্রি ১ · অর্ডারে সাইজ যায় · কেনার তালিকা ৫ সারি · errors ০ ✅ |
+| Mrinmoy e2e | প্লেট সেট গুনে ৫ → website-এ "৬টা" বন্ধ, "৪টা" চালু · ৪টার সেট অর্ডার → ৪ প্লেট বাদ (১ বাকি) · প্রতি অর্ডারে bubble wrap ২ মিটার বাদ · ভাঙার কারণ ৩টা, হার ১.১–১.৮% ✅ |
+| Kaaru e2e | "⋯" দিলে প্রথমে "বানানো হয়েছে" · Tote ×৩ → চামড়া ২১ বর্গফুট বাদ · বেল্টের ৪ সাইজের স্টক, সব চালু ✅ |
+| Admin regression (`adm_v3`, `adm_num`) | ৪টা admin-এ স্টক, restock, ৩২০px overflow ০, হিসাব ঠিক, errors ০ ✅ (প্রথমে সব পণ্যে "নতুন" tag ❌ → `isNew` ✅; নতুন card-এ ভুল পণ্য cart-এ ❌ → id ঠিক ✅) |
+| Shop regression | ৩টা shop-এর flow, EN, responsive (৩২০–১৪৪০) errors ০ ✅ |
+| Mobile (৩৯০px) | স্টক page, সাইজ chip, "＋ মাল / ⋯ / ✎" বোতাম, সাইজ বদলের dialog — কিছু বাইরে যায় না ✅ |
+
 ### 2026-12-03 — AUREN (চামড়ার ব্যাগ + জুতা e-commerce, ২৯ page + Admin)
 
 | Test | Result |
@@ -31,6 +42,9 @@
 | Responsive (৩২০–১৪৪০, বাংলা+EN) | প্রথমে card-এর ৫ তারা ৩২০px-এ বাইরে (২৮টা) ❌ → তারা বাদ → ০ ✅ |
 | Lighthouse (mobile) | Performance ৯৫ · Accessibility ১০০ · Best Practices ৯৬ (ছবি এখনো আসেনি — 404) · SEO ১০০ |
 | Contrast (সব theme) | custom হলুদ accent-এ hero eyebrow ৪.৪৩ ❌ → `--clay-text` তুলনা রঙ বদল → ০ ✅ |
+| v2 (ছবি) | ২২টা ছবি বসানো, ১৩ জায়গায় নকল brand/ID blur · hero-র লেখা ছবির ওপর পড়া যাচ্ছিল না ❌ → গাঢ় overlay ✅ · collection label ছবির নিচে চাপা ❌ → z-index ✅ · ৩৯০px-এ logo স্ক্রিনের বাইরে ❌ → ২ কলাম header ✅ · flow/EN/responsive errors ০ · Lighthouse ৮৫/১০০/১০০/১০০ (ছবির 404 গিয়ে BP ৯৬→১০০) ✅ |
+| v3 (payment logo) | footer-এ bKash, Nagad, VISA, Mastercard আসল logo + Cash on Delivery · ১৩৬৬ আর ৩৯০px-এ এক সারিতে/wrap ঠিক · responsive ০, EN ০ ✅ |
+| v4 (৩ shop) | Kaaru, Mrinmoy, AUREN footer-এ payment logo · Card option দিয়ে checkout → অর্ডার "· Card" ৩/৩ ✅ · তিনটার flow, EN, responsive (৩২০–১৪৪০) errors ০ ✅ |
 
 ### 2026-12-02 — Kaaru (চামড়ার ব্যাগ e-commerce, ২৬ page + Admin)
 | Gate | ফল |
