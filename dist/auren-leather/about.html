@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — আমাদের গল্প | AUREN (Demo)</title>
+<meta name="description" content="AUREN-এর গল্প — হাজারীবাগের দুই প্রজন্মের কারিগর আর দেশের full-grain চামড়া।">
+<meta name="theme-color" content="#2B2A28">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1B1917; --green2:#3B342D; --on-green:#fff;
+  --clay:#8A5530; --clay-text:#7A4A28; --clay-soft:#F1E7DC;
+  --cream:#F7F4EF; --cream2:#EEE8DF; --paper:#FFFFFF;
+  --ink:#1B1917; --muted:#625B53; --line:#E6DFD5;
+  --ok:#15803D; --bad:#B91C1C;
+  --max:1240px; --serif:'Cormorant Garamond','Noto Sans Bengali',Georgia,serif; --font:'Plus Jakarta Sans','Noto Sans Bengali',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16.5px}
+a{color:var(--green2)}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:20px;padding-right:20px}
+.sec{padding:80px 0}
+.white{background:var(--paper)}
+.eyebrow{display:inline-block;font-weight:700;color:var(--clay-text);font-size:13.5px;letter-spacing:.12em;text-transform:uppercase}
+.h2{margin:8px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.2;color:var(--green);letter-spacing:-.01em}
+.h2 em{font-style:italic;color:var(--clay-text)}
+.sub{margin:10px auto 0;color:var(--muted);max-width:620px}
+.center{text-align:center}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.demo-tag{font-size:12.5px;color:var(--muted);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-green{background:var(--green);color:var(--on-green)}.btn-green:hover{color:var(--on-green);filter:brightness(1.15)}
+.btn-clay{background:var(--clay);color:#fff}.btn-clay:hover{color:#fff;filter:brightness(1.08)}
+.btn-line{background:transparent;color:var(--green);border:1.5px solid var(--green)}.btn-line:hover{color:var(--green);background:var(--paper)}
+.btn-light{background:var(--paper);color:var(--green)}.btn-light:hover{color:var(--green)}
+.btn-sm{min-height:42px;padding:6px 16px;font-size:15px}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+.ph{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,var(--cream2))}
+.ph .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--clay-text);opacity:.35}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.ph:has(img) .pi{display:none}
+
+/* top + header */
+.topbar{background:var(--green);color:#E9E4DC;font-size:14px;text-align:center;padding:7px 12px}
+.topbar b{color:#fff}.topbar a{color:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(246,241,233,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.scrolled{box-shadow:0 10px 30px rgba(27,25,23,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:var(--serif);font-weight:600;font-size:26px;line-height:1}
+.logo small{display:block;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-top:3px}
+.logo .mk{width:42px;height:42px;border-radius:50%;background:var(--green);color:#F3D9BF;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.menu{display:flex;gap:24px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:6px 0}
+.menu a:hover{color:var(--clay-text)}
+.menu a[aria-current="page"]{color:var(--green);box-shadow:inset 0 -2px 0 var(--clay)}
+.icons{display:flex;align-items:center;gap:6px}
+.ib{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--green);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:var(--cream2);color:var(--green)}
+.ib .n{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:999px;background:var(--clay);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.ib .n:empty,.ib .n[data-z="1"]{display:none}
+.langbtn{min-width:44px;height:40px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--green);font:700 14px/1 var(--font);cursor:pointer}
+.burger{display:none}
+.mnav{display:none}
+.search{position:relative;flex:1;max-width:280px}
+.search input{width:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px 0 40px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+/* hero */
+.hero{position:relative;padding:40px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{margin:12px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(38px,5.2vw,68px);line-height:1.08;color:var(--green);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--clay-text)}
+.hero p.lead{margin:18px 0 0;color:var(--muted);font-size:18px;max-width:500px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .ph{aspect-ratio:16/11;border-radius:28px 28px 28px 160px;box-shadow:0 30px 70px rgba(27,25,23,.18)}
+.perks{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px}
+.perks span{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--green);font-size:15px}
+.perks i{width:36px;height:36px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--clay-text)}
+.hv{position:relative}
+.stamp{position:absolute;left:-26px;bottom:34px;z-index:2;width:128px;height:128px;border-radius:50%;background:var(--clay);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;box-shadow:0 16px 40px rgba(138,85,48,.35);transform:rotate(-8deg)}
+.stamp b{font-family:var(--serif);font-size:34px}
+.stamp span{font-size:13px;font-weight:600}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
+.cat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15.5px;line-height:1.35}
+.cat .ph{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);transition:transform .25s}
+.cat:hover .ph{transform:scale(1.04)}
+.cat small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:30px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:box-shadow .2s,transform .2s}
+.pc:hover{box-shadow:0 20px 44px rgba(27,25,23,.1);transform:translateY(-3px)}
+.pc .ph{aspect-ratio:1;display:block}
+.pc .ph img{transition:transform .4s}
+.pc:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;left:12px;top:12px;z-index:3;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+.badge.sale{background:var(--clay)}
+.wish{position:absolute;right:10px;top:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,253,249,.92);color:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.wish[aria-pressed="true"]{color:var(--clay)}
+.wish[aria-pressed="true"] svg{fill:currentColor}
+.pc .pb{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.pc .cat-l{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.pc h3{margin:2px 0 4px;font-size:17px;line-height:1.4}
+.pc h3 a{color:var(--ink);text-decoration:none}
+.pc h3 a:hover{color:var(--clay-text)}
+.pc h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.rate{font-size:13.5px;color:var(--muted)}
+.rate b{color:#A15C07}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.price{font-weight:800;font-size:19px;color:var(--green)}
+.price s{font-weight:600;font-size:14px;color:var(--muted);margin-left:6px}
+.add{position:relative;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:transform .15s}
+.add:hover{transform:scale(1.08)}
+.add[disabled]{background:#A8A29A;cursor:not-allowed}
+.oos{font-size:13px;color:var(--bad);font-weight:700}
+
+/* shop page */
+.shop-head{padding:46px 0 26px;text-align:center}
+.shop-head h1{margin:6px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.4vw,54px);color:var(--green);line-height:1.15}
+.shop-head p{margin:10px auto 0;color:var(--muted);max-width:620px}
+.crumb{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;font-size:14px;color:var(--muted)}
+.crumb li+li::before{content:"/";margin-right:6px;color:#A39A8E}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb.left{justify-content:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar .tl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sel{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);padding:0 14px;font-weight:600}
+.range{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px}
+.range input{width:150px;accent-color:var(--green)}
+.count{color:var(--muted);font-weight:600;font-size:14.5px}
+.empty{text-align:center;padding:50px 10px;color:var(--muted)}
+
+/* product page */
+.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start;padding:30px 0 70px}
+.gal .main{aspect-ratio:1;border-radius:24px;border:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:1}
+.thumbs button[aria-pressed="true"]{border-color:var(--green)}
+.thumbs .ph{width:100%;height:100%}
+.thumbs .ph img{transform:scale(var(--z,1));transform-origin:var(--o,center)}
+.gal .main img{transform:scale(var(--z,1));transform-origin:var(--o,center);transition:transform .3s}
+.pinfo h1{margin:8px 0 6px;font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.4vw,42px);line-height:1.15;color:var(--green)}
+.pinfo .price{font-size:28px}
+.pinfo .save{display:inline-block;margin-left:10px;background:var(--clay-soft);color:var(--clay-text);font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.pinfo p.desc{color:var(--muted);margin:14px 0 0}
+.opt{margin-top:20px}
+.opt b{display:block;font-size:14.5px;margin-bottom:8px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.sw button i{width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.15)}
+.sw button[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.buy{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--paper)}
+.qty button{width:44px;height:48px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--green)}
+.qty output,.qty span{min-width:34px;text-align:center;font-weight:700}
+.buy .btn{flex:1;min-width:150px}
+.stock{margin-top:12px;font-weight:600;font-size:14.5px}
+.stock.ok{color:var(--ok)}.stock.low{color:#A15C07}
+.fe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.fe div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.4;display:flex;gap:8px;align-items:center}
+.fe i{color:var(--clay-text);flex:0 0 auto}
+.details{margin-top:24px;border-top:1px solid var(--line)}
+.details details{border-bottom:1px solid var(--line)}
+.details summary{cursor:pointer;list-style:none;font-weight:700;padding:14px 26px 14px 0;position:relative}
+.details summary::-webkit-details-marker{display:none}
+.details summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:22px;color:var(--clay-text)}
+.details details[open] summary::after{content:"−"}
+.details ul{margin:0 0 14px;padding-left:20px;color:var(--muted)}
+.details p{margin:0 0 14px;color:var(--muted)}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.rv{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rv .stars{color:#A15C07;letter-spacing:2px}
+.rv p{margin:8px 0;color:var(--ink)}
+.rv small{color:var(--muted);font-weight:600}
+
+/* promo + story */
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--green);color:#fff}
+.promo .ph{min-height:340px}
+.promo .tx{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.promo h2{margin:6px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.2}
+.promo .eyebrow{color:#E6C3A2}
+.promo p{color:#E4DDD3;margin:12px 0 22px}
+.code{display:inline-flex;align-items:center;gap:10px;border:1.5px dashed #F3C9A6;border-radius:12px;padding:8px 14px;font-weight:700;letter-spacing:.08em;color:#fff;margin-bottom:20px;align-self:flex-start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.split .ph{aspect-ratio:4/3;border-radius:24px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.vl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.vl i{width:52px;height:52px;margin:0 auto;border-radius:50%;background:var(--clay-soft);color:var(--clay-text);display:flex;align-items:center;justify-content:center}
+.vl b{display:block;margin-top:10px;color:var(--green);font-size:17px}
+.vl span{color:var(--muted);font-size:14.5px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.q .stars{color:#A15C07;letter-spacing:2px}
+.q p{margin:10px 0 12px;font-size:16.5px}
+.q b{color:var(--green)}.q small{display:block;color:var(--muted)}
+
+/* page hero */
+.phero{padding:46px 0 30px;text-align:center}
+.phero h1{margin:6px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.2vw,50px);color:var(--green);line-height:1.15}
+.phero h1 em{font-style:italic;color:var(--clay-text)}
+.phero p{margin:10px auto 0;color:var(--muted);max-width:640px}
+.prose{max-width:820px;margin:0 auto}
+.prose h2{font-family:var(--serif);font-weight:600;color:var(--green);font-size:24px;margin:30px 0 6px}
+.prose p,.prose li{color:#3B362F}
+.note{background:var(--clay-soft);border-left:4px solid var(--clay);border-radius:8px;padding:12px 16px;font-size:15px}
+.faq{max-width:840px;margin:30px auto 0;display:grid;gap:12px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;color:var(--green);padding:16px 30px 16px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:var(--clay-text)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 16px;color:var(--muted)}
+
+/* cart drawer */
+.drawer{position:fixed;inset:0;z-index:90;pointer-events:none}
+.drawer .bg{position:absolute;inset:0;background:rgba(31,40,33,.45);opacity:0;transition:opacity .25s}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--cream);transform:translateX(105%);transition:transform .28s;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.15)}
+.drawer.open{pointer-events:auto}.drawer.open .bg{opacity:1}.drawer.open .pn{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-family:var(--serif);font-weight:600;color:var(--green);font-size:24px}
+.dh .ib{border:1px solid var(--line)}
+.ship-bar{padding:12px 20px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--green)}
+.ship-bar i{display:block;height:7px;border-radius:999px;background:var(--cream2);margin-top:6px;overflow:hidden}
+.ship-bar i::after{content:"";display:block;height:100%;width:var(--w,0%);background:var(--clay);border-radius:999px;transition:width .3s}
+.dl{flex:1;overflow:auto;padding:8px 20px}
+.ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .ph{width:72px;height:72px;border-radius:12px}
+.ci b{display:block;font-size:15px;line-height:1.35}
+.ci small{color:var(--muted)}
+.ci .qty{transform:scale(.88);transform-origin:left center;margin-top:2px}
+.ci .qty button{width:34px;height:38px}
+.ci .rm{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13.5px;text-decoration:underline;min-height:32px}
+.ci .lp{text-align:right;font-weight:800;color:var(--green)}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--paper)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:var(--green)}
+
+/* cart page / checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:start;padding-bottom:70px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+.box h2{margin:0 0 14px;font-family:var(--serif);font-weight:600;color:var(--green);font-size:24px}
+.sum{position:sticky;top:110px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:var(--muted)}
+.srow b{color:var(--ink)}
+.srow.big{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:19px}
+.srow.big b,.srow.big span{color:var(--green);font-weight:800}
+.srow.disc b{color:var(--ok)}
+.coupon{display:flex;gap:8px;margin:12px 0}
+.coupon input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1.5px solid var(--line);padding:0 14px;background:#fff;text-transform:uppercase}
+.steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.steps span{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted);font-size:14.5px}
+.steps span em{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;display:flex;align-items:center;justify-content:center}
+.steps span.on{color:var(--green)}.steps span.on em{background:var(--green);border-color:var(--green);color:#fff}
+.steps span.done em{background:var(--clay);border-color:var(--clay);color:#fff}
+.steps span+span::before{content:"";width:22px;height:2px;background:var(--line)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px}
+.fld.full,.full{grid-column:1/-1}
+.fld label{font-weight:700;font-size:14.5px}
+.fld input,.fld select,.fld textarea{min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;width:100%;font-size:16px}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(27,25,23,.14)}
+.opts{display:grid;gap:10px}
+.optc{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;background:#fff}
+.optc input{width:20px;height:20px;accent-color:var(--green)}
+.optc b{display:block}.optc small{color:var(--muted)}
+.optc span+span{margin-left:auto;font-weight:800;color:var(--green)}
+.optc:has(input:checked){border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.err{color:var(--bad);font-weight:700;margin:0}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.mini{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mini .ph{width:52px;height:52px;border-radius:10px}
+.mini b{display:block;line-height:1.35}
+
+/* tracking */
+.track{max-width:760px;margin:0 auto}
+.tform{display:flex;gap:10px;flex-wrap:wrap}
+.tform input{flex:1;min-width:200px;min-height:52px;border-radius:999px;border:1.5px solid var(--line);padding:0 18px;background:#fff;text-transform:uppercase}
+.tl{list-style:none;margin:24px 0 0;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;position:relative;padding-bottom:22px}
+.tl li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl em{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--muted)}
+.tl li.done em{background:var(--green);border-color:var(--green);color:#fff}
+.tl li.done::before{background:var(--green)}
+.tl li.now em{border-color:var(--clay);color:var(--clay-text);box-shadow:0 0 0 5px var(--clay-soft)}
+.tl b{display:block;color:var(--green)}.tl small{color:var(--muted)}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start;padding-bottom:70px}
+.cinfo{display:grid;gap:12px}
+.cinfo .c{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cinfo i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--clay-soft);color:var(--clay-text);display:flex;align-items:center;justify-content:center}
+.cinfo b{display:block;color:var(--green)}.cinfo span,.cinfo a{color:var(--muted);font-size:15px}
+
+/* modal */
+dialog.mod{border:0;padding:0;border-radius:24px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--cream);box-shadow:0 40px 90px rgba(0,0,0,.3)}
+dialog.mod::backdrop{background:rgba(31,40,33,.5)}
+.ok{padding:28px 26px;text-align:center;display:grid;gap:12px}
+.okc{width:68px;height:68px;border-radius:50%;background:#DCFCE7;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.ok h2{margin:0;font-family:var(--serif);font-weight:600;color:var(--green);font-size:28px}
+.ok p{margin:0;color:var(--muted)}
+.ok .ono{font-weight:800;font-size:20px;color:var(--green);letter-spacing:.05em}
+.ok .btn{width:100%}
+
+/* footer */
+footer.ft{background:var(--green);color:#DAD3C9;padding:60px 0 0;margin-top:0}
+.fnews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:40px;margin-bottom:40px}
+.fnews h2{margin:0;color:#fff;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.25}
+.fnews p{margin:6px 0 0}
+.nf{display:flex;gap:10px}
+.nf input{flex:1;min-width:0;min-height:50px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;padding:0 18px}
+.nf input::placeholder{color:#C9C0B4}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.ft .logo{color:#fff}.ft .logo small{color:#C9C0B4}.ft .logo .mk{background:#F3D9BF;color:var(--green)}
+.ft h3{color:#fff;font-size:16px;margin:0 0 12px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft ul a{color:#DAD3C9;text-decoration:none;font-size:15px}.ft ul a:hover{color:#fff}
+.ft p{font-size:15px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay span{background:rgba(255,255,255,.1);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;color:#fff}
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.1)}
+.social a:hover{background:var(--clay)}
+.copy{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding:20px 0;font-size:14px}
+.copy a{color:#fff}
+
+.fab{position:fixed;right:18px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:#128C4A;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:99;background:var(--green);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .25s;max-width:calc(100% - 40px);text-align:center;display:flex;gap:12px;align-items:center}
+.toast a{color:#F3C9A6}
+.toast:not(.show){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.toast.show{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pc,.btn,.drawer .pn,.drawer .bg{transition:none}}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .search{display:none}
+}
+@media (max-width:960px){
+  .menu{display:none}
+  .burger{display:inline-flex}
+  .mnav.open{display:grid;position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 20px 18px;gap:2px;box-shadow:0 20px 40px rgba(27,25,23,.12)}
+  .mnav a{padding:11px 4px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+  .mnav a[aria-current="page"]{color:var(--clay-text)}
+  .mnav .search{display:block;max-width:none;margin-bottom:8px}
+  .hero .wrap,.pp,.split,.co,.cgrid,.promo,.fnews{grid-template-columns:minmax(0,1fr)}
+  .hv{order:-1}
+  .stamp{left:10px;width:104px;height:104px;bottom:14px}.stamp b{font-size:28px}
+  .sum{position:static}
+  .vals,.quotes,.reviews{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .promo .tx{padding:32px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .sec{padding:60px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pc .pb{padding:10px 12px 12px}.pc h3{font-size:15px}.price{font-size:16.5px}.price s{display:block;margin-left:0;font-size:13px}
+  .add{width:40px;height:40px}
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cat{font-size:14px}
+  .vals,.quotes,.reviews,.fe{grid-template-columns:minmax(0,1fr)}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .nf{flex-direction:column}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar .tl{justify-content:space-between}
+  .range input{width:120px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+  .chip{flex:0 0 auto}
+  .btn{white-space:normal;text-align:center}
+  .logo{font-size:22px}.logo .mk{width:38px;height:38px}
+  .nav{gap:8px}.icons{gap:0}.ib{width:40px;height:40px}
+  .box{padding:18px}
+  .steps span+span::before{width:10px}
+}
+@media (max-width:380px){.icons .hide-xs{display:none}}
+html[lang="en"] .btn{white-space:normal;text-align:center}
+
+/* ---------- Kaaru: luxury minimal overrides ---------- */
+.hero{padding:30px 0 60px;overflow:hidden;background:var(--paper)}
+.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);position:relative}
+.hero .wm{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-family:var(--serif);font-weight:600;font-size:clamp(60px,17vw,250px);line-height:1;letter-spacing:.06em;color:#EFE9E1;white-space:nowrap;pointer-events:none;z-index:0;user-select:none}
+.hero .wrap>*:not(.wm){position:relative;z-index:1}
+.hero h1{font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.hero .ph{aspect-ratio:16/10.5;border-radius:10px;box-shadow:none;background:#EFE9E1}
+.hero .ph img{object-position:30% 30%}
+.side-ic{position:absolute;right:-6px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:2}
+.side-ic a{width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.side-ic .ph{width:100%;height:100%;border-radius:50%;aspect-ratio:1}
+.stamp{left:-20px;bottom:30px;width:118px;height:118px;background:var(--green);transform:rotate(-6deg)}
+.btn{border-radius:999px}
+.cats{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 10px 14px}
+.cat .ph{border-radius:8px;border:0;background:var(--cream)}
+.pc,.q,.box,.vl{border-radius:12px}
+.pc .ph{border-radius:10px 10px 0 0}
+.promo{border-radius:14px}
+.split .ph{border-radius:12px}
+.dl-band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.dl-band .ph{aspect-ratio:4/3;border-radius:12px}
+.dl-list{display:grid;gap:14px;margin-top:20px}
+.dl-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl-item .ph{width:64px;height:64px;border-radius:8px;aspect-ratio:1}
+.dl-item b{display:block;font-weight:700}.dl-item small{color:var(--muted)}
+.dl-item .pr{font-weight:700;white-space:nowrap}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:34px}
+.mosaic .ph{border-radius:12px;height:100%;min-height:260px}
+.mosaic .big{grid-row:span 2}
+.mosaic .card-tx{background:var(--green);color:#fff;border-radius:12px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.mosaic .card-tx h3{font-family:var(--serif);font-size:30px;font-weight:600;margin:0 0 8px;line-height:1.2}
+.mosaic .card-tx p{color:#E4DDD3;margin:0 0 16px}
+@media (max-width:980px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.dl-band{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mosaic .big{grid-row:auto;grid-column:1/-1}}
+@media (max-width:860px){.hero .wm{top:0}.side-ic{display:none}}
+@media (max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic{grid-template-columns:minmax(0,1fr)}.mosaic .ph{min-height:220px}}
+@media (max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .ph{aspect-ratio:16/11}}
+@media (max-width:960px){.stamp{left:10px;bottom:14px;width:100px;height:100px}}
+
+body{font-size:16px}
+.hero h1 em,.h2 em{font-weight:600}
+
+/* ---------- AUREN: charcoal header + centered serif logo (reference) ---------- */
+:root{--char:#2B2A28;--green:#1E1D1B}
+.topbar{background:#1E1D1B}
+header{background:var(--char);border-bottom:0;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+header .nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding-top:14px;padding-bottom:0;position:relative}
+header .search{max-width:250px;justify-self:start;width:100%}
+header .search input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+header .search input::placeholder{color:#CFCAC2}
+header .search svg{color:#E6E1D9}
+header .logo{justify-self:center;color:#fff;font-family:var(--serif);font-size:44px;font-weight:600;letter-spacing:.14em;line-height:1}
+header .logo .mk{display:none}
+header .icons{justify-self:end}
+header .ib{color:#fff}
+header .ib:hover{background:rgba(255,255,255,.12);color:#fff}
+header .langbtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+header .menu{grid-column:1/-1;justify-content:center;gap:34px;border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding:6px 0}
+header .menu a{color:#F1EDE6;font-weight:500;font-size:16.5px}
+header .menu a:hover{color:#fff}
+header .menu a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #E6C3A2}
+/* hero: full-bleed photo with text on the left */
+.hero.hx{position:relative;padding:0;background:#EFEAE3;overflow:hidden}
+.hero.hx .hbg{position:absolute;inset:0}
+.hero.hx .hbg .ph{width:100%;height:100%;border-radius:0;aspect-ratio:auto;background:#E7E1D8}
+.hero.hx .hbg img{object-position:68% 30%}
+.hero.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,244,239,.96) 0%,rgba(247,244,239,.88) 34%,rgba(247,244,239,.25) 58%,rgba(247,244,239,0) 72%);pointer-events:none}
+.hero.hx .wrap{display:block;position:relative;z-index:1;min-height:560px;padding-top:70px;padding-bottom:70px}
+.hero.hx .htx{max-width:520px}
+.hero.hx h1{font-family:var(--serif);text-transform:uppercase;letter-spacing:.02em;font-size:clamp(38px,5vw,62px);line-height:1.08;margin:10px 0 14px;color:var(--ink)}
+.hero.hx h1 em{font-style:normal;color:var(--ink)}
+.btn{border-radius:2px;letter-spacing:.04em}
+.btn-green{background:#111;color:#fff}
+/* collections */
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ctile{position:relative;display:block;border-radius:4px;overflow:hidden;text-decoration:none}
+.ctile .ph{aspect-ratio:4/3;border-radius:0;background:#E7E1D8}
+.ctile .ph img{transition:transform .5s}.ctile:hover .ph img{transform:scale(1.05)}
+.ctile span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#111;color:#fff;padding:7px 14px;font-weight:600;font-size:16px;white-space:nowrap}
+/* product cards: full-width add button */
+.pc{border-radius:4px}.pc .ph{border-radius:0}
+.pc .pr{padding-top:6px}
+.st5{color:#C9A227;font-size:14px;letter-spacing:1px}
+.add.add-full{width:100%;height:44px;border-radius:2px;margin-top:12px;font:600 15px/1 var(--font);background:#111;color:#fff}
+.add.add-full:hover{background:#333}
+.oos.add-full{display:flex;align-items:center;justify-content:center;height:44px;margin-top:12px;border:1.5px dashed var(--line);border-radius:2px}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:#EFEAE3;border-radius:4px;overflow:hidden;margin-top:12px}
+.story .ph{border-radius:0;height:100%;min-height:340px;aspect-ratio:auto}
+.story .tx{padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.story h2{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 12px;text-transform:uppercase}
+.story h2 em{font-style:normal}
+.story p{color:var(--muted);margin:0 0 18px}
+/* instagram */
+.insta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.insta a{position:relative;display:block;border-radius:2px;overflow:hidden}
+.insta .ph{aspect-ratio:1;border-radius:0}
+.insta .ig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+.insta a:hover .ig,.insta a:focus-visible .ig{opacity:1}
+/* journal */
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.jcard{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.jcard .ph{aspect-ratio:16/10;border-radius:0}
+.jcard .jb{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.jcard h2{font-size:20px;margin:0;line-height:1.35}.jcard h2 a{color:var(--ink);text-decoration:none}
+.jcard p{color:var(--muted);margin:0;font-size:15px}
+.jcard .more{margin-top:auto;font-weight:700;color:var(--clay-text)}
+/* footer */
+.ft{background:var(--char)}
+.ft .fgrid{grid-template-columns:1fr 1fr 1fr 1.6fr}
+.ft h3{text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.fsign .nf{display:flex;gap:8px;margin-top:10px}
+.fsign .nf input{flex:1;min-width:0;min-height:46px;border-radius:2px;border:0;padding:0 14px}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding:20px 0;font-size:14px}
+.fbar a{color:#fff}
+.fbar .pay,.fbar .social{margin-top:0}
+.pay span{background:#fff;color:#1E1D1B;border-radius:4px}
+@media (max-width:960px){
+  header .nav{padding-bottom:12px}
+  header .logo{font-size:34px}
+  header .mnav.open{background:var(--cream)}
+  .hero.hx::after{background:linear-gradient(180deg,rgba(247,244,239,.92) 0%,rgba(247,244,239,.82) 45%,rgba(247,244,239,.15) 100%)}
+  .hero.hx .wrap{min-height:520px;padding-top:44px}
+  .cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story{grid-template-columns:minmax(0,1fr)}.story .ph{min-height:240px}
+  .insta{grid-template-columns:repeat(3,minmax(0,1fr))}.insta a:nth-child(n+4){display:none}
+  .jgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ft .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  header .logo{font-size:28px;letter-spacing:.1em}
+  .jgrid{grid-template-columns:minmax(0,1fr)}
+  .ft .fgrid{grid-template-columns:minmax(0,1fr)}
+  .story .tx{padding:26px}
+  .ctile span{font-size:14px;padding:6px 10px}
+}
+.insta{margin-top:18px}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">৳৫,০০০-এর বেশি কেনাকাটায় <b>ডেলিভারি ফ্রি</b> · অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX" data-tel><b data-phone>01XXX-XXXXXX</b></a></div>
+<header id="top"><div class="wrap nav">
+  <form class="search" role="search" data-search><label class="sr-only" for="q-top">পণ্য খুঁজুন</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q-top" type="search" placeholder="Briefcase, loafer…" autocomplete="off"></form>
+  <a class="logo" href="index.html" aria-label="AUREN — হোম"><span class="mk" data-brand-logo><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19 12 5l6 14"/><path d="M8.6 13.5h6.8"/></svg></span><span data-brand-name>AUREN</span></a>
+  <div class="icons">
+    <button class="langbtn" type="button" data-i18n-toggle data-i18n-skip lang="en" aria-label="View in English">EN</button>
+    <a class="ib hide-xs" href="track.html" aria-label="অর্ডার ট্র্যাক"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="ib hide-xs" href="wishlist.html" aria-label="পছন্দের তালিকা"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="n" data-wish-n></span></a>
+    <button class="ib" type="button" data-open-cart aria-label="Cart খুলুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="n" data-cart-n></span></button>
+    <button class="ib burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="মেনু খুলুন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="menu" aria-label="প্রধান মেনু"><a href="shop.html">Shop</a><a href="shop.html#cat-men">পুরুষ</a><a href="shop.html#cat-women">নারী</a><a href="bespoke.html">Bespoke</a><a href="journal.html">Journal</a><a href="about.html" aria-current="page">About</a></nav>
+  <nav class="mnav" id="mnav" aria-label="মোবাইল মেনু"><form class="search" role="search" data-search><label class="sr-only" for="q-m">পণ্য খুঁজুন</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q-m" type="search" placeholder="পণ্য খুঁজুন…" autocomplete="off"></form><a href="shop.html">Shop</a><a href="shop.html#cat-men">পুরুষ</a><a href="shop.html#cat-women">নারী</a><a href="bespoke.html">Bespoke</a><a href="journal.html">Journal</a><a href="about.html" aria-current="page">About</a><a href="wishlist.html">পছন্দের তালিকা</a><a href="track.html">অর্ডার ট্র্যাক</a><a href="cart.html">Cart</a></nav>
+</div></header>
+
+<main>
+<section class="phero"><div class="wrap"><ol class="crumb" aria-label="আপনি এখানে"><li><a href="index.html">হোম</a></li><li aria-current="page">About</li></ol><h1>ঢাকায় বানানো, <em>বহু বছর চলে</em></h1><p>২০১৬ সালে একটা ছোট workshop থেকে শুরু (demo) — আজ ৩২ জন কারিগর।</p></div></section>
+<section style="padding-bottom:40px"><div class="wrap split">
+  <div class="reveal"><div class="ph"><span class="pi"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><img src="img/story.webp" alt="Workshop-এর টেবিলে চামড়া কাটছেন আর সেলাই করছেন দুইজন কারিগর" width="1400" height="800" onerror="this.remove()"></div></div>
+  <div class="reveal"><span class="eyebrow">শুরুর কথা</span><h2 class="h2">বাবার workshop থেকে <em>আজকের AUREN</em></h2>
+    <p style="color:var(--muted)">আমাদের প্রতিষ্ঠাতার বাবা ৩০ বছর হাজারীবাগে জুতা বানিয়েছেন। সেই হাতের কাজ আর আধুনিক নকশা মিলিয়ে শুরু হয় AUREN।</p>
+    <p style="color:var(--muted)">দেশের ট্যানারির full-grain চামড়া, brass hardware আর হাতের সেলাই — সস্তা জিনিস নয়, বহু বছর চলে এমন জিনিস বানাই।</p></div>
+</div></section>
+<section class="sec white"><div class="wrap"><div class="center reveal"><div><span class="eyebrow">সংখ্যায় AUREN</span><h2 class="h2">আমাদের <em>পথচলা</em></h2><p class=sub>(Demo সংখ্যা)</p></div></div>
+  <div class="vals"><div class="vl reveal"><b style="font-size:32px;font-family:var(--serif)">৩২</b><span>কারিগর</span></div><div class="vl reveal"><b style="font-size:32px;font-family:var(--serif)">১৮,০০০+</b><span>পণ্য পৌঁছেছে</span></div><div class="vl reveal"><b style="font-size:32px;font-family:var(--serif)">১,২০০+</b><span>Bespoke অর্ডার</span></div><div class="vl reveal"><b style="font-size:32px;font-family:var(--serif)">৪.৮/৫</b><span>গড় rating</span></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="center reveal"><div><span class="eyebrow">আমাদের প্রতিশ্রুতি</span><h2 class="h2">যা আমরা <em>কখনো বদলাই না</em></h2></div></div><div class="vals">
+  <div class="vl reveal"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v6M16 11V8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L3 13a1.5 1.5 0 0 1 2.5-1.6L7 13"/></svg></i><b>হাতে সেলাই</b><span>একজন কারিগর, একটা ব্যাগ — শুরু থেকে শেষ</span></div>
+  <div class="vl reveal"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>১ বছরের warranty</b><span>সেলাই আর hardware-এ (demo)</span></div>
+  <div class="vl reveal"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><b>সারাদেশে ডেলিভারি</b><span>ঢাকায় ১–২ দিন, বাইরে ২–৪ দিন</span></div>
+  <div class="vl reveal"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></i><b>৭ দিনে ফেরত</b><span>ব্যবহার না করা পণ্য সহজে ফেরত</span></div></div></div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="fgrid">
+    <div><h3>Company</h3><ul><li><a href="about.html">About — আমাদের গল্প</a></li><li><a href="journal.html">Journal</a></li><li><a href="bespoke.html">Bespoke</a></li><li><a href="contact.html">যোগাযোগ</a></li></ul></div>
+    <div><h3>Support</h3><ul><li><a href="track.html">অর্ডার ট্র্যাক করুন</a></li><li><a href="shipping.html">Shipping ও Return</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="wishlist.html">পছন্দের তালিকা</a></li></ul></div>
+    <div><h3>Legal</h3><ul><li><a href="privacy.html">গোপনীয়তা নীতি</a></li><li><a href="terms.html">শর্তাবলি</a></li><li><a href="admin.html">Admin panel (demo)</a></li></ul></div>
+    <div class="fsign"><h3>Sign up করুন, ১৫% ছাড় পান</h3><p>নতুন collection আর অফারের খবর — মাসে ২টা ইমেইল।</p>
+      <form class="nf" id="nf" novalidate><label class="sr-only" for="nf-mail">আপনার ইমেইল</label><input id="nf-mail" type="email" autocomplete="email" placeholder="আপনার ইমেইল ঠিকানা"><button class="btn btn-clay" type="submit">Sign up</button></form>
+      <p style="margin:12px 0 0">📍 বাড়ি ১৪, রোড ৭ (demo), ধানমন্ডি, ঢাকা-১২০৫</p></div>
+  </div>
+  <div class="fbar"><span>© <span id="yr">২০২৬</span> <span data-brand-name>AUREN</span>। সর্বস্বত্ব সংরক্ষিত। · Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">www.banglaai.io</a></span>
+    <div class="pay" aria-label="Payment মাধ্যম"><span>COD</span><span>bKash</span><span>Nagad</span><span>VISA</span><span>Mastercard</span></div><div class="social" aria-label="Social media">
+  <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.5V21z"/></svg></a>
+  <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+  <a href="#" data-wa aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a></div></div>
+</div></footer>
+<a class="fab" href="#" data-wa aria-label="WhatsApp-এ অর্ডার করুন"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.3 8.3 0 1 1 8 19.3z"/></svg></a>
+<div class="drawer" id="drawer" aria-hidden="true" inert><div class="bg" data-close-cart></div>
+  <aside class="pn" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div class="dh"><h2 id="dr-t">আপনার Cart</h2><button class="ib" type="button" data-close-cart aria-label="Cart বন্ধ করুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="ship-bar" id="shipbar"></div><div class="dl" id="dlist"></div>
+    <div class="df"><div class="tot"><span>মোট</span><span id="dtot">৳০</span></div><a class="btn btn-green" href="checkout.html">Checkout করুন</a><a class="btn btn-line btn-sm" href="cart.html">পুরো Cart দেখুন</a></div></aside></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>const P={"briefcase": {"n": "Classic Briefcase", "p": 14500, "o": 16500, "img": "briefcase", "cat": "men", "stock": 9, "colors": ["Cognac", "Black"], "set": ["১৪ ইঞ্চি", "১৬ ইঞ্চি"], "sa": 1500}, "luna": {"n": "Luna Crossbody", "p": 8900, "o": null, "img": "luna", "cat": "women", "stock": 14, "colors": ["Black", "Cognac", "Tan"], "set": null, "sa": 0}, "folio": {"n": "চামড়ার Folio", "p": 3500, "o": null, "img": "folio", "cat": "acc", "stock": 22, "colors": ["Olive", "Black", "Brown"], "set": null, "sa": 0}, "loafer": {"n": "Signature Loafer", "p": 7800, "o": 8900, "img": "loafer", "cat": "shoes", "stock": 18, "colors": ["Brown", "Black"], "set": ["৪০", "৪১", "৪২", "৪৩", "৪৪"], "sa": 0}, "tote": {"n": "City Tote", "p": 9800, "o": null, "img": "tote", "cat": "women", "stock": 11, "colors": ["Cognac", "Black"], "set": null, "sa": 0}, "chelsea": {"n": "Chelsea Boot", "p": 11500, "o": null, "img": "chelsea", "cat": "shoes", "stock": 7, "colors": ["Dark Brown", "Black"], "set": ["৪০", "৪১", "৪২", "৪৩", "৪৪"], "sa": 0}, "holdall": {"n": "Weekender Holdall", "p": 15800, "o": 17800, "img": "holdall", "cat": "men", "stock": 5, "colors": ["Tan", "Dark Brown"], "set": null, "sa": 0}, "satchel": {"n": "Mini Satchel", "p": 7200, "o": null, "img": "satchel", "cat": "women", "stock": 12, "colors": ["Tan", "Black"], "set": null, "sa": 0}, "messenger": {"n": "Messenger ব্যাগ", "p": 10500, "o": null, "img": "messenger", "cat": "men", "stock": 8, "colors": ["Dark Brown", "Black"], "set": null, "sa": 0}, "wallet": {"n": "Bifold ওয়ালেট", "p": 2800, "o": null, "img": "wallet", "cat": "acc", "stock": 40, "colors": ["Black", "Brown", "Tan"], "set": null, "sa": 0}, "derby": {"n": "Derby জুতা", "p": 9200, "o": null, "img": "derby", "cat": "shoes", "stock": 0, "colors": ["Black"], "set": ["৪০", "৪১", "৪২", "৪৩", "৪৪"], "sa": 0}, "pouch": {"n": "Travel Pouch", "p": 2400, "o": 2900, "img": "pouch", "cat": "acc", "stock": 26, "colors": ["Cognac", "Navy"], "set": null, "sa": 0}};
+(function(){
+  const CONFIG = { phone: "01XXXXXXXXX", phoneShow: "01XXX-XXXXXX", whatsapp: "8801XXXXXXXXX", waText: "আসসালামু আলাইকুম, আমি AUREN থেকে অর্ডার করতে চাই।" };
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]), tk = n => "৳" + bn(Math.round(n).toLocaleString("en-IN"));
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const adminSave = (key, rec) => { const a = get(key, []); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); put(key, a.slice(0, 200)); };
+  const FREE = 5000;
+  let tt; const toast = (m, html) => { const t = document.getElementById("toast"); if (html) t.innerHTML = html; else t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 3600); };
+  const cart = () => get("auren-cart", []), wish = () => get("auren-wish", []);
+  const vlabel = it => [it.c, it.s].filter(Boolean).join(" · ");
+  const price = it => P[it.id].p + (it.s && P[it.id].set && P[it.id].set.indexOf(it.s) > 0 ? (P[it.id].sa || 0) * P[it.id].set.indexOf(it.s) : 0);
+  const subtotal = () => cart().reduce((a, it) => a + price(it) * it.q, 0);
+  function badges(){ const n = cart().reduce((a, b) => a + b.q, 0), w = wish().length;
+    document.querySelectorAll("[data-cart-n]").forEach(e => { e.textContent = n ? bn(n) : ""; e.dataset.z = n ? "0" : "1"; });
+    document.querySelectorAll("[data-wish-n]").forEach(e => { e.textContent = w ? bn(w) : ""; e.dataset.z = w ? "0" : "1"; });
+    document.querySelectorAll("[data-wish]").forEach(b => { const on = wish().includes(b.dataset.wish); b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", (on ? "পছন্দের তালিকা থেকে সরান: " : "পছন্দের তালিকায় রাখুন: ") + P[b.dataset.wish].n); }); }
+  function add(id, q, c, s){ const a = cart(); c = c || (P[id].colors || [])[0] || ""; s = s || (P[id].set || [])[0] || "";
+    const f = a.find(x => x.id === id && x.c === c && x.s === s); if (f) f.q = Math.min(10, f.q + q); else a.push({ id, q, c, s }); put("auren-cart", a); badges(); drawer();
+    toast("", `<span>✓ Cart-এ যোগ হয়েছে: ${P[id].n.replace(/</g, "&lt;")}</span><a href="#" data-open-cart>Cart দেখুন</a>`); }
+  function setQ(i, q){ const a = cart(); if (q < 1) a.splice(i, 1); else a[i].q = Math.min(10, q); put("auren-cart", a); badges(); drawer(); document.dispatchEvent(new Event("cart")); }
+  function item(it, i, big){ return `<div class="ci"><div class="ph"><img src="img/${P[it.id].img}.webp" alt="" width="72" height="72"></div><div><b><a href="product-${it.id}.html" style="color:inherit;text-decoration:none"></a></b>${vlabel(it) ? `<small></small><br>` : ""}<div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="কমান">−</button><span>${bn(it.q)}</span><button type="button" data-q="${i}" data-d="1" aria-label="বাড়ান">+</button></div><button class="rm" type="button" data-rm="${i}">সরিয়ে দিন</button></div><div class="lp">${tk(price(it) * it.q)}</div></div>`; }
+  function fillNames(root){ const a = cart(); root.querySelectorAll(".ci").forEach((el, i) => { el.querySelector("b a").textContent = P[a[i].id].n; const sm = el.querySelector("small"); if (sm) sm.textContent = vlabel(a[i]); }); }
+  function drawer(){ const a = cart(), l = document.getElementById("dlist"); if (!l) return;
+    l.innerHTML = a.length ? a.map((it, i) => item(it, i)).join("") : `<div class="empty"><p>Cart এখনো খালি।</p><a class="btn btn-green btn-sm" href="shop.html">কেনাকাটা শুরু করুন</a></div>`; fillNames(l);
+    const s = subtotal(), left = FREE - s; document.getElementById("dtot").textContent = tk(s);
+    const sb = document.getElementById("shipbar"); sb.innerHTML = (left > 0 ? `আরও ${tk(left)} কিনলে ডেলিভারি ফ্রি` : "🎉 আপনি ফ্রি ডেলিভারি পাচ্ছেন") + `<i style="--w:${Math.min(100, Math.round(s / FREE * 100))}%"></i>`; sb.hidden = !a.length; }
+  const dr = document.getElementById("drawer");
+  const openCart = () => { drawer(); dr.classList.add("open"); dr.inert = false; dr.setAttribute("aria-hidden", "false"); setTimeout(() => dr.querySelector(".dh .ib").focus(), 50); };
+  const closeCart = () => { dr.classList.remove("open"); dr.setAttribute("aria-hidden", "true"); dr.inert = true; };
+  document.addEventListener("click", e => { const t = e.target;
+    const ad = t.closest("[data-add]"); if (ad) { e.preventDefault(); add(ad.dataset.add, 1); return; }
+    const w = t.closest("[data-wish]"); if (w) { e.preventDefault(); const a = wish(), id = w.dataset.wish, i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); put("auren-wish", a); badges(); toast(i < 0 ? "♥ পছন্দের তালিকায় রাখা হলো" : "পছন্দের তালিকা থেকে সরানো হলো"); document.dispatchEvent(new Event("wish")); return; }
+    if (t.closest("[data-open-cart]")) { e.preventDefault(); openCart(); return; }
+    if (t.closest("[data-close-cart]")) { closeCart(); return; }
+    const q = t.closest("[data-q]"); if (q) { const i = +q.dataset.q; setQ(i, cart()[i].q + +q.dataset.d); return; }
+    const rm = t.closest("[data-rm]"); if (rm) { setQ(+rm.dataset.rm, 0); return; } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && dr.classList.contains("open")) closeCart(); });
+  document.querySelectorAll("[data-search]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); try { sessionStorage.setItem("auren-q", v); } catch (x) {} location.href = "shop.html"; }));
+  window.MR = { P, bn, tk, get, put, adminSave, toast, cart, wish, add, setQ, price, subtotal, item, fillNames, vlabel, badges, FREE };
+  document.querySelectorAll("[data-phone]").forEach(e => e.textContent = bn(CONFIG.phoneShow));
+  document.querySelectorAll("[data-tel]").forEach(a => a.href = "tel:+88" + CONFIG.phone);
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waText); a.target = "_blank"; a.rel = "noopener"; });
+  const mn = document.getElementById("mnav"), bg = document.getElementById("burger");
+  bg.addEventListener("click", () => { const o = mn.classList.toggle("open"); bg.setAttribute("aria-expanded", String(o)); bg.setAttribute("aria-label", o ? "মেনু বন্ধ করুন" : "মেনু খুলুন"); });
+  const yr = document.getElementById("yr"); if (yr) yr.textContent = bn(new Date().getFullYear());
+  const header = document.getElementById("top"); window.addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
+  const ds = document.querySelectorAll(".faq details"); ds.forEach(d => d.addEventListener("toggle", () => { if (d.open) ds.forEach(o => o !== d && (o.open = false)); }));
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 }); document.querySelectorAll(".reveal").forEach(el => io.observe(el)); }
+  else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  const nf = document.getElementById("nf"); nf.addEventListener("submit", e => { e.preventDefault(); const m = document.getElementById("nf-mail"), v = m.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { toast("সঠিক ইমেইল ঠিকানা দিন"); m.focus(); return; } adminSave("auren-admin:subs", { id: "NL-" + String(Date.now()).slice(-5), email: v }); m.value = ""; toast("ধন্যবাদ! Subscribe হয়েছে (demo — কোথাও পাঠানো হয়নি)"); });
+  document.querySelectorAll("dialog.mod").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }));
+  badges(); drawer();
+})();
+</script>
+<script>window.I18N = {"key": "auren-lang", "dict": {"(Demo সংখ্যা)": "(Demo figures)", "(ঐচ্ছিক)": "(optional)", "+ Cart-এ যোগ করুন": "+ Add to cart", "@auren.leather (demo) — workshop-এর প্রতিদিনের গল্প": "@auren.leather (demo) — daily stories from the workshop", "A5 notebook আর কলমের loop": "A5 notebook and pen loop", "A5 notebook, কলম, কার্ড আর passport — meeting আর ভ্রমণের গোছানো সঙ্গী।": "A5 notebook, pen, cards and passport — an organised companion for meetings and travel.", "AUREN Bespoke — আপনার মাপ, চামড়া, রং আর নামের অক্ষরে বানানো ব্যাগ বা জুতা। ৩–৪ সপ্তাহে তৈরি।": "AUREN Bespoke — bags or shoes made to your measurements, leather, colour and initials. Ready in 3–4 weeks.", "AUREN Journal — চামড়ার যত্ন, চামড়া চেনা আর style-এর ছোট লেখা।": "AUREN Journal — short notes on leather care, knowing your leather, and style.", "AUREN checkout — ঠিকানা দিন, Cash on Delivery / bKash / Nagad বাছাই করুন।": "AUREN checkout — enter your address, choose Cash on Delivery / bKash / Nagad.", "AUREN অর্ডার ট্র্যাক করুন — অর্ডার নম্বর দিয়ে দেখুন আপনার পণ্য কোথায়।": "Track your AUREN order — use your order number to see where your items are.", "AUREN চামড়া": "AUREN Leather", "AUREN নিয়ে সাধারণ প্রশ্ন — ডেলিভারি, জুতার সাইজ, bespoke, payment, warranty, ফেরত।": "AUREN FAQ — delivery, shoe sizes, bespoke, payment, warranty, returns.", "AUREN — ঢাকায় হাতে বানানো full-grain চামড়ার briefcase, tote, crossbody, loafer আর boot। Bespoke অর্ডার, সারাদেশে ডেলিভারি, Cash on Delivery।": "AUREN — full-grain leather briefcases, totes, crossbody bags, loafers and boots handmade in Dhaka. Bespoke orders, nationwide delivery, Cash on Delivery.", "AUREN — হোম": "AUREN — Home", "AUREN-এ কেনাকাটার শর্তাবলি — দাম, অর্ডার, payment, ডেলিভারি।": "AUREN terms of purchase — prices, orders, payment, delivery.", "AUREN-এর গল্প — হাজারীবাগের দুই প্রজন্মের কারিগর আর দেশের full-grain চামড়া।": "The AUREN story — two generations of Hazaribagh artisans and local full-grain leather.", "AUREN-এর গোপনীয়তা নীতি — কোন তথ্য নিই, কেন, কীভাবে রাখি।": "AUREN privacy policy — what we collect, why, and how we keep it.", "AUREN-এর ডেলিভারি চার্জ, সময়, warranty আর ফেরতের নিয়ম।": "AUREN delivery charges, timing, warranty and return policy.", "AUREN-এর সব পণ্য — নারী ও পুরুষদের ব্যাগ, accessories আর জুতা। ধরন, দাম আর জনপ্রিয়তা অনুযায়ী খুঁজুন।": "All AUREN products — women's and men's bags, accessories and shoes. Browse by type, price and popularity.", "AUREN-এর সব ব্যাগ আর জুতা full-grain চামড়ায় বানানো (demo)।": "All AUREN bags and shoes are made from full-grain leather (demo).", "AUREN-এর সাথে যোগাযোগ — ফোন, WhatsApp, ইমেইল বা atelier showroom।": "Contact AUREN — phone, WhatsApp, email or the atelier showroom.", "About — আমাদের গল্প": "About — our story", "Bespoke request দিন": "Request bespoke", "Bespoke অর্ডার": "Bespoke order", "Bespoke কী?": "What is bespoke?", "Bespoke — নিজের মাপে | AUREN (Demo)": "Bespoke — made to measure", "Bifold ওয়ালেট": "Bifold Wallet", "Blake stitch — sole বদলানো যায়": "Blake stitch — the sole can be replaced", "Briefcase / অফিস ব্যাগ": "Briefcase / office bag", "Cart এখনো খালি।": "Your cart is still empty.", "Cart খালি —": "Your cart is empty —", "Cart খুলুন": "Open cart", "Cart বন্ধ করুন": "Close cart", "Cart-এ যোগ করুন": "Add to cart", "Cash on Delivery, bKash, Nagad বা কার্ড (demo)।": "Cash on Delivery, bKash, Nagad or card (demo).", "Checkout করুন": "Checkout", "Checkout-এর পরে পাওয়া অর্ডার নম্বর লিখুন। Demo দেখতে লিখুন: AU-DEMO": "Enter the order number you got after checkout. For a demo, enter: AU-DEMO", "Demo bar বন্ধ করুন": "Close demo bar", "Demo template — আসল website-এ দোকানের নিজের নীতি বসবে।": "Demo template — the real website will carry the shop's own policy.", "Demo — কাল্পনিক রিভিউ": "Demo — fictional reviews", "Demo — কাল্পনিক রিভিউ; আসল website-এ ক্রেতাদের আসল রিভিউ বসবে।": "Demo — fictional reviews; the real website will show real customer reviews.", "Demo — কোনো টাকা কাটা হবে না, কোথাও কিছু পাঠানো হয় না।": "Demo — no money is charged and nothing is sent anywhere.", "Demo: আপনার রঙ, নাম আর logo-তে page কেমন লাগবে দেখুন।": "Demo: see how the page looks with your colours, name and logo.", "Derby জুতা": "Derby Shoes", "Filter মুছে দিন": "Clear filters", "Full-grain (মসৃণ)": "Full-grain (smooth)", "Full-grain, top-grain, genuine — পার্থক্য কী?": "Full-grain, top-grain, genuine — what's the difference?", "Full-grain: চামড়ার সবচেয়ে উপরের স্তর পুরোটা রাখা — সবচেয়ে মজবুত, সময়ের সাথে আরও সুন্দর হয়।": "Full-grain: the entire top layer of the hide is kept — the strongest, and it only gets better with time.", "Goodyear welt — বছরের পর বছর চলে": "Goodyear welt — lasts for years", "Logo বাছুন (PNG/JPG/SVG)": "Choose a logo (PNG/JPG/SVG)", "Meeting থেকে বিদেশ সফর — ল্যাপটপ, ফাইল আর charger আলাদা ঘরে। শক্ত গড়ন, full-grain চামড়া, খুলে ফেলা যায় এমন কাঁধের strap।": "From meetings to trips abroad — laptop, files and charger in separate compartments. Structured shape, full-grain leather, detachable shoulder strap.", "Meeting বেশি হলে structured briefcase — পরিচ্ছন্ন দেখায়।": "If you have lots of meetings, a structured briefcase — it looks sharp.", "Messenger ব্যাগ": "Messenger Bag", "Payment মাধ্যম": "Payment method", "Payment-এ যান →": "Continue to payment →", "Pebble grain (দানাদার)": "Pebble grain", "Request পাঠান": "Send request", "Saddle আকারের ছোট crossbody — brass clasp, ফোন-কার্ড-চাবি সবই ধরে। অফিস থেকে দাওয়াত, সব জায়গায় মানায়।": "A small saddle-shaped crossbody — brass clasp, holds your phone, cards and keys. From the office to a dinner, it fits everywhere.", "Shipping ও Return": "Shipping & Returns", "Showroom ও workshop": "Showroom & workshop", "Sign up করুন, ১৫% ছাড় পান": "Sign up and get 15% off", "Style · পড়তে ৩ মিনিট (demo লেখা)": "Style · 3 min read (demo article)", "Style · ৩ মিনিট": "Style · 3 min", "Toiletries বা charger-cable — ভ্রমণে সব ছোট জিনিস এক জায়গায়, ভেতরে পানি-প্রতিরোধী lining।": "Toiletries or chargers and cables — all your small travel things in one place, with a water-resistant lining.", "Top-grain: উপরের স্তর একটু চেঁছে মসৃণ করা — দেখতে পরিষ্কার, কিন্তু কম টেকে।": "Top-grain: the top layer is sanded smooth — looks clean, but doesn't last as long.", "Tote / নারীদের ব্যাগ": "Tote / women's bag", "Warranty আছে?": "Is there a warranty?", "Waxed (রুক্ষ, পুরনো ধাঁচ)": "Waxed (rugged, vintage look)", "WhatsApp করুন": "WhatsApp us", "WhatsApp-এ অর্ডার করুন": "Order on WhatsApp", "WhatsApp-এ মেসেজ দিন": "Message us on WhatsApp", "brass-এর পা তলায়": "Brass feet underneath", "· অর্ডার করতে কল করুন:": "· To order, call:", "। সর্বস্বত্ব সংরক্ষিত। · Designed & developed by": ". All rights reserved. · Designed & developed by", "অন্য কিছু": "Something else", "অফিস আর অনুষ্ঠানের classic derby — মসৃণ কালো চামড়া, আরামদায়ক গড়ন।": "A classic derby for the office and occasions — smooth black leather, comfortable fit.", "অফিসের জন্য সঠিক ব্যাগ বাছাই": "Choosing the right bag for work", "অর্ডার": "Order", "অর্ডার করতে কল করুন": "To order, call", "অর্ডার করতে কল করুন:": "To order, call:", "অর্ডার ট্র্যাক": "Track order", "অর্ডার ট্র্যাক করুন": "Track your order", "অর্ডার নম্বর": "Order number", "অর্ডার নিয়ে প্রশ্ন": "Question about an order", "অর্ডার পৌঁছানো, নিশ্চিত করতে কল, আর আপনি চাইলে অফারের খবর পাঠাতে।": "To deliver your order, call to confirm it and, if you wish, send you offers.", "অর্ডার, bespoke, সাইজ বদল বা মেরামত — আমরা সাধারণত ১ ঘণ্টার মধ্যে উত্তর দিই।": "Orders, bespoke, size exchanges or repairs — we usually reply within 1 hour.", "অর্ডারের জন্য নাম, মোবাইল, ঠিকানা; newsletter-এর জন্য ইমেইল; যোগাযোগ form-এ লেখা বার্তা।": "Name, mobile and address for orders; email for the newsletter; messages written in the contact form.", "অর্ডারের পর পাঠানো নম্বরে পেমেন্ট (demo)": "Pay to the number we send after ordering (demo)", "অর্ডারের হিসাব": "Order summary", "অলিভ": "Olive", "আগের মতো": "Same as before", "আজকের AUREN": "today's AUREN", "আধুনিক পথচলার জন্য হাতে বানানো চামড়ার ব্যাগ আর জুতা। দেখুন আমাদের নতুন শীত collection।": "Handmade leather bags and shoes for modern journeys. Explore our new winter collection.", "আপনার": "Your", "আপনার AUREN Cart — পরিমাণ বদলান, তারপর checkout করুন।": "Your AUREN cart — change quantities, then check out.", "আপনার Cart": "Your cart", "আপনার brand দিয়ে দেখুন": "Try it with your brand", "আপনার browser-এই জমা থাকে, আমাদের server-এ যায় না।": "It stays in your browser, not on our server.", "আপনার অর্ডার": "Your order", "আপনার ইমেইল": "Your email", "আপনার ইমেইল ঠিকানা": "Your email address", "আপনার নাম আর logo শুধু আপনার browser-এ থাকে — কোথাও পাঠানো হয় না।": "Your name and logo stay only in your browser — nothing is sent anywhere.", "আপনার পছন্দের AUREN পণ্যগুলো এক জায়গায়।": "Your favourite AUREN products in one place.", "আপনার পণ্য": "your piece", "আপনার ব্যবসার নাম": "Your business name", "আপনার মাপ আর পছন্দের চামড়া/রঙে বানানো ব্যাগ বা জুতা। Bespoke page-এ request দিন, আমরা কল করে মাপ নেব।": "A bag or shoes made to your measurements and your choice of leather and colour. Send a request on the Bespoke page and we'll call to take measurements.", "আপনি এখানে": "You are here", "আমরা কল করে মাপ নিই (showroom-এ বা ভিডিও কলে)": "We call to take measurements (at the showroom or by video call)", "আমাদের": "Our", "আমাদের গল্প পড়ুন": "Read our story", "আমাদের প্রতিশ্রুতি": "Our promise", "আমাদের প্রতিষ্ঠাতার বাবা ৩০ বছর হাজারীবাগে জুতা বানিয়েছেন। সেই হাতের কাজ আর আধুনিক নকশা মিলিয়ে শুরু হয় AUREN।": "Our founder's father made shoes in Hazaribagh for 30 years. AUREN began by combining that handcraft with modern design.", "আমাদের সাথে": "with us", "আরও কেনাকাটা": "Keep shopping", "আরও দেখুন": "See more", "আরও ৳৫,০০০ কিনলে ডেলিভারি ফ্রি": "Spend ৳5,000 more for free delivery", "আলাদা জুতার ঘর": "Separate shoe compartment", "আসল": "Original", "ইমরান, মতিঝিল": "Imran, Motijheel", "ইমরান, মতিঝিল · যাচাই করা ক্রেতা": "Imran, Motijheel · Verified buyer", "ইমেইল": "Email", "উত্তর না পেলে কল করুন বা WhatsApp করুন।": "Can't find an answer? Call or WhatsApp us.", "উপরের হাতল + লম্বা strap": "Top handle + long strap", "উপহারের জন্য": "For gifting", "উপাদান: box-calf চামড়া": "Material: box-calf leather", "উপাদান: full-grain গরুর চামড়া, cotton twill lining": "Material: full-grain cowhide, cotton twill lining", "উপাদান: full-grain চামড়া": "Material: full-grain leather", "উপাদান: full-grain চামড়া, চামড়ার lining": "Material: full-grain leather, leather lining", "উপাদান: veg-tan চামড়া": "Material: veg-tan leather", "উপাদান: waxed চামড়া": "Material: waxed leather", "উপাদান: waxed চামড়া, canvas lining": "Material: waxed leather, canvas lining", "উপাদান: মসৃণ full-grain চামড়া": "Material: smooth full-grain leather", "এই filter-এ কোনো পণ্য পাওয়া যায়নি।": "No products match this filter.", "এই তালিকায় খুঁজুন": "Search this list", "একজন কারিগর, একটা ব্যাগ — শুরু থেকে শেষ": "One artisan, one bag — from start to finish", "এখনই কিনুন": "Buy now", "এখনো কিছু রাখেননি। পণ্যের ছবির কোণের ♡ চাপুন।": "Nothing saved yet. Tap the ♡ on a product photo.", "এর সাথে": "Goes well", "এরকম website আপনার ব্যবসার জন্য চান?": "Want a website like this for your business?", "এলাকা": "Area", "ওয়ালেট / ছোট জিনিস": "Wallet / small goods", "কখনো বদলাই না": "never change", "কথা বলুন": "Talk", "কমান": "Decrease", "কল বা SMS-এ নিশ্চিত হওয়ার পর অর্ডার প্রক্রিয়া শুরু হয়। স্টক না থাকলে জানিয়ে টাকা ফেরত দিই।": "Orders are processed after confirmation by call or SMS. If an item is out of stock, we tell you and refund the money.", "কারিগর": "artisans", "কী বলছেন": "are saying", "কী বানাতে চান": "What do you want made?", "কীভাবে payment করব?": "How do I pay?", "কীভাবে হয়": "is made", "কেন AUREN": "Why AUREN", "কেনাকাটা শুরু করুন": "Start shopping", "কেনাকাটার": "Terms of", "কোথায় আছে?": "is it?", "ক্রেতাদের কথা": "Customer voices", "ক্রেতারা": "Customers", "ক্রেতারা ফিরে আসেন": "customers come back", "খুঁজুন…": "Search…", "খোলা থাকে": "Open", "গড় rating": "Average rating", "গোপনীয়তা": "Privacy", "গোপনীয়তা নীতি": "Privacy policy", "চওড়া padded strap": "Wide padded strap", "চকলেট": "Chocolate", "চামড়া": "Leather", "চামড়া + রাবারের sole": "Leather + rubber sole", "চামড়া · পড়তে ৪ মিনিট (demo লেখা)": "Leather · 4 min read (demo article)", "চামড়া · ৪ মিনিট": "Leather · 4 min", "চামড়ার Folio": "Leather Folio", "চামড়ার sole": "Leather sole", "চামড়ার আঁশ, দাগ আর রঙে সামান্য পার্থক্য স্বাভাবিক — এটা ত্রুটি নয়, আসল চামড়ার চিহ্ন।": "Small variations in grain, marks and colour are normal — not a defect, but the sign of real leather.", "চামড়ার নমুনা আর নকশা ঠিক করে ৫০% অগ্রিম (demo)": "Leather samples and design finalised, 50% advance (demo)", "চামড়ার ব্যাগের যত্ন: ৫টা সহজ নিয়ম": "Caring for a leather bag: 5 simple rules", "চামড়ার যত্ন, চামড়া চেনা আর প্রতিদিনের style — workshop থেকে ছোট লেখা।": "Leather care, knowing your leather and everyday style — short notes from the workshop.", "চিরকালের রুচি:": "Timeless elegance:", "চুম্বকের flap": "Magnetic flap", "ছবি": "Photo", "ছাড়": "Discount", "ছোট structured satchel — হাতে ধরুন বা কাঁধে নিন, দুই রকম strap।": "A small structured satchel — carry it by hand or on the shoulder, two kinds of strap.", "জনপ্রিয়": "Popular", "জুতা": "Shoes", "জুতা (মাপে)": "Shoes (made to measure)", "জুতার সাইজ বদল": "Shoe size exchange", "জুতার সাইজ মিলবে কীভাবে?": "How do I get the right shoe size?", "ট্র্যাক করুন": "Track", "ঠিকানা": "Address", "ডেলিভারি": "Delivery", "ডেলিভারি আর": "Delivery and", "ডেলিভারি ও ফেরত": "Delivery & returns", "ডেলিভারি কত দিনে পাব?": "How long does delivery take?", "ডেলিভারি চার্জ ও সময়": "Delivery charges & timing", "ডেলিভারি চার্জ কত?": "How much is delivery?", "ডেলিভারি ফ্রি": "free delivery", "ডেলিভারির ঠিকানা": "Delivery address", "ডেলিভারির সময় খুলে দেখুন। সেলাই বা hardware-এ ত্রুটি, বা ভুল পণ্য হলে ছবি তুলে ২৪ ঘণ্টার মধ্যে জানান — বিনা খরচে বদলে দেব।": "Open the parcel at delivery. If the stitching or hardware is faulty, or the item is wrong, take a photo and tell us within 24 hours — we replace it free.", "ঢাকায় বানানো,": "Made in Dhaka,", "ঢাকায় বানানো।": "Made in Dhaka.", "ঢাকায় ১–২ দিন, বাইরে ২–৪ দিন": "Dhaka 1–2 days, outside 2–4 days", "ঢাকার বাইরে": "Outside Dhaka", "ঢাকার ভেতরে": "Inside Dhaka", "ঢাকার ভেতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিন। Bespoke অর্ডার ৩–৪ সপ্তাহ।": "Inside Dhaka 1–2 days, outside Dhaka 2–4 days. Bespoke orders 3–4 weeks.", "ঢাকার ভেতরে ৳৮০ (১–২ দিন), ঢাকার বাইরে ৳১৫০ (২–৪ দিন)। ৳৫,০০০-এর বেশি কেনাকাটায় সারাদেশে ডেলিভারি ফ্রি।": "Inside Dhaka ৳80 (1–2 days), outside Dhaka ৳150 (2–4 days). Free delivery nationwide on orders over ৳5,000.", "ঢাকার ভেতরে ৳৮০, বাইরে ৳১৫০ — ৳৫,০০০-এর বেশি হলে ফ্রি। ব্যবহার না করা পণ্য ৭ দিনে ফেরত।": "Inside Dhaka ৳80, outside ৳150 — free over ৳5,000. Unused items can be returned within 7 days.", "ঢাকার ভেতরে ৳৮০, বাইরে ৳১৫০। ৳৫,০০০-এর বেশি কেনাকাটায় ডেলিভারি ফ্রি।": "Inside Dhaka ৳80, outside ৳150. Free delivery on orders over ৳5,000.", "তথ্য দেখতে, ঠিক করতে বা মুছতে বলতে পারেন —": "You can ask us to show, correct or delete your data —", "তাঁরা": "What", "ত্রুটি বা ভুল পণ্য": "Faulty or wrong items", "দাম শুরু ব্যাগ ৳১২,০০০ আর জুতা ৳১০,০০০ থেকে (demo)।": "Prices start from ৳12,000 for bags and ৳10,000 for shoes (demo).", "দাম: কম থেকে বেশি": "Price: low to high", "দাম: বেশি থেকে কম": "Price: high to low", "দেখুন": "See", "দেশের ট্যানারির full-grain চামড়া, brass hardware আর হাতের সেলাই — সস্তা জিনিস নয়, বহু বছর চলে এমন জিনিস বানাই।": "Local full-grain leather, brass hardware and hand stitching — not cheap goods, but things that last for years.", "ধন্যবাদ! অর্ডার পেয়েছি": "Thank you! We have your order", "ধন্যবাদ! শীঘ্রই উত্তর দেব। (demo — কোথাও পাঠানো হয়নি)": "Thank you! We'll reply soon. (demo — nothing was sent)", "ধন্যবাদ! ২৪ ঘণ্টার মধ্যে কল করে মাপ নেব। (demo — কোথাও পাঠানো হয়নি)": "Thank you! We'll call within 24 hours to take measurements. (demo — nothing was sent)", "নতুন": "New", "নতুন collection আর অফারের খবর — মাসে ২টা ইমেইল।": "News of new collections and offers — 2 emails a month.", "নতুন collection দেখুন": "Shop new arrivals", "নতুন আগে": "Newest first", "নরম শুকনো কাপড়ে প্রতিদিন ধুলা মুছুন — দাগ লাগলে ঘষবেন না, চাপ দিন।": "Wipe off dust daily with a soft dry cloth — if it stains, dab, don't rub.", "নরম শুকনো কাপড়ে মুছুন, পানিতে ভেজাবেন না। ৩–৪ মাসে একবার leather conditioner দিন। ব্যবহার না করলে dust bag-এ, কাগজ ভরে রাখুন।": "Wipe with a soft dry cloth; don't soak it. Condition every 3–4 months. When not in use, keep it in the dust bag stuffed with paper.", "নাম": "Name", "নাম আর সঠিক মোবাইল নম্বর (01XXXXXXXXX) দিন।": "Enter your name and a valid mobile number (01XXXXXXXXX).", "নাম খোদাই করা বা অর্ডারে বানানো (custom) পণ্য, আর sale-এ কেনা পণ্য।": "Name-engraved or made-to-order (custom) items, and items bought on sale.", "নাম খোদাই করা যায় (৳৩০০, demo)": "Name engraving available (৳300, demo)", "নাম, মোবাইল আর বার্তা লিখুন।": "Enter your name, mobile and message.", "নাম, সঠিক মোবাইল নম্বর (01XXXXXXXXX) আর ঠিকানা দিন।": "Enter your name, a valid mobile number (01XXXXXXXXX) and address.", "নারী": "Women", "নারীদের ব্যাগ": "Women's bags", "নিচের form-এ request দিন": "Send a request using the form below", "নিজের পছন্দে": "your choice", "নিজের মাপে,": "Your measurements,", "নিজের রঙ দেখুন": "See your colours", "নিশ্চিত": "Confirm", "নিশ্চিত করুন": "Confirm", "নীতি": "policy", "নুসরাত, চট্টগ্রাম": "Nusrat, Chattogram", "নুসরাত, চট্টগ্রাম · যাচাই করা ক্রেতা": "Nusrat, Chattogram · Verified buyer", "নেভি": "Navy", "পছন্দের তালিকা": "Wishlist", "পড়ুন →": "Read →", "পণ্য": "products", "পণ্য খুঁজুন": "Search products", "পণ্য খুঁজুন…": "Search products…", "পণ্য দেখুন": "See products", "পণ্য দেখুন →": "See products →", "পণ্য পৌঁছেছে": "products delivered", "পণ্য বাছাই করুন": "Choose products", "পণ্য হাতে পেয়ে টাকা দিন": "Pay when you receive it", "পণ্যের তালিকা": "Product list", "পণ্যের দাম": "Items", "পথচলা": "Our journey", "পরিমাণ": "Quantity", "পাতলা bifold — ৮টা কার্ড আর নোট, পেছনের পকেটেও উঁচু হয় না।": "A slim bifold — 8 cards and cash, no bulge even in a back pocket.", "পানি-প্রতিরোধী lining": "Water-resistant lining", "পাশে elastic, পেছনে টানার loop — শীতে আর বর্ষায় সারাদিনের boot।": "Elastic sides and a pull loop at the back — an all-day boot for winter and the monsoon.", "পাশে বহনের loop": "Side carry loop", "পুরুষ": "Men", "পুরুষদের ব্যাগ": "Men's bags", "পুরো Cart দেখুন": "View full cart", "পুরো ঠিকানা": "Full address", "পুরো দিনের একটা ব্যাগ — ল্যাপটপ, পানির বোতল আর দিনের সব জিনিস। হাতে বা কাঁধে।": "One bag for the whole day — laptop, water bottle and everything else. By hand or on the shoulder.", "পুরো নাম": "Full name", "প্রতিটা পণ্য কাপড়ের dust bag আর শক্ত উপহারের বাক্সে।": "Every item comes in a cloth dust bag and a sturdy gift box.", "প্রতিদিন সকাল ১০টা – রাত ৮টা": "Every day 10 AM – 8 PM", "প্রধান মেনু": "Main menu", "প্রয়োগ": "Apply", "প্রশ্নোত্তর": "FAQ", "প্রিমিয়াম চামড়ার ব্যাগ ও জুতা — Leather Shop | AUREN (Demo)": "Premium Leather Bags & Shoes — Leather Shop | AUREN (Demo)", "ফেরত": "Returns", "ফেরত দেওয়া যায়?": "Can I return an item?", "ফেরত বা বদল": "Return or exchange", "ফেরতের নিয়ম": "Return policy", "বন্ধ করুন": "Close", "বহু বছর চলে": "built to last", "বহু বছর চলে।": "built to last.", "বাছাই করা": "Featured", "বাজেট": "Budget", "বাড়ান": "Increase", "বাড়ি ১৪, রোড ৭ (demo), ধানমন্ডি, ঢাকা-১২০৫": "House 14, Road 7 (demo), Dhanmondi, Dhaka-1205", "বাড়ি, রোড, এলাকা, জেলা": "House, road, area, district", "বাবার workshop থেকে": "From father's workshop", "বারগান্ডি": "Burgundy", "বার্তা": "Message", "বার্তা পাঠান": "Send message", "বিশেষ নির্দেশনা": "Special instructions", "বিষয়": "Subject", "বিস্তারিত": "Details", "বিস্তারিত (মাপ, নামের অক্ষর, কবে লাগবে)": "Details (measurements, initials, when you need it)", "বৃষ্টিতে ভিজলে ভেতরে কাগজ ভরে ঘরের বাতাসে শুকান — রোদ বা hair dryer নয়।": "If it gets wet in the rain, stuff it with paper and air-dry indoors — no sun or hair dryer.", "বেস্ট সেলার": "Best seller", "ব্যবহার না করলে dust bag-এ রাখুন, প্লাস্টিকে নয়।": "When not in use, keep it in the dust bag, not in plastic.", "ব্যবহার না করা পণ্য সহজে ফেরত": "Easy returns on unused items", "ব্যবহার না করা পণ্য ৭ দিনের মধ্যে। Bespoke আর নাম খোদাই করা পণ্য ফেরত হয় না।": "Unused items within 7 days. Bespoke and name-engraved items are non-returnable.", "ব্যবহার না করা, আসল বাক্সে থাকা পণ্য ৭ দিনের মধ্যে ফেরত দেওয়া যায়। টাকা ৩–৫ কর্মদিবসে bKash/Nagad বা ব্যাংকে ফেরত।": "Unused items in their original box can be returned within 7 days. Refunds in 3–5 working days to bKash/Nagad or bank.", "ব্যাগের মাপ আর ভেতরের ঘর, চামড়া আর রং, নামের অক্ষর — অথবা পায়ের মাপে বানানো জুতা।": "Bag size and compartments, leather and colour, initials — or shoes made to the measure of your feet.", "ব্যাগের মাপ, চামড়া, রং, নামের অক্ষর — অথবা পায়ের মাপে বানানো জুতা। ৩–৪ সপ্তাহে তৈরি।": "Bag size, leather, colour, initials — or shoes made to the measure of your feet. Ready in 3–4 weeks.", "ভারী জিনিস দিয়ে লম্বা সময় ঝুলিয়ে রাখবেন না — হাতল টেনে যায়।": "Don't hang it with heavy things inside for long — the handles stretch.", "ভেতরে zip পকেট": "Inner zip pocket", "ভেতরে zip পকেট আর ল্যাপটপ sleeve (১৪″)": "Inner zip pocket and laptop sleeve (14″)", "ভ্রমণের ব্যাগ": "Travel bag", "মানাবে": "with it", "মাপ / সাইজ": "Size", "মাপ বা সাইজ": "Size", "মাপ: ১১.৫ × ৯ সেমি": "Size: 11.5 × 9 cm", "মাপ: ২২ × ১৭ × ৭ সেমি": "Size: 22 × 17 × 7 cm", "মাপ: ২৪ × ১৮ × ৯ সেমি": "Size: 24 × 18 × 9 cm", "মাপ: ২৪ × ১৮ সেমি": "Size: 24 × 18 cm", "মাপ: ২৬ × ১৫ × ১০ সেমি": "Size: 26 × 15 × 10 cm", "মাপ: ৩৬ × ২৮ × ১০ সেমি": "Size: 36 × 28 × 10 cm", "মাপ: ৪০ × ২৯ × ১০ সেমি": "Size: 40 × 29 × 10 cm", "মাপ: ৪০ × ৩০ × ১৪ সেমি": "Size: 40 × 30 × 14 cm", "মাপ: ৫০ × ২৮ × ২৫ সেমি (৪০ লিটার)": "Size: 50 × 28 × 25 cm (40 litres)", "মূল রঙ": "Main colour", "মেনু খুলুন": "Open menu", "মেরামত": "Repairs", "মোট": "Total", "মোবাইল নম্বর": "Mobile number", "মোবাইল মেনু": "Mobile menu", "যত্ন": "Care", "যত্ন · পড়তে ৫ মিনিট (demo লেখা)": "Care · 5 min read (demo article)", "যত্ন · ৫ মিনিট": "Care · 5 min", "যত্ন নেওয়ার নিয়ম": "Care instructions", "যা আমরা": "What we", "যা ফেরত হয় না": "Non-returnable items", "যাচাই করা ক্রেতা (demo — কাল্পনিক রিভিউ)": "Verified buyer (demo — fictional review)", "যে কারণে": "Why", "যেমন AU-12345": "e.g. AU-12345", "যেমন: উপহারের বাক্সে দিন, ওয়ালেটে নাম খোদাই: RAFI": "e.g. Put it in a gift box, engrave the wallet: RAFI", "যেমন: ১৬″ ল্যাপটপের briefcase, ভেতরে ২টা ফাইলের ঘর, অক্ষর: R.A.": "e.g. a briefcase for a 16″ laptop, 2 file compartments inside, initials: R.A.", "যোগাযোগ": "Contact", "যোগাযোগ করুন": "Contact us", "রং": "Colour", "রং: প্রথম ব্যাগ হলে cognac বা dark brown — সব পোশাকে মানায়।": "Colour: for a first bag, cognac or dark brown — goes with everything.", "রঙ": "Colour", "রঙ ও brand": "Colours & brand", "রঙ ও brand বদলে দেখুন": "Try your colours & brand", "রঙ বদলান": "Change colour", "রঙ:": "Colour:", "রাবারের grip sole": "Rubber grip sole", "রিকশা, বাস বা মোটরসাইকেল — কাঁধে আড়াআড়ি, হাত খালি। ১৩″ ল্যাপটপ ধরে।": "Rickshaw, bus or motorbike — across the shoulder, hands free. Holds a 13″ laptop.", "রিকশা-বাসে যাতায়াত হলে কাঁধে আড়াআড়ি messenger সবচেয়ে আরামদায়ক।": "If you commute by rickshaw or bus, a cross-body messenger is the most comfortable.", "রিভিউ": "Reviews", "লম্বা করা যায় এমন strap (১০৫–১২৫ সেমি)": "Adjustable strap (105–125 cm)", "ল্যাপটপের মাপ আগে দেখুন — ১৪″ না ১৬″।": "Check your laptop size first — 14″ or 16″.", "শর্তাবলি": "Terms", "শীঘ্রই আসছে": "Coming soon", "শীত ২০২৬ Collection": "Winter 2026 Collection", "শুধু courier-এর সাথে ডেলিভারির জন্য দরকারি তথ্য। কখনো বিক্রি করি না।": "Only what the courier needs to deliver. We never sell it.", "শুরুর কথা": "How it began", "সংখ্যায় AUREN": "AUREN in numbers", "সব": "All", "সব দাম টাকায়, ভ্যাটসহ। অফার আর coupon-এর মেয়াদ সীমিত।": "All prices in taka, VAT included. Offers and coupons are time-limited.", "সব পণ্য": "All products", "সব পণ্য দেখুন →": "See all products →", "সর্বোচ্চ দাম": "Max price", "সাইজ EU ৪০–৪৪। না মিললে ৭ দিনের মধ্যে বিনা খরচে বদলে দিই (ব্যবহার না করা থাকলে)।": "Sizes EU 40–44. If it doesn't fit, we exchange it free within 7 days (if unworn).", "সাইজ: ৪০–৪৪ (EU)": "Size: 40–44 (EU)", "সাজান": "Sort", "সাধারণ": "Frequently asked", "সামিয়া, বনানী": "Samia, Banani", "সামিয়া, বনানী · যাচাই করা ক্রেতা": "Samia, Banani · Verified buyer", "সারাদেশে ডেলিভারি": "Nationwide delivery", "সেলাই আর hardware-এ (demo)": "On stitching and hardware (demo)", "সেলাই আর hardware-এ ১ বছর, জুতার sole-এ ৬ মাস (demo)।": "1 year on stitching and hardware, 6 months on shoe soles (demo).", "সেলাই আর hardware-এ ১ বছরের warranty (demo) — বিনা খরচে মেরামত।": "1-year warranty on stitching and hardware (demo) — free repairs.", "স্টক শেষ": "Out of stock", "স্টক শেষ — শীঘ্রই আসছে। কল করে আগাম বুক করতে পারেন।": "Out of stock — coming soon. Call to pre-book.", "স্লেট": "Slate", "হাইলাইট": "Highlights", "হাজারীবাগের দুই প্রজন্মের কারিগর, দেশের ট্যানারির full-grain চামড়া আর হাতের সেলাই — প্রতিটা AUREN পণ্য বছরের পর বছর ব্যবহারের জন্য।": "Two generations of Hazaribagh artisans, full-grain leather from local tanneries and hand stitching — every AUREN piece is made to be used for years.", "হাতে বানানো full-grain চামড়ার ব্যাগ, accessories আর জুতা — নারী ও পুরুষ দুজনের জন্য।": "Handmade full-grain leather bags, accessories and shoes — for women and men.", "হাতে সেলাই": "Hand-stitched", "হাতে সেলাই করা penny loafer — নরম চামড়ার ভেতর, প্রথম দিন থেকেই আরাম।": "A hand-stitched penny loafer — soft leather lining, comfortable from day one.", "হাতে সেলাই করা হাতল": "Hand-stitched handles", "হিসাব": "Summary", "হোম": "Home", "১ ঘণ্টার মধ্যে কল করে নিশ্চিত করব। (demo — কোথাও পাঠানো হয়নি)": "We'll call to confirm within 1 hour. (demo — nothing was sent)", "১ বছরের warranty": "1-year warranty", "১ বছরের warranty (demo)": "1-year warranty (demo)", "১. কোন তথ্য নিই": "1. What we collect", "১. দাম": "1. Prices", "১৩″ ল্যাপটপ sleeve": "13″ laptop sleeve", "১৪ ইঞ্চি": "14 inch", "১৪″ বা ১৬″ ল্যাপটপ sleeve": "14″ or 16″ laptop sleeve", "১৬ ইঞ্চি": "16 inch", "১–২ দিনে ডেলিভারি": "Delivery in 1–2 days", "২. অর্ডার নিশ্চিতকরণ": "2. Order confirmation", "২. কেন নিই": "2. Why we collect it", "২টা ছোট ধাপ — ঠিকানা আর payment। অর্ডার করতে কল করুন:": "2 short steps — address and payment. To order, call:", "২০১৬ সালে একটা ছোট workshop থেকে শুরু (demo) — আজ ৩২ জন কারিগর।": "Started in 2016 in a small workshop (demo) — today 32 artisans.", "২–৩ দিনের ভ্রমণের holdall — জুতার আলাদা ঘর, padded কাঁধের strap।": "A holdall for 2–3 day trips — separate shoe compartment, padded shoulder strap.", "২–৪ দিনে ডেলিভারি": "Delivery in 2–4 days", "৩. কার সাথে শেয়ার করি": "3. Who we share it with", "৩. প্রাকৃতিক চামড়া": "3. Natural leather", "৩–৪ মাসে একবার leather conditioner দিন, ১ ঘণ্টা শুকিয়ে পালিশ করুন।": "Apply leather conditioner every 3–4 months, let it dry for an hour, then buff.", "৩–৪ সপ্তাহে তৈরি, বাড়িতে ডেলিভারি": "Ready in 3–4 weeks, delivered to your door", "৪ ধাপে": "4 steps to", "৪. Cart ও পছন্দের তালিকা": "4. Cart & wishlist", "৪. ডেলিভারি ও ফেরত": "4. Delivery & returns", "৪টা কার্ড slot, passport পকেট": "4 card slots, passport pocket", "৫. আপনার অধিকার": "5. Your rights", "৭ দিনে ফেরত": "7-day returns", "৭ দিনে সহজ ফেরত": "Easy 7-day returns", "৮টা কার্ড slot, ২টা নোটের ঘর": "8 card slots, 2 note compartments", "৳৫,০০০-এর বেশি কেনাকাটায়": "On orders over ৳5,000:", "“Bespoke loafer বানিয়েছি — পায়ের মাপ নিয়ে ৩ সপ্তাহে দিল, একদম মাপমতো।”": "“I had bespoke loafers made — they took my measurements and delivered in 3 weeks, a perfect fit.”", "“Briefcase-টা দুই বছর ধরে প্রতিদিন অফিসে নিচ্ছি — রং আরও সুন্দর হয়েছে, সেলাই একটুও ঢিলা হয়নি।”": "“I've taken the briefcase to the office every day for two years — the colour has only got better and the stitching hasn't loosened at all.”", "“Genuine leather”: নামে ভালো শোনালেও সাধারণত নিচের স্তরের, কম দামি চামড়া।": "“Genuine leather”: sounds good, but usually means lower-layer, cheaper leather.", "“Tote-এর মান চমৎকার, ডেলিভারি দ্রুত। ভেতরের পকেট আরেকটা থাকলে ভালো হতো।”": "“The tote's quality is excellent and delivery was fast. One more inside pocket would have been nice.”", "← Cart-এ ফিরুন": "← Back to cart", "← ঠিকানা": "← Address", "← সব লেখা": "← All articles", "♡ চাপলে পণ্য এখানে জমা থাকে — পরে কিনতে পারবেন।": "Tap ♡ to save products here — buy them later.", "✓ স্টকে আছে": "✓ In stock", "📍 বাড়ি ১৪, রোড ৭ (demo), ধানমন্ডি, ঢাকা-১২০৫": "📍 House 14, Road 7 (demo), Dhanmondi, Dhaka-1205", "📦 অর্ডার ট্র্যাক করুন": "📦 Track your order", "🔐 Admin panel-এ অর্ডারটা দেখুন →": "🔐 See this order in the admin panel →", "🔐 Admin panel-এ দেখুন →": "🔐 See it in the admin panel →", "Brass রঙের কাটলারি সেট (১৬ পিস)": "Brass-tone cutlery set (16 pcs)", "Cash on Delivery, bKash বা Nagad — যেটা সুবিধা।": "Cash on Delivery, bKash or Nagad — whichever suits you.", "Checkout-এ এই code লিখুন — হাতে বানানো যেকোনো পণ্যে প্রযোজ্য।": "Enter this code at checkout — valid on any handmade product.", "Checkout-এর পরে পাওয়া অর্ডার নম্বর লিখুন। Demo দেখতে লিখুন: MR-DEMO": "Enter the order number you got after checkout. For a demo, enter: MR-DEMO", "Corporate / বিয়ের উপহার": "Corporate / wedding gifts", "Corporate gift (২০+): নাম লেখা কার্ড আর বিশেষ দাম": "Corporate gifts (20+): name cards and special pricing", "Corporate gift-এর জন্য কল করুন": "Call for corporate gifts", "Corporate বা বিয়ের উপহারের জন্য অনেকগুলো নেওয়া যায়?": "Can I order in bulk for corporate or wedding gifts?", "Forest stoneware প্লেট সেট": "Forest stoneware plate set", "Gift সেট": "Gift sets", "Microwave ও dishwasher safe": "Microwave and dishwasher safe", "Microwave ও dishwasher-এ ব্যবহার করা যায়": "Safe for microwave and dishwasher", "Microwave, oven (২০০°C) ও dishwasher safe": "Microwave, oven (200°C) and dishwasher safe", "AUREN নিয়ে সাধারণ প্রশ্ন — ডেলিভারি, চার্জ, ভাঙা পণ্য, payment, ফেরত।": "AUREN FAQ — delivery, charges, broken items, payment, returns.", "AUREN — দেশি কারিগরের হাতে বানানো মগ, প্লেট, ডিনার সেট, মাটি আর কাঠের তৈজসপত্র। সারাদেশে ডেলিভারি, Cash on Delivery।": "AUREN — mugs, plates, dinner sets, clay and wooden tableware handmade by Bangladeshi artisans. Nationwide delivery, Cash on Delivery.", "AUREN-এর গল্প — বাংলাদেশের কুমার আর কারিগরদের হাতে বানানো তৈজসপত্র, ন্যায্য মজুরিতে।": "The AUREN story — tableware handmade by Bangladeshi potters and artisans, at fair wages.", "AUREN-এর ডেলিভারি চার্জ, সময়, ভাঙা পণ্য বদল আর ফেরতের নিয়ম।": "AUREN delivery charges, timing, broken-item replacement and return rules.", "AUREN-এর সব পণ্য — মগ, প্লেট, ডিনার সেট, বাটি, গ্লাস, মাটির জিনিস। category, দাম আর জনপ্রিয়তা অনুযায়ী খুঁজুন।": "All AUREN products — mugs, plates, dinner sets, bowls, glassware, clay pieces. Browse by category, price and popularity.", "AUREN-এর সাথে যোগাযোগ — ফোন, WhatsApp, ইমেইল বা showroom।": "Contact AUREN — phone, WhatsApp, email or showroom.", "Mustard enamel ডাচ ওভেন": "Mustard enamel Dutch oven", "Plastic-মুক্ত packaging": "Plastic-free packaging", "Ribbed গ্লাস সেট ও জগ": "Ribbed glass set & jug", "Sage মাটির মগ": "Sage clay mug", "Subscribe করুন": "Subscribe", "। সর্বস্বত্ব সংরক্ষিত।": ". All rights reserved.", "অর্ডার, corporate gift বা যেকোনো প্রশ্ন — আমরা সাধারণত ১ ঘণ্টার মধ্যে উত্তর দিই।": "Orders, corporate gifts or any question — we usually reply within 1 hour.", "আপনার টেবিলে": "to your table", "আমকাঠের সার্ভিং প্লেটার": "Mango-wood serving platter", "আমকাঠের হাতলওয়ালা প্লেটার — পিঠা, স্ন্যাকস বা পনির পরিবেশনে। প্রতিটার কাঠের আঁশ আলাদা।": "A mango-wood platter with handles — for pitha, snacks or cheese. Every piece has its own grain.", "আমাদের গল্প": "Our story", "উপহার দেওয়া হয়": "gifted", "উপহার সেবা": "Gift services", "উপহারে দিন": "Gift", "উপহারের পছন্দ": "Gift favourites", "উপহারের বাক্সে": "in a gift box", "উপাদান: ceramic, হাতে আঁকা নকশা": "Material: ceramic, hand-painted pattern", "উপাদান: enameled cast iron": "Material: enameled cast iron", "উপাদান: fine porcelain, ২৪ ক্যারেট রঙের রিম": "Material: fine porcelain, 24-carat-tone rim", "উপাদান: lead-free মোটা কাচ": "Material: thick lead-free glass", "উপাদান: stoneware মাটি, food-safe glaze": "Material: stoneware clay, food-safe glaze", "উপাদান: stoneware, chip-resistant": "Material: stoneware, chip-resistant", "উপাদান: stoneware, ম্যাট glaze": "Material: stoneware, matte glaze", "উপাদান: আমকাঠ, food-safe oil": "Material: mango wood, food-safe oil", "উপাদান: পোড়ামাটি (terracotta)": "Material: terracotta", "উপাদান: পোড়ামাটি, ভেতরে glaze": "Material: terracotta, glazed inside", "উপাদান: প্রাকৃতিক বাঁশ, food-safe coating": "Material: natural bamboo, food-safe coating", "উপাদান: ১৮/১০ stainless steel, PVD রঙ": "Material: 18/10 stainless steel, PVD colour", "একটু শিল্প": "a little art", "ওয়াইন": "Wine", "কারিগর পরিবার": "artisan families", "কারিগরের হাত": "the artisan's hand", "কারুকাজ বাঁচাতে": "To keep crafts alive", "কী": "What are you", "কুমারের চাকা থেকে আপনার খাবার টেবিলে — মাটি, কাঠ আর ceramic-এর তৈজসপত্র, যত্নে বানানো আর নিরাপদে পৌঁছানো।": "From the potter's wheel to your dining table — clay, wood and ceramic tableware, made with care and delivered safely.", "কুমারের চাকায় হাতে বানানো ৩৫০ ml মগ। ম্যাট glaze, হাতে ধরতে আরামের গোল হাতল — সকালের চা বা কফির জন্য।": "A 350 ml mug handmade on a potter's wheel. Matte glaze and a round, comfortable handle — for morning tea or coffee.", "কেনাকাটা": "Shop", "খুঁজছেন?": "looking for?", "গ্যাস, ইলেকট্রিক, induction আর oven-এ চলে": "Works on gas, electric, induction and in the oven", "গ্লাস ও জগ": "Glasses & jugs", "চারকোল": "Charcoal", "ছিট-ছিট glaze-এর গাঢ় সবুজ ডিনার প্লেট — ভাত-তরকারি থেকে পাস্তা, সব খাবারে সুন্দর দেখায়।": "Dark green speckled-glaze dinner plates — rice and curry or pasta, every meal looks good on them.", "ছোট": "Small", "জেলায় পৌঁছেছি": "districts reached", "টিল": "Teal", "টেরাকোটা জগ ও ২টা কাপ": "Terracotta jug & 2 cups", "ডেলিভারি নেওয়ার সময় খুলে দেখুন। ভাঙা থাকলে ছবি তুলে ২৪ ঘণ্টার মধ্যে জানালে বিনা খরচে বদলে দিই।": "Open the parcel at delivery. If anything is broken, take a photo and tell us within 24 hours — we replace it free.", "ডেলিভারি হওয়া অর্ডার": "orders delivered", "ডেলিভারির সময় খুলে দেখুন। ভাঙা বা ভুল হলে ছবি তুলে ২৪ ঘণ্টার মধ্যে জানান — বিনা খরচে বদলে দেব।": "Open the parcel at delivery. If an item is broken or wrong, take a photo and tell us within 24 hours — we replace it free.", "ঢাকনাসহ, ১০ বছরের enamel ওয়ারেন্টি (demo)": "With lid, 10-year enamel warranty (demo)", "ঢাকার ভেতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিন। অর্ডার নিশ্চিত হলে SMS-এ tracking নম্বর পাঠাই।": "Inside Dhaka 1–2 days, outside Dhaka 2–4 days. Once the order is confirmed we SMS you a tracking number.", "ঢাকার ভেতরে ৳৮০ (১–২ দিন), ঢাকার বাইরে ৳১৫০ (২–৪ দিন)। ৳৩,০০০-এর বেশি কেনাকাটায় সারাদেশে ডেলিভারি ফ্রি।": "Inside Dhaka ৳80 (1–2 days), outside Dhaka ৳150 (2–4 days). Free delivery nationwide on orders over ৳3,000.", "ঢাকার ভেতরে ৳৮০, বাইরে ৳১৫০ — ৳৩,০০০-এর বেশি হলে ফ্রি। ব্যবহার না করা পণ্য ৭ দিনে ফেরত।": "Inside Dhaka ৳80, outside ৳150 — free over ৳3,000. Unused items can be returned within 7 days.", "ঢাকার ভেতরে ৳৮০, বাইরে ৳১৫০। ৳৩,০০০-এর বেশি কেনাকাটায় ডেলিভারি ফ্রি।": "Inside Dhaka ৳80, outside ৳150. Free delivery on orders over ৳3,000.", "তানভীর, রাজশাহী": "Tanvir, Rajshahi", "তানভীর, রাজশাহী · যাচাই করা ক্রেতা": "Tanvir, Rajshahi · Verified buyer", "দেশি কাঠমিস্ত্রির হাতে তৈরি": "Made by local woodworkers", "দেশি কারিগর": "Local artisans", "দেশি কারিগরের হাতে বানানো মাটি, কাঠ আর ceramic-এর তৈজসপত্র — আপনার টেবিলের জন্য।": "Clay, wood and ceramic tableware handmade by Bangladeshi artisans — for your table.", "দেশি কারিগরের হাতে, প্রতিটা আলাদা": "Made by local artisans, each one unique", "নতুন collection আর অফার আগে জানুন": "Hear about new collections and offers first", "নতুন এসেছে": "Just arrived", "নাদিয়া, উত্তরা": "Nadia, Uttara", "নাদিয়া, উত্তরা · যাচাই করা ক্রেতা": "Nadia, Uttara · Verified buyer", "নাম লেখা বা অর্ডারে বানানো (custom) পণ্য, আর sale-এ কেনা পণ্য।": "Personalised or made-to-order (custom) items, and items bought on sale.", "নিরাপদ packaging, ঝুঁকি আমাদের": "Safe packaging, the risk is ours", "নিরাপদ packaging, ভাঙলে বদলে দিই": "Safe packaging, broken items replaced", "নিরাপদ ৩ স্তরের packaging": "Safe 3-layer packaging", "নীল-সাদা হাতে আঁকা বাটি": "Blue-and-white hand-painted bowl", "পথে ভাঙলে বিনা খরচে বদল": "Free replacement if broken in transit", "পথে ভেঙে গেলে কী হবে?": "What if something breaks in transit?", "পরিবেশবান্ধব": "Eco-friendly", "পানি দিয়ে তাজা ফুলও রাখা যায়": "Holds water for fresh flowers too", "প্রতিটা পণ্য bubble wrap, কাগজ আর শক্ত বাক্সে — ৩ স্তরে।": "Every item is packed in bubble wrap, paper and a sturdy box — 3 layers.", "প্রতিটা পণ্য কারিগরের হাতে বানানো, আমাদের টিম মান যাচাই করে, তারপর ৩ স্তরের packaging-এ আপনার কাছে পৌঁছায়।": "Every item is handmade by an artisan, checked by our team, then reaches you in 3-layer packaging.", "প্রতিটার নকশা সামান্য আলাদা": "Each pattern is slightly different", "প্রতিদিনের টেবিলে": "Everyday tables,", "প্রথম অর্ডারে": "on your first order", "প্রথম অর্ডারের অফার": "First-order offer", "প্রথম কেনাকাটায় ১৫% ছাড়": "15% off your first purchase", "প্রথম ব্যবহারের আগে ২ ঘণ্টা পানিতে ভিজিয়ে রাখুন": "Soak in water for 2 hours before first use", "প্রাকৃতিক বাঁশের তিন মাপের বাটি — সালাদ, ফল বা শুকনো খাবার পরিবেশনে। হালকা আর টেকসই।": "Natural bamboo bowls in three sizes — for salad, fruit or dry snacks. Light and durable.", "প্লেট ও ডিনার সেট": "Plates & dinner sets", "ফ্রি মোড়ক": "Free wrapping", "বগুড়া, ধামরাই আর পটুয়াখালীর ৪০+ কারিগর পরিবারের সাথে কাজ করি (demo)। প্রতিটা অর্ডারে তাঁদের ন্যায্য মজুরি নিশ্চিত হয়।": "We work with 40+ artisan families in Bogura, Dhamrai and Patuakhali (demo). Every order ensures they earn a fair wage.", "বগুড়ার কুমারদের হাতে বানানো মাটির জগ — পানি প্রাকৃতিকভাবে ঠান্ডা রাখে। সাথে মিলিয়ে ২টা কাপ।": "A clay jug handmade by Bogura potters — keeps water naturally cool. With 2 matching cups.", "বড়": "Large", "বাঁশের বাটি সেট (৩টা)": "Bamboo bowl set (3)", "বাক্স, কার্ড আর": "Box, card and", "বাটি ও পরিবেশন": "Bowls & serving", "বাড়ি ২১, রোড ১১ (demo), বনানী, ঢাকা-১২১৩": "House 21, Road 11 (demo), Banani, Dhaka-1213", "বিয়ে, জন্মদিন, নতুন সংসার বা corporate উপহারের জন্য হাতে বানানো crockery gift সেট।": "Handmade crockery gift sets for weddings, birthdays, new homes or corporate gifts.", "বিয়ে, জন্মদিন, নতুন সংসার বা অফিসের উপহার — সুন্দর বাক্সে, হাতে লেখা কার্ডসহ।": "For weddings, birthdays, new homes or the office — in a beautiful box, with a handwritten card.", "বেগুনি": "Purple", "বেস্ট": "Best", "ব্যবহার না করা পণ্য ৭ দিনের মধ্যে ফেরত দেওয়া যায়। বিস্তারিত Shipping ও Return page-এ।": "Unused items can be returned within 7 days. Details on the Shipping & Returns page.", "ভাঁজকাটা নকশার মোটা কাচের গ্লাস আর জগ — লেবুর শরবত থেকে পানি, সবকিছুতে।": "Thick ribbed glasses and a jug — for lemonade, water and everything in between.", "ভাঙলে বদলে দিই": "Broken? We replace it", "ভাঙা বা ভুল পণ্য": "Broken or wrong items", "ভারী cast iron-এর উপর enamel — ধীরে রান্না, বিরিয়ানি বা কষা মাংসে তাপ সমানভাবে ছড়ায়। চুলা থেকে সরাসরি টেবিলে।": "Enamel over heavy cast iron — spreads heat evenly for slow cooking, biryani or kosha mangsho. From stove straight to table.", "মগ ও কাপ": "Mugs & cups", "মগ, প্লেট, চা সেট…": "Mugs, plates, tea sets…", "মরিচা ধরে না, dishwasher safe": "Rust-free, dishwasher safe", "মাঝারি": "Medium", "মাটি থেকে": "From clay", "মাটির ও সাজসজ্জা": "Clay & décor", "মাটির গন্ধ,": "The smell of clay,", "মাটির ঘরের কর্মশালায় কুমারের চাকায় পাত্র গড়ছেন কারিগর": "An artisan shaping a pot on a potter's wheel in a mud-walled workshop", "মাটির ফুলদানি": "Clay vase", "মাটির রঙের ছোট ফুলদানি — শুকনো ফুল বা একটা কাশফুলেই টেবিল সাজান।": "A small earth-toned vase — one dried stem or a kash flower is enough to dress a table.", "মাপ / সেট": "Size / set", "মাপ বা সেট": "Size or set", "মাপ: গ্লাস ৩০০ ml, জগ ১.২ লিটার": "Size: glass 300 ml, jug 1.2 litres", "মাপ: ছোট ১৫ সেমি, বড় ২৫ সেমি": "Size: small 15 cm, large 25 cm", "মাপ: জগ ১.২ লিটার, কাপ ২০০ ml": "Size: jug 1.2 litres, cup 200 ml", "মাপ: মাঝারি ৩৬ সেমি, বড় ৪৬ সেমি": "Size: medium 36 cm, large 46 cm", "মাপ: ১৪, ১৮ আর ২২ সেমি": "Size: 14, 18 and 22 cm", "মাপ: ২.৫ বা ৪ লিটার": "Size: 2.5 or 4 litres", "মাপ: ২৪ সেমি ব্যাস, ১.৫ লিটার": "Size: 24 cm diameter, 1.5 litres", "মাপ: ২৭ সেমি ব্যাস": "Size: 27 cm diameter", "মাপ: ৩৫০ ml, উচ্চতা ৯ সেমি": "Size: 350 ml, 9 cm tall", "মাসে ২টা ইমেইল — নতুন পণ্য, অফার আর টেবিল সাজানোর আইডিয়া।": "2 emails a month — new products, offers and table-setting ideas.", "ম্যাট সোনালি রঙের stainless steel চামচ, কাঁটা আর ছুরি — ৪ জনের টেবিলের জন্য পুরো সেট।": "Matte gold-tone stainless steel spoons, forks and knives — a full set for a table of 4.", "যায় — ২০টার বেশি অর্ডারে বিশেষ দাম আর নাম লেখা gift card দিই। কল করুন।": "Yes — for orders of 20+ we offer special pricing and personalised gift cards. Give us a call.", "যেকোনো অর্ডারে ফ্রি gift wrap — checkout-এর নির্দেশনায় লিখুন": "Free gift wrap on any order — mention it in the checkout instructions", "যেমন MR-12345": "e.g. MR-12345", "যেমন: উপহার হিসেবে মুড়িয়ে দিন": "e.g. Please gift-wrap it", "রঙ আর নকশা প্রায় একই, তবে হাতে বানানো বলে প্রতিটায় সামান্য পার্থক্য থাকে — এটাই এর সৌন্দর্য।": "Colour and pattern are nearly the same, but because it is handmade each piece varies slightly — that is its beauty.", "রঙ আর মাপে সামান্য পার্থক্য স্বাভাবিক — এটা ত্রুটি নয়।": "Slight variation in colour and size is normal — it is not a defect.", "রান্নাঘর": "Kitchen", "রোদেলা কর্মশালায় কুমারের চাকায় মাটি দিয়ে পাত্র গড়ছেন একজন কারিগর": "An artisan shaping clay on a potter's wheel in a sunlit workshop", "লিখুন — ৳২০০ ছাড়।": "— get ৳200 off.", "শহরের দোকানে plastic আর আমদানি করা প্লেটের ভিড়ে আমাদের কুমারপাড়াগুলো হারিয়ে যাচ্ছিল। আমরা চেয়েছি তাঁদের কাজ আধুনিক ঘরে পৌঁছাক — সুন্দর নকশা, নিরাপদ glaze আর ন্যায্য দামে।": "Amid plastic and imported plates in city shops, our potters' villages were fading away. We wanted their work to reach modern homes — with beautiful designs, safe glazes and fair prices.", "শুকনো ফুল আর kraft কাগজে মোড়া মগসহ উপহারের বাক্স": "A gift box with mugs wrapped in kraft paper and dried flowers", "শুকনো ফুল আর kraft কাগজে মোড়া ৪টা মগসহ উপহারের বাক্স": "A gift box with 4 mugs wrapped in kraft paper and dried flowers", "সকালের রোদে হাতে বানানো প্লেট, মগ আর লিনেন ন্যাপকিন সাজানো খাবার টেবিল": "A dining table in morning sun set with handmade plates, mugs and linen napkins", "সব দেখুন →": "See all →", "সব পণ্য দেখুন": "See all products", "সব পণ্য →": "All products →", "সবচেয়ে জনপ্রিয়": "Most popular", "সবচেয়ে বেশি": "Most", "সরাসরি প্রাপকের ঠিকানায় পাঠাই, দামের কাগজ ছাড়া": "Sent straight to the recipient, without a price slip", "সহায়তা": "Help", "সাদা porcelain-এ সূক্ষ্ম সোনালি রিম — অতিথি আপ্যায়ন বা বিয়ের উপহারের জন্য। কেটলি, কাপ আর ট্রে।": "Fine gold rim on white porcelain — for guests or as a wedding gift. Teapot, cups and tray.", "সাবরিনা, ধানমন্ডি": "Sabrina, Dhanmondi", "সাবরিনা, ধানমন্ডি · যাচাই করা ক্রেতা": "Sabrina, Dhanmondi · Verified buyer", "সেটে ৪টা বা ৬টা প্লেট": "Set of 4 or 6 plates", "সেটে: টিপট, ৪ বা ৬টা কাপ ও পিরিচ, ট্রে": "Set: teapot, 4 or 6 cups and saucers, tray", "সেটে: ৪টা করে চামচ, কাঁটা, ছুরি, চা-চামচ": "Set: 4 each of spoons, forks, knives, teaspoons", "সেটে: ৬টা করে ডিনার প্লেট, সাইড প্লেট, বাটি, মগ": "Set: 6 each of dinner plates, side plates, bowls, mugs", "সেলার": "sellers", "সোনালি রিম থাকায় microwave নয়": "Not microwave safe (gold rim)", "সোনালি রিমের চা সেট": "Gold-rim tea set", "হাতে আঁকা নীল ফুলের নকশার বড় বাটি — ডাল, তরকারি বা ফ্রুট সালাদ পরিবেশনের জন্য।": "A large bowl with hand-painted blue flowers — for dal, curry or fruit salad.", "হাতে তৈরি": "Handmade", "হাতে ধুয়ে নিন": "Hand wash", "হাতে ধুয়ে নিন — dishwasher নয়": "Hand wash — not dishwasher safe", "হাতে ধুয়ে নিন, মাঝে মাঝে তেল দিন": "Hand wash, oil now and then", "হাতে বানানো": "Handmade", "হাতে বানানো · দেশি মাটি": "Handmade · local clay", "হাতে বানানো জিনিস কি একদম ছবির মতো হবে?": "Will a handmade item look exactly like the photo?", "হাতে বানানো তৈজসপত্র — Crockery Shop | AUREN (Demo)": "Handmade tableware — Crockery Shop | AUREN (Demo)", "হাতে বানানো মাটি, কাঠ আর ceramic-এর তৈজসপত্র — আপনার টেবিল, রান্নাঘর আর উপহারের জন্য।": "Handmade clay, wood and ceramic tableware — for your table, kitchen and gifts.", "হাতে বানানো — প্রতিটার রঙ সামান্য আলাদা": "Handmade — each one's colour varies slightly", "হাতে লেখা শুভেচ্ছা কার্ড": "Handwritten greeting card", "হাতের ছোঁয়া": "a handmade touch", "হারিয়ে যাওয়া": "Lost", "হালকা সাবান আর নরম স্পঞ্জ দিয়ে ধুয়ে নিন। হঠাৎ খুব গরম থেকে খুব ঠান্ডায় নেবেন না। মাটি আর কাঠের জিনিস ভিজিয়ে রাখবেন না।": "Wash with mild soap and a soft sponge. Avoid sudden changes from very hot to very cold. Do not soak clay or wooden items.", "১টা পণ্য": "1 product", "২.৫ লিটার": "2.5 litres", "২টা পণ্য": "2 products", "২০১৯ সালে ধামরাইয়ের এক কুমার পরিবারের সাথে শুরু (demo) — আজ ৪০+ কারিগর পরিবার।": "Started in 2019 with one potter family in Dhamrai (demo) — today 40+ artisan families.", "২৪ পিস ডিনার সেট": "24-piece dinner set", "৩. হাতে বানানো পণ্য": "3. Handmade products", "৩টা পণ্য": "3 products", "৪ কাপ": "4 cups", "৪ গ্লাস + জগ": "4 glasses + jug", "৪ লিটার": "4 litres", "৪টা": "Set of 4", "৬ কাপ": "6 cups", "৬ গ্লাস + জগ": "6 glasses + jug", "৬ জনের জন্য পুরো ডিনার সেট — বড় প্লেট, ছোট প্লেট, বাটি আর মগ। নতুন সংসার বা বিয়ের উপহারের সেরা পছন্দ।": "A complete dinner set for 6 — large plates, small plates, bowls and mugs. The best pick for a new home or a wedding gift.", "৬টা": "Set of 6", "৳২,০০০-এর বেশি উপহারে code": "On gifts over ৳2,000, use code", "৳৩,০০০+ ফ্রি ডেলিভারি": "Free delivery ৳3,000+", "৳৩,০০০-এর বেশি কেনাকাটায়": "On orders over ৳3,000:", "“অসাধারণ মান — মগটা হাতে নিলেই বোঝা যায় যত্ন করে বানানো। packaging-ও খুব নিরাপদ ছিল।”": "“Outstanding quality — you can feel the care the moment you hold the mug. The packaging was very safe too.”", "“ডিনার সেটটা মায়ের জন্মদিনে দিয়েছি — মা খুব খুশি। ঢাকার বাইরে ৩ দিনে পেয়েছি।”": "“I gave the dinner set to my mother on her birthday — she loved it. It arrived outside Dhaka in 3 days.”", "“রঙ ছবির মতোই, ডেলিভারি দ্রুত। শুধু বাক্সটা আরেকটু সুন্দর হলে ভালো হতো।”": "“Colours just like the photos, fast delivery. The box could have been a bit nicer.”", "📍 বাড়ি ২১, রোড ১১ (demo), বনানী, ঢাকা-১২১৩": "📍 House 21, Road 11 (demo), Banani, Dhaka-1213", "Admin panel-এ status বদলালে এখানে সাথে সাথে বদলায় (demo)।": "Change the status in the admin panel and it updates here instantly (demo).", "অর্ডারটা বাতিল করা হয়েছে। প্রশ্ন থাকলে কল করুন।": "This order was cancelled. Call us if you have questions.", "সরিয়ে দিন": "Remove", "Cart দেখুন": "View cart", "Courier-এর হাতে দেওয়া হয়েছে": "Handed to the courier", "অর্ডার পেয়েছি": "Order received", "আমরা আপনার অর্ডার পেয়েছি": "We have received your order", "এই code কাজ করছে না। চেষ্টা করুন: MATI15": "This code doesn't work. Try: MATI15", "কল করে নিশ্চিত করা হয়েছে": "Confirmed by phone", "ডেলিভারি হয়েছে": "Delivered", "ধন্যবাদ! Subscribe হয়েছে (demo — কোথাও পাঠানো হয়নি)": "Thank you! You're subscribed (demo — nothing was sent)", "নিশ্চিত হয়েছে": "Confirmed", "পছন্দের তালিকা থেকে সরানো হলো": "Removed from wishlist", "পছন্দের তালিকায় রাখুন": "Add to wishlist", "পণ্য পৌঁছে গেছে — ধন্যবাদ!": "Delivered — thank you!", "পথে আছে": "On the way", "প্যাক হয়েছে": "Packed", "প্রথম অর্ডারে ১৫% ছাড়": "15% off your first order", "ফ্রি": "Free", "মেনু বন্ধ করুন": "Close menu", "সঠিক ইমেইল ঠিকানা দিন": "Enter a valid email address", "৩ স্তরের নিরাপদ packaging": "Safe 3-layer packaging", "৳২,০০০+ কেনাকাটায় ৳২০০ ছাড়": "৳200 off on ৳2,000+", "৳৮০ থেকে": "from ৳80", "♥ পছন্দের তালিকায় রাখা হলো": "♥ Added to wishlist", "🎉 আপনি ফ্রি ডেলিভারি পাচ্ছেন": "🎉 You get free delivery", "বাতিল": "Cancelled", "Atelier দেখুন": "See the atelier", "Atelier — আমাদের গল্প": "Atelier — our story", "Atelier-এ": "At the atelier", "Checkout-এ এই code লিখুন — যেকোনো ব্যাগ, ওয়ালেট বা বেল্টে প্রযোজ্য।": "Enter this code at checkout — valid on any bag, wallet or belt.", "Checkout-এর পরে পাওয়া অর্ডার নম্বর লিখুন। Demo দেখতে লিখুন: KR-DEMO": "Enter the order number you got after checkout. For a demo, enter: KR-DEMO", "City চামড়ার Backpack": "City Leather Backpack", "Classic চামড়ার বেল্ট": "Classic Leather Belt", "Corporate gift (২০+): company logo খোদাই আর বিশেষ দাম": "Corporate gifts (20+): company logo engraving and special pricing", "Corporate উপহার": "Corporate gifts", "Crescent কাঁধের ব্যাগ": "Crescent Shoulder Bag", "Crossbody ও Mini": "Crossbody & Mini", "Drawstring Bucket ব্যাগ": "Drawstring Bucket Bag", "Dust bag-এ": "In a dust bag", "Everyday চামড়ার Tote": "Everyday Leather Tote", "AUREN চামড়ার ব্যাগ, ওয়ালেট আর বেল্টের যত্ন — পরিষ্কার, conditioner, বৃষ্টি, রাখার নিয়ম আর মেরামত।": "Care for AUREN leather bags, wallets and belts — cleaning, conditioner, rain, storage and repairs.", "AUREN নিয়ে সাধারণ প্রশ্ন — ডেলিভারি, চামড়া, payment, নাম খোদাই, warranty, ফেরত।": "AUREN FAQ — delivery, leather, payment, monogramming, warranty, returns.", "AUREN — ঢাকার কারিগরের হাতে সেলাই করা full-grain চামড়ার tote, কাঁধের ব্যাগ, ওয়ালেট আর বেল্ট। সারাদেশে ডেলিভারি, Cash on Delivery।": "AUREN — full-grain leather totes, shoulder bags, wallets and belts hand-stitched by artisans in Dhaka. Nationwide delivery, Cash on Delivery.", "AUREN-এর গল্প — ঢাকার ছোট atelier, যেখানে একজন কারিগর একটা ব্যাগ শুরু থেকে শেষ পর্যন্ত হাতে সেলাই করেন।": "The AUREN story — a small Dhaka atelier where one artisan hand-stitches each bag from start to finish.", "AUREN-এর যেকোনো ব্যাগের সেলাই আর hardware ১ বছর বিনা খরচে মেরামত করি (demo)। পরে লাগলেও কম খরচে।": "We repair the stitching and hardware of any AUREN bag free for 1 year (demo). After that, at a low cost.", "AUREN-এর সব পণ্য — tote, কাঁধের ব্যাগ, crossbody, clutch, backpack, ওয়ালেট আর বেল্ট। ধরন, দাম আর জনপ্রিয়তা অনুযায়ী খুঁজুন।": "All AUREN products — totes, shoulder bags, crossbody, clutches, backpacks, wallets and belts. Browse by type, price and popularity.", "Long Zip ওয়ালেট": "Long Zip Wallet", "Machine নয় — saddle stitch, তাই এক সুতা ছিঁড়লেও সেলাই খোলে না।": "Not by machine — saddle stitch, so even if one thread breaks, the seam holds.", "Meeting-এ পরিচ্ছন্ন দেখাতে slim briefcase — ল্যাপটপ, ফাইল আর charger আলাদা ঘরে।": "A slim briefcase for looking sharp in meetings — laptop, files and charger in separate compartments.", "Mini Crossbody ব্যাগ": "Mini Crossbody Bag", "Slim কার্ড হোল্ডার": "Slim Card Holder", "Soft Hobo ব্যাগ": "Soft Hobo Bag", "Tote ও বড় ব্যাগ": "Totes & large bags", "Tote, ওয়ালেট, বেল্ট…": "Tote, wallet, belt…", "Work ল্যাপটপ ব্যাগ": "Work Laptop Bag", "trolley-তে বসানোর strap": "Trolley sleeve strap", "অনেক দিন চলে": "built to last", "অফিস আর ছোট ভ্রমণের backpack — ল্যাপটপ sleeve, পানি-প্রতিরোধী তলা আর পিঠে আরামের padding।": "A backpack for the office and short trips — laptop sleeve, water-resistant base and a padded back.", "অর্ডার, নাম খোদাই, মেরামত বা corporate gift — আমরা সাধারণত ১ ঘণ্টার মধ্যে উত্তর দিই।": "Orders, monogramming, repairs or corporate gifts — we usually reply within 1 hour.", "অর্ধচন্দ্র আকারের নরম কাঁধের ব্যাগ — অফিস থেকে দাওয়াত, সব পোশাকে মানায়।": "A soft half-moon shoulder bag — from the office to a dinner, it goes with everything.", "অল্প leather conditioner কাপড়ে নিয়ে গোল করে লাগান, ১ ঘণ্টা শুকাতে দিন, তারপর মুছে পালিশ করুন।": "Take a little leather conditioner on a cloth, apply in circles, let it dry for an hour, then wipe and buff.", "আকার ঠিক থাকে, ভাঁজ পড়ে না": "Keeps the shape, no creases", "আপনার হাতে": "to your hands", "আসল চামড়া তো?": "Is it genuine leather?", "উপহার": "Gifts", "উপাদান: full-grain গরুর চামড়া, cotton lining": "Material: full-grain cowhide, cotton lining", "উপাদান: full-grain চামড়া, brass buckle": "Material: full-grain leather, brass buckle", "উপাদান: full-grain চামড়া, padded ভেতর": "Material: full-grain leather, padded interior", "উপাদান: নরম nappa চামড়া": "Material: soft nappa leather", "উপাদান: নরম suede-finish চামড়া": "Material: soft suede-finish leather", "উপাদান: মসৃণ চামড়া, satin lining": "Material: smooth leather, satin lining", "এক টুকরো চামড়ার মোটা বেল্ট — brass buckle, বছরের পর বছর চলে।": "A thick belt from a single piece of leather — brass buckle, lasts for years.", "একটা ব্যাগ": "A bag", "একটা ভালো ব্যাগ বছরের পর বছর সঙ্গী হয়। ঢাকার atelier-এ একজন কারিগরের হাতে শুরু থেকে শেষ পর্যন্ত সেলাই করা — দিনের পর দিন আরও সুন্দর হয়।": "A good bag stays with you for years. Hand-stitched from start to finish by one artisan in our Dhaka atelier — it gets more beautiful day by day.", "একটু যত্নে চামড়া বছরের পর বছর নতুনের মতো থাকে — আর সময়ের সাথে আরও সুন্দর হয়।": "With a little care, leather stays like new for years — and grows more beautiful with time.", "এখনই কিনুন →": "Shop now →", "ওয়ালেট ও ছোট জিনিস": "Wallets & small goods", "ওয়ালেট, কার্ড হোল্ডার আর বেল্টে নাম খোদাই — ৳৩০০ (demo)": "Name engraving on wallets, card holders and belts — ৳300 (demo)", "কাঁধে বা crossbody দুইভাবে": "Wear on the shoulder or crossbody", "কাঁধের strap ২৪ সেমি": "Shoulder drop 24 cm", "কাঁধের ব্যাগ": "Shoulder bags", "কাজ ও ভ্রমণ": "Work & travel", "কাপড়ে পানি শুষে নিন, ভেতরে কাগজ ভরে ঘরের বাতাসে শুকান। রোদ, hair dryer বা heater-এ দেবেন না।": "Blot the water with a cloth, stuff with paper and air-dry indoors. Never use sun, a hair dryer or a heater.", "কীভাবে বানাই →": "How we make it →", "কীভাবে রাখবেন": "how to store it", "কোমরের মাপ ৩২–৩৮": "Waist sizes 32–38", "খুঁজুন": "Browse", "খুলে ফেলা যায় এমন chain strap": "Detachable chain strap", "খুলে ফেলা যায় এমন কাঁধের strap": "Detachable shoulder strap", "চওড়া কাঁধের strap": "Wide shoulder strap", "চওড়া: ৩.৫ সেমি": "Width: 3.5 cm", "চামড়া থেকে": "From leather", "চামড়ার": "Leather", "চামড়ার দড়ি, ছোট ভেতরের pouch": "Leather drawstring, small inner pouch", "চামড়ার যত্নের নিয়ম": "Leather care guide", "চুম্বকের বোতাম, ভেতরে ২টা পকেট": "Magnetic closure, 2 inner pockets", "জন্মদিন, বিয়ে, ঈদ বা corporate উপহারের জন্য হাতে বানানো চামড়ার ব্যাগ, ওয়ালেট আর বেল্ট — নাম খোদাইসহ।": "Handmade leather bags, wallets and belts for birthdays, weddings, Eid or corporate gifts — with name engraving.", "জন্মদিন, বিয়ে, ঈদ বা অফিসের উপহার — উপহারের বাক্সে, হাতে লেখা কার্ড আর নাম খোদাইসহ।": "Birthdays, weddings, Eid or office gifts — in a gift box, with a handwritten card and name engraving.", "জেলায় ক্রেতা": "districts with customers", "ঝুলিয়ে নয়": "Don't hang it", "টিকে থাকে": "lasts", "টেকসই নকশা": "Timeless design", "ট্রেন্ড পেরিয়েও": "Beyond trends, it", "ঢাকার কারিগরের হাতে সেলাই করা full-grain চামড়ার ব্যাগ, ওয়ালেট আর বেল্ট — বছরের পর বছর ব্যবহারের জন্য।": "Full-grain leather bags, wallets and belts hand-stitched by Dhaka artisans — made to be used for years.", "দড়ি টেনে বন্ধ করার bucket ব্যাগ — হালকা, গোল তলা, ভেতরে অনেক জায়গা।": "A drawstring bucket bag — light, with a round base and plenty of room inside.", "দেশি ট্যানারি থেকে full-grain চামড়া বাছাই": "Selecting full-grain leather from local tanneries", "ধরন অনুযায়ী": "Shop by", "ধীরে বানানো,": "Made slowly,", "নরম ঝুলে থাকা hobo ব্যাগ — হালকা, আরামদায়ক, সারাদিন কাঁধে রাখা যায়।": "A soft, slouchy hobo bag — light, comfortable, made to be carried all day.", "নরম শুকনো কাপড়ে ধুলা মুছুন। কলমের দাগ বা তেল লাগলে সাথে সাথে শুকনো কাপড়ে চাপ দিন — ঘষবেন না।": "Wipe off dust with a soft dry cloth. If ink or oil gets on it, dab right away with a dry cloth — don't rub.", "নাম খোদাই": "name engraving", "নাম খোদাই (monogram) করা যায়?": "Can I get a name engraved (monogram)?", "নাম খোদাই / custom": "Name engraving / custom", "পকেটে রাখার পাতলা কার্ড হোল্ডার — ৬টা কার্ড আর ভাঁজ করা নোট।": "A slim pocket card holder — 6 cards and a folded note.", "পার্টি ও Clutch": "Party & clutches", "পাশ রং, পালিশ আর মান যাচাই": "Edge paint, polish and quality check", "পাশ হাতে রং করা": "Hand-painted edges", "পুরো দিনের জন্য একটাই ব্যাগ — ল্যাপটপ, পানির বোতল আর দিনের সব জিনিস ধরে। শক্ত গড়ন, নরম full-grain চামড়া।": "One bag for the whole day — holds a laptop, a water bottle and everything else. Structured shape, soft full-grain leather.", "পেছনে কার্ড পকেট": "Card pocket on the back", "প্রতি ৩–৪ মাসে": "Every 3–4 months", "প্রতিটা অর্ডারে ফ্রি উপহারের বাক্স আর dust bag": "Free gift box and dust bag with every order", "প্রতিটা ব্যাগ একজন কারিগর কাটেন, saddle stitch-এ সেলাই করেন, পাশ হাতে রং করেন — তারপর আমাদের টিম মান যাচাই করে dust bag আর বাক্সে আপনার কাছে পাঠায়।": "Each bag is cut by one artisan, saddle-stitched and edge-painted by hand — then our team checks it and sends it to you in a dust bag and box.", "প্রতিটা ব্যাগে": "In every bag", "প্রতিদিন": "Every day", "প্রতিদিনের": "Everyday", "প্রথম কেনাকাটায় ১০% ছাড়": "10% off your first purchase", "প্লাস্টিকে নয় — চামড়ার নিঃশ্বাস লাগে": "Not plastic — leather needs to breathe", "ফোন, কার্ড আর চাবি — যা লাগে শুধু সেটুকু। হাত খালি রেখে বাইরে ঘোরার জন্য।": "Phone, cards and keys — only what you need. For going out hands-free.", "বহন করার জন্যই": "Made to be", "বাজারের সস্তা ব্যাগ এক বছরেই ছিঁড়ে যায়। আমরা চেয়েছি দেশের চামড়া আর দেশের কারিগরের হাতে এমন ব্যাগ বানাতে, যা বছরের পর বছর চলবে।": "Cheap market bags tear within a year. We wanted to make bags from local leather, by local artisans, that last for years.", "বাড়ি ৮, রোড ২৭ (demo), গুলশান-১, ঢাকা-১২১২": "House 8, Road 27 (demo), Gulshan-1, Dhaka-1212", "বানানো": "carried", "বিয়ে আর দাওয়াতের জন্য ছোট clutch — সোনালি clasp, সাথে লুকানো chain strap।": "A small clutch for weddings and dinners — gold clasp with a hidden chain strap.", "বিলাসিতা": "luxury", "বৃষ্টিতে ভিজলে": "If it gets wet in the rain", "ব্যবহার না করলে": "When not in use,", "ব্যাগ": "bags", "ব্যাগ পৌঁছেছে": "bags delivered", "ভেতরে কাগজ": "Paper inside", "মাপ": "Size", "মাপ: ১০.৫ × ৭.৫ সেমি": "Size: 10.5 × 7.5 cm", "মাপ: ১৪″ বা ১৬″ ল্যাপটপ": "Size: 14″ or 16″ laptop", "মাপ: ১৯ × ১০ সেমি": "Size: 19 × 10 cm", "মাপ: ২১ × ১৪ × ৬ সেমি": "Size: 21 × 14 × 6 cm", "মাপ: ২৪ × ১৩ × ৫ সেমি": "Size: 24 × 13 × 5 cm", "মাপ: ২৬ × ২৪ × ১৬ সেমি": "Size: 26 × 24 × 16 cm", "মাপ: ৩২ × ১৮ × ৯ সেমি": "Size: 32 × 18 × 9 cm", "মাপ: ৩৬ × ৩০ × ১২ সেমি": "Size: 36 × 30 × 12 cm", "মাপ: ৩৮ × ২৯ × ১৪ সেমি": "Size: 38 × 29 × 14 cm", "মাপ: ৪২ × ৩০ × ১৩ সেমি": "Size: 42 × 30 × 13 cm", "মাসে ২টা ইমেইল — নতুন collection, অফার আর চামড়ার যত্নের টিপস।": "2 emails a month — new collections, offers and leather-care tips.", "মেরামতের জন্য যোগাযোগ করুন": "Contact us for repairs", "মোমের সুতায় saddle stitch": "Saddle stitch with waxed thread", "মৌসুমি fashion নয় — সাধারণ, পরিষ্কার নকশা যা দশ বছর পরেও পুরনো লাগবে না। চামড়া সময়ের সাথে গাঢ় হয়, আরও সুন্দর হয়।": "Not seasonal fashion — simple, clean designs that won't look dated in ten years. Leather darkens with time and only gets better.", "যত্নের নিয়ম": "Care guide", "যা টিকে থাকে": "gifts that last", "যায় — ওয়ালেট, কার্ড হোল্ডার আর বেল্টে ৳৩০০-তে (demo)। checkout-এর নির্দেশনায় লিখুন।": "Yes — on wallets, card holders and belts for ৳300 (demo). Mention it in the checkout instructions.", "যেমন KR-12345": "e.g. KR-12345", "রাখার নিয়ম": "Storage", "লম্বা করা যায় এমন strap (১১০–১৩০ সেমি)": "Adjustable strap (110–130 cm)", "লম্বা সময় ঝুলালে হাতল টেনে যায়": "Hanging for long stretches the handles", "লাগবে?": "needed?", "লিখুন — ৳৫০০ ছাড়।": "— get ৳500 off.", "শুকনো জায়গায়": "In a dry place", "সিগনেচার": "Signature", "সেলাই আর hardware-এ ১ বছরের warranty (demo)। সমস্যা হলে বিনা খরচে মেরামত করে দিই।": "1-year warranty on stitching and hardware (demo). If anything goes wrong, we repair it free.", "স্যাঁতসেঁতে আলমারিতে ছাতা পড়ে": "Damp wardrobes cause mould", "হাতে কাটা আর পাশ চাঁছা": "Hand-cut, edges skived", "হাতে বানানো চামড়ার ব্যাগ — Leather Shop | AUREN (Demo)": "Handmade leather bags — Leather Shop | AUREN (Demo)", "হাতে লেখা শুভেচ্ছা কার্ড, দামের কাগজ ছাড়া প্রাপকের ঠিকানায়": "Handwritten greeting card, sent to the recipient without a price slip", "হাতে সেলাই · Full-grain চামড়া": "Hand-stitched · Full-grain leather", "হাতে সেলাই করা full-grain চামড়ার ব্যাগ আর ছোট জিনিস — অফিস, দাওয়াত, ভ্রমণ আর উপহারের জন্য।": "Hand-stitched full-grain leather bags and small goods — for the office, dinners, travel and gifts.", "হ্যাঁ — full-grain গরুর চামড়া, দেশের ট্যানারি থেকে (demo)। প্রতিটা ব্যাগের সাথে চামড়ার কার্ড দিই।": "Yes — full-grain cowhide from a local tannery (demo). Every bag comes with a leather card.", "১২টা কার্ড slot, coin পকেট": "12 card slots, coin pocket", "১২টা কার্ড, টাকা আর ফোন — সব এক zip ওয়ালেটে।": "12 cards, cash and phone — all in one zip wallet.", "১৫″ ল্যাপটপ sleeve": "15″ laptop sleeve", "২০১৮ সালে হাজারীবাগের দুইজন কারিগর নিয়ে শুরু (demo) — আজ ২৪ জনের atelier।": "Started in 2018 in Hazaribagh with two artisans (demo) — today a 24-person atelier.", "২–৩ দিনের ভ্রমণের duffel — জুতার আলাদা ঘর আর কাঁধের padded strap।": "A duffel for 2–3 day trips — separate shoe compartment and a padded shoulder strap.", "৪টা slot + মাঝের পকেট": "4 slots + middle pocket", "৬০০+ হাতের সেলাই": "600+ hand stitches", "৳৫,০০০+ ফ্রি ডেলিভারি": "Free delivery ৳5,000+", "৳৫,০০০-এর বেশি উপহারে code": "On gifts over ৳5,000, use code", "“চামড়ার গন্ধ আর সেলাই দেখেই বোঝা যায় যত্ন করে বানানো। এক বছর ধরে প্রতিদিন tote-টা ব্যবহার করছি।”": "“You can tell from the smell of the leather and the stitching that it's made with care. I've used the tote every day for a year.”", "“বাবার জন্মদিনে ওয়ালেট আর বেল্ট দিয়েছি — বাক্স আর কার্ড দেখে বাবা খুব খুশি।”": "“I gave Dad a wallet and belt for his birthday — he loved the box and the card.”", "“রং ছবির মতোই, ডেলিভারি দ্রুত। strap-টা আরেকটু লম্বা হলে ভালো হতো।”": "“Colour just like the photos, fast delivery. The strap could be a little longer.”", "📍 বাড়ি ৮, রোড ২৭ (demo), গুলশান-১, ঢাকা-১২১২": "📍 House 8, Road 27 (demo), Gulshan-1, Dhaka-1212", "Evening Clutch": "Evening Clutch", "Weekender Duffel": "Weekender Duffel", "dust bag আর উপহারের বাক্সে": "In a dust bag and gift box", "বেইজ সোফায় বসে আছেন একজন নারী, পাশে কালো চামড়ার কাঁধের ব্যাগ": "A woman seated on a beige sofa with a black leather shoulder bag beside her", "Cream লিনেন পোশাকে একজন নারী কাঁধে cognac রঙের চামড়ার tote নিয়ে দাঁড়িয়ে": "A woman in a cream linen outfit with a cognac leather tote on her shoulder", "রোদেলা রাস্তায় হাঁটার সময় হাতে বাদামি চামড়ার tote": "Carrying a brown leather tote on a sunny city street", "কর্মশালায় সুই আর মোমের সুতা দিয়ে চামড়া সেলাই করছেন কারিগর": "An artisan stitching leather with a needle and waxed thread in the workshop", "লিনেনের উপর চামড়ার ওয়ালেট, কার্ড হোল্ডার, বেল্ট আর চাবি": "A leather wallet, card holder, belt and keys on linen", "সাদা তাকে সাজানো বিভিন্ন রঙের চামড়ার ব্যাগ": "Leather bags in different colours on a white shelf", "টিস্যু পেপার আর শুকনো ফুলসহ kraft উপহারের বাক্সে চামড়ার ব্যাগ": "A leather bag in a kraft gift box with tissue paper and dried flowers", "ঢাকার ছোট কর্মশালায় চামড়া কাটার টেবিলে কাজ করছেন কারিগর": "An artisan at the leather-cutting table in a small Dhaka workshop"}, "rx": [["^✓ Cart-এ যোগ হয়েছে: (.+)$", "✓ Added to cart: $1"], ["^আরও (\\S+) কিনলে ডেলিভারি ফ্রি$", "Spend $1 more for free delivery"], ["^(\\S+)টা পণ্য$", "$1 products"], ["^অর্ডার নিশ্চিত করুন · (\\S+)$", "Place order · $1"], ["^এই code-এর জন্য কমপক্ষে (\\S+) কেনাকাটা লাগবে$", "This code needs a minimum spend of $1"], ["^(.+) · ×(\\S+)$", "$1 · ×$2"], ["^×(\\S+)$", "×$1"], ["^(\\S+) · (Cash on Delivery|bKash|Nagad)$", "$1 · $2"], ["^(AU-\\S+) · (\\S+)$", "$1 · $2"], ["^পছন্দের তালিকায় রাখুন: (.+)$", "Add to wishlist: $1"], ["^পছন্দের তালিকা থেকে সরান: (.+)$", "Remove from wishlist: $1"], ["^Cart-এ যোগ করুন: (.+)$", "Add to cart: $1"], ["^\\((\\S+) রিভিউ, demo\\)$", "($1 reviews, demo)"], ["^· (\\S+) রিভিউ \\(demo\\)$", "· $1 reviews (demo)"], ["^(.+) \\| AUREN \\(Demo\\)$", "$1 | AUREN (Demo)"], ["^(.+?) — (.+) দাম (\\S+)। AUREN, Cash on Delivery।$", "$1 — $2 Price $3. AUREN, Cash on Delivery."], ["^মাত্র (\\S+)টা বাকি — তাড়াতাড়ি করুন$", "Only $1 left — hurry"], ["^(\\S+)% ছাড়$", "$1% off"], ["^-(\\S+)%$", "-$1%"], ["^(.+) · (.+)$", "$1 · $2"], ["^(.+) ×(\\S+)$", "$1 ×$2"], ["^✓ (.+)$", "✓ $1"], ["^(.+) \\((.+)\\)$", "$1 ($2)"], ["^Instagram post (\\S+) \\(demo\\)$", "Instagram post $1 (demo)"], ["^(.+) — AUREN Journal।$", "$1 — AUREN Journal."], ["^(.+) · পড়তে (\\S+) মিনিট \\(demo লেখা\\)$", "$1 · $2 min read (demo article)"], ["^(\\S+) মিনিট$", "$1 min"], ["^ছবি (\\S+)$", "Image $1"], ["^(\\S+) তারা$", "$1 stars"]], "blocks": {"চিরকালের রুচি: <em>AUREN চামড়া<\/em>": "Timeless elegance: <em>AUREN Leather<\/em>", "আমাদের <em>Collection<\/em>": "Our <em>Collections<\/em>", "বাছাই করা <em>পণ্য<\/em>": "Featured <em>products<\/em>", "ঢাকায় বানানো। <em>বহু বছর চলে।<\/em>": "Made in Dhaka. <em>Built to last.<\/em>", "নিজের মাপে, <em>নিজের পছন্দে<\/em>": "Your measurements, <em>your choice<\/em>", "Instagram <em>Feed<\/em>": "Instagram <em>Feed<\/em>", "যে কারণে <em>ক্রেতারা ফিরে আসেন<\/em>": "Why <em>customers come back<\/em>", "তাঁরা <em>কী বলছেন<\/em>": "What <em>they say<\/em>", "ক্রেতারা <em>কী বলছেন<\/em>": "What <em>customers say<\/em>", "এর সাথে <em>মানাবে<\/em>": "Goes well <em>with it<\/em>", "আপনার <em>Cart<\/em>": "Your <em>cart<\/em>", "অর্ডার <em>নিশ্চিত করুন<\/em>": "Place your <em>order<\/em>", "অর্ডার <em>কোথায় আছে?<\/em>": "Where is my <em>order?<\/em>", "আপনার <em>পছন্দের তালিকা<\/em>": "Your <em>wishlist<\/em>", "৪ ধাপে <em>আপনার পণ্য<\/em>": "4 steps to <em>your piece<\/em>", "ঢাকায় বানানো, <em>বহু বছর চলে<\/em>": "Made in Dhaka, <em>built to last<\/em>", "বাবার workshop থেকে <em>আজকের AUREN<\/em>": "From father's workshop <em>to today's AUREN<\/em>", "আমাদের <em>পথচলা<\/em>": "Our <em>journey<\/em>", "যা আমরা <em>কখনো বদলাই না<\/em>": "What we <em>never change<\/em>", "AUREN <em>Journal<\/em>": "AUREN <em>Journal<\/em>", "কথা বলুন <em>আমাদের সাথে<\/em>": "Talk <em>to us<\/em>", "সাধারণ <em>প্রশ্নোত্তর<\/em>": "Frequently asked <em>questions<\/em>", "ডেলিভারি আর <em>ফেরতের নিয়ম<\/em>": "Delivery and <em>returns<\/em>", "গোপনীয়তা <em>নীতি<\/em>": "Privacy <em>policy<\/em>", "কেনাকাটার <em>শর্তাবলি<\/em>": "Terms of <em>purchase<\/em>"}};
+/* BanglaAI i18n kit — বাংলা/English toggle (reusable)
+   ব্যবহার: page-এর শেষে  window.I18N = { key:"site-lang", dict:{ "বাংলা": "English", ... }, rx:[["regex","replacement"], ...] }
+   তারপর এই script। Header-এ <button data-i18n-toggle> রাখলে সেটাই toggle হয়।
+   - text node + placeholder/aria-label/alt/title + <title> + meta description বদলায়
+   - MutationObserver: JS দিয়ে পরে আসা লেখাও অনুবাদ হয়
+   - dict-এ না পেলে rx নিয়ম (সংখ্যা-সহ dynamic লেখা), তারপর বাংলা অঙ্ক → 0-9
+   - blocks: { "<heading-এর বাংলা innerHTML>": "<English HTML>" } — যেখানে টুকরো টুকরো অনুবাদে শব্দের ক্রম ভুল হয় (h1/h2/h3)
+   - মূল বাংলা WeakMap-এ রাখা থাকে, তাই আবার বাংলায় ফেরা যায়; ভাষা localStorage-এ, ?lang=en দিয়েও খোলা যায় */
+(function () {
+  const C = window.I18N || {}, D = C.dict || {}, KEY = C.key || "site-lang";
+  const RX = (C.rx || []).map(([p, r]) => [new RegExp(p), r]);
+  const BN = /[ঀ-৿]/, DIG = /[০-৯]/g;
+  const asc = s => s.replace(DIG, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+  const tr = s => {
+    const t = s.trim(); if (!t) return s;
+    let o = D[t];
+    if (o === undefined) for (const [re, r] of RX) if (re.test(t)) { o = t.replace(re, (...m) => r.replace(/\$(\d)/g, (_, i) => tr(m[+i] || ""))); break; }
+    if (o === undefined) { if (!/[০-৯]/.test(t)) return s; o = asc(t); }
+    return s.replace(t, asc(o));
+  };
+  const B = C.blocks || {}, borig = new WeakMap(), norm = h => h.replace(/\s+/g, " ").trim();
+  function doBlocks(root) {
+    if (root.nodeType !== 1) return;
+    const els = [...(root.matches("h1,h2,h3") ? [root] : []), ...root.querySelectorAll("h1,h2,h3")];
+    els.forEach(el => {
+      if (lang === "en") { if (borig.has(el)) return; const k = norm(el.innerHTML); if (B[k] !== undefined) { borig.set(el, el.innerHTML); el.innerHTML = B[k]; } }
+      else if (borig.has(el)) { el.innerHTML = borig.get(el); borig.delete(el); }
+    });
+  }
+  const orig = new WeakMap(), oattr = new WeakMap(), ATTR = ["placeholder", "aria-label", "alt", "title"];
+  let lang = "bn", busy = false;
+  const skip = el => !el || el.closest("script,style,[data-i18n-skip]");
+  function doText(n) {
+    if (skip(n.parentElement)) return;
+    if (lang === "en") {
+      const cur = n.nodeValue; if (!BN.test(cur) && !/[০-৯]/.test(cur)) return;
+      const out = tr(cur); if (out !== cur) { orig.set(n, cur); n.nodeValue = out; }
+    } else if (orig.has(n)) { n.nodeValue = orig.get(n); orig.delete(n); }
+  }
+  function doAttrs(el) {
+    if (skip(el)) return;
+    let saved = oattr.get(el);
+    ATTR.forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      if (lang === "en") { const v = el.getAttribute(a); if (!BN.test(v)) return; const o = tr(v); if (o !== v) { (saved = saved || {})[a] = v; oattr.set(el, saved); el.setAttribute(a, o); } }
+      else if (saved && a in saved) el.setAttribute(a, saved[a]);
+    });
+    if (lang === "bn") oattr.delete(el);
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    doBlocks(root);
+    if (root.nodeType !== 1) return;
+    doAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = w.nextNode())) n.nodeType === 3 ? doText(n) : doAttrs(n);
+  }
+  const meta = document.querySelector('meta[name="description"]'), T0 = document.title, M0 = meta && meta.content;
+  function apply(l) {
+    lang = l; busy = true;
+    document.documentElement.lang = l === "en" ? "en" : "bn";
+    document.title = l === "en" ? tr(T0) : T0; if (meta) meta.content = l === "en" ? tr(M0) : M0;
+    walk(document.body);
+    document.querySelectorAll("[data-i18n-toggle]").forEach(b => { b.textContent = l === "en" ? "বাং" : "EN"; b.setAttribute("aria-label", l === "en" ? "বাংলায় দেখুন" : "View in English"); b.setAttribute("lang", l === "en" ? "bn" : "en"); });
+    busy = false;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  new MutationObserver(ms => {
+    if (busy || lang !== "en") return; busy = true;
+    ms.forEach(m => m.type === "characterData" ? doText(m.target) : m.type === "attributes" ? doAttrs(m.target) : m.addedNodes.forEach(walk));
+    busy = false;
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+  document.addEventListener("click", e => { if (e.target.closest("[data-i18n-toggle]")) apply(lang === "en" ? "bn" : "en"); });
+  let start = "bn"; try { start = localStorage.getItem(KEY) || "bn"; } catch (e) {}
+  const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "bn") start = q;
+  window.I18N.set = apply;
+  apply(start);
+})();
+</script>
+<!-- THEMEKIT:START -->
+<script>
+// ThemeKit config — AUREN। brand = প্রায় কালো (বোতাম, topbar, footer), accent = caramel চামড়ার রং (offer, highlight)।
+window.THEMEKIT = {
+  site: "auren-leather",
+  demo: "AUREN (Premium Leather E-commerce)",
+  brand: { names: ["AUREN"] },
+  presets: [
+    { name: "আসল", base: true, sw: ["#2B2A28", "#8A5530"] },
+    { name: "নেভি", brand: "#15213A", accent: "#B07A45" },
+    { name: "অলিভ", brand: "#2F3324", accent: "#A9743F" },
+    { name: "বারগান্ডি", brand: "#3E1820", accent: "#B58A57" },
+    { name: "চকলেট", brand: "#3A2418", accent: "#C08A55" },
+    { name: "স্লেট", brand: "#1F2A33", accent: "#9C6A43" }
+  ],
+  custom: true,
+  map: (brand, accent, U) => {
+    const g = U.shade(brand, 12, 40), c = U.readable(U.shade(accent, 36, 55), "#FFFFFF", 4.6);
+    return {
+      "--green": g, "--ink": g, "--green2": U.shade(brand, 24, 40), "--on-green": U.textOn(g), "--char": U.shade(brand, 16, 30),
+      "--clay": c, "--clay-text": U.readable(U.shade(accent, 32, 60), "#F7F4EF", 4.8), "--clay-soft": U.shade(accent, 93, 40)
+    };
+  }
+};
+</script>
+<!-- ===== ThemeKit v2 (রঙ + আপনার brand + BanglaAI demo ribbon) — demo রঙ বদলানোর toggle (BanglaAI demo) =====
+     ব্যবহার: </body>-এর আগে প্রথমে page-এর নিজের <script>window.THEMEKIT = {...}</script>, তারপর এই পুরো block।
+     THEMEKIT = {
+       presets: [ {name:"আসল", base:true, sw:["#hex","#hex"]}, {name:"নাম", brand:"#hex", accent:"#hex"} ... ],
+       custom: true,                       // "নিজের রঙ" picker দেখাবে কিনা
+       map: (brand, accent, U) => ({ "--var": "#hex", ... })   // brand/accent থেকে page-এর সব variable
+     }
+     U (helper): U.shade(hex, L) একই রঙ নির্দিষ্ট lightness-এ, U.light(hex, pct) সাদার সাথে মেশানো,
+                 U.textOn(bg) কালো/সাদা লেখা, U.readable(hex, bg, 4.6) bg-তে পড়ার মতো করা (গাঢ় bg-তে হালকা, হালকা bg-তে গাঢ়), U.L(hex) lightness -->
+<style>
+.tk-btn{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#fff;color:#1d1d24;font:600 15px 'Hind Siliguri',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.22);cursor:pointer}
+.tk-btn:hover{transform:translateY(-2px)}
+.tk-btn .dots{display:flex}.tk-btn .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+.tk-btn .dots i:first-child{margin-left:0}
+.tk-panel{position:fixed;left:18px;bottom:78px;z-index:71;width:min(310px,calc(100vw - 36px));background:#fff;color:#1d1d24;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:16px;font:15px/1.5 'Hind Siliguri',system-ui,sans-serif}
+.tk-panel[hidden]{display:none!important}
+.tk-panel h4{margin:0;font-size:16px}
+.tk-panel p{margin:2px 0 12px;color:#5d5d6b;font-size:13px}
+.tk-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tk-sw button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:2px solid #ececf2;background:#fff;cursor:pointer;font:600 12px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24}
+.tk-sw button[aria-pressed="true"]{border-color:#1d1d24}
+.tk-sw .c{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tk-cu{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tk-cu label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border:2px solid #ececf2;border-radius:12px;padding:6px 8px;cursor:pointer}
+.tk-cu input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;flex:0 0 auto}
+.tk-cu .tk-go{grid-column:1/-1;min-height:40px;border-radius:12px;border:0;background:#1d1d24;color:#fff;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#f1f1f5;color:#1d1d24;font-size:18px;cursor:pointer}
+@media (max-width:860px){.tk-btn{bottom:86px;height:44px;padding:0 12px 0 10px}.tk-btn b{display:none}.tk-panel{bottom:140px;max-height:calc(100dvh - 170px)}}
+.tk-panel{max-height:calc(100dvh - 110px);overflow:auto}
+.tk-br{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;gap:8px}
+.tk-br h5{margin:0;font-size:14px}
+.tk-br input[type=text]{min-height:40px;border:2px solid #ececf2;border-radius:10px;padding:6px 10px;font:500 14px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24;width:100%;box-sizing:border-box}
+.tk-br .up{display:flex;align-items:center;gap:8px;border:2px dashed #d6d6e0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.tk-br .up input{position:absolute;opacity:0;width:1px;height:1px}
+.tk-br .row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.tk-br .row2 button{min-height:40px;border-radius:10px;border:0;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-br .row2 .go{background:#1d1d24;color:#fff}.tk-br .row2 .rs{background:#f1f1f5;color:#1d1d24}
+.tk-br small{color:#5d5d6b;font-size:12px}
+img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertical-align:middle;margin-right:.35em;border-radius:6px}
+[data-brand-logo].tk-has-img{background:#fff!important;overflow:hidden}
+[data-brand-logo].tk-has-img img{width:100%;height:100%;object-fit:contain}
+.bai-rib{position:relative;z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:7px 44px 7px 14px;background:#0B1533;color:#E8ECF8;font:500 14px/1.4 'Hind Siliguri',system-ui,sans-serif;text-align:center}
+.bai-rib .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,138,31,.16);border:1px solid rgba(255,138,31,.5);color:#FFB067;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}
+.bai-rib .pill b{color:#fff}.bai-rib .pill b span{color:#FF9A3D}
+.bai-rib a{color:#FFB067;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.bai-rib a.wa{display:inline-flex;align-items:center;gap:5px;background:#25D366;color:#06260F;text-decoration:none;border-radius:999px;padding:2px 12px}
+.bai-rib .rx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+@media (max-width:560px){.bai-rib{font-size:13px;padding-right:40px}.bai-rib .hide-sm{display:none}}
+</style>
+<button class="tk-btn" type="button" id="tkBtn" aria-expanded="false" aria-controls="tkPanel" aria-label="রঙ ও brand বদলে দেখুন"><span class="dots" id="tkDots"></span><b>রঙ ও brand</b></button>
+<div class="tk-panel" id="tkPanel" role="dialog" aria-label="রঙ বদলান" hidden>
+  <button class="tk-x" type="button" id="tkX" aria-label="বন্ধ করুন">×</button>
+  <h4>রঙ ও brand বদলে দেখুন</h4>
+  <p>Demo: আপনার রঙ, নাম আর logo-তে page কেমন লাগবে দেখুন।</p>
+  <div class="tk-sw" id="tkSw"></div>
+  <div class="tk-cu" id="tkCu" hidden>
+    <label>মূল রঙ<input type="color" id="tkBrand" value="#1E4A2E"></label>
+    <label>হাইলাইট<input type="color" id="tkAccent" value="#E9A21B"></label>
+    <button class="tk-go" type="button" id="tkGo">নিজের রঙ দেখুন</button>
+  </div>
+  <div class="tk-br" id="tkBr">
+    <h5>আপনার brand দিয়ে দেখুন</h5>
+    <input type="text" id="tkName" maxlength="30" placeholder="আপনার ব্যবসার নাম" aria-label="আপনার ব্যবসার নাম">
+    <label class="up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span id="tkLogoLbl">Logo বাছুন (PNG/JPG/SVG)</span><input type="file" id="tkLogo" accept="image/*"></label>
+    <div class="row2"><button class="go" type="button" id="tkBrandGo">দেখুন</button><button class="rs" type="button" id="tkBrandReset">আগের মতো</button></div>
+    <small>আপনার নাম আর logo শুধু আপনার browser-এ থাকে — কোথাও পাঠানো হয় না।</small>
+  </div>
+</div>
+<script>
+(function(){
+  const C = window.THEMEKIT; if (!C) return;
+  const $ = id => document.getElementById(id);
+  // ---- color helpers ----
+  const hex2rgb = h => { h = h.replace('#',''); if (h.length === 3) h = h.split('').map(x => x+x).join(''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)); };
+  const rgb2hex = a => '#' + a.map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const rgb2hsl = ([r,g,b]) => { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+    if (mx !== mn) { const d=mx-mn; s = l>.5 ? d/(2-mx-mn) : d/(mx+mn); h = mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4; h/=6; } return [h*360,s*100,l*100]; };
+  const hsl2hex = (h,s,l) => { s/=100; l/=100; const k = n => (n + h/30) % 12, a = s*Math.min(l,1-l); const f = n => l - a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)); return rgb2hex([f(0)*255,f(8)*255,f(4)*255]); };
+  const lum = hx => { const f = v => { v/=255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }; const [r,g,b] = hex2rgb(hx); return .2126*f(r)+.7152*f(g)+.0722*f(b); };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const U = {
+    L: hx => rgb2hsl(hex2rgb(hx))[2],
+    shade: (hx, L, sMax) => { const [h,s] = rgb2hsl(hex2rgb(hx)); return hsl2hex(h, Math.min(s, sMax || 100), L); },
+    light: (hx, pct) => { const a = hex2rgb(hx); return rgb2hex(a.map(v => 255 - (255-v)*pct/100)); },
+    mix: (a, b, pct) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v,i) => v*pct/100 + y[i]*(1-pct/100))); },
+    textOn: bg => ratio(bg,'#FFFFFF') >= ratio(bg,'#1A1A1A') ? '#FFFFFF' : U.shade(bg, 9, 70),
+    readable: (hx, bg, need) => { let [h,s,l] = rgb2hsl(hex2rgb(hx)); let out = hx; const up = lum(bg) < .2; while (ratio(out,bg) < (need||4.6) && l > 2 && l < 98) { l += up ? 2 : -2; out = hsl2hex(h,s,l); } return out; },  // গাঢ় bg হলে হালকা করে, হালকা bg হলে গাঢ় করে
+    ratio
+  };
+  window.ThemeKitUtil = U;
+  // ---- apply ----
+  const root = document.documentElement; let applied = [];
+  const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
+  const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
+  const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
+  let cur = 0;
+  function apply(i, custom){
+    cur = i;
+    if (custom) setVars(C.map(custom.brand, custom.accent, U));
+    else { const p = C.presets[i]; if (p.base) clear(); else setVars(C.map(p.brand, p.accent, U)); }
+    $('tkSw').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-pressed', !custom && k === i));
+    const sw = custom ? [custom.brand, custom.accent] : (C.presets[i].sw || [C.presets[i].brand, C.presets[i].accent]);
+    $('tkDots').innerHTML = sw.map(c => `<i style="background:${c}"></i>`).join('');
+    if (typeof C.onApply === 'function') C.onApply(U);
+    save(custom ? { custom } : { i });
+  }
+
+  // ---- BanglaAI demo ribbon ----
+  const BAI = { wa: "8801400857305", site: "https://www.banglaai.io" };
+  if (C.ribbon !== false) {
+    const demo = C.demo || document.title.split(/[—|-]/)[0].trim();
+    const msg = encodeURIComponent("আসসালামু আলাইকুম, আমি BanglaAI-এর \"" + demo + "\" demo দেখেছি। আমার ব্যবসার জন্য এরকম website চাই।");
+    let closed = false; try { closed = sessionStorage.getItem("bai-rib") === "x"; } catch(e){}
+    if (!closed) {
+      document.querySelectorAll(".bai-rib").forEach(x => x.remove());
+      const r = document.createElement("div"); r.className = "bai-rib"; r.setAttribute("role", "region"); r.setAttribute("aria-label", "BanglaAI demo");
+      r.innerHTML = `<span class="pill">Demo by <b>Bangla<span>AI</span></b></span><span class="hide-sm">এরকম website আপনার ব্যবসার জন্য চান?</span><a class="wa" href="https://wa.me/${BAI.wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp করুন</a><a class="hide-sm" href="${BAI.site}" target="_blank" rel="noopener">www.banglaai.io</a><button class="rx" type="button" aria-label="Demo bar বন্ধ করুন">×</button>`;
+      document.body.insertBefore(r, document.body.firstChild);
+      r.querySelector(".rx").addEventListener("click", () => { r.remove(); try { sessionStorage.setItem("bai-rib", "x"); } catch(e){} });
+    }
+  }
+  // ---- আপনার brand দিয়ে দেখুন ----
+  const nameEls = [...document.querySelectorAll("[data-brand-name]")];
+  const names = (C.brand && C.brand.names) || (nameEls[0] ? [nameEls[0].textContent.trim()] : []);
+  const origTitle = document.title, origText = new Map(), origHTML = new Map();
+  let logoData = null;
+  const textNodes = () => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("script,style,#tkPanel,.bai-rib,[data-brand-name]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); while (w.nextNode()) out.push(w.currentNode); return out; };
+  function brandReset(){
+    origHTML.forEach((h, el) => { el.innerHTML = h; el.classList.remove("tk-has-img"); }); origHTML.clear();
+    origText.forEach((t, n) => { n.nodeValue = t; }); origText.clear();
+    document.querySelectorAll("img.tk-logo-img").forEach(i => i.remove());
+    document.title = origTitle;
+  }
+  function brandApply(name, logo){
+    brandReset();
+    if (name) {
+      nameEls.forEach(el => { origHTML.set(el, el.innerHTML); el.textContent = name; });
+      textNodes().forEach(n => { let v = n.nodeValue, c = v; names.forEach(o => { if (o) c = c.split(o).join(name); }); if (c !== v) { origText.set(n, v); n.nodeValue = c; } });
+      let t = origTitle; names.forEach(o => { if (o) t = t.split(o).join(name); }); document.title = t;
+    }
+    if (logo) {
+      const marks = document.querySelectorAll("[data-brand-logo]");
+      if (marks.length) marks.forEach(el => { if (!origHTML.has(el)) origHTML.set(el, el.innerHTML); el.innerHTML = ""; const i = new Image(); i.src = logo; i.alt = ""; el.appendChild(i); el.classList.add("tk-has-img"); });
+      else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
+    }
+  }
+  const BKEY = "themekit-brand:" + SCOPE;
+  $("tkLogo").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 192 / Math.max(img.width, img.height)); const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s) || 192; cv.height = Math.round(img.height * s) || 192; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); logoData = cv.toDataURL("image/png"); $("tkLogoLbl").textContent = "✓ " + f.name.slice(0, 26); }; img.src = rd.result; };
+    rd.readAsDataURL(f);
+  });
+  $("tkBrandGo").addEventListener("click", () => { const n = $("tkName").value.trim(); brandApply(n, logoData); try { localStorage.setItem(BKEY, JSON.stringify({ n, l: logoData })); } catch(e){} });
+  $("tkBrandReset").addEventListener("click", () => { brandReset(); logoData = null; $("tkName").value = ""; $("tkLogoLbl").textContent = "Logo বাছুন (PNG/JPG/SVG)"; try { localStorage.removeItem(BKEY); } catch(e){} });
+  try { const b = JSON.parse(localStorage.getItem(BKEY) || "null"); if (b && (b.n || b.l)) { $("tkName").value = b.n || ""; logoData = b.l || null; brandApply(b.n, b.l); } } catch(e){}
+  if (C.brand === false) $("tkBr").hidden = true;
+  window.ThemeKitBrand = { apply: brandApply, reset: brandReset };
+  window.ThemeKit = { apply, count: () => C.presets.length };
+  $('tkSw').innerHTML = C.presets.map(p => { const sw = p.sw || [p.brand, p.accent]; return `<button type="button" aria-pressed="false"><span class="c" style="background:linear-gradient(135deg,${sw[0]} 50%,${sw[1]} 50%)"></span>${p.name}</button>`; }).join('');
+  $('tkSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) apply([...$('tkSw').children].indexOf(b)); });
+  if (C.custom !== false) $('tkCu').hidden = false;
+  const s0 = C.presets[0].sw || [C.presets[0].brand, C.presets[0].accent]; $('tkBrand').value = s0[0]; $('tkAccent').value = s0[1];
+  $('tkGo').addEventListener('click', () => apply(-1, { brand: $('tkBrand').value, accent: $('tkAccent').value }));
+  const toggle = open => { $('tkPanel').hidden = !open; $('tkBtn').setAttribute('aria-expanded', open); };
+  $('tkBtn').addEventListener('click', () => toggle($('tkPanel').hidden));
+  $('tkX').addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  const s = load();
+  if (s && s.custom) { $('tkBrand').value = s.custom.brand; $('tkAccent').value = s.custom.accent; apply(-1, s.custom); }
+  else apply(s && Number.isInteger(s.i) && s.i < C.presets.length ? s.i : 0);
+})();
+</script>
+<!-- ===== /ThemeKit ===== -->
+<!-- THEMEKIT:END -->
+</body>
+</html>

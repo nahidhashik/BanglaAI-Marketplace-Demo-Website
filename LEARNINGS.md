@@ -35,7 +35,7 @@ flowchart TD
       I2b -.-> I3
       I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক + স্টক<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
-      I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · localStorage → Admin অর্ডার + স্টক]
+      I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
       I2b -.->|দুই ভাষা চাইলে| I2d[i18n kit — বাংলা/English toggle<br/>i18n_extract.py → i18n.en.json<br/>+ i18n.blocks.json heading → build]
       I2d -.-> I3
@@ -304,6 +304,14 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **ছবি:** ১০টা product ছবি আলাদা + lifestyle ছবি একটা contact sheet-এ (নম্বর লেখা tile) — সাদা gutter খুঁজে tile কাটা (প্রতি সারির সাদা কলাম), কোণের নম্বর `cv2.inpaint` দিয়ে মোছা; laptop ব্যাগের emblem, চাবির রিঙের খোদাই আর দেয়ালের poster feathered blur (প্রথমে চৌকো blur দেখা যাচ্ছিল ❌ → gaussian mask ✅)। Duffel আর Hobo-র ছবি আসেনি — placeholder।
 - **শেখা:** (১) override-এ `.hero .wrap>*{position:relative}` দিলে watermark-এর `position:absolute`-ও মুছে যায় → `>*:not(.wm)`। (২) override নিচে লিখলে আগের media query হেরে যায় (mobile-এ hero ২ column থেকে যায়) → override-এর জন্য নিজের media query। (৩) মাপ অনুযায়ী দাম আগে "দামের ৪৫% × ধাপ" ছিল (crockery সেটের জন্য) — বেল্টের মাপে ভুল দাম হতো → পণ্যপ্রতি `sa` (প্রতি ধাপে কত টাকা বাড়ে)। (৪) Watermark-এর ছোট font ৩২০px-এ বাইরে যায় → `clamp(60px,…)`।
 
+## 0.14 AUREN — তৃতীয় e-commerce (চামড়ার ব্যাগ + জুতা), VELORA-ধাঁচের reference
+- Reference: কালো header-এ মাঝখানে serif logo + নিচে menu, full-bleed lifestyle hero ("TIMELESS ELEGANCE"), ৪টা collection tile কালো label-সহ, "+ Add to Cart" card, Story split ("Crafted in Italy"), Instagram feed, ৩ কলামের কালো footer + "Sign up for 15% off" + payment badge। Brand fictional: **AUREN**, ঢাকার workshop।
+- **Kaaru-র `build.py` কপি** (`tools/shop_clone/auren_make.py` + `auren_data.py`) — header/footer/card/home/about নতুন; gifts → **`bespoke.html`** (form → `MR.adminSave("auren-admin:bespoke")` → Admin-এ "Bespoke request" section, status নতুন → মাপ নেওয়া → বানানো → ডেলিভারি); care → **Journal** + ৩টা লেখা। জুতার সাইজ EU ৪০–৪৪ (দাম একই), briefcase ১৪″/১৬″ (`sa`=১৫০০)।
+- Font একই নিয়মে: বাংলা Noto Sans Bengali, heading Cormorant Garamond, English UI Plus Jakarta Sans।
+- i18n: Mrinmoy + Kaaru-র dict থেকে ২৫৩টা অনুবাদ আবার কাজে লেগেছে, বাকি ~১৯০টা নতুন; নতুন rx: Instagram post, "— AUREN Journal।", "পড়তে N মিনিট"।
+- **শেখা:** (১) card-এ "★ ৪.৯ (… রিভিউ)" লাইন আর পাশে ৫টা তারা — দুটো একসাথে দ্বিগুণ লাগে আর ৩২০px-এ তারাগুলো বাইরে যায় → তারা বাদ, রিভিউ লাইন রাখা। (২) ThemeKit custom হলুদ accent-এ hero-র ছোট লেখা placeholder-এর গাঢ় ivory (#EFEAE3)-এ ৪.৪৩ → `--clay-text` readable-এর তুলনা রঙ #EAE4DC। (৩) Raw string-এর ভেতরে `\"…\"` বা `\\D` লিখলে generate করা script ভাঙে → curly quote আর `\D`।
+- ছবি: ১২টা product + ১০টা lifestyle (hero, story, insta1–5, bespoke, journal1–2) — Gemini prompt দেওয়া, আসার আগে placeholder (তাই Lighthouse BP ৯৬ — ছবির 404)।
+
 ## 0.12 Admin panel v3 — সব demo-তে, নতুন feature
 - User: "সব demo-তে admin panel আছে কিনা দেখুন, না থাকলে বানান; আগেরগুলো বিশ্লেষণ করে দরকারি feature যোগ করুন।" Audit: ১৬টার মধ্যে ৫টায় ছিল, ১১টায় ছিল না।
 - **বিশ্লেষণে যা কম ছিল → যোগ হলো (engine v3, সব admin-এ একসাথে):** (১) **গ্রাহক** page — সব section ফোন নম্বর দিয়ে এক করে কতবার, মোট কেনাকাটা, নতুন/ফিরে আসা/VIP, history + কল/WhatsApp, CSV। (২) তালিকায় **তারিখ filter** (আজ / ৭ দিন / এই মাস) আর সেই সময়ের মোট। (৩) প্রতিটা record-এ **ভেতরের নোট** (📝 চিহ্ন)। (৪) টাকার section-এ **রসিদ print** (`#prt` + `body.printing`)। (৫) config-এ `stock` থাকলে **স্টক** page — শুরু + নতুন মাল − website বিক্রি, "＋ মাল এসেছে", কম স্টকের সতর্কতা ড্যাশবোর্ডে। (৬) মাসের প্রথম ৬ দিন ড্যাশবোর্ডের KPI-তে গত পুরো মাস (আগে ২ তারিখে "খরচ ৳০, margin ১০০%" দেখাত)।
@@ -398,6 +406,7 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 | BiteBari | `demos/bitebari-restaurant/` | লাল fast-food landing page | লাল + হলুদ (reference-এর মতো — user-এর পছন্দ) | ✅ শেষ — user: "perfect" |
 | Toastiwala | `demos/toastiwala-sandwich/` | হলুদ sandwich landing page | হলুদ + charcoal + সবুজ (reference-এর রঙ) | ✅ শেষ — user: "perfect" |
 | Sarathi Advisory | `demos/sarathi-consulting/` | Reference নেই — user বেছেছেন "Corporate / Consulting" | wine + champagne gold + ivory | ✅ শেষ — business website, ১৭ page, user: "perfect" |
+| AUREN Leather (artifact `019ad3a1`) | `demos/auren-leather/` | VELORA leather e-commerce (কালো header, full-bleed hero) | Charcoal #2B2A28 + caramel, Cormorant Garamond + Noto Sans Bengali + Plus Jakarta Sans | 🟡 ২৯ page + Admin (Bespoke) তৈরি — ২২টা ছবির অপেক্ষা (placeholder) |
 
 ## 6. Change log
 
@@ -527,6 +536,9 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - নতুন page: ড্যাশবোর্ড (KPI + ১২ মাসের chart + লক্ষ্য/forecast + donut), পেমেন্ট হিস্টরি, খরচ, লাভ-ক্ষতি, মাসিক/বাৎসরিক (Quarter, প্রবৃদ্ধি, forecast)। পেমেন্ট/খরচ যোগ, বকেয়া পরিশোধ, লক্ষ্য বদল, CSV, Print/PDF।
 - শেখা: হালকা রঙের status chip (হলুদ, ধূসর)-এ contrast fail → chip-এর লেখা `color-mix(var(--c) 60%, black)`।
 - User: Admin panel v2 (হিসাবসহ) + বাংলা/English toggle — "perfect for now" ✅
+
+### 2026-12-03 — AUREN চামড়ার ব্যাগ + জুতা e-commerce (v3.7)
+- User: VELORA leather e-commerce reference দিয়ে "make this ecommerce site" → AUREN, ২৯ page + Admin (Bespoke request + স্টক) + বাংলা/English; ২২টা Gemini prompt দেওয়া, ছবি আসার আগে placeholder।
 
 ### 2026-12-02 — Kaaru চামড়ার ব্যাগ e-commerce (v3.6)
 - User: Kaaru (ছবি + Noto Sans Bengali / Cormorant Garamond / Plus Jakarta Sans) — "perfect" ✅

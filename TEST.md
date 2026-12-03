@@ -20,6 +20,18 @@
 
 ## Test result
 
+### 2026-12-03 — AUREN (চামড়ার ব্যাগ + জুতা e-commerce, ২৯ page + Admin)
+
+| Test | Result |
+|---|---|
+| Shop flow (`/tmp/au_flow.py`) | filter, search, quick add, wishlist, briefcase ১৬″ দাম ৳১৬,০০০, Derby stock-out বোতাম বন্ধ, cart qty, checkout ভুল/ঠিক coupon (AUREN15 −৳৫,৬৪০), অর্ডার AU-xxxxx, track, admin status → track বদল, AU-DEMO, newsletter — errors ০ ✅ |
+| Bespoke → Admin | form পাঠালে `auren-admin:bespoke`-এ BS-xxxxx, Admin-এ দেখা যায় ✅ |
+| Admin (`adm_num`, `adm_v3`) | হিসাব ঠিক, স্টক ১২টা পণ্য, restock, ৩২০px overflow ০, errors ০ ✅ |
+| বাংলা/English | EN mode-এ বাংলা অক্ষর ০ (প্রথমে index-এর title বাদ ❌ → ✅) |
+| Responsive (৩২০–১৪৪০, বাংলা+EN) | প্রথমে card-এর ৫ তারা ৩২০px-এ বাইরে (২৮টা) ❌ → তারা বাদ → ০ ✅ |
+| Lighthouse (mobile) | Performance ৯৫ · Accessibility ১০০ · Best Practices ৯৬ (ছবি এখনো আসেনি — 404) · SEO ১০০ |
+| Contrast (সব theme) | custom হলুদ accent-এ hero eyebrow ৪.৪৩ ❌ → `--clay-text` তুলনা রঙ বদল → ০ ✅ |
+
 ### 2026-12-02 — Kaaru (চামড়ার ব্যাগ e-commerce, ২৬ page + Admin)
 | Gate | ফল |
 |---|---|
