@@ -20,6 +20,25 @@
 
 ## Test result
 
+### 2026-12-06 — মজুদ (Stock & Inventory software)
+
+| Test | Result |
+|---|---|
+| ১৮টা page | সব খোলে, JS error ০ ✅ |
+| Search (Ctrl+K) | chal / চাল / rice → মিনিকেট চাল; tel → সয়াবিন তেল; dim → ডিম ✅ |
+| GRN | ৫০টা মুগ ডাল গ্রহণ → স্টক ০ থেকে ৫০, supplier বাকি বাড়ে ✅ |
+| বিক্রি | barcode scan + নাম লিখে Enter → ২টা সারি; invoice খোলে; FEFO — আগে মেয়াদ শেষ হওয়া batch ১২ থেকে ৯ হলো ✅; স্টকের বেশি বিক্রি আটকায় ✅ |
+| Transfer / Adjustment / Count | "গন্তব্যের কম মাল বসান" ৩৬ সারি → transfer; adjustment নোটসহ; count — একটা ভুল সংখ্যা + বাকি system-এর সমান → apply ✅ |
+| PO | কম স্টক থেকে ৪টা PO draft; একটা PO-র "মাল গ্রহণ" → GRN → PO "সব এসেছে" ✅ |
+| ফেরত / পেমেন্ট / মেয়াদ | ক্রেতার ফেরত, customer-এর টাকা পাওয়া, মেয়াদ শেষ batch সরানো ✅ |
+| পণ্য | নতুন পণ্য + শুরুর স্টক, খোঁজা, stock card ✅ |
+| Role | Staff-এ Report menu লুকানো ✅ |
+| English | বাংলা বাকি শুধু ৳ আর "বাং" বোতাম ✅ |
+| Mobile 390px | dashboard, পণ্য, বিক্রি, report, PO — overflow নেই ✅ |
+| Quality | Lighthouse: Performance ৯৬, Accessibility ১০০, Best Practices ৯৬ (login ছবি এখনো নেই), SEO ১০০; contrast ০ ✅ |
+| প্রথম চেষ্টায় যা ভুল ছিল | কম স্টক ০, ৪০টা মেয়াদ শেষ batch, আজকের বিক্রি নেই, desktop-এ ☰ বোতাম দেখা যাচ্ছিল ❌ → সব ঠিক |
+| User review | বাকি |
+
 ### 2026-12-06 — ক্লাসঘর Admin: LMS module
 
 | Test | Result |
