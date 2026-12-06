@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T11:24:26.754Z",
-  "count": 22,
+  "generated_at": "2026-12-06T11:57:52.692Z",
+  "count": 23,
   "demos": [
     {
       "name": "arogya-clinic",
@@ -462,6 +462,27 @@
       ],
       "thumbnail": "https://demos.banglaai.io/software/mojud-inventory/preview.jpg",
       "url": "https://demos.banglaai.io/software/mojud-inventory/",
+      "folder": "software"
+    },
+    {
+      "name": "udyog-business-os",
+      "title": "উদ্যোগ — Business OS (POS + WhatsApp + হিসাব)",
+      "type": "business",
+      "price": 10000,
+      "old_price": 50000,
+      "tag": "বিজনেস",
+      "icon": "📈",
+      "description": "ছোট ব্যবসার সব-এক software — POS billing, WhatsApp অর্ডার board, স্টক, digital invoice ও বাকি, খরচ আর আসল লাভ, subscription upgrade।",
+      "features": [
+        "POS billing + receipt",
+        "WhatsApp অর্ডার: কনফার্ম → ডেলিভারি",
+        "Invoice, বাকি আদায়, খরচ",
+        "আসল লাভ-ক্ষতি + Pro plan",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
+      ],
+      "thumbnail": "https://demos.banglaai.io/software/udyog-business-os/preview.jpg",
+      "url": "https://demos.banglaai.io/software/udyog-business-os/",
       "folder": "software"
     }
   ]
