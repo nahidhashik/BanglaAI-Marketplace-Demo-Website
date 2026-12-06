@@ -513,6 +513,111 @@ details{border-bottom:1px dashed var(--line);padding:10px 0}details summary{curs
 @media (max-width:420px){.top{gap:8px;padding-left:10px;padding-right:10px}.tr{gap:4px}.ib{min-width:36px;height:38px;padding:0 6px}.sbox{flex-basis:40px;height:40px}.uc{height:40px;padding:2px}.uc>svg{display:none}.av{width:34px;height:34px}}
 .pch .ib.sm{min-width:38px;height:38px}.waa{flex-wrap:wrap}.waa .btn{flex:1 1 100%}
 @media (max-width:1400px) and (min-width:1251px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* =================== v2 — user-এর দেওয়া design অনুযায়ী =================== */
+:root{--bg:#FBF5EC;--line:#EFE2D2;--line2:#F4EADF;--radius:16px}
+body{font-feature-settings:"tnum" 0}
+.card{border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(80,40,20,.04),0 8px 24px -18px rgba(80,40,20,.25);padding:18px 20px}
+.card h2,.ch h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.ch a{color:#C2621B;font-weight:700}
+/* sidebar */
+.brand{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;padding:8px 12px 26px}
+.brand .mk svg{width:34px;height:34px}.brand b{font-size:27px;letter-spacing:-.02em}.side .brand small{display:none}
+.side nav a{gap:14px;font-weight:600}.side nav a .nic svg{width:21px;height:21px}
+.promo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.18));border:1.5px solid rgba(245,184,61,.55);border-radius:16px;margin-top:auto}
+.promo::after{display:none}.promo b{color:#fff;font-size:17px}.promo small{color:#F1C9BA;font-size:12px}.promo:hover{border-color:var(--gold)}
+.side{display:flex;flex-direction:column}.side nav{flex:none}
+/* topbar */
+.top{border-bottom:1px solid var(--line)}
+.sbox{background:#fff;border:1px solid #E7D9C8;box-shadow:none;max-width:460px}
+.posb{display:inline-grid;place-items:center;min-width:64px;height:44px;padding:0 18px;border-radius:12px;background:#7E1A28;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none}
+.posb:hover{background:#6B1324}
+#theme,#lang,#bell{border:0;background:none;box-shadow:none}
+.uc{border:0;background:none;box-shadow:none;padding:2px}.ut{flex-direction:row;align-items:baseline;gap:5px}.ut b{font-size:15px}.ut small{font-size:14px;color:var(--muted)}
+/* welcome */
+.hero{background:linear-gradient(100deg,#FFF5E8,#FBEBDA);border:1px solid #F1DFCB;padding:14px 22px 14px 16px;box-shadow:none}
+.hero::before{opacity:.5}.hshop{width:150px;height:104px}.hero h1{font-size:clamp(22px,2.2vw,30px)}.hero p{font-size:15px}
+.drange{border:1px solid #E7D9C8;box-shadow:none;align-self:center}
+/* KPI */
+.k5{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic lb ch" "vl vl sp";align-items:center;gap:6px 12px;padding:16px 18px;min-height:0;box-shadow:none}
+.k5 .kt{display:contents}.k5 .kc{grid-area:ic;width:40px;height:40px;background:color-mix(in srgb,var(--k) 16%,#fff);color:var(--k);box-shadow:none}
+.k5 .kt>span{grid-area:lb;font-size:15px;font-weight:600;color:#3A2622}.k5 .kt b{grid-area:vl;font-size:clamp(22px,2.1vw,28px);font-weight:700;letter-spacing:-.02em}
+.k5 .dl{grid-area:ch;justify-self:end;background:color-mix(in srgb,#16A34A 14%,#fff);border-radius:8px;padding:2px 8px!important;font-size:12.5px!important;font-weight:700}
+.k5 .dl.dn{background:color-mix(in srgb,#BE123C 12%,#fff)}
+.k5 .spark.ks{grid-area:sp;position:static;width:74px;height:30px;align-self:end}
+html.dark .k5 .kt>span{color:var(--muted)}
+/* quick actions (solid) */
+.qa6{gap:10px}.qt{align-items:flex-start;justify-content:space-between;min-height:76px;padding:12px 14px;border:0;background:var(--c);color:#fff;text-align:left;border-radius:12px;box-shadow:0 8px 18px -12px var(--c)}
+.qt span{color:#fff!important;font-size:14px;font-weight:600}html.dark .qt{background:var(--c)}
+/* chart + seg */
+.seg{background:#F7EFE5;border-radius:10px;padding:3px}.seg button{border-radius:8px;font-size:13px;min-height:30px}
+.seg button[aria-pressed="true"]{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chart .gl{stroke:var(--line2)}
+/* WhatsApp pipeline on dashboard */
+.wap a{background:#FCEFD5;border:1px solid #F5DCAE;border-radius:12px}.wap a:first-child{background:#EAF7EE;border:2px solid #2E9E4F}
+.wap b{color:var(--ink);font-size:26px}.wap span{color:var(--ink);font-weight:600;font-size:13px}
+.lowb{background:#FDECEC}
+/* POS — icon rail sidebar, cream canvas */
+@media (min-width:1001px){
+  body.posmode .side{width:78px;padding:14px 10px;align-items:center}
+  body.posmode .mainw{margin-left:78px}
+  body.posmode .side nav a{justify-content:center;padding:12px}body.posmode .side nav a em,body.posmode .side .nb,body.posmode .brand>span:not(.mk),body.posmode .promo,body.posmode .sfoot,body.posmode .side nav hr{display:none}
+  body.posmode .brand{padding:6px 0 18px;justify-content:center}
+}
+body.posmode .mainw{background:#F8EDDC}html.dark body.posmode .mainw{background:var(--bg)}
+.psw{border:2px solid #E2BC6E;background:#fff;min-height:56px;border-radius:14px}
+.posl .chips button{background:#FFF8EE;border-color:#E6CFA6}.posl .chips button[aria-pressed="true"]{background:#7E1A28;border-color:#7E1A28}
+.pgp{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.pt{padding:0;overflow:hidden;align-items:stretch;text-align:left;border:1px solid #E6CFA6;border-radius:14px;box-shadow:none;gap:0}
+.ptim{display:grid;place-items:center;background:#fff;aspect-ratio:1/0.95;border-bottom:1px solid #F0E2CC}
+.ptim .pimg{width:100%;height:100%;border-radius:0;background:#fff;border:0;font-size:52px}
+.pimg img{object-fit:contain;background:#fff}
+.ptb{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;background:#fff}.ptb b{font-size:14px;font-weight:600;min-height:2.6em}
+.ptr{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.ptp{color:#7E1A28;font-weight:700}
+.ptq{background:#7E1A28;top:8px;right:8px;width:26px;height:26px}
+.posr{background:#FBF3E6;border-color:#EFDDC2;box-shadow:none}
+.pch h2{font-size:22px}.cl li{border-bottom:1px solid #EFDDC2}
+.qb{background:#F6DFAE;border-radius:10px;padding:2px 4px}.qb .ib{border:0;background:none;box-shadow:none}
+.tl.big{font-size:30px;border-top:0}.tl.big span{font-size:22px}
+.pms button{background:#fff;border:1px solid #E2CBA4;min-height:46px;font-size:14px;font-weight:600}.pms button[aria-pressed="true"]{background:#F7DFA8;border:2px solid #7E1A28;color:#3B1208}
+.rcv{background:#fff;border:1px solid #E2CBA4;border-radius:12px;padding:8px 12px}
+.pact{grid-template-columns:1fr 1fr}.pact .big{min-height:52px;background:#FFFAF2;border-color:#E2CBA4}.pact .pay{grid-column:1/-1;min-height:60px;font-size:18px;background:#7E1A28;border-radius:14px}
+/* WhatsApp board */
+.col{background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.col h2{display:inline-flex;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff);color:color-mix(in srgb,var(--c) 70%,#000);font-size:14px}.col h2 .cd2{display:none}
+.wac{border-left:1px solid var(--line);border-radius:12px}
+.waa .btn.acc{background:var(--c);box-shadow:none;border-radius:10px}
+.waa .wab{background:#22A55A;border:0;color:#fff!important}.waa .ib.x{background:#E5484D;border:0;color:#fff}
+.wam p{border-radius:12px}
+/* login v2 */
+.lg2{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.lgl{display:flex;flex-direction:column;background:#5A0F1D;color:#fff;overflow:hidden}
+.lgt{padding:56px 56px 40px;background:linear-gradient(180deg,#F0AE45 0%,#D98A4A 45%,#A8473F 100%);color:#4A0E18}
+.lgt h1{font-size:clamp(28px,3vw,44px);line-height:1.2;font-weight:700;margin:0 0 12px;max-width:16em;color:#4A0E18}.lgt p{margin:0;max-width:34em;color:#5B1A20;font-size:16px}
+.lgp{position:relative;flex:1;min-height:380px}.lgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lgp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(168,71,63,.55),transparent 30%,transparent 65%,rgba(90,15,29,.85))}
+.lgs{position:absolute;right:8%;top:-34px;z-index:2;display:grid;gap:14px;width:min(270px,48%)}
+.lgs>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.lgs small{display:block;font-size:13.5px;opacity:.95}.lgs b{font-size:clamp(20px,2vw,27px);font-weight:700}
+.lgc{position:absolute;left:40px;right:40px;bottom:30px;z-index:2;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.lgc li{background:#FFF8EE;color:#4A0E18;border-radius:99px;padding:8px 16px;font-size:14.5px;font-weight:600}
+.lgr{display:flex;flex-direction:column;background:#FBF5EC}
+.lgw{flex:1;display:grid;place-items:center;padding:40px 24px}
+.lgcard{width:min(400px,100%);background:#fff;border-radius:22px;padding:34px 32px;box-shadow:0 30px 60px -30px rgba(80,30,20,.35);display:flex;flex-direction:column;gap:12px;text-align:center}
+.lgb{display:flex;justify-content:center;align-items:center;gap:10px;color:#D99A2B}.lgb svg{width:40px;height:40px}.lgb b{font-size:32px;color:#4A0E18;font-weight:700}
+.lgcard h2{font-size:24px;font-weight:600;margin:4px 0 0}.lgcard p{margin:0 0 4px}
+.pwd{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;padding-right:6px}.pwd input{border:0;box-shadow:none!important}.pwd button{border:0;background:none;color:var(--muted);font-weight:600;cursor:pointer;min-height:40px}
+.lgf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 36px;border-top:1px solid var(--line);font-size:14px}.lgf p{margin:0}
+.lgf .soc{margin:0}.lgf .soc a{border-radius:50%;background:#6B1324;color:#fff;width:40px;height:40px}
+html.dark .lgr{background:var(--bg)}html.dark .lgcard{background:var(--card)}
+@media (max-width:900px){.lg2{grid-template-columns:1fr}.lgt{padding:36px 24px 28px}.lgp{min-height:420px}.lgs{right:20px;width:min(240px,60%)}.lgc{left:20px;right:20px}.lgf{flex-direction:column;text-align:center;padding:18px}}
+/* v2 responsive */
+@media (max-width:720px){.k5{grid-template-columns:34px minmax(0,1fr);grid-template-areas:"ic lb" "vl vl" "ch ch";padding:14px}.k5 .dl{justify-self:start}.k5 .spark.ks{display:none}.k5 .kc{width:34px;height:34px}
+  .posb{min-width:54px;padding:0 12px;height:40px}.ut{display:none}.pgp{grid-template-columns:repeat(2,minmax(0,1fr))}.qt{min-height:70px}}
+@media (max-width:420px){.posb{min-width:46px;padding:0 10px;font-size:13.5px}}
+.pgp{grid-auto-rows:max-content}
+main.lg2{padding:0;max-width:none;margin:0}
+.k5 .kt>span{line-height:1.25}
+@media (max-width:900px){.lgs{top:22px}.lgp{min-height:460px}}
 </style>
 </head>
 <body>
@@ -901,15 +1006,15 @@ function shell() {
   $("#app").innerHTML = `<a class="skip" href="#main">${t("মূল অংশে যান", "Skip to content")}</a>
   <aside class="side" id="side" aria-label="${t("মেনু", "Menu")}"><a class="brand" href="#dash"><span class="mk" aria-hidden="true">${LOGO}</span><span><b>${t("উদ্যোগ", "Udyog")}</b><small>${t("ব্যবসা বাড়ান", "Grow your business")}</small></span></a>
   <nav>${NAV.filter(i => !PERM[i[0]] || can(PERM[i[0]])).map(navLink).join("")}<hr>${NAV2.filter(i => !PERM[i[0]] || can(PERM[i[0]])).map(navLink).join("")}</nav>
-  ${pl.id === "starter" ? `<div class="promo"><span class="pg" aria-hidden="true">${I("crown", 26)}</span><b>${t("Pro-তে Upgrade করুন", "Upgrade to Pro")}</b><p>${t("সীমাহীন invoice, advanced লাভের হিসাব আর WhatsApp reminder", "Unlimited invoices, advanced profit analytics & WhatsApp reminders")}</p><a class="btn gold sm" href="#plans">${t("Plan দেখুন", "View plans")} →</a></div>` : `<div class="promo on"><span class="pg" aria-hidden="true">${I("crown", 22)}</span><b>${esc(pl.en)} ${t("চালু আছে", "is active")} ✓</b><p>${t("পরের renew", "Renews")} ${dstr(DB.sub.renew)}</p><a class="btn gold sm" href="#plans">${t("Billing", "Billing")} →</a></div>`}
+  ${pl.id === "starter" ? `<a class="promo" href="#plans"><span class="pg" aria-hidden="true">${I("crown", 34)}</span><b>${t("Pro-তে Upgrade করুন", "Upgrade to Pro")}</b><small>${t("সীমাহীন invoice ও advanced report", "Unlimited invoices & advanced reports")}</small></a>` : `<a class="promo on" href="#plans"><span class="pg" aria-hidden="true">${I("crown", 28)}</span><b>${esc(pl.en)} ${t("চালু আছে", "is active")} ✓</b><small>${t("পরের renew", "Renews")} ${dstr(DB.sub.renew)}</small></a>`}
   <div class="sfoot"><p>${t("অর্ডার করতে কল করুন", "To order, call")}: <b>01XXX-XXXXXX</b></p><p>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p></div></aside>
   <div class="scrim" id="scrim" hidden></div>
   <div class="mainw"><header class="top"><button class="ib burger" id="burger" aria-label="${t("মেনু খুলুন", "Open menu")}" aria-controls="side" aria-expanded="false">${I("rows", 20)}</button>
     <button class="sbox" id="sopen" type="button">${I("search", 19)}<span>${t("পণ্য, ক্রেতা, invoice বা যেকোনো কিছু খুঁজুন…", "Search products, customers, or anything…")}</span><kbd>Ctrl + K</kbd></button>
-    <div class="tr"><a class="ib posb" href="#pos" aria-label="POS">${I("monitor", 19)}<span>POS</span></a><button class="ib" id="theme" type="button" aria-label="${dark ? t("হালকা রঙে দেখুন", "Light mode") : t("গাঢ় রঙে দেখুন", "Dark mode")}">${I(dark ? "sun" : "moon", 19)}</button><button class="ib lg" id="lang" type="button" aria-label="${t("English-এ দেখুন", "View in Bangla")}">${S.lang === "en" ? "বাং" : "EN"}</button>
+    <div class="tr"><a class="posb" href="#pos">POS</a><button class="ib" id="theme" type="button" aria-label="${dark ? t("হালকা রঙে দেখুন", "Light mode") : t("গাঢ় রঙে দেখুন", "Dark mode")}">${I(dark ? "sun" : "moon", 19)}</button><button class="ib lg" id="lang" type="button" aria-label="${t("English-এ দেখুন", "View in Bangla")}">${S.lang === "en" ? "বাং" : "EN"}</button>
     <div class="nwrap"><button class="ib" id="bell" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t("সতর্কবার্তা", "Alerts")}">${I("bell", 20)}${al.length ? `<i class="bd">${N(al.length)}</i>` : ""}</button>
     <div class="npan" id="npan" hidden><b>${t("সতর্কবার্তা", "Alerts")} <small>${N(al.length)}</small></b>${al.map(x => `<a class="nr ${x[0]}" href="#${x[3]}"><span class="nri" aria-hidden="true">${I(EMAP[x[1]] || "alert", 16)}</span><span>${esc(x[2])}</span></a>`).join("") || `<p class="muted">${t("সব ঠিক আছে ✓", "All good ✓")}</p>`}</div></div>
-    <div class="nwrap"><button class="uc" id="ubtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="av" aria-hidden="true">${esc(uname(S.user).slice(0, 1))}</span><span class="ut"><b>${esc(uname(S.user))}</b><small>${t(...ROLES[S.user.role])}</small></span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="nwrap"><button class="uc" id="ubtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="av" aria-hidden="true">${esc(uname(S.user).slice(0, 1))}</span><span class="ut"><b>${esc(uname(S.user))}</b><small>— ${t(...ROLES[S.user.role])}</small></span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="npan up" id="upan" hidden><b>${t("User বদলান (demo)", "Switch user (demo)")}</b>${DB.users.map(u => `<button type="button" class="nr" data-su="${u.id}"><span class="av sm" aria-hidden="true">${esc(uname(u).slice(0, 1))}</span><span>${esc(uname(u))}<small> — ${t(...ROLES[u.role])}</small></span></button>`).join("")}<button type="button" class="nr" id="logout"><span class="nri" aria-hidden="true">${I("logout", 16)}</span><span>${t("Logout", "Log out")}</span></button></div></div></div></header>
     <main id="main" tabindex="-1"></main></div>
   <dialog class="dlg" id="dlg"></dialog><dialog class="pal" id="pal" aria-label="${t("খুঁজুন", "Search")}"></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
@@ -932,19 +1037,18 @@ function rerender() { const sy = scrollY; shell(); route(); scrollTo(0, sy); }
 // ---------- login ----------
 function login() {
   const m0 = mon0(now()), ms = salesIn(m0), mt = ms.reduce((a, s) => a + s.total, 0), wa = DB.wa.filter(o => o.t >= m0).length;
-  $("#app").innerHTML = `<main class="login"><section class="lh"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="blob b1"></div><div class="blob b2"></div>
-    <div class="lht"><span class="chip">${I("spark", 14)} ${t("ছোট ও মাঝারি ব্যবসার জন্য সব-এক software", "All-in-one software for small businesses")}</span><h1>${t("দোকান, অনলাইন আর হিসাব —", "Shop, online orders & accounts —")} <span class="grad">${t("এক জায়গায়", "in one place")}</span></h1><p>${t("POS-এ বিক্রি, WhatsApp অর্ডার, স্টক, digital invoice, বাকির হিসাব, খরচ আর আসল লাভ — মোবাইল থেকেও চালানো যায়।", "POS billing, WhatsApp orders, stock, digital invoices, dues, expenses and real profit — works on your phone too.")}</p>
-    <div class="floats"><div class="fl f1"><span class="fi" style="--c:#8E1B2C">${I("cart", 18)}</span><span><small>${t("এই মাসের বিক্রি", "Sales this month")}</small><b>${TK(mt)}</b></span></div><div class="fl f2"><span class="fi" style="--c:#15803D">${I("whatsapp", 18)}</span><span><small>${t("WhatsApp অর্ডার", "WhatsApp orders")}</small><b>${N(wa)} ${t("টা", "")}</b></span></div><div class="fl f3"><span class="fi" style="--c:#D97706">${I("trend", 18)}</span><span><small>${t("লাভ", "Profit")}</small><b>${t("প্রতিদিন হিসাব", "Tracked daily")}</b></span></div></div>
-    <ul class="feat"><li>${I("monitor", 16)} POS billing</li><li>${I("whatsapp", 16)} ${t("WhatsApp অর্ডার", "WhatsApp orders")}</li><li>${I("receipt", 16)} ${t("Invoice ও বাকি", "Invoices & dues")}</li><li>${I("chart", 16)} ${t("লাভ-ক্ষতি", "Profit & loss")}</li></ul></div></section>
-    <section class="lf"><form id="lform" class="card"><div class="brand dark"><span class="mk" aria-hidden="true">${LOGO}</span><span><b>${t("উদ্যোগ", "Udyog")}</b><small>${t("ব্যবসা বাড়ান", "Grow your business")}</small></span></div><h2>${t("আবার স্বাগতম 👋", "Welcome back 👋")}</h2><p class="muted">${t("Demo — যেকোনো user বেছে ঢুকুন, password লাগবে না।", "Demo — pick any user, no password needed.")}</p>
-    <label for="lu">${t("কে ঢুকছেন", "Who is logging in")}</label>${sel("lu", DB.users.map(u => [u.id, uname(u) + " — " + t(...ROLES[u.role])]), "u1")}
-    <label for="lp">Password</label><input id="lp" type="password" value="demo1234" autocomplete="current-password">
+  $("#app").innerHTML = `<main class="lg2"><section class="lgl"><div class="lgt"><h1>${t("দোকান, অনলাইন অর্ডার আর হিসাব — এক জায়গায়", "Shop, online orders & accounts — in one place")}</h1><p>${t("POS-এ বিক্রি, WhatsApp অর্ডার, স্টক, digital invoice, বাকি, খরচ আর আসল লাভ — বাংলাদেশের ছোট দোকানের জন্য।", "POS billing, WhatsApp orders, stock, digital invoices, dues, expenses and real profit — made for small shops in Bangladesh.")}</p></div>
+    <div class="lgp"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="lgs"><div><span><small>${t("এই মাসের বিক্রি", "Sales this month")}</small><b>${TK(mt)}</b></span>${I("trend", 26)}</div><div><span><small>${t("WhatsApp অর্ডার", "WhatsApp orders")}</small><b>${N(wa)}</b></span>${I("whatsapp", 26)}</div><div><span><small>${t("লাভের হিসাব", "Profit tracked")}</small><b>${t("প্রতিদিন", "daily")}</b></span>${I("chart", 26)}</div></div>
+    <ul class="lgc"><li>POS billing</li><li>${t("WhatsApp অর্ডার", "WhatsApp orders")}</li><li>${t("Invoice ও বাকি", "Invoices & dues")}</li><li>${t("লাভ-ক্ষতি", "Profit & loss")}</li></ul></div></section>
+    <section class="lgr"><div class="lgw"><form id="lform" class="lgcard"><div class="lgb"><span aria-hidden="true">${LOGO}</span><b>${t("উদ্যোগ", "Udyog")}</b></div><h2>${t("আবার স্বাগতম 👋", "Welcome back 👋")}</h2><p class="muted sm">${t("Demo — যেকোনো user বেছে ঢুকুন", "Demo — pick any user to enter")}</p>
+    <label for="lu" class="sr-only">${t("কে ঢুকছেন", "Who is logging in")}</label>${sel("lu", DB.users.map(u => [u.id, uname(u) + " — " + t(...ROLES[u.role])]), "u1")}
+    <label for="lp" class="sr-only">Password</label><div class="pwd"><input id="lp" type="password" value="demo1234" autocomplete="current-password" placeholder="Password"><button type="button" id="pshow">${t("দেখুন", "Show")}</button></div>
     <button class="btn acc big" type="submit">${t("Demo-তে ঢুকুন", "Enter the demo")} →</button>
-    <button class="btn line big lgb" type="button" id="lang2">${I("globe", 17)} ${S.lang === "en" ? "বাংলায় দেখুন" : "View in English"}</button>
-    <p class="cr">${t("অর্ডার করতে কল করুন", "To order, call")}: <b>01XXX-XXXXXX</b><br>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p>
-    <div class="soc">${SOC}</div></form></section></main><div class="toast" id="toast" role="status"></div>`;
+    <button class="btn line big" type="button" id="lang2">${S.lang === "en" ? "বাংলায় দেখুন" : "View in English"}</button></form></div>
+    <footer class="lgf"><p>${t("অর্ডার করতে কল করুন", "To order, call")}: <b>01XXX-XXXXXX</b> · Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p><div class="soc">${SOC}</div></footer></section></main><div class="toast" id="toast" role="status"></div>`;
   $("#lform").addEventListener("submit", e => { e.preventDefault(); S.user = DB.users.find(u => u.id === $("#lu").value); localStorage.setItem(SKEY, S.user.id); act(t("Login করেছেন", "Logged in")); save(); start(); });
   $("#lang2").addEventListener("click", () => { S.lang = S.lang === "en" ? "bn" : "en"; localStorage.setItem(LKEY, S.lang); login(); });
+  $("#pshow").addEventListener("click", () => { const p = $("#lp"); p.type = p.type === "password" ? "text" : "password"; });
 }
 const SOC = [["Facebook", "M14 9h3V5h-3c-2.8 0-4 1.8-4 4v2H8v4h2v8h4v-8h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"], ["YouTube", "M22 8.2a3 3 0 0 0-2-2C18.2 5.7 12 5.7 12 5.7s-6.2 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.7 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2c.3-1.2.3-3.8.3-3.8s0-2.6-.3-3.8zM10 15V9l5 3z"], ["LinkedIn", "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"], ["WhatsApp", "M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7a11.4 11.4 0 0 1-4.5-4c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.6l1 2.3c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.4 0 .2 0 .8-.2 1.5z"]].map(([n, d]) => `<a href="#" aria-label="${n}" onclick="return false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg></a>`).join("");
 
@@ -1019,6 +1123,7 @@ const IC = {
   check: '<path d="m5 12 5 5 9-10"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/>',
+  pie: '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
   crown: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
   monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   whatsapp: '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2-1-1 1a5 5 0 0 1-2.6-2.6l1-1-1-2z"/>',
@@ -1106,36 +1211,36 @@ PAGES.dash = () => {
   const pms = Object.keys(PM).map(k => [t(...PM[k]), A.ss.filter(s => s.method === k).reduce((a, s) => a + s.paid, 0), { cash: "#15803D", bkash: "#D6246E", nagad: "#EA580C", card: "#1D4ED8", bank: "#4B5563", cod: "#0E7490", due: "#B45309" }[k]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const exc = DB.expCats.map(c => [L(c), sumE(expIn(m0).filter(e => e.cat === c.id)), c.c]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const sp = (v, c) => spark(v, c).replace('class="spark"', 'class="spark ks"');
-  const QA = [["pos", "cart", t("নতুন বিক্রি (POS)", "New sale (POS)"), "#BE123C", "#FDE8EC", "href"], ["product", "package", t("পণ্য যোগ", "Add product"), "#15803D", "#E7F6EA"], ["sale", "file", t("Invoice বানান", "Create invoice"), "#1D4ED8", "#E6EFFD"], ["party", "userplus", t("ক্রেতা যোগ", "Add customer"), "#7C3AED", "#F0EAFE", "c"], ["exp", "expense", t("খরচ লিখুন", "Record expense"), "#C2410C", "#FDEEDF"], ["wa", "whatsapp", t("WhatsApp অর্ডার", "WhatsApp order"), "#15803D", "#E4F7EC"]].filter(q => q[0] !== "exp" || can("exp"));
+  const QA = [["pos", "cart", t("নতুন বিক্রি (POS)", "New sale (POS)"), "#7E1A28", "", "href"], ["product", "package", t("পণ্য যোগ", "Add product"), "#C77A12", ""], ["sale", "file", t("Invoice বানান", "Create invoice"), "#1C7FB0", ""], ["party", "userplus", t("ক্রেতা যোগ", "Add customer"), "#2459C6", "", "c"], ["exp", "expense", t("খরচ লিখুন", "Record expense"), "#D63F3A", ""], ["wa", "whatsapp", t("WhatsApp অর্ডার", "WhatsApp order"), "#178A43", ""]].filter(q => q[0] !== "exp" || can("exp"));
   const WAS = [["new", t("নতুন", "New"), "#D97706"], ["confirmed", t("কনফার্ম", "Confirmed"), "#1D4ED8"], ["packed", t("প্যাক", "Packed"), "#7C3AED"], ["shipped", t("পাঠানো", "Shipped"), "#0E7490"]];
   return `<section class="hero"><div class="hshop" aria-hidden="true"><img src="img/hero-shop.webp" alt="" onerror="this.replaceWith(document.createRange().createContextualFragment(SHOP_SVG))"></div><div class="hx"><h1>${t(hrs < 12 ? "শুভ সকাল" : hrs < 17 ? "শুভ দুপুর" : "শুভ সন্ধ্যা", "Welcome back")}, ${esc(uname(S.user).split(" ")[0])}!</h1>
     <p>${t(`আজ ${bnd(salesIn(day0(now())).length)}টা বিক্রি, ${TK(salesIn(day0(now())).reduce((a, s) => a + s.total, 0))}${waOpen("new").length ? ` · ${bnd(waOpen("new").length)}টা নতুন WhatsApp অর্ডার অপেক্ষায়` : ""}।`, `Here's what's happening with your business today: ${salesIn(day0(now())).length} sales, ${TK(salesIn(day0(now())).reduce((a, s) => a + s.total, 0))}${waOpen("new").length ? `, ${waOpen("new").length} new WhatsApp orders waiting` : ""}.`)}</p></div>
     <label class="drange">${I("calendar", 18)}<span>${dstr(from, { day: "numeric", month: "short" })} – ${dstr(to - 1)}</span>${sel("rng", RANGES.map(x => [x[0], t(x[1], x[2])]), r, `aria-label="${t("সময়কাল", "Date range")}"`)}</label></section>
   <div class="kp4">
-    <a class="k5 pink" href="#sale"><span class="kc">${I("cart", 26)}</span><span class="kt"><span>${t("মোট বিক্রি", "Total sales")}</span><b>${TK(A.sales)}</b>${chgTag(pctChg(A.sales, B.sales))}</span>${sp(daily(ss => ss.reduce((a, s) => a + s.total, 0)), "#D23B55")}</a>
-    <a class="k5 green" href="#sale"><span class="kc">${I("package", 26)}</span><span class="kt"><span>${t("মোট অর্ডার", "Total orders")}</span><b>${N(A.orders)}</b>${chgTag(pctChg(A.orders, B.orders))}</span>${sp(daily(ss => ss.length), "#2E9E4F")}</a>
-    <a class="k5 blue" href="#customers"><span class="kc">${I("users", 26)}</span><span class="kt"><span>${t("ক্রেতা", "Customers")}</span><b>${N(A.cust)}</b>${chgTag(pctChg(A.cust, B.cust))}</span>${sp(daily(ss => ss.length), "#2F6FD6")}</a>
-    ${can("cost") ? `<a class="k5 amber" href="#reports"><span class="kc">${I("wallet", 26)}</span><span class="kt"><span>${t("লাভ (খরচ বাদে)", "Net profit")}</span><b>${TK(A.net)}</b>${chgTag(pctChg(A.net, B.net))}</span>${sp(daily(ss => ss.reduce((a, s) => a + s.total - s.cogs, 0)), "#D9822B")}</a>` : `<a class="k5 amber" href="#invoices"><span class="kc">${I("file", 26)}</span><span class="kt"><span>${t("বাকি আদায়", "Dues to collect")}</span><b>${TK(tdue)}</b><em class="dl">${t(`${bnd(dues.length)}+ জন ক্রেতা`, `${dues.length}+ customers`)}</em></span></a>`}
+    <a class="k5 pink" href="#sale"><span class="kc">${I("bag", 20)}</span><span class="kt"><span>${t("মোট বিক্রি", "Total sales")}</span><b>${TK(A.sales)}</b>${chgTag(pctChg(A.sales, B.sales))}</span>${sp(daily(ss => ss.reduce((a, s) => a + s.total, 0)), "#D23B55")}</a>
+    <a class="k5 green" href="#sale"><span class="kc">${I("cart", 20)}</span><span class="kt"><span>${t("মোট অর্ডার", "Total orders")}</span><b>${N(A.orders)}</b>${chgTag(pctChg(A.orders, B.orders))}</span>${sp(daily(ss => ss.length), "#2E9E4F")}</a>
+    <a class="k5 blue" href="#customers"><span class="kc">${I("users", 20)}</span><span class="kt"><span>${t("ক্রেতা", "Customers")}</span><b>${N(A.cust)}</b>${chgTag(pctChg(A.cust, B.cust))}</span>${sp(daily(ss => ss.length), "#2F6FD6")}</a>
+    ${can("cost") ? `<a class="k5 amber" href="#reports"><span class="kc">${I("pie", 20)}</span><span class="kt"><span>${t("লাভ (খরচ বাদে)", "Net profit")}</span><b>${TK(A.net)}</b>${chgTag(pctChg(A.net, B.net))}</span>${sp(daily(ss => ss.reduce((a, s) => a + s.total - s.cogs, 0)), "#D9822B")}</a>` : `<a class="k5 amber" href="#invoices"><span class="kc">${I("file", 20)}</span><span class="kt"><span>${t("বাকি আদায়", "Dues to collect")}</span><b>${TK(tdue)}</b><em class="dl">${t(`${bnd(dues.length)}+ জন ক্রেতা`, `${dues.length}+ customers`)}</em></span></a>`}
   </div>
   <div class="g2b">
-    <section class="card"><div class="ch"><h2>📊 ${t("বিক্রির চিত্র", "Sales overview")}</h2><div class="seg" role="group" aria-label="${t("সময়", "Range")}">${RANGES.map(x => `<button type="button" data-range="${x[0]}" aria-pressed="${r === x[0]}">${t(x[1], x[2])}</button>`).join("")}</div></div>${area2(pts, null, { label: t("দৈনিক বিক্রি", "Daily sales") })}</section>
-    <section class="card"><div class="ch"><h2>⚡ ${t("দ্রুত কাজ", "Quick actions")}</h2><a href="#help">${t("সাহায্য", "Help")} →</a></div><div class="qa6">${QA.map(q => q[5] === "href" ? `<a class="qt" href="#${q[0]}" style="--c:${q[3]};--b:${q[4]}">${I(q[1], 30)}<span>${q[2]}</span></a>` : `<button type="button" class="qt" data-form="${q[0]}"${q[5] ? ` data-id="${q[5]}"` : ""} style="--c:${q[3]};--b:${q[4]}">${I(q[1], 30)}<span>${q[2]}</span></button>`).join("")}</div></section>
+    <section class="card"><div class="ch"><h2>${t("বিক্রির চিত্র", "Sales overview")}</h2><div class="seg" role="group" aria-label="${t("সময়", "Range")}">${RANGES.map(x => `<button type="button" data-range="${x[0]}" aria-pressed="${r === x[0]}">${t(x[1], x[2])}</button>`).join("")}</div></div>${area2(pts, null, { label: t("দৈনিক বিক্রি", "Daily sales") })}</section>
+    <section class="card"><div class="ch"><h2>${t("দ্রুত কাজ", "Quick actions")}</h2><a href="#help">${t("সাহায্য", "Help")} →</a></div><div class="qa6">${QA.map(q => q[5] === "href" ? `<a class="qt" href="#${q[0]}" style="--c:${q[3]};--b:${q[4]}">${I(q[1], 24)}<span>${q[2]}</span></a>` : `<button type="button" class="qt" data-form="${q[0]}"${q[5] ? ` data-id="${q[5]}"` : ""} style="--c:${q[3]};--b:${q[4]}">${I(q[1], 24)}<span>${q[2]}</span></button>`).join("")}</div></section>
   </div>
   <div class="g2b">
-    <section class="card"><div class="ch"><h2>🧾 ${t("সাম্প্রতিক লেনদেন", "Recent transactions")}</h2><a href="#sale">${t("সব দেখুন", "View all")} →</a></div><ul class="txl">${tx.map(x => `<li${x.doc ? ` data-doc="${x.doc}" tabindex="0"` : ""}><span class="txi" style="--c:${TXI[x.k][1]};--b:${TXI[x.k][2]}">${I(TXI[x.k][0], 19)}</span><span class="alx"><b>${esc(x.title)}</b><small>${esc(x.sub || "")}</small></span><b class="mono txa">${TK(x.amt)}</b><span class="txt muted">${ago(x.t)}</span><span class="pill" style="--c:${x.pill[2]}">${t(x.pill[0], x.pill[1])}</span></li>`).join("")}</ul></section>
-    <section class="card"><div class="ch"><h2>📦 ${t("স্টকের অবস্থা", "Stock status")}</h2><a href="#products">${t("সব দেখুন", "View all")} →</a></div>
+    <section class="card"><div class="ch"><h2>${t("সাম্প্রতিক লেনদেন", "Recent transactions")}</h2><a href="#sale">${t("সব দেখুন", "View all")} →</a></div><ul class="txl">${tx.map(x => `<li${x.doc ? ` data-doc="${x.doc}" tabindex="0"` : ""}><span class="txi" style="--c:${TXI[x.k][1]};--b:${TXI[x.k][2]}">${I(TXI[x.k][0], 19)}</span><span class="alx"><b>${esc(x.title)}</b><small>${esc(x.sub || "")}</small></span><b class="mono txa">${TK(x.amt)}</b><span class="txt muted">${ago(x.t)}</span><span class="pill" style="--c:${x.pill[2]}">${t(x.pill[0], x.pill[1])}</span></li>`).join("")}</ul></section>
+    <section class="card"><div class="ch"><h2>${t("স্টকের অবস্থা", "Stock status")}</h2><a href="#products">${t("সব দেখুন", "View all")} →</a></div>
       <div class="sst">${donutP([[t("স্টকে আছে", "In stock"), sIn, "#1E9E4A"], [t("কম স্টক", "Low stock"), sLow, "#F2A93B"], [t("শেষ", "Out of stock"), sOut, "#E0362C"]], [N(Math.round(sIn / np * 100)) + "%", t("স্টকে আছে", "In stock")])}</div>
       ${low.length ? `<a class="lowb" href="#products/?low">${I("alert", 20)}<span>${t(`${bnd(low.length)}টা পণ্য কম স্টকে`, `${low.length} products are running low on stock`)}</span><b>${t("দেখুন", "View items")} →</b></a>` : ""}</section>
   </div>
   <div class="g3">
-    <section class="card"><div class="ch"><h2>📒 ${t("বাকি আদায়", "Dues to collect")}</h2><a href="#invoices">${TK(tdue)} →</a></div><ul class="al">${dues.map(c => `<li><a href="#customers/${c.id}"><span class="av sm2" aria-hidden="true">${esc(L(c).slice(0, 1))}</span><span class="alx"><b>${esc(L(c))}</b><small>${esc(c.phone)}</small></span><b class="mono neg">${TK(c.due)}</b></a>${c.phone ? `<a class="ib sm wab" target="_blank" rel="noopener" href="${wa(c.phone, fillTpl("due", { name: L(c), shop: DB.settings.biz, due: TK(c.due) }))}" aria-label="WhatsApp reminder">${I("whatsapp", 16)}</a>` : ""}</li>`).join("") || `<li class="muted">${t("কারো কাছে বাকি নেই ✓", "No dues ✓")}</li>`}</ul></section>
-    <section class="card"><div class="ch"><h2>💬 ${t("WhatsApp অর্ডার", "WhatsApp orders")}</h2><a href="#wa">${t("খুলুন", "Open")} →</a></div><div class="wap">${WAS.map(s => `<a href="#wa" style="--c:${s[2]}"><b>${N(waOpen(s[0]).length)}</b><span>${s[1]}</span></a>`).join("")}</div>
+    <section class="card"><div class="ch"><h2>${t("বাকি আদায়", "Dues to collect")}</h2><a href="#invoices">${TK(tdue)} →</a></div><ul class="al">${dues.map(c => `<li><a href="#customers/${c.id}"><span class="av sm2" aria-hidden="true">${esc(L(c).slice(0, 1))}</span><span class="alx"><b>${esc(L(c))}</b><small>${esc(c.phone)}</small></span><b class="mono neg">${TK(c.due)}</b></a>${c.phone ? `<a class="ib sm wab" target="_blank" rel="noopener" href="${wa(c.phone, fillTpl("due", { name: L(c), shop: DB.settings.biz, due: TK(c.due) }))}" aria-label="WhatsApp reminder">${I("whatsapp", 16)}</a>` : ""}</li>`).join("") || `<li class="muted">${t("কারো কাছে বাকি নেই ✓", "No dues ✓")}</li>`}</ul></section>
+    <section class="card"><div class="ch"><h2>${t("WhatsApp অর্ডার", "WhatsApp orders")}</h2><a href="#wa">${t("খুলুন", "Open")} →</a></div><div class="wap">${WAS.map(s => `<a href="#wa" style="--c:${s[2]}"><b>${N(waOpen(s[0]).length)}</b><span>${s[1]}</span></a>`).join("")}</div>
       <p class="muted sm">${t(`এই মাসে ${bnd(DB.wa.filter(o => o.t >= m0).length)}টা অর্ডার · ${bnd(DB.wa.filter(o => o.t >= m0 && o.status === "delivered").length)}টা ডেলিভারি হয়েছে`, `${DB.wa.filter(o => o.t >= m0).length} orders this month · ${DB.wa.filter(o => o.t >= m0 && o.status === "delivered").length} delivered`)}</p><button class="btn acc full" data-form="wa">💬 ${t("নতুন WhatsApp অর্ডার", "New WhatsApp order")}</button></section>
-    ${can("cost") ? `<section class="card"><div class="ch"><h2>💹 ${t("এই মাসের লাভ-ক্ষতি", "This month's P&L")}</h2><a href="#reports">${t("বিস্তারিত", "Details")} →</a></div><dl class="pl3"><dt>${t("বিক্রি (ডেলিভারি চার্জ বাদে)", "Sales (excl. delivery)")}</dt><dd>${TK(M.rev)}</dd><dt>− ${t("বিক্রি মালের ক্রয় দাম", "Cost of goods")}</dt><dd>${TK(M.cogs)}</dd><dt class="b">= ${t("মোট লাভ", "Gross profit")}</dt><dd class="b">${TK(M.gp)}</dd><dt>− ${t("খরচ", "Expenses")}</dt><dd>${TK(M.ex)}</dd><dt>− ${t("নষ্ট/ক্ষতি", "Damage/loss")}</dt><dd>${TK(M.loss)}</dd><dt class="net">= ${t("আসল লাভ", "Net profit")}</dt><dd class="net ${M.net < 0 ? "neg" : "pos"}">${TK(M.net)}</dd></dl><div class="mbar"><i style="width:${Math.max(0, Math.min(100, M.net / (M.rev || 1) * 100)).toFixed(1)}%"></i></div><small class="muted">${t(`Net margin ${bnd(Math.round(M.net / (M.rev || 1) * 100))}%`, `Net margin ${Math.round(M.net / (M.rev || 1) * 100)}%`)}</small></section>` : `<section class="card"><h2>🧾 ${t("আজকের হিসাব", "Today")}</h2>${hbars(pms, true)}</section>`}
+    ${can("cost") ? `<section class="card"><div class="ch"><h2>${t("এই মাসের লাভ-ক্ষতি", "This month's P&L")}</h2><a href="#reports">${t("বিস্তারিত", "Details")} →</a></div><dl class="pl3"><dt>${t("বিক্রি (ডেলিভারি চার্জ বাদে)", "Sales (excl. delivery)")}</dt><dd>${TK(M.rev)}</dd><dt>− ${t("বিক্রি মালের ক্রয় দাম", "Cost of goods")}</dt><dd>${TK(M.cogs)}</dd><dt class="b">= ${t("মোট লাভ", "Gross profit")}</dt><dd class="b">${TK(M.gp)}</dd><dt>− ${t("খরচ", "Expenses")}</dt><dd>${TK(M.ex)}</dd><dt>− ${t("নষ্ট/ক্ষতি", "Damage/loss")}</dt><dd>${TK(M.loss)}</dd><dt class="net">= ${t("আসল লাভ", "Net profit")}</dt><dd class="net ${M.net < 0 ? "neg" : "pos"}">${TK(M.net)}</dd></dl><div class="mbar"><i style="width:${Math.max(0, Math.min(100, M.net / (M.rev || 1) * 100)).toFixed(1)}%"></i></div><small class="muted">${t(`Net margin ${bnd(Math.round(M.net / (M.rev || 1) * 100))}%`, `Net margin ${Math.round(M.net / (M.rev || 1) * 100)}%`)}</small></section>` : `<section class="card"><h2>${t("আজকের হিসাব", "Today")}</h2>${hbars(pms, true)}</section>`}
   </div>
   <div class="g2">
-    <section class="card"><div class="ch"><h2>🔥 ${t("সেরা বিক্রি", "Top products")} <small class="muted">${t(`${bnd(r)} দিন`, `${r} days`)}</small></h2><a href="#reports">${t("Report", "Reports")} →</a></div><ol class="top5">${top.map((x, i) => `<li><a href="#products/${x.p.id}"><span class="rk">${N(i + 1)}</span>${img(x.p, 40)}<span class="alx"><b>${esc(pn(x.p))}</b><small>${t(`${bnd(x.q)}টা বিক্রি`, `${x.q} sold`)}</small><span class="bar"><i style="width:${(x.v / tmax * 100).toFixed(1)}%"></i></span></span><b class="mono">${TK(x.v)}</b></a></li>`).join("")}</ol></section>
-    <section class="card"><h2>💳 ${t("টাকা কোন মাধ্যমে এল", "Payments received by method")}</h2>${hbars(pms, true)}${can("exp") ? `<h2 class="mt">💸 ${t("এই মাসের খরচ", "Expenses this month")} <small class="muted">${TK(M.ex)}</small></h2>${hbars(exc, true)}` : ""}</section>
+    <section class="card"><div class="ch"><h2>${t("সেরা বিক্রি", "Top products")} <small class="muted">${t(`${bnd(r)} দিন`, `${r} days`)}</small></h2><a href="#reports">${t("Report", "Reports")} →</a></div><ol class="top5">${top.map((x, i) => `<li><a href="#products/${x.p.id}"><span class="rk">${N(i + 1)}</span>${img(x.p, 40)}<span class="alx"><b>${esc(pn(x.p))}</b><small>${t(`${bnd(x.q)}টা বিক্রি`, `${x.q} sold`)}</small><span class="bar"><i style="width:${(x.v / tmax * 100).toFixed(1)}%"></i></span></span><b class="mono">${TK(x.v)}</b></a></li>`).join("")}</ol></section>
+    <section class="card"><h2>${t("টাকা কোন মাধ্যমে এল", "Payments received by method")}</h2>${hbars(pms, true)}${can("exp") ? `<h2 class="mt">${t("এই মাসের খরচ", "Expenses this month")} <small class="muted">${TK(M.ex)}</small></h2>${hbars(exc, true)}` : ""}</section>
   </div>`;
 };
 PAGES.dash.after = () => { const r = $("#rng"); if (r) r.addEventListener("change", () => { S.range = +r.value; route(); }); };
@@ -1625,7 +1730,7 @@ PAGES.pos = () => { if (!S.cart) S.cart = newCart(); const q = S.q.pos || {};
     <button type="button" class="cartbar" id="cartbar">${I("cart", 20)} <span id="cbn">${posBarTxt()}</span> <b>→</b></button>`; };
 const posBarTxt = () => { const s = cartSum(S.cart); return t(`${bnd(s.n)}টা পণ্য · ${TK(s.total)}`, `${s.n} items · ${TK(s.total)}`); };
 function posTiles() { const q = S.q.pos || {}, list = DB.products.filter(p => p.active && (!q.c || p.cat === q.c) && (!q.s || match([p.bn, p.en, p.sku, p.kw, p.barcode].join(" "), q.s)));
-  return list.map(p => { const s = stock(p.id, "W1"), inCart = (S.cart.items.find(i => i.pid === p.id) || {}).qty || 0; return `<button type="button" class="pt${s <= 0 ? " off" : ""}" data-add="${p.id}" style="--c:${C(p.cat).c}" aria-label="${esc(pn(p))}, ${TK(p.price)}">${inCart ? `<i class="ptq">${N(inCart)}</i>` : ""}${img(p, 64)}<b>${esc(pn(p))}</b><span class="ptp">${TK(p.price)}</span><small class="${s <= 0 ? "neg" : s <= p.reorder / 2 ? "warn" : "muted"}">${s <= 0 ? t("দোকানে শেষ", "Out in shop") + (stock(p.id, "W2") ? t(` · স্টক রুমে ${bnd(stock(p.id, "W2"))}`, ` · ${stock(p.id, "W2")} in stock room`) : "") : t(`স্টক ${bnd(s)}`, `Stock ${s}`)}</small></button>`; }).join("") || empty(t("কিছু পাওয়া যায়নি", "No products match")); }
+  return list.map(p => { const s = stock(p.id, "W1"), inCart = (S.cart.items.find(i => i.pid === p.id) || {}).qty || 0; return `<button type="button" class="pt${s <= 0 ? " off" : ""}" data-add="${p.id}" style="--c:${C(p.cat).c}" aria-label="${esc(pn(p))}, ${TK(p.price)}">${inCart ? `<i class="ptq">${N(inCart)}</i>` : ""}<span class="ptim">${img(p, 96)}</span><span class="ptb"><b>${esc(pn(p))}</b><span class="ptr"><span class="ptp">${TK(p.price)}</span><small class="${s <= 0 ? "neg" : s <= p.reorder / 2 ? "warn" : "muted"}">${s <= 0 ? t("শেষ", "Out") : t(`স্টক ${bnd(s)}`, `Stock ${s}`)}</small></span>${s <= 0 && stock(p.id, "W2") ? `<small class="muted">${t(`স্টক রুমে ${bnd(stock(p.id, "W2"))}`, `${stock(p.id, "W2")} in stock room`)}</small>` : ""}</span></button>`; }).join("") || empty(t("কিছু পাওয়া যায়নি", "No products match")); }
 function posCart() { const c = S.cart, s = cartSum(c), cu = CUS(c.cus), rc = c.recv === "" ? s.total : +c.recv;
   return `<div class="pch"><h2>${I("receipt", 19)} ${t("বিল", "Bill")} <small>${t(`${bnd(s.n)}টা পণ্য`, `${s.n} items`)}</small></h2><button type="button" class="ib sm" id="pclose" aria-label="${t("বন্ধ", "Close")}">✕</button></div>
   <div class="pcus"><label for="pcu" class="sr-only">${t("ক্রেতা", "Customer")}</label>${sel("pcu", cusOpts().slice(0, 1).concat(DB.customers.filter(x => !x.walk).sort((a, b) => (b.last || 0) - (a.last || 0)).map(x => [x.id, L(x) + (x.phone ? " · " + x.phone : "")])), c.cus)}<button type="button" class="ib" data-form="party" data-id="c" aria-label="${t("নতুন ক্রেতা", "New customer")}">${I("userplus", 18)}</button></div>
@@ -1637,7 +1742,7 @@ function posCart() { const c = S.cart, s = cartSum(c), cu = CUS(c.cus), rc = c.r
    <div class="tl big"><span>${t("মোট", "Total")}</span><b class="mono">${TK(s.total)}</b></div></div>
   <div class="pms" role="group" aria-label="${t("পেমেন্ট", "Payment")}">${["cash", "bkash", "nagad", "card", "due"].map(k => `<button type="button" data-pm="${k}" aria-pressed="${c.method === k}">${t(...PM[k])}</button>`).join("")}</div>
   ${c.method === "cash" || c.method === "due" ? `<div class="tl rcv"><label for="prc">${c.method === "due" ? t("এখন কত দিলেন", "Paid now") : t("ক্রেতা দিলেন", "Cash received")}</label><input id="prc" type="number" min="0" value="${c.recv}" placeholder="${c.method === "due" ? "0" : N(s.total)}"><b id="pchg" class="mono ${rc < s.total ? "neg" : "pos"}">${c.method === "due" ? t("বাকি ", "Due ") + TK(s.total - (+c.recv || 0)) : rc > s.total ? t("ফেরত ", "Change ") + TK(rc - s.total) : rc < s.total ? t("কম ", "Short ") + TK(s.total - rc) : ""}</b></div>` : ""}
-  <div class="pact"><button type="button" class="btn line" id="phold"${c.items.length ? "" : " disabled"}>${I("pause", 16)} ${t("রেখে দিন", "Hold")}</button><button type="button" class="btn line" id="pclear"${c.items.length ? "" : " disabled"}>${t("খালি করুন", "Clear")}</button><button type="button" class="btn acc pay" id="ppay"${c.items.length ? "" : " disabled"}>${t("বিক্রি করুন", "Complete sale")} · ${TK(s.total)} <kbd>F9</kbd></button></div>`; }
+  <div class="pact"><button type="button" class="btn line big" id="phold"${c.items.length ? "" : " disabled"}>${I("pause", 16)} ${t("রেখে দিন", "Hold")}</button><button type="button" class="btn line big" id="pclear"${c.items.length ? "" : " disabled"}>${t("খালি করুন", "Clear")}</button><button type="button" class="btn acc pay" id="ppay"${c.items.length ? "" : " disabled"}>${t("বিক্রি করুন", "Complete sale")} · ${TK(s.total)} <kbd>F9</kbd></button></div>`; }
 function posRedraw(full) { if (S.view !== "pos") return; if (full) { $("#pgp").innerHTML = posTiles(); } $("#posr").innerHTML = posCart(); $("#cbn").textContent = posBarTxt(); iconize($("#posr")); }
 function posAdd(pid, n) { const p = P(pid), it = S.cart.items.find(i => i.pid === pid), have = stock(pid, "W1"), want = (it ? it.qty : 0) + (n || 1);
   if (want > have) return toast(have ? t(`দোকানে আছে মাত্র ${bnd(have)}টা`, `Only ${have} in the shop`) : t(`${pn(p)} দোকানে শেষ — স্টক রুম থেকে transfer করুন`, `${pn(p)} is out in the shop — transfer from the stock room`));
