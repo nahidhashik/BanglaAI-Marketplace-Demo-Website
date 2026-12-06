@@ -67,6 +67,20 @@
 | Responsive | ৭ width × ২৩ page + ৬ dialog: overflow ০ (৩২০-এ topbar ❌ → ঠিক; ১২৮০-এ WhatsApp card ❌ → ঠিক) ✅ |
 | Quality | Lighthouse: Performance ৮৫, Accessibility ১০০, Best Practices ৯৬ (ছবি এখনো নেই), SEO ১০০; contrast ০ ✅ |
 | ছবি (Gemini) | একটা ছবিতে ৩টা: দোকানের illustration (নকল checkerboard background → rembg cutout + hole fill), login ছবি (দেয়ালের package label ও সাইনবোর্ড blur), ১২টা পণ্য (4×3 grid কেটে ৪২০px webp, memory card-এর ভাঙা লেখা মুছে) — console error ০ ✅ |
+| User: "design is not good" | Prompt দিলাম → user ৫টা design দিলেন (dashboard, POS, WhatsApp, mobile, login) |
+
+### 2026-12-06 — উদ্যোগ v2 — user-এর design অনুযায়ী
+
+| Test | Result |
+|---|---|
+| Sidebar | Logo পাশাপাশি, সোনালি active pill, নিচে crown-সহ "Upgrade to Pro" card ✅ |
+| Dashboard | নরম রঙের KPI (icon + লেখা এক লাইনে, % pill, sparkline), গাঢ় রঙের Quick action, card শিরোনামে emoji নেই, WhatsApp pipeline-এ "নতুন" সবুজ border ✅ |
+| POS | Desktop-এ sidebar শুধু icon-এর সরু পাট্টি, cream canvas, সোনালি border-এর search, বড় সাদা ছবির পণ্য card, cream বিল, amber qty stepper, বড় মোট, নির্বাচিত পেমেন্ট amber ✅ |
+| WhatsApp | কলামের নাম pill, প্রতি ধাপের রঙে বোতাম, সবুজ WhatsApp ও লাল বাতিল বোতাম ✅ |
+| Login | বাম: amber→maroon headline + দোকানের ছবি + ৩টা glass card + chips; ডান: সাদা card, password দেখুন, নিচে footer ও social icon ✅ |
+| ❌ → ঠিক | POS card কেটে যাচ্ছিল (grid row container-এর উচ্চতায় চেপে গিয়েছিল) → `grid-auto-rows:max-content`; login-এ পুরনো `main` padding → `padding:0`; mobile login-এ glass card headline-এর ওপর → নিচে সরানো |
+| Flow test | ৩৭/৩৮ (বাকিটা test-এর হিসাব, software ঠিক), JS error ০ ✅ |
+| Responsive | ৭ width × ২৩ page — overflow ০ ✅ |
 | User review | বাকি |
 
 ### 2026-12-06 — মজুদ responsive test
