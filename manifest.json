@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T17:25:08.539Z",
-  "count": 20,
+  "generated_at": "2026-12-06T06:14:35.031Z",
+  "count": 21,
   "demos": [
     {
       "name": "arogya-clinic",
@@ -81,6 +81,26 @@
       ],
       "thumbnail": "https://demos.banglaai.io/brightnest-cleaning/preview.jpg",
       "url": "https://demos.banglaai.io/brightnest-cleaning/"
+    },
+    {
+      "name": "classghor-learning",
+      "title": "ক্লাসঘর — রেকর্ড করা ভিডিও ক্লাস + ebook (৩৯ পেজ)",
+      "type": "business",
+      "price": 10000,
+      "old_price": 25000,
+      "tag": "বিজনেস",
+      "icon": "🎬",
+      "description": "ভিডিও লার্নিং website — প্রতিটা ভিডিওর সাথে ebook PDF আর learning guideline, নোট, quiz, ফ্রি/Pro subscription + Admin থেকে ভিডিও upload।",
+      "features": [
+        "৩৯ পেজ, ৬ কোর্স, ১৮ ভিডিও",
+        "ভিডিও + ebook + গাইডলাইন",
+        "নোট, quiz, progress, certificate",
+        "Admin-এ ভিডিও upload + subscription হিসাব",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
+      ],
+      "thumbnail": "https://demos.banglaai.io/classghor-learning/preview.jpg",
+      "url": "https://demos.banglaai.io/classghor-learning/"
     },
     {
       "name": "claude-masterclass",

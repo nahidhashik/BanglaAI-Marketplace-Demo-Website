@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUM, AVERAGE আর IF — হিসাব নিজে থেকে | ক্লাসঘর (Demo)</title>
+<meta name="description" content="SUM, AVERAGE আর IF — হিসাব নিজে থেকে — Formula লিখে মোট, গড় আর শর্তসাপেক্ষ হিসাব — হাতে যোগ করার দিন শেষ। Excel দিয়ে অফিসের কাজ, পর্ব ২। সাথে ebook আর learning guideline।">
+<meta name="theme-color" content="#141530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23CF4410'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='13' rx='2'/%3E%3Cpath d='M10 8.5v5l4-2.5z'/%3E%3Cpath d='M8 21h8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ক্লাসঘর — warm paper + ink + tangerine, cinema-dark player */
+:root{
+  --bg:#F5F3EE; --paper:#FFFFFF; --ink:#17182F; --muted:#575A6E; --line:#E5E0D5; --line2:#EFEBE3;
+  --acc:#CF4410; --acc-t:#B2400F; --acc-soft:#FDEBE2; --on-acc:#FFFFFF;
+  --night:#15162F; --night2:#232551; --ok:#167A47; --pro:#6D28D9; --pro-soft:#F1EAFE;
+  --r:16px; --r2:22px; --sh:0 1px 2px rgba(23,24,47,.05),0 8px 24px -12px rgba(23,24,47,.18); --sh2:0 18px 50px -22px rgba(23,24,47,.35);
+  --side:256px; --font:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+:lang(bn),body{font-feature-settings:normal}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.3;margin:0;letter-spacing:-.01em}
+em{font-style:normal;color:var(--acc-t)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* ---------- app shell ---------- */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:16px 14px 18px;z-index:60;scrollbar-width:thin}
+.sbrand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px 14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo .mk{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--acc),#F59E0B);flex:none;box-shadow:0 6px 16px -6px rgba(234,91,36,.6)}
+.logo .lt{display:flex;flex-direction:column;line-height:1.1}
+.logo .lt b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.logo .lt small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.scol{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.snav{display:flex;flex-direction:column;gap:14px}
+.sg{display:flex;flex-direction:column;gap:2px}
+.sgt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 12px 4px}
+.snav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;text-decoration:none;color:#33354D;font-weight:600;font-size:15px;transition:background .15s,color .15s}
+.snav a svg{flex:none;color:#6B6E84}
+.snav a:hover{background:var(--bg);color:var(--ink)}
+.snav a[aria-current="page"]{background:var(--acc-soft);color:var(--acc-t)}
+.snav a[aria-current="page"] svg{color:var(--acc-t)}
+.snav a.sc i{width:10px;height:10px;border-radius:50%;background:var(--cc);flex:none;margin:0 5px;box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 18%,transparent)}
+.snav a.sc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sup{margin-top:auto;background:linear-gradient(150deg,var(--night),var(--night2));color:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px}
+.sup b{display:flex;align-items:center;gap:8px;font-size:15px}.sup b svg{color:#FDBA74}
+.sup p{margin:0;font-size:13.5px;color:#D6D7EE;line-height:1.5}
+.sup .btn{align-self:flex-start;margin-top:4px}
+.sup.pro-on{background:linear-gradient(150deg,#3B1C7A,var(--pro))}
+body.mini{--side:84px}
+body.mini .logo .lt,body.mini .sgt,body.mini .snav a span,body.mini .sup{display:none}
+body.mini .sbrand{flex-direction:column;gap:12px}
+body.mini .scol svg{transform:rotate(180deg)}
+body.mini .snav a{justify-content:center;padding:11px}
+.mainc{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,32px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.burger,.mlogo,.msearch{display:none}
+.mlogo .mk{width:34px;height:34px;border-radius:10px}.mlogo b{font-size:18px;font-weight:800}
+.search{flex:1;max-width:620px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 14px;height:48px;box-shadow:var(--sh)}
+.search>svg{color:var(--muted);flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;outline:0;height:100%;font-size:15px}
+.search input::placeholder{color:#7A7C8E}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.search .mic,.search .go{width:38px;height:38px;border-radius:10px;border:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.search .mic{background:transparent;color:var(--muted)}.search .mic.on{background:var(--acc);color:#fff;animation:pulse 1s infinite}
+.search .go{background:var(--ink);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(234,91,36,.25)}}
+.tr{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink);text-decoration:none}
+.ib:hover{border-color:#cfc9bc}
+.langbtn{height:42px;min-width:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:800;font-size:14px;cursor:pointer}
+.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--paper)}
+.notif{position:relative}
+.npanel{position:absolute;right:0;top:52px;width:min(340px,86vw);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);padding:12px;z-index:80}
+.npanel .nt{display:block;padding:4px 8px 8px;font-size:15px}
+.nrow{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-radius:10px;text-decoration:none}
+.nrow:hover{background:var(--bg)}
+.nrow b{display:block;font-size:14px;font-weight:600;line-height:1.4}.nrow small{color:var(--muted);font-size:12.5px}
+.nb{flex:none;font-size:11px;font-weight:800;background:var(--acc);color:#fff;border-radius:6px;padding:2px 6px;margin-top:2px}
+.nb.old{background:var(--line2);color:var(--muted)}
+.nall{display:block;text-align:center;padding:8px;font-weight:700;font-size:14px;color:var(--acc-t);text-decoration:none}
+.uchip{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 12px 4px 4px;border-radius:14px;border:1px solid var(--line);background:var(--paper);height:46px}
+.uchip .av{width:36px;height:36px;border-radius:10px;background:var(--acc-soft);color:var(--acc-t);display:grid;place-items:center}
+.uchip .ut{display:flex;flex-direction:column;line-height:1.15}.uchip small{font-size:11.5px;color:var(--muted)}.uchip b{font-size:14px;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;padding-bottom:36px}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.sec{margin-top:clamp(34px,5vw,56px)}.sec.tight{margin-top:22px}
+.narrow{max-width:860px}.narrow2{max-width:520px}
+
+/* ---------- buttons, chips, inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .12s,filter .15s,background .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn-acc{background:var(--acc);color:#fff;box-shadow:0 8px 20px -10px rgba(234,91,36,.8)}.btn-acc:hover{filter:brightness(1.06)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#2a2c4a}
+.btn-dark[aria-pressed="true"]{background:var(--ok)}
+.btn-line{background:var(--paper);border-color:var(--line);color:var(--ink)}.btn-line:hover{border-color:#bdb6a6}
+.btn-glass{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}.btn-glass:hover{background:rgba(255,255,255,.22)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.inp{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+textarea.inp{min-height:110px;resize:vertical}
+.inp:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+label{font-weight:600;font-size:14.5px;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:14.5px;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fr,.pro,.nw{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;line-height:1.3}
+.fr{background:#E3F5EA;color:#11643A}.pro{background:var(--pro-soft);color:#5B21B6}.nw{background:var(--acc-soft);color:var(--acc-t)}
+.eb{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-t)}
+.eb.light{color:#FDBA74}
+.note{color:var(--muted);font-size:14px}
+.err{color:#B42318;font-weight:600;font-size:14px;margin:0}
+.ok{color:var(--ok);font-weight:600}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(18px,2.4vw,26px);box-shadow:var(--sh)}
+.box>h2{font-size:20px;margin-bottom:14px}
+.form{display:flex;flex-direction:column;gap:16px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;margin-bottom:8px;font-size:15px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- placeholder image ---------- */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 85%,#000),color-mix(in srgb,var(--pc) 55%,#F59E0B));aspect-ratio:16/9}
+.ph img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.ph .pi{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55)}
+.ph.av{aspect-ratio:1;border-radius:50%}
+
+/* ---------- section head ---------- */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sh h2{font-size:clamp(22px,2.4vw,30px);font-weight:800}
+.sh p{margin:6px 0 0;color:var(--muted)}
+.more{font-weight:700;color:var(--acc-t);text-decoration:none;white-space:nowrap}
+.rnav{display:flex;gap:8px}
+.pghead{padding-top:26px}
+.pghead h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin:8px 0 8px}
+.pghead p{color:var(--muted);margin:0;max-width:720px}
+.crumbs{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- home ---------- */
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding-top:22px}
+.hero{position:relative;border-radius:26px;overflow:hidden;min-height:440px;background:var(--night);color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.hero .hbg{position:absolute;inset:0;aspect-ratio:auto;z-index:-2}
+.hero .hbg img{object-position:75% 35%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,22,47,.96) 0%,rgba(21,22,47,.82) 38%,rgba(21,22,47,.2) 72%,rgba(21,22,47,.05)),linear-gradient(0deg,rgba(21,22,47,.6),transparent 45%)}
+.htx{padding:clamp(24px,4vw,46px);max-width:600px}
+.htx h1{font-size:clamp(30px,3.8vw,48px);font-weight:800;margin:12px 0 14px;line-height:1.22}
+.htx h1 em{color:#FDBA74}
+.htx p{color:#E0E1F2;margin:0 0 22px;font-size:16.5px}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hstat{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:28px}
+.hstat b{display:block;font-size:24px;font-weight:800;line-height:1.1}.hstat span{font-size:13.5px;color:#C8C9E6}
+.hside{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.hsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hsh h2{font-size:18px;display:flex;align-items:center;gap:8px}.hsh h2 svg{color:var(--acc)}
+.hsh a{font-weight:700;color:var(--acc-t);text-decoration:none;font-size:14px}
+.hnew{display:flex;flex-direction:column;gap:6px}
+.hn{display:grid;grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;padding:7px;border-radius:14px}
+.hn:hover{background:var(--bg)}
+.hn .ph{border-radius:10px}
+.hn small{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.hn small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.hn b{display:block;font-size:14.5px;line-height:1.4;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hn em{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:var(--sh)}
+.ftxt h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin:8px 0}
+.ftxt p{color:var(--muted);margin:0}
+.fitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fi{background:var(--bg);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.fi i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-t)}
+.fi:nth-child(2) i{background:#E3F0FF;color:#1D4ED8}.fi:nth-child(3) i{background:#E3F5EA;color:#11643A}
+.fi b{font-size:16.5px}.fi span{color:var(--muted);font-size:14.5px;line-height:1.55}
+.how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.how li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.how i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--night);color:#FDBA74}
+.how .hn2{position:absolute;right:18px;top:12px;font-size:40px;font-weight:800;color:#8C8677;line-height:1}
+.how b{font-size:16.5px}.how span:last-child{color:var(--muted);font-size:14.5px}
+
+/* ---------- cards ---------- */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin}
+.row>*{scroll-snap-align:start}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.vc{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.vc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.vthumb{position:relative;display:block}
+.vthumb .ph{border-radius:0}
+.vthumb::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(21,22,47,.55),transparent 55%)}
+.vthumb .ep,.vthumb .dur,.vthumb .fr,.vthumb .pro,.vthumb .pl{position:absolute;z-index:2}
+.vthumb .ep{left:10px;top:10px;background:rgba(21,22,47,.78);color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:8px}
+.vthumb .ep.nw{background:var(--acc)}
+.vthumb .dur{right:10px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:7px;font-variant-numeric:tabular-nums}
+.vthumb .fr,.vthumb .pro{right:10px;top:10px}
+.vthumb .pl{left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--acc);display:grid;place-items:center;opacity:0;transform:scale(.85);transition:.2s;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.vthumb .pl svg{margin-left:3px}
+.vc:hover .pl,.vthumb:focus-visible .pl{opacity:1;transform:none}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:2}
+.pbar i{display:block;height:100%;width:0;background:var(--acc)}
+.vb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vcat{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;align-self:flex-start}
+.vcat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.vcat:hover{color:var(--ink)}
+.vc h3{font-size:16.5px;font-weight:700;line-height:1.45}
+.vc h3 a{text-decoration:none}.vc h3 a:hover{color:var(--acc-t)}
+.vmeta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--muted)}
+.vmeta span{display:inline-flex;align-items:center;gap:5px}
+.vmeta [data-vdone]{color:var(--ok);font-weight:700}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cgrid.small{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--cc);transition:transform .18s,box-shadow .18s}
+.cc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.cthumb{position:relative;display:block}
+.cthumb .lvl{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:8px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ccat{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ccat.light{color:#FDBA74}
+.cc h3{font-size:19px;font-weight:800}.cc h3 a{text-decoration:none}.cc h3 a:hover{color:var(--acc-t)}
+.cc p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.cmeta span{display:inline-flex;align-items:center;gap:5px}
+.cmeta.light{color:#D9DAF0}
+.cfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.ins{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.ins .ph.av{width:30px;height:30px}
+.cprog{width:70px;height:6px;border-radius:9px;background:var(--line2);overflow:hidden}.cprog i{display:block;height:100%;width:0;background:var(--cc)}
+.igrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ins.reveal{flex-direction:column;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;gap:2px}
+.ins.reveal .ph{aspect-ratio:1;border-radius:14px;width:100%;margin-bottom:10px}
+.ins.reveal b{font-size:16.5px}.ins.reveal span{color:var(--muted);font-size:14px;font-weight:500}
+
+/* plans, quotes, faq */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.plan.best{background:var(--night);color:#fff;border-color:var(--night);box-shadow:var(--sh2)}
+.pbest{position:absolute;top:-13px;left:24px;background:var(--acc);color:#fff;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:19px}
+.pp{margin:0;display:flex;align-items:baseline;gap:6px}.pp b{font-size:36px;font-weight:800;line-height:1}.pp span{color:var(--muted)}
+.plan.best .pp span{color:#C8C9E6}
+.plan ul{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan li{display:flex;gap:9px;align-items:flex-start;font-size:15px}.plan li svg{color:var(--ok);flex:none;margin-top:3px}
+.plan.best li svg{color:#86EFAC}
+.plan .btn{width:100%}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.q .stars{color:#B45309;letter-spacing:2px}
+.q blockquote{margin:0;font-size:15.5px}
+.q figcaption{margin-top:auto;font-weight:700;color:var(--muted);font-size:14.5px}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc-t)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--muted)}
+
+/* ---------- courses page ---------- */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.ftools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.empty{text-align:center;padding:40px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty p{margin:0;color:var(--muted)}
+
+/* ---------- course page ---------- */
+.chero{position:relative;margin-top:22px;border-radius:26px;overflow:hidden;color:#fff;min-height:340px;display:flex;align-items:flex-end;isolation:isolate}
+.chero .chbg{position:absolute;inset:0;aspect-ratio:auto;z-index:-2}
+.chero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 30%,#0D0E22) 0%,rgba(13,14,34,.82) 45%,rgba(13,14,34,.35))}
+.chtx{padding:clamp(22px,3.6vw,40px);max-width:720px;display:flex;flex-direction:column;gap:10px}
+.chtx .crumbs,.chtx .crumbs a{color:#D9DAF0}
+.chtx h1{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.chtx p{margin:0;color:#E4E5F4}
+.cbig{font-weight:800;color:#FDBA74}
+.cgrid2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;margin-top:20px;align-items:start}
+.cgrid2>div,.cgrid2>aside{display:flex;flex-direction:column;gap:20px}
+.outs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.outs li{display:flex;gap:10px;align-items:flex-start}.outs svg{color:var(--ok);flex:none;margin-top:3px}
+.lessons{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.lrow a{display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .15s,background .15s}
+.lrow a:hover{border-color:var(--acc);background:#FFFCFA}
+.ln{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:17px}
+.lt2 b{display:block;font-weight:700;line-height:1.4}.lt2 small{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:var(--muted);font-size:13px}
+.lst{color:var(--acc);display:grid;place-items:center}
+.lrow.done .ln{background:#E3F5EA;color:var(--ok)}.lrow.done .lst{color:var(--ok)}
+.lrow.done .ln::after{content:"✓";position:absolute}.lrow.done .ln{position:relative;color:transparent}.lrow.done .ln::after{color:var(--ok)}
+.lrow.lockd .lst{color:var(--pro)}
+.insb{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.insb .ph{aspect-ratio:1;border-radius:18px}
+.insb b{display:block;font-size:17px}.insb small{color:var(--muted)}
+.insb p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14.5px}
+.ebl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.ebl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center}
+.ebi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,#fff)}
+.ebl b{display:block;font-size:14px;line-height:1.4}.ebl small{color:var(--muted);font-size:12.5px}
+
+/* ---------- watch page ---------- */
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;padding-top:18px;align-items:start}
+.wmain{min-width:0;display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;background:#000;border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:var(--sh2)}
+.stage video{width:100%;height:100%;background:#000}
+.ystage{position:absolute;inset:0}.ystage iframe{width:100%;height:100%;border:0}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px;color:#fff;background:radial-gradient(circle at 50% 30%,#2D2F66,#0D0E22 70%)}
+.lock i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(253,186,116,.15);color:#FDBA74}
+.lock h2{font-size:clamp(20px,2.4vw,26px)}.lock p{margin:0;max-width:440px;color:#D6D7EE}
+.resume{position:absolute;left:16px;right:16px;bottom:64px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(13,14,34,.9);color:#fff;padding:12px 14px;border-radius:14px;backdrop-filter:blur(6px)}
+.resume span{flex:1;min-width:180px}
+.wbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.wl,.wr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spd{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}.spd .inp{min-height:38px;padding:4px 10px;width:auto}
+.wt{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+.wmeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--muted);font-size:14px}
+.wmeta span{display:inline-flex;align-items:center;gap:5px}
+.tabs{display:flex;gap:6px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px;scrollbar-width:none}
+.tabs [role=tab]{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:11px;border:0;background:transparent;font-weight:700;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tabs [role=tab][aria-selected="true"]{background:var(--ink);color:#fff}
+.ncount{background:var(--acc);color:#fff;border-radius:99px;font-size:11.5px;padding:0 7px;line-height:1.6}
+.ncount:empty{display:none}
+.tpanel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
+.tpanel h3{font-size:18px;margin:20px 0 10px}
+.lead{font-size:17px;margin:0}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pts li{display:flex;gap:10px;align-items:flex-start}.pts svg{color:var(--acc);flex:none;margin-top:3px}
+.exbox{margin-top:18px;background:#FFF8F3;border:1px solid #F7D9C8;border-left:4px solid var(--acc);border-radius:14px;padding:14px 16px}
+.exbox p{margin:4px 0 0}
+.gl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+.gl dt{font-weight:800}.gl dd{margin:0;color:var(--muted)}
+.gwrap{display:flex;flex-direction:column;gap:14px}
+.gcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.gcard h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px}.gcard h3 svg{color:var(--acc)}
+.gsub{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.gobj{margin:0;padding-left:20px;display:grid;gap:6px}
+.gcount{margin-left:auto;font-size:13px;font-weight:700;color:var(--ok);background:#E3F5EA;border-radius:99px;padding:1px 10px}
+.gcount:empty{display:none}
+.gsteps{list-style:none;padding:0;margin:0;display:grid;gap:6px;counter-reset:s}
+.gsteps label{display:flex;gap:12px;align-items:flex-start;margin:0;font-weight:500;padding:9px 10px;border-radius:12px;cursor:pointer}
+.gsteps label:hover{background:var(--bg)}
+.gsteps input,.gdone input,.qo input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:3px}
+.gsteps input:checked+span{color:var(--muted);text-decoration:line-through}
+.gcard.task{background:#F6F2FF;border-color:#E4D8FD}.gcard.task h3 svg{color:var(--pro)}
+.gcard.task p{margin:0 0 8px}
+.gdone{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}
+.quiz legend{font-weight:700;margin-bottom:10px}
+.qo{display:flex;gap:10px;align-items:flex-start;font-weight:500;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.qo:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.qres{margin:10px 0 0;font-weight:700}.qres.good{color:var(--ok)}.qres.bad{color:#B42318}
+.ebwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.ebcover{aspect-ratio:3/4;border-radius:10px 18px 18px 10px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 75%,#fff 0%),color-mix(in srgb,var(--cc) 60%,#0D0E22));box-shadow:inset 8px 0 0 rgba(0,0,0,.18),var(--sh2);position:relative;overflow:hidden}
+.ebcover::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(255,255,255,.12)}
+.ebcover small{font-size:11.5px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.ebcover b{font-size:19px;line-height:1.3}
+.ebcover span{font-size:12.5px;opacity:.9}
+.ebcover.sm b{font-size:15px}
+.ebtoc{margin:0 0 10px;padding-left:20px;display:grid;gap:4px}
+.ebinfo h3{margin-top:0}
+.notes{display:flex;flex-direction:column;gap:10px}
+.notes label{display:flex;justify-content:space-between;align-items:center}
+.ntime,.ntb{font-variant-numeric:tabular-nums;font-weight:800;background:var(--acc-soft);color:var(--acc-t);border-radius:8px;padding:2px 9px;font-size:13.5px;border:0}
+.notes .btn{align-self:flex-start}
+.nlist{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
+.nlist li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ntb{cursor:pointer}
+.ndel{border:0;background:transparent;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:8px}
+.ndel:hover{background:var(--bg);color:#B42318}
+.wside{display:flex;flex-direction:column;gap:18px;position:sticky;top:86px}
+.pbox{padding:16px}
+.pbh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.pbh a{text-decoration:none}.pbh b{font-size:16px}.pbh span{font-size:13px;font-weight:700;color:var(--ok);white-space:nowrap}
+.cbar{display:block;height:6px;border-radius:9px;background:var(--line2);overflow:hidden}.cbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.plist{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}
+.plist a{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;gap:10px;align-items:center;padding:9px;border-radius:12px;text-decoration:none}
+.plist a:hover{background:var(--bg)}
+.plist a[aria-current="page"]{background:var(--night);color:#fff}
+.plist a[aria-current="page"] small{color:#C8C9E6}
+.pn{width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.plist a[aria-current="page"] .pn{background:var(--acc);color:#fff}
+.pt b{display:block;font-size:14px;font-weight:600;line-height:1.4}.pt small{color:var(--muted);font-size:12.5px}
+.ps{font-weight:800;color:var(--ok);text-align:center}
+.plist a.done .pn{background:#E3F5EA;color:var(--ok)}
+.withb h2{font-size:17px;margin-bottom:10px}
+.wi{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:10px;border-radius:14px;text-decoration:none;border:1px solid var(--line2);margin-bottom:8px}
+.wi:hover{border-color:var(--acc);background:#FFFCFA}
+.wi i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--cc,var(--muted));background:color-mix(in srgb,var(--cc,#888) 12%,#fff)}
+.wi b{display:block;font-size:14.5px}.wi small{color:var(--muted);font-size:12.5px}
+
+/* ---------- ebooks ---------- */
+.ebgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:18px}
+.ebc{display:flex;flex-direction:column;gap:12px}
+.ebc .ebcover{transition:transform .2s}.ebc:hover .ebcover{transform:translateY(-4px) rotate(-1deg)}
+.ebb h3{font-size:15px;line-height:1.4}.ebb small{color:var(--muted);font-size:13px}
+.ebbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ebc.lockd .ebcover::after{content:"🔒 Pro";position:absolute;top:12px;left:12px;background:rgba(0,0,0,.5);font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px}
+
+/* ---------- learning ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.stat i{font-style:normal;font-size:20px}.stat b{font-size:26px;font-weight:800;line-height:1.2}.stat span{color:var(--muted);font-size:14px}
+.ccard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none}
+.ccard:hover{border-color:var(--acc)}
+.cct{font-weight:700;line-height:1.4}.ccm{font-size:13px;color:var(--muted)}.ccr{font-size:13.5px;font-weight:700;color:var(--acc-t)}
+.ccard .cbar i{background:var(--acc)}
+.cplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cp{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:16px;padding:14px 16px;text-decoration:none}
+.cpt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.cpt small{color:var(--muted);white-space:nowrap}
+.cp .cbar i{background:var(--cc)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.certc{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:16px;padding:16px}
+.certc span{font-size:28px}
+.allnotes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.allnotes li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.allnotes a{font-weight:700;text-decoration:none;margin-right:8px}.allnotes p{margin:6px 0 0}
+.dlg{border:0;border-radius:22px;padding:24px;max-width:min(560px,92vw);width:100%;box-shadow:var(--sh2)}
+.dlg::backdrop{background:rgba(13,14,34,.55)}
+.dlg form,.dlg>div{display:flex;flex-direction:column;gap:14px}
+.cert{text-align:center;border:6px double #C9A227;border-radius:14px;padding:32px 20px;background:#FFFDF6;display:flex;flex-direction:column;gap:6px}
+.cert small{font-weight:700;letter-spacing:.06em;color:var(--muted)}.cert h2{font-size:32px;color:var(--night)}.cert b{font-size:20px;color:var(--acc-t)}.cert p{margin:0}.cdate{color:var(--muted)}
+
+/* plans page, report, help, auth */
+.paybox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.psteps{margin:0;padding-left:22px;display:grid;gap:6px}
+.pay{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pay img{height:36px;width:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.pm{display:flex;gap:12px;flex-wrap:wrap}
+.pm label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:0;cursor:pointer}
+.pm img{height:22px;width:auto}
+.rtype{display:flex;flex-wrap:wrap;gap:8px}
+.rtype legend{width:100%}
+.rtype label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:0;font-weight:500;cursor:pointer}
+.rtype label:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.hgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.cinfo{display:grid;gap:12px}
+.ci{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ci i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-t);flex:none}
+.ci b{display:block}.ci small{color:var(--muted)}
+.about .ph{border-radius:22px}
+.about h2{font-size:26px;margin-bottom:10px}
+.ilist{display:grid;gap:16px}
+.ibig{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px}
+.ibig .ph{aspect-ratio:1;border-radius:18px}
+.ibig h2{font-size:22px}.ibig p{color:var(--muted);margin:8px 0}
+.itags{display:flex;flex-wrap:wrap;gap:8px 14px}
+.prose h2{font-size:19px;margin:18px 0 6px}.prose h2:first-child{margin-top:0}.prose p{margin:0;color:#3D3F55}
+.auth{display:flex;flex-direction:column;gap:16px}
+.auth form{display:flex;flex-direction:column;gap:14px}
+.auth h1{font-size:26px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px}
+.atabs button{min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:700;cursor:pointer;color:var(--muted)}
+.atabs [aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--sh)}
+
+/* ---------- footer, tabbar, toast ---------- */
+.ft{margin-top:40px;background:var(--night);color:#D6D7EE}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px;padding:40px 0 28px}
+.ft .logo .lt b{color:#fff}.ft .logo .lt small{color:#A9AAD0}
+.fabout p{margin:14px 0;font-size:14.5px}
+.ft h3{color:#fff;font-size:15px;margin-bottom:12px}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14.5px}
+.ft a{color:#E4E5F4;text-decoration:none}.ft a:hover{color:#FDBA74;text-decoration:underline}
+.fcon li a{font-weight:700;color:#FDBA74}
+.ft .pay{margin-top:14px}
+.social{display:flex;gap:8px;flex-wrap:wrap}
+.social a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff}
+.social a:hover{background:var(--acc);text-decoration:none}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding:16px 0 22px;font-size:13.5px;color:#B9BAD8}
+.fbar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.tabbar{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--night);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:300;transition:.25s;pointer-events:none;max-width:min(560px,92vw);text-align:center;box-shadow:var(--sh2)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.scrim{position:fixed;inset:0;background:rgba(13,14,34,.5);z-index:55}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){.hgrid{grid-template-columns:minmax(0,1fr) 320px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .igrid,.how{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat{grid-template-columns:1fr}
+  .watch,.cgrid2{grid-template-columns:minmax(0,1fr)}
+  .wside{position:static}
+  .uchip .ut{display:none}.uchip{padding:4px}
+}
+@media (max-width:1024px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:0;bottom:0;width:286px;transform:translateX(-102%);transition:transform .25s ease;box-shadow:var(--sh2)}
+  body.drawer .side{transform:none}
+  body.mini{--side:256px}
+  body.mini .logo .lt,body.mini .sgt,body.mini .snav a span,body.mini .sup{display:revert}
+  body.mini .snav a{justify-content:flex-start;padding:9px 12px}
+  .scol{display:none}
+  .burger{display:grid}
+  .hgrid{grid-template-columns:minmax(0,1fr)}
+  .hnew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .top{gap:8px;padding:10px 14px}
+  .mlogo{display:flex;gap:8px}
+  .search{display:none}
+  body.sopen .search{display:flex;position:absolute;left:10px;right:10px;top:64px;max-width:none}
+  .msearch{display:grid}
+  .langbtn{min-width:42px;padding:0 8px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--muted);border:0;background:transparent;padding:4px 0;cursor:pointer}
+  .tabbar [aria-current="page"]{color:var(--acc-t)}
+  main{padding-bottom:84px}
+  .ft{padding-bottom:70px}
+  .toast{bottom:88px}
+  .hero{min-height:500px}
+  .hero::before{background:linear-gradient(0deg,rgba(21,22,47,.97) 0%,rgba(21,22,47,.8) 50%,rgba(21,22,47,.15) 100%)}
+  .hstat{gap:18px}
+  .hnew{grid-template-columns:minmax(0,1fr)}
+  .fitems,.plans,.quotes,.cgrid,.cplist{grid-template-columns:minmax(0,1fr)}
+  .ftools{grid-template-columns:1fr 1fr}.ftools #q{grid-column:1/-1}
+  .f2{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ebwrap{grid-template-columns:minmax(0,1fr)}.ebwrap .ebcover{max-width:200px}
+  .fgrid{grid-template-columns:1fr 1fr}.fabout{grid-column:1/-1}
+  .hgrid2{grid-template-columns:minmax(0,1fr)}
+  .ibig{grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .lrow a{grid-template-columns:38px minmax(0,1fr) auto;gap:10px}.lrow .lst{display:none}.ln{width:38px;height:38px}
+  .stage{border-radius:14px;margin:0 -4px}
+  .row{grid-auto-columns:minmax(240px,82%)}
+  .sh{flex-wrap:wrap}
+  .uchip{display:none}
+}
+@media (max-width:420px){
+  .igrid,.how{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .ebgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mlogo b{display:none}
+}
+@media print{.side,.top,.tabbar,.ft,.toast,.scrim{display:none!important}body *{visibility:hidden}.cdlg,.cdlg *{visibility:visible}.cdlg{position:absolute;inset:0;box-shadow:none}.cdlg .hbtn{display:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">মূল অংশে যান</a>
+<div class="app">
+<aside class="side" id="side" aria-label="সাইডবার">
+  <div class="sbrand"><a class="logo" href="index.html" aria-label="ক্লাসঘর — হোম"><span class="mk" data-brand-logo><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></span><span class="lt"><b data-brand-name>ক্লাসঘর</b><small>Recorded Classes</small></span></a>
+  <button class="scol" id="scol" type="button" aria-label="সাইডবার ছোট করুন" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <nav class="snav" aria-label="প্রধান মেনু">
+    <div class="sg"><span class="sgt">শুরু</span><a href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>হোম</span></a><a href="courses.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>সব কোর্স</span></a><a href="ebooks.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg><span>Ebook লাইব্রেরি</span></a><a href="learning.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>আমার শেখা</span></a></div>
+    <div class="sg"><span class="sgt">কোর্স</span><a href="course-excel.html" class="sc" aria-current="page"><i style="--cc:#1E8A5A" aria-hidden="true"></i><span>Excel দিয়ে অফিসের কাজ</span></a><a href="course-design.html" class="sc"><i style="--cc:#C2410C" aria-hidden="true"></i><span>Canva দিয়ে Graphics Design</span></a><a href="course-english.html" class="sc"><i style="--cc:#2563EB" aria-hidden="true"></i><span>Spoken English: প্রতিদিনের কথা</span></a><a href="course-freelance.html" class="sc"><i style="--cc:#7C3AED" aria-hidden="true"></i><span>Freelancing শুরু</span></a><a href="course-python.html" class="sc"><i style="--cc:#0F766E" aria-hidden="true"></i><span>Python প্রোগ্রামিং বেসিক</span></a><a href="course-fbmarketing.html" class="sc"><i style="--cc:#DB2777" aria-hidden="true"></i><span>F-commerce-এর জন্য Facebook Marketing</span></a></div>
+    <div class="sg"><span class="sgt">সাহায্য</span><a href="plans.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><span>Plan ও দাম</span></a><a href="instructors.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.3 4.6 4"/></svg><span>Instructor</span></a><a href="faq.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span>প্রশ্নোত্তর</span></a><a href="report.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>সমস্যা জানান</span></a><a href="help.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>সাহায্য ও যোগাযোগ</span></a></div>
+  </nav>
+  <div class="sup" data-pro-hide><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg> Pro-তে সব ভিডিও</b><p>১৮টা ভিডিও, সব ebook আর certificate — ৳২৯৯/মাস</p><a class="btn btn-acc btn-sm" href="plans.html">Pro নিন</a></div>
+  <div class="sup pro-on" data-pro-show hidden><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg> আপনি Pro সদস্য</b><p>সব ভিডিও আর ebook খোলা।</p></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="mainc">
+<header class="top">
+  <button class="ib burger" id="burger" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo mlogo" href="index.html" aria-label="ক্লাসঘর — হোম"><span class="mk" data-brand-logo><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></span><b>ক্লাসঘর</b></a>
+  <form class="search" role="search" data-search><label class="sr-only" for="q-top">ভিডিও, কোর্স বা বিষয় খুঁজুন</label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q-top" type="search" placeholder="ভিডিও খুঁজুন — বাংলা, Banglish বা English…" autocomplete="off"><button class="mic" type="button" data-mic hidden aria-label="কথা বলে খুঁজুন"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button><button class="go" type="submit" aria-label="খুঁজুন"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+  <div class="tr">
+    <button class="ib msearch" type="button" id="msearch" aria-label="খুঁজুন"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="langbtn" type="button" data-i18n-toggle data-i18n-skip lang="en" aria-label="View in English">EN</button>
+    <div class="notif"><button class="ib" type="button" id="bell" aria-expanded="false" aria-controls="npanel" aria-label="নতুন ভিডিওর খবর"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="dot" id="bdot" hidden></span></button>
+      <div class="npanel" id="npanel" hidden><b class="nt">নতুন ভিডিও</b><div id="nlist"></div><a class="nall" href="courses.html#new">সব নতুন ভিডিও →</a></div></div>
+    <a class="uchip" href="login.html" id="uchip"><span class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="ut"><small data-uhi>স্বাগতম</small><b data-uname>Login করুন</b></span></a>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap watch">
+ <div class="wmain">
+  <nav class="crumbs" aria-label="আপনি এখানে"><a href="index.html">হোম</a> <span aria-hidden="true">›</span> <a href="course-excel.html">Excel দিয়ে অফিসের কাজ</a> <span aria-hidden="true">›</span> <span aria-current="page">পর্ব ২</span></nav>
+  <div class="stage" id="stage" data-l="excel-2">
+    <video id="vid" controls preload="metadata" playsinline poster="img/c-excel.webp" aria-label="ভিডিও: SUM, AVERAGE আর IF — হিসাব নিজে থেকে"><source src="media/v-excel-2.mp4" type="video/mp4"></video>
+    <div class="lock" id="lock" hidden><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></i><h2>এটা Pro ভিডিও</h2><p>এই ভিডিও, ebook আর গাইডলাইন দেখতে Pro নিন — মাসে ৳২৯৯। প্রতিটা কোর্সের প্রথম ভিডিও ফ্রি।</p>
+      <div class="hbtn"><a class="btn btn-acc" href="plans.html">Plan দেখুন</a><button class="btn btn-glass" type="button" data-demo-pro>Demo-তে Pro চালু করুন</button></div></div>
+    <div class="resume" id="resume" hidden><span>আগের জায়গা থেকে চালাবেন? <b id="rtime"></b></span><button class="btn btn-acc btn-sm" type="button" id="rgo">চালান</button><button class="btn btn-glass btn-sm" type="button" id="rno">শুরু থেকে</button></div>
+  </div>
+  <div class="wbar">
+    <div class="wl"><a class="btn btn-line btn-sm" href="watch-excel-1.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> আগের</a><a class="btn btn-line btn-sm" href="watch-excel-3.html" data-next>পরের <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <div class="wr"><label class="spd"><span>গতি</span><select class="inp" id="spd" aria-label="ভিডিওর গতি"><option value="0.75">০.৭৫×</option><option value="1" selected>১×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option><option value="2">২×</option></select></label>
+      <button class="btn btn-line btn-sm" type="button" id="share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> Link copy</button><button class="btn btn-dark btn-sm" type="button" id="done" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> <span>শেষ করেছি</span></button></div>
+  </div>
+  <h1 class="wt">SUM, AVERAGE আর IF — হিসাব নিজে থেকে</h1>
+  <div class="wmeta"><a href="course-excel.html" style="--cc:#1E8A5A" class="vcat">Excel দিয়ে অফিসের কাজ</a><span>পর্ব ২/৩</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ১১:৪০</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg> নুসরাত জাহান</span><span class="pro"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg> Pro</span></div>
+  <div class="tabs" role="tablist" aria-label="ভিডিওর সাথে">
+    <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="true" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg> সারাংশ</button>
+    <button role="tab" id="t-guide" aria-controls="p-guide" aria-selected="false" tabindex="-1" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg> গাইডলাইন</button>
+    <button role="tab" id="t-ebook" aria-controls="p-ebook" aria-selected="false" tabindex="-1" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg> Ebook</button>
+    <button role="tab" id="t-notes" aria-controls="p-notes" aria-selected="false" tabindex="-1" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> আমার নোট <span class="ncount" id="ncount"></span></button>
+  </div>
+  <div class="tpanel" role="tabpanel" id="p-sum" aria-labelledby="t-sum"><p class="lead">Formula লিখে মোট, গড় আর শর্তসাপেক্ষ হিসাব — হাতে যোগ করার দিন শেষ।</p>
+    <h3>মূল কথা</h3><ul class="pts"><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>= দিয়ে শুরু — সব formula সমান চিহ্ন দিয়ে</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>SUM(B2:B6) — একটা range-এর মোট</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>AVERAGE — গড় বের করা</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>IF — শর্ত মিললে এক উত্তর, না মিললে আরেক</span></li></ul>
+    <div class="exbox"><b>উদাহরণ</b><p>কোন কর্মীর বেতন ২০,০০০-এর বেশি, IF দিয়ে এক ক্লিকে দেখা।</p></div><h3>শব্দকোষ</h3><dl class="gl"><dt>Range</dt><dd>পাশাপাশি কয়েকটা cell, যেমন B2:B6</dd><dt>Formula</dt><dd>= দিয়ে শুরু হওয়া হিসাব</dd></dl></div>
+  <div class="tpanel" role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden><div class="gwrap">
+  <div class="gcard"><h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg> শেখার লক্ষ্য</h3><p class="gsub">এই ভিডিও শেষে আপনি পারবেন:</p><ul class="gobj"><li>= দিয়ে শুরু — সব formula সমান চিহ্ন দিয়ে</li><li>SUM(B2:B6) — একটা range-এর মোট</li><li>AVERAGE — গড় বের করা</li><li>IF — শর্ত মিললে এক উত্তর, না মিললে আরেক</li></ul></div>
+  <div class="gcard"><h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h5v-5h5v-5h6"/></svg> ধাপে ধাপে করুন <span class="gcount" data-gcount></span></h3><ol class="gsteps" data-steps="excel-2"><li><label><input type="checkbox" data-step="0"><span>বেতনের নিচে =SUM(B2:B6) লিখুন</span></label></li><li><label><input type="checkbox" data-step="1"><span>পাশের ঘরে =AVERAGE(B2:B6) লিখুন</span></label></li><li><label><input type="checkbox" data-step="2"><span>D2-এ =IF(B2>20000,"বেশি","কম") লিখুন</span></label></li><li><label><input type="checkbox" data-step="3"><span>D2 নিচে টেনে বাকি সারিতে copy করুন</span></label></li></ol></div>
+  <div class="gcard task"><h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> Practice task</h3><p>মাসের ৭ দিনের খরচ লিখে মোট আর গড় খরচ বের করুন।</p><label class="gdone"><input type="checkbox" data-task="excel-2"> task শেষ করেছি</label></div>
+  <div class="gcard"><h3><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> ছোট quiz</h3><fieldset class="quiz" data-quiz="excel-2" data-a="1"><legend>৫টা সংখ্যার গড়ের জন্য কোন formula?</legend><label class="qo"><input type="radio" name="qz" value="0"><span>=SUM()</span></label><label class="qo"><input type="radio" name="qz" value="1"><span>=AVERAGE()</span></label><label class="qo"><input type="radio" name="qz" value="2"><span>=IF()</span></label><button class="btn btn-dark btn-sm" type="button" data-qcheck>উত্তর মিলান</button><p class="qres" data-qres role="status"></p></fieldset></div>
+  <a class="btn btn-line" href="media/guide-excel-2.pdf" target="_blank" rel="noopener" data-dl="excel-2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg> গাইডলাইন PDF</a>
+</div></div>
+  <div class="tpanel" role="tabpanel" id="p-ebook" aria-labelledby="t-ebook" hidden><div class="ebwrap">
+  <div class="ebcover" style="--cc:#1E8A5A" aria-hidden="true"><small>ক্লাসঘর Ebook · পর্ব ২</small><b>SUM, AVERAGE আর IF — হিসাব নিজে থেকে</b><span>Excel দিয়ে অফিসের কাজ</span></div>
+  <div class="ebinfo"><h3>এই ebook-এ যা আছে</h3><ol class="ebtoc"><li>ভূমিকা — ভিডিওর সারাংশ</li><li>মূল ধারণা (৪টা)</li><li>ধাপে ধাপে কাজ</li><li>উদাহরণ</li><li>অনুশীলন আর quiz</li><li>শব্দকোষ</li></ol>
+    <p class="note">PDF · ৪ পাতা · বাংলায় · print করা যায়</p>
+    <div class="hbtn"><a class="btn btn-acc" href="media/ebook-excel-2.pdf" target="_blank" rel="noopener" data-dl="excel-2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg> Ebook পড়ুন</a><a class="btn btn-line" href="media/ebook-excel-2.pdf" download data-dl="excel-2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg> Download</a></div></div>
+</div></div>
+  <div class="tpanel" role="tabpanel" id="p-notes" aria-labelledby="t-notes" hidden><div class="notes">
+    <label for="ntext">ভিডিওর এই মুহূর্তের নোট <span class="ntime" id="ntime">০০:০০</span></label><textarea id="ntext" class="inp" placeholder="যেমন: SUM-এর range ভুল দিলে মোট ভুল আসে"></textarea>
+    <button class="btn btn-dark btn-sm" type="button" id="nsave"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> সময়সহ সেভ</button><ul class="nlist" id="nlist"></ul><p class="note" id="nempty">এখনও কোনো নোট নেই। নোটের সময়ে ক্লিক করলে ভিডিও সেই জায়গায় যাবে।</p></div></div>
+ </div>
+ <aside class="wside">
+  <div class="box pbox"><div class="pbh"><a href="course-excel.html"><b>Excel দিয়ে অফিসের কাজ</b></a><span id="cprog" aria-live="polite"></span></div><div class="cbar" aria-hidden="true"><i id="cbar"></i></div><ol class="plist" id="plist"><li><a href="watch-excel-1.html" data-l="excel-1"><span class="pn">১</span><span class="pt"><b>Excel-এর ঘর চেনা: cell, row, column</b><small>০৯:১২ · ফ্রি</small></span><span class="ps" data-ps aria-hidden="true"></span></a></li><li><a href="watch-excel-2.html" data-l="excel-2" aria-current="page"><span class="pn">২</span><span class="pt"><b>SUM, AVERAGE আর IF — হিসাব নিজে থেকে</b><small>১১:৪০ · Pro</small></span><span class="ps" data-ps aria-hidden="true"></span></a></li><li><a href="watch-excel-3.html" data-l="excel-3"><span class="pn">৩</span><span class="pt"><b>Chart আর মাসিক report</b><small>১৩:০৫ · Pro</small></span><span class="ps" data-ps aria-hidden="true"></span></a></li></ol></div>
+  <div class="box withb"><h2>এই ভিডিওর সাথে</h2>
+    <a class="wi" href="media/ebook-excel-2.pdf" target="_blank" rel="noopener" data-dl="excel-2"><i style="--cc:#1E8A5A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg></i><span><b>Ebook (PDF)</b><small>৪ পাতা · পড়ুন বা download করুন</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+    <a class="wi" href="media/guide-excel-2.pdf" target="_blank" rel="noopener" data-dl="excel-2"><i style="--cc:#1E8A5A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></i><span><b>Learning guideline (PDF)</b><small>লক্ষ্য, ধাপ, task আর quiz</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+    <a class="wi" href="report.html#excel-2"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>সমস্যা জানান</b><small>ভিডিও চলছে না বা ভুল তথ্য?</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+ </aside>
+</div>
+</main>
+<footer class="ft"><div class="wrap">
+  <div class="fgrid">
+    <div class="fabout"><a class="logo" href="index.html"><span class="mk" data-brand-logo><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></span><span class="lt"><b>ক্লাসঘর</b><small>Recorded Classes</small></span></a>
+      <p>রেকর্ড করা ক্লাস, সাথে ebook আর learning guideline — নিজের সময়ে, নিজের গতিতে শিখুন (demo)।</p><div class="social" aria-label="Social media"><a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 0 1 0 0z" fill="currentColor" stroke="none"/></svg></a><a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 9v6l5-3z" fill="#fff" stroke="none"/></svg></a><a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="#" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.1 1.8.9-.4 1.7c-3.4.3-7.4-3.7-7.1-7.1l1.7-.4.9 1.8z" fill="currentColor" stroke="none"/></svg></a></div></div>
+    <div><h3>শিখুন</h3><ul><li><a href="course-excel.html">Excel দিয়ে অফিসের কাজ</a></li><li><a href="course-design.html">Canva দিয়ে Graphics Design</a></li><li><a href="course-english.html">Spoken English: প্রতিদিনের কথা</a></li><li><a href="course-freelance.html">Freelancing শুরু</a></li><li><a href="course-python.html">Python প্রোগ্রামিং বেসিক</a></li><li><a href="course-fbmarketing.html">F-commerce-এর জন্য Facebook Marketing</a></li></ul></div>
+    <div><h3>সাহায্য</h3><ul><li><a href="plans.html">Plan ও দাম</a></li><li><a href="faq.html">প্রশ্নোত্তর</a></li><li><a href="report.html">সমস্যা জানান</a></li><li><a href="help.html">যোগাযোগ</a></li><li><a href="about.html">আমাদের কথা</a></li></ul></div>
+    <div><h3>যোগাযোগ</h3><ul class="fcon"><li>অর্ডার করতে কল করুন: <a href="tel:+8801XXXXXXXXX">01XXX-XXXXXX</a></li><li>সকাল ১০টা – রাত ১০টা (প্রতিদিন)</li><li>hello@classghor.demo</li></ul>
+      <div class="pay" aria-label="Payment মাধ্যম"><img src="img/pay-bkash.webp" alt="bKash" width="79" height="36" loading="lazy"><img src="img/pay-nagad.webp" alt="Nagad" width="79" height="36" loading="lazy"></div></div>
+  </div>
+  <div class="fbar"><span>© ২০২৬ ক্লাসঘর (demo) · <a href="privacy.html">গোপনীয়তা</a> · <a href="terms.html">শর্তাবলি</a> · <a href="admin.html">Admin</a></span><span>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></span></div>
+</div></footer>
+</div></div>
+<nav class="tabbar" aria-label="নিচের মেনু"><a href="index.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>হোম</span></a><a href="courses.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>কোর্স</span></a><a href="learning.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>আমার শেখা</span></a><a href="ebooks.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg><span>Ebook</span></a><button type="button" id="tabmenu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>মেনু</span></button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.CG_DATA={"L": {"excel-1": {"c": "excel", "n": 1, "t": "Excel-এর ঘর চেনা: cell, row, column", "d": "09:12", "f": true}, "excel-2": {"c": "excel", "n": 2, "t": "SUM, AVERAGE আর IF — হিসাব নিজে থেকে", "d": "11:40", "f": false}, "excel-3": {"c": "excel", "n": 3, "t": "Chart আর মাসিক report", "d": "13:05", "f": false}, "design-1": {"c": "design", "n": 1, "t": "Design-এর ৪টা নিয়ম", "d": "08:45", "f": true}, "design-2": {"c": "design", "n": 2, "t": "Canva-তে Facebook post বানানো", "d": "12:20", "f": false}, "design-3": {"c": "design", "n": 3, "t": "সহজ logo আর brand kit", "d": "10:58", "f": false}, "english-1": {"c": "english", "n": 1, "t": "নিজের পরিচয় দেওয়া", "d": "07:30", "f": true}, "english-2": {"c": "english", "n": 2, "t": "অফিসে দরকারি ইংরেজি", "d": "09:55", "f": false}, "english-3": {"c": "english", "n": 3, "t": "ফোনে কথা বলা", "d": "08:40", "f": false}, "freelance-1": {"c": "freelance", "n": 1, "t": "কোন skill দিয়ে শুরু করবেন", "d": "10:10", "f": true}, "freelance-2": {"c": "freelance", "n": 2, "t": "Profile আর gig সাজানো", "d": "12:35", "f": false}, "freelance-3": {"c": "freelance", "n": 3, "t": "Client-এর সাথে কথা ও প্রথম অর্ডার", "d": "11:15", "f": false}, "python-1": {"c": "python", "n": 1, "t": "প্রথম program: print()", "d": "09:30", "f": true}, "python-2": {"c": "python", "n": 2, "t": "Variable আর হিসাব", "d": "11:05", "f": false}, "python-3": {"c": "python", "n": 3, "t": "if-else আর loop", "d": "13:40", "f": false}, "fbmarketing-1": {"c": "fbmarketing", "n": 1, "t": "বিক্রির জন্য page সাজানো", "d": "08:55", "f": true}, "fbmarketing-2": {"c": "fbmarketing", "n": 2, "t": "৩০ দিনের post plan", "d": "10:45", "f": false}, "fbmarketing-3": {"c": "fbmarketing", "n": 3, "t": "কম বাজেটে boost", "d": "12:15", "f": false}}, "C": {"excel": {"t": "Excel দিয়ে অফিসের কাজ", "color": "#1E8A5A", "img": "c-excel", "n": ["excel-1", "excel-2", "excel-3"]}, "design": {"t": "Canva দিয়ে Graphics Design", "color": "#C2410C", "img": "c-design", "n": ["design-1", "design-2", "design-3"]}, "english": {"t": "Spoken English: প্রতিদিনের কথা", "color": "#2563EB", "img": "c-english", "n": ["english-1", "english-2", "english-3"]}, "freelance": {"t": "Freelancing শুরু", "color": "#7C3AED", "img": "c-freelance", "n": ["freelance-1", "freelance-2", "freelance-3"]}, "python": {"t": "Python প্রোগ্রামিং বেসিক", "color": "#0F766E", "img": "c-python", "n": ["python-1", "python-2", "python-3"]}, "fbmarketing": {"t": "F-commerce-এর জন্য Facebook Marketing", "color": "#DB2777", "img": "c-fbmarketing", "n": ["fbmarketing-1", "fbmarketing-2", "fbmarketing-3"]}}, "NEW": ["fbmarketing-3", "python-3", "design-3", "english-3", "freelance-3", "excel-3"], "PFX": "classghor"};(function(){
+  const D = window.CG_DATA, PFX = D.PFX, $ = id => document.getElementById(id), qa = (s, r) => [...(r || document).querySelectorAll(s)];
+  const BND = "০১২৩৪৫৬৭৮৯", bn = x => String(x).replace(/[0-9]/g, d => BND[d]);
+  const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(PFX + "-" + k)); return v == null ? d : v; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(PFX + "-" + k, JSON.stringify(v)); } catch (e) {} };
+  const aget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const adminSave = (key, rec) => { const a = aget(key, []); a.unshift(Object.assign({ t: Date.now(), status: "new", mine: true }, rec)); try { localStorage.setItem(key, JSON.stringify(a.slice(0, 200))); } catch (e) {} };
+  const mmss = s => { s = Math.max(0, Math.round(s || 0)); return bn(String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0")); };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const toast = m => { const t = $("toast"); if (!t) return; t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 3200); };
+
+  // ---- admin থেকে আসা live তথ্য (upload করা ভিডিও, লুকানো, ফ্রি/Pro বদল) ----
+  const live = () => aget(PFX + "-admin:lib-live", { items: [], hidden: [], free: {} });
+  const isFree = id => { const L = live(), f = (L.free || {})[id]; if (typeof f === "boolean") return f; if (D.L[id]) return !!D.L[id].f; const u = (L.items || []).find(x => x.id === id); return !!(u && u.free); };
+  const isHidden = id => (live().hidden || []).includes(id);
+  const pro = () => !!get("pro", false);
+  const setPro = v => { put("pro", !!v); applyPro(); };
+  const user = () => get("user", null);
+  const prog = () => get("prog", {});
+  const setProg = (id, o) => { const p = prog(); p[id] = Object.assign(p[id] || {}, o, { at: Date.now() }); put("prog", p); };
+  const lessonTitle = id => D.L[id] ? D.L[id].t : ((live().items || []).find(x => x.id === id) || {}).title || id;
+  const lessonHref = id => D.L[id] ? "watch-" + id + ".html" : "watch.html#" + id;
+  const durS = d => { const m = String(d || "").match(/(\d+):(\d+)/); return m ? +m[1] * 60 + +m[2] : 0; };
+
+  // ---- search: বাংলা + Banglish + English ----
+  const FOLD = s => { s = String(s || "").toLowerCase().replace(/[০-৯]/g, d => BND.indexOf(d)).replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ৎ/g, "ত").replace(/য়/g, "য");
+    [["sh", "s"], ["ph", "f"], ["bh", "b"], ["dh", "d"], ["th", "t"], ["kh", "k"], ["gh", "g"], ["ch", "c"], ["jh", "j"], ["ck", "k"], ["ee", "i"], ["oo", "u"], ["aa", "a"], ["ou", "o"], ["z", "j"], ["w", "o"], ["y", "i"], ["v", "b"], ["q", "k"], ["x", "ks"]].forEach(([a, b]) => { s = s.split(a).join(b); });
+    return s.replace(/([a-z])\1+/g, "$1").replace(/[^a-z0-9ঀ-৿]+/g, ""); };
+  const QTOK = q => String(q || "").split(/[\s,]+/).map(FOLD).filter(Boolean);
+
+  // ---- upload করা ভিডিওর card ----
+  const ICP = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
+  function upCard(x){
+    const c = D.C[x.group] || { t: x.group, color: "#EA5B24", img: "hero" };
+    return `<article class="vc up" data-l="${esc(x.id)}" data-c="${esc(x.group)}" data-s="${esc((x.title + " " + c.t + " " + (x.sum || "")).toLowerCase())}" data-new="-1">
+  <a class="vthumb" href="watch.html#${esc(x.id)}" aria-label="ভিডিও দেখুন: ${esc(x.title)}"><div class="ph" style="--pc:${c.color}"><img src="img/${c.img}.webp" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></div><span class="ep nw">নতুন</span><span class="dur">${esc(bn(x.dur || "—"))}</span><span class="pl">${ICP}</span>${x.free ? '<span class="fr" data-free-tag>ফ্রি</span>' : '<span class="pro" data-pro-tag>Pro</span>'}<span class="pbar" aria-hidden="true"><i></i></span></a>
+  <div class="vb"><a class="vcat" href="course-${esc(x.group)}.html" style="--cc:${c.color}">${esc(c.t)}</a><h3><a href="watch.html#${esc(x.id)}">${esc(x.title)}</a></h3><div class="vmeta"><span>${x.hasEbook ? "Ebook" : "ভিডিও"}</span><span>গাইডলাইন</span><span data-vdone hidden>দেখা শেষ</span></div></div></article>`;
+  }
+
+  // ---- card-এ progress আর ফ্রি/Pro ----
+  function paintCards(root){
+    const p = prog();
+    qa(".vc[data-l]", root).forEach(v => {
+      const id = v.dataset.l, r = p[id] || {}, d = r.d || durS((D.L[id] || {}).d), pc = r.done ? 100 : d ? Math.min(100, Math.round((r.t || 0) / d * 100)) : 0;
+      const b = v.querySelector(".pbar i"); if (b) b.style.width = pc + "%"; v.classList.toggle("seen", pc > 0);
+      const dn = v.querySelector("[data-vdone]"); if (dn) dn.hidden = !r.done;
+      if (D.L[id]) { const f = isFree(id), fr = v.querySelector("[data-free-tag]"), pr = v.querySelector("[data-pro-tag]");
+        if (f && pr) pr.outerHTML = '<span class="fr" data-free-tag>ফ্রি</span>'; if (!f && fr) fr.outerHTML = '<span class="pro" data-pro-tag>Pro</span>'; }
+      if (isHidden(id)) v.hidden = true;
+    });
+    qa(".cc[data-c]", root).forEach(cc => { const ids = (D.C[cc.dataset.c] || { n: [] }).n, dn = ids.filter(i => (p[i] || {}).done).length, b = cc.querySelector("[data-cprog] i"); if (b) b.style.width = (ids.length ? dn / ids.length * 100 : 0) + "%"; });
+  }
+  function applyPro(){ const on = pro(); qa("[data-pro-hide]").forEach(e => e.hidden = on); qa("[data-pro-show]").forEach(e => e.hidden = !on); document.documentElement.classList.toggle("is-pro", on); }
+
+  // ---- shell ----
+  function shell(){
+    const side = $("side"), scrim = $("scrim"), bur = $("burger");
+    const open = v => { document.body.classList.toggle("drawer", v); scrim.hidden = !v; bur.setAttribute("aria-expanded", String(v)); if (v) { const f = side.querySelector("a"); f && f.focus(); } };
+    bur.addEventListener("click", () => open(!document.body.classList.contains("drawer")));
+    scrim.addEventListener("click", () => open(false));
+    const tm = $("tabmenu"); if (tm) tm.addEventListener("click", () => open(true));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { if (document.body.classList.contains("drawer")) { open(false); bur.focus(); } closeN(); } });
+    const sc = $("scol"), setMini = v => { document.body.classList.toggle("mini", v); sc.setAttribute("aria-pressed", String(v)); sc.setAttribute("aria-label", v ? "সাইডবার বড় করুন" : "সাইডবার ছোট করুন"); };
+    setMini(!!get("mini", false)); sc.addEventListener("click", () => { const v = !document.body.classList.contains("mini"); put("mini", v); setMini(v); });
+    const ms = $("msearch"); if (ms) ms.addEventListener("click", () => { document.body.classList.toggle("sopen"); if (document.body.classList.contains("sopen")) $("q-top").focus(); });
+    // notifications
+    const bell = $("bell"), np = $("npanel");
+    window.closeN = () => { if (!np.hidden) { np.hidden = true; bell.setAttribute("aria-expanded", "false"); } };
+    const closeN = window.closeN;
+    const ups = (live().items || []).slice().sort((a, b) => b.t - a.t), seen = get("seenN", 0), news = ups.filter(x => x.t > seen).length;
+    $("bdot").hidden = !(news || !seen);
+    const rows = ups.slice(0, 3).map(x => `<a class="nrow" href="watch.html#${esc(x.id)}"><span class="nb">নতুন</span><span><b>${esc(x.title)}</b><small>${esc((D.C[x.group] || {}).t || "")}</small></span></a>`)
+      .concat(D.NEW.filter(i => !isHidden(i)).slice(0, 4 - Math.min(3, ups.length)).map(i => `<a class="nrow" href="watch-${i}.html"><span class="nb old">ভিডিও</span><span><b>${esc(D.L[i].t)}</b><small>${esc(D.C[D.L[i].c].t)}</small></span></a>`));
+    $("nlist").innerHTML = rows.join("");
+    bell.addEventListener("click", e => { e.stopPropagation(); const v = np.hidden; np.hidden = !v; bell.setAttribute("aria-expanded", String(v)); if (v) { put("seenN", Date.now()); $("bdot").hidden = true; } });
+    document.addEventListener("click", e => { if (!e.target.closest(".notif")) closeN(); });
+    // user
+    const u = user(); qa("[data-uname]").forEach(e => e.textContent = u ? u.name : "Login করুন"); qa("[data-uhi]").forEach(e => e.textContent = u ? "হাই," : "স্বাগতম");
+    // search + voice
+    qa("[data-search]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); const u2 = "courses.html" + (v ? "#q=" + encodeURIComponent(v) : ""); if (/courses\.html$/.test(location.pathname) && v) location.hash = "q=" + encodeURIComponent(v); else location.href = u2; }));
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    qa("[data-mic]").forEach(m => { if (!SR) return; m.hidden = false; m.addEventListener("click", () => {
+      const r = new SR(); r.lang = document.documentElement.lang === "en" ? "en-US" : "bn-BD"; r.interimResults = false; m.classList.add("on"); toast("বলুন… (যেমন: excel, ইংরেজি)");
+      r.onresult = ev => { const t = ev.results[0][0].transcript, f = m.closest("form"); f.querySelector("input").value = t; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event("submit")); };
+      r.onend = () => m.classList.remove("on"); r.onerror = () => { m.classList.remove("on"); toast("শোনা যায়নি — আবার চেষ্টা করুন বা লিখে খুঁজুন"); }; try { r.start(); } catch (e) {} }); });
+    // row scroll
+    qa("[data-scroll]").forEach(b => b.addEventListener("click", () => { const r = $(b.dataset.for); r.scrollBy({ left: +b.dataset.scroll * r.clientWidth * 0.85, behavior: "smooth" }); }));
+    // demo Pro
+    document.addEventListener("click", e => {
+      const dp = e.target.closest("[data-demo-pro]"); if (dp) { setPro(true); toast("Demo-তে Pro চালু হলো — সব ভিডিও খোলা ✓"); if (window.CG_onPro) window.CG_onPro(); }
+      const dl = e.target.closest("[data-dl]"); if (dl && !isFree(dl.dataset.dl) && !pro()) { e.preventDefault(); toast("এটা Pro সদস্যদের জন্য — Plan দেখুন বা demo-তে Pro চালু করুন"); }
+      const dc = e.target.closest("[data-dclose]"); if (dc) { const d = dc.closest("dialog"); d && d.close(); }
+    });
+    // reveal
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -40px 0px" }) : null;
+    qa(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+    applyPro(); paintCards();
+  }
+
+  // ---- IndexedDB (admin-এর upload করা file) ----
+  const idb = () => new Promise((ok, no) => { if (!window.indexedDB) return no(); const r = indexedDB.open(PFX + "-media", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const blob = k => idb().then(d => new Promise(ok => { const t = d.transaction("files", "readonly").objectStore("files").get(k); t.onsuccess = () => ok(t.result || null); t.onerror = () => ok(null); })).catch(() => null);
+
+  window.CG = { D, $, qa, bn, get, put, aget, adminSave, mmss, esc, toast, live, isFree, isHidden, pro, setPro, user, prog, setProg, lessonTitle, lessonHref, durS, FOLD, QTOK, upCard, paintCards, applyPro, blob };
+  document.addEventListener("DOMContentLoaded", shell);
+  if (document.readyState !== "loading") shell();
+})();
+(function(){
+  const C = window.CG, { D, $, qa, bn, get, put, esc, toast, mmss } = C;
+
+  // ---------- সব কোর্স: filter + search (#q=, #new, #c-excel) ----------
+  C.coursesPage = function(){
+    const g = $("vgrid"); (C.live().items || []).forEach(x => g.insertAdjacentHTML("beforeend", C.upCard(x)));
+    const cards = qa(".vc", g), IX = new Map(cards.map(c => [c, C.FOLD(c.dataset.s + " " + c.textContent)]));
+    let cf = "all", q = "", ty = "all", so = "course";
+    const read = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("q=")) { q = h.slice(2); cf = "all"; } else if (h === "new") so = "new"; else if (h.startsWith("c-")) cf = h.slice(2); $("q").value = q; $("fso").value = so; };
+    function run(){
+      const qt = C.QTOK(q); let n = 0;
+      cards.forEach(c => { const id = c.dataset.l, ok = !C.isHidden(id) && (cf === "all" || c.dataset.c === cf) && (ty === "all" || (ty === "free") === C.isFree(id)) && (!qt.length || qt.every(t => IX.get(c).includes(t))); c.hidden = !ok; if (ok) n++; });
+      const key = { course: c => cards.indexOf(c), new: c => +c.dataset.new, short: c => C.durS((c.querySelector(".dur") || {}).textContent ? (c.querySelector(".dur").textContent.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d))) : "") }[so];
+      cards.slice().sort((a, b) => key(a) - key(b)).forEach(c => g.appendChild(c));
+      const vis = new Set(cards.filter(c => !c.hidden).map(c => c.dataset.c)), filt = qt.length || cf !== "all" || ty !== "all";
+      qa(".cc[data-c]").forEach(c => c.hidden = filt && !vis.has(c.dataset.c));
+      $("vcount").textContent = bn(n) + "টা ভিডিও পাওয়া গেছে"; $("vempty").hidden = n > 0;
+      qa("[data-cf]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cf === cf)));
+    }
+    read(); run();
+    qa("[data-cf]").forEach(b => b.addEventListener("click", () => { cf = b.dataset.cf; run(); }));
+    $("q").addEventListener("input", e => { q = e.target.value.trim(); run(); });
+    $("fty").addEventListener("change", e => { ty = e.target.value; run(); });
+    $("fso").addEventListener("change", e => { so = e.target.value; run(); });
+    $("freset").addEventListener("click", () => { cf = "all"; q = ""; ty = "all"; $("q").value = ""; $("fty").value = "all"; run(); });
+    window.addEventListener("hashchange", () => { read(); run(); document.getElementById("all-h").scrollIntoView({ behavior: "smooth" }); });
+    if (location.hash) setTimeout(() => document.getElementById("all-h").scrollIntoView(), 50);
+  };
+
+  // ---------- কোর্স page ----------
+  C.coursePage = function(cid){
+    const ol = $("lessons"), ups = (C.live().items || []).filter(x => x.group === cid);
+    ups.forEach((x, k) => ol.insertAdjacentHTML("beforeend", `<li class="lrow" data-l="${esc(x.id)}"><a href="watch.html#${esc(x.id)}"><span class="ln">${bn(D.C[cid].n.length + k + 1)}</span><span class="lt2"><b>${esc(x.title)} <em class="nw">নতুন</em></b><small>${esc(bn(x.dur || "—"))}${x.hasEbook ? " · Ebook" : ""} · গাইডলাইন</small></span>${x.free ? '<span class="fr">ফ্রি</span>' : '<span class="pro">Pro</span>'}<span class="lst" data-lst aria-hidden="true"></span></a></li>`));
+    $("upnote").hidden = !ups.length;
+    const p = C.prog(), ids = D.C[cid].n.concat(ups.map(x => x.id));
+    qa(".lrow", ol).forEach(r => { const id = r.dataset.l, x = p[id] || {}; if (C.isHidden(id)) r.hidden = true; r.classList.toggle("done", !!x.done); r.classList.toggle("lockd", !C.isFree(id) && !C.pro());
+      const fr = r.querySelector(".fr,.pro"); if (fr && D.L[id]) fr.outerHTML = C.isFree(id) ? '<span class="fr">ফ্রি</span>' : '<span class="pro">Pro</span>'; });
+    const done = ids.filter(i => (p[i] || {}).done).length, next = ids.find(i => !(p[i] || {}).done && !C.isHidden(i));
+    if (done) { const a = qa("[data-cstart]")[0]; a.href = C.lessonHref(next || ids[0]); a.querySelector("[data-cstart-t]").textContent = next ? "চালিয়ে যান" : "আবার দেখুন"; $("cprog-big") ; qa("[data-cprog-big]")[0].textContent = bn(done) + "/" + bn(ids.length) + " শেষ"; }
+  };
+
+  // ---------- watch (দুই ধরনের page-এর সাধারণ অংশ) ----------
+  function common(id, durHint){
+    const v = $("vid");
+    // tabs
+    const tabs = qa('[role="tab"]', document.querySelector(".tabs"));
+    const sel = t => { tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; }); };
+    tabs.forEach((t, i) => { t.addEventListener("click", () => sel(t)); t.addEventListener("keydown", e => { const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; const n = tabs[(i + k + tabs.length) % tabs.length]; sel(n); n.focus(); e.preventDefault(); }); });
+    // speed
+    $("spd").addEventListener("change", e => { v.playbackRate = +e.target.value; });
+    // progress
+    let last = 0;
+    v.addEventListener("loadedmetadata", () => { if (v.duration && isFinite(v.duration)) C.setProg(id, { d: v.duration }); });
+    v.addEventListener("timeupdate", () => { $("ntime").textContent = mmss(v.currentTime); if (Math.abs(v.currentTime - last) < 2) return; last = v.currentTime; const d = v.duration || durHint || 0; C.setProg(id, { t: v.currentTime, d }); if (d && v.currentTime / d > 0.92) markDone(true, true); });
+    v.addEventListener("ended", () => { markDone(true); const n = document.querySelector("[data-next]"); if (n) toast("ভিডিও শেষ ✓ — এবার \"পরের\" বোতামে পরের ভিডিও দেখুন"); });
+    const db = $("done");
+    function markDone(on, quiet){ const was = !!(C.prog()[id] || {}).done; if (was === on && quiet) return; C.setProg(id, { done: on }); db.setAttribute("aria-pressed", String(on)); db.querySelector("span").textContent = on ? "শেষ হয়েছে ✓" : "শেষ করেছি"; paintList(); if (!quiet || !was) toast(on ? "দারুণ! ভিডিওটা শেষ হিসেবে রাখা হলো ✓" : "শেষ-চিহ্ন তুলে দেওয়া হলো"); }
+    db.addEventListener("click", () => markDone(db.getAttribute("aria-pressed") !== "true"));
+    if ((C.prog()[id] || {}).done) { db.setAttribute("aria-pressed", "true"); db.querySelector("span").textContent = "শেষ হয়েছে ✓"; }
+    // resume
+    const r = C.prog()[id] || {};
+    if (r.t > 5 && !r.done && $("resume")) { $("resume").hidden = false; $("rtime").textContent = mmss(r.t); $("rgo").addEventListener("click", () => { v.currentTime = r.t; v.play().catch(() => {}); $("resume").hidden = true; }); $("rno").addEventListener("click", () => { $("resume").hidden = true; v.play().catch(() => {}); }); }
+    // notes
+    const NK = "notes";
+    function paintNotes(){ const all = get(NK, {}), a = (all[id] || []).slice().sort((x, y) => x.t - y.t);
+      $("nlist").innerHTML = a.map((n, k) => `<li><button class="ntb" type="button" data-seek="${n.t}" aria-label="ভিডিওর ${mmss(n.t)}-এ যান">${mmss(n.t)}</button><span>${esc(n.txt)}</span><button class="ndel" type="button" data-ndel="${n.at}" aria-label="নোট মুছুন">✕</button></li>`).join("");
+      $("nempty").hidden = a.length > 0; $("ncount").textContent = a.length ? bn(a.length) : ""; }
+    $("nsave").addEventListener("click", () => { const txt = $("ntext").value.trim(); if (!txt) { $("ntext").focus(); return; } const all = get(NK, {}); (all[id] = all[id] || []).push({ t: Math.round(v.currentTime || 0), txt, at: Date.now() }); put(NK, all); $("ntext").value = ""; paintNotes(); toast("নোট সেভ হয়েছে 📝"); });
+    $("nlist").addEventListener("click", e => { const s = e.target.closest("[data-seek]"); if (s) { v.currentTime = +s.dataset.seek; v.play().catch(() => {}); window.scrollTo({ top: 0, behavior: "smooth" }); } const d = e.target.closest("[data-ndel]"); if (d) { const all = get(NK, {}); all[id] = (all[id] || []).filter(n => String(n.at) !== d.dataset.ndel); put(NK, all); paintNotes(); } });
+    paintNotes();
+    // guideline steps
+    const st = get("steps", {}), cb = qa("[data-step]");
+    const cnt = () => { const n = cb.filter(c => c.checked).length; qa("[data-gcount]").forEach(e => e.textContent = cb.length ? bn(n) + "/" + bn(cb.length) : ""); };
+    cb.forEach((c, k) => { c.checked = !!(st[id] || [])[k]; c.addEventListener("change", () => { const s2 = get("steps", {}); (s2[id] = s2[id] || [])[k] = c.checked; put("steps", s2); cnt(); if (cb.every(x => x.checked)) toast("সব ধাপ শেষ — চমৎকার! 🎉"); }); }); cnt();
+    qa("[data-task]").forEach(t => { const tk2 = get("tasks", {}); t.checked = !!tk2[id]; t.addEventListener("change", () => { const a = get("tasks", {}); a[id] = t.checked; put("tasks", a); }); });
+    qa("[data-quiz]").forEach(f => { const qz = get("quiz", {}), res = f.querySelector("[data-qres]");
+      if (id in qz) res.textContent = qz[id] ? "আগে ঠিক উত্তর দিয়েছিলেন ✓" : "আগের চেষ্টা ভুল ছিল — আবার দিন";
+      f.querySelector("[data-qcheck]").addEventListener("click", () => { const c = f.querySelector("input:checked"); if (!c) { res.textContent = "একটা উত্তর বাছুন"; return; } const ok = c.value === f.dataset.a; const a = get("quiz", {}); a[id] = ok; put("quiz", a); res.textContent = ok ? "ঠিক উত্তর! ✓" : "হয়নি — ভিডিওর ওই অংশটা আবার দেখুন"; res.className = "qres " + (ok ? "good" : "bad"); }); });
+    // playlist
+    function paintList(){ const p = C.prog(); let dn = 0, tot = 0;
+      qa("#plist [data-l]").forEach(a => { const x = p[a.dataset.l] || {}, s = a.querySelector("[data-ps]"); tot++; if (x.done) dn++; a.classList.toggle("done", !!x.done); a.classList.toggle("lockd", !C.isFree(a.dataset.l) && !C.pro()); if (C.isHidden(a.dataset.l) && a.getAttribute("aria-current") !== "page") a.closest("li").hidden = true; if (s) s.textContent = x.done ? "✓" : a.getAttribute("aria-current") ? "▶" : !C.isFree(a.dataset.l) && !C.pro() ? "🔒" : ""; });
+      if ($("cprog")) $("cprog").textContent = bn(dn) + "/" + bn(tot) + " শেষ"; if ($("cbar")) $("cbar").style.width = (tot ? dn / tot * 100 : 0) + "%"; }
+    paintList();
+    return { v, paintList };
+  }
+  function lockCheck(id, v){
+    const locked = !C.isFree(id) && !C.pro(); $("lock").hidden = !locked; v.hidden = locked; if (locked) v.pause();
+    window.CG_onPro = () => { $("lock").hidden = true; v.hidden = false; qa(".lockd").forEach(e => e.classList.remove("lockd")); qa("[data-ps]").forEach(s => { if (s.textContent === "🔒") s.textContent = ""; }); };
+    return locked;
+  }
+
+  C.watchPage = function(id, nxt){
+    if (C.isHidden(id)) toast("এই ভিডিওটা এখন লুকানো আছে (admin)");
+    const { v } = common(id, C.durS(D.L[id].d)); lockCheck(id, v);
+    $("share").addEventListener("click", () => { const u = location.href.split("#")[0]; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copy হয়েছে ✓"), () => toast(u)); });
+    // upload করা ভিডিও এই কোর্সের playlist-এ
+    const c = D.L[id].c; (C.live().items || []).filter(x => x.group === c).forEach((x, k) => $("plist").insertAdjacentHTML("beforeend", `<li><a href="watch.html#${esc(x.id)}" data-l="${esc(x.id)}"><span class="pn">${bn(D.C[c].n.length + k + 1)}</span><span class="pt"><b>${esc(x.title)}</b><small>${esc(bn(x.dur || ""))} · নতুন</small></span><span class="ps" data-ps aria-hidden="true"></span></a></li>`));
+    C.paintCards();
+  };
+
+  // ---------- admin থেকে upload করা ভিডিও ----------
+  C.uploadPage = function(){
+    const id = decodeURIComponent(location.hash.slice(1)), x = (C.live().items || []).find(i => i.id === id), v = $("vid");
+    if (!x) { $("nofound").hidden = false; v.hidden = true; qa(".tabs,.tpanel,.wbar").forEach(e => e.hidden = true); return; }
+    const c = D.C[x.group] || { t: x.group, color: "#EA5B24", n: [] };
+    document.title = x.title + " | ক্লাসঘর (Demo)";
+    $("utitle").textContent = x.title; $("ucourse").textContent = c.t; $("ucourse").href = "course-" + x.group + ".html"; $("ucname").textContent = c.t;
+    $("umeta").innerHTML = `<a class="vcat" href="course-${esc(x.group)}.html" style="--cc:${c.color}">${esc(c.t)}</a><span>${esc(bn(x.dur || ""))}</span><span class="nw">নতুন</span>${x.free ? '<span class="fr">ফ্রি</span>' : '<span class="pro">Pro</span>'}`;
+    $("usum").textContent = x.sum || "এই ভিডিওর সারাংশ শিগগিরই যোগ হবে।";
+    $("uobj").innerHTML = (x.obj || []).map(o => `<li>${esc(o)}</li>`).join("") || "<li>ভিডিওটা পুরো দেখে নিজে চেষ্টা করুন</li>";
+    $("usteps").innerHTML = (x.steps.length ? x.steps : ["ভিডিওটা একবার পুরো দেখুন", "নোট নিন", "নিজে চেষ্টা করুন"]).map((s, k) => `<li><label><input type="checkbox" data-step="${k}"><span>${esc(s)}</span></label></li>`).join("");
+    $("utask").textContent = x.task || "ভিডিওতে যা দেখলেন, নিজের file-এ একবার করে দেখুন।";
+    $("ucover").style.setProperty("--cc", c.color); $("ucovt").textContent = x.title; $("ucovc").textContent = c.t;
+    $("plist").innerHTML = (c.n || []).map(i => `<li><a href="watch-${i}.html" data-l="${i}"><span class="pn">${bn(D.L[i].n)}</span><span class="pt"><b>${esc(D.L[i].t)}</b><small>${bn(D.L[i].d)}</small></span><span class="ps" data-ps aria-hidden="true"></span></a></li>`).join("")
+      + (C.live().items || []).filter(i => i.group === x.group).map(i => `<li><a href="watch.html#${esc(i.id)}" data-l="${esc(i.id)}"${i.id === id ? ' aria-current="page"' : ""}><span class="pn">★</span><span class="pt"><b>${esc(i.title)}</b><small>${esc(bn(i.dur || ""))} · নতুন</small></span><span class="ps" data-ps aria-hidden="true"></span></a></li>`).join("");
+    const yt = (x.url || "").match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+    if (x.hasVideo) C.blob(id + ":video").then(b => { if (b) { v.src = URL.createObjectURL(b); } else if (x.url) v.src = x.url; else { $("nofound").hidden = false; v.hidden = true; } });
+    else if (yt) { v.hidden = true; $("ystage").hidden = false; $("ystage").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${esc(x.title)}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; }
+    else if (x.url) v.src = x.url;
+    $("uebn").textContent = x.hasEbook ? x.ebook + " · PDF" : "এই ভিডিওর ebook শিগগিরই যোগ হবে।";
+    const ebk = () => C.blob(id + ":ebook");
+    $("uebo").disabled = $("uebd").disabled = !x.hasEbook;
+    $("uebo").addEventListener("click", () => { if (!C.isFree(id) && !C.pro()) return toast("এটা Pro সদস্যদের জন্য"); ebk().then(b => b ? window.open(URL.createObjectURL(b), "_blank") : toast("Ebook পাওয়া যায়নি")); });
+    $("uebd").addEventListener("click", () => { if (!C.isFree(id) && !C.pro()) return toast("এটা Pro সদস্যদের জন্য"); ebk().then(b => { if (!b) return toast("Ebook পাওয়া যায়নি"); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = x.ebook || "ebook.pdf"; a.click(); }); });
+    common(id, C.durS(x.dur)); if (!yt) lockCheck(id, v); else if (!C.isFree(id) && !C.pro()) { $("lock").hidden = false; $("ystage").hidden = true; window.CG_onPro = () => { $("lock").hidden = true; $("ystage").hidden = false; }; }
+  };
+
+  // ---------- Ebook লাইব্রেরি ----------
+  C.ebooksPage = function(){
+    const g = $("ebgrid");
+    (C.live().items || []).filter(x => x.hasEbook).forEach(x => { const c = D.C[x.group] || { t: "", color: "#EA5B24" };
+      g.insertAdjacentHTML("afterbegin", `<article class="ebc" data-c="${esc(x.group)}" data-l="${esc(x.id)}"><div class="ebcover sm" style="--cc:${c.color}" aria-hidden="true"><small>নতুন</small><b>${esc(x.title)}</b><span>${esc(c.t)}</span></div><div class="ebb"><h3>${esc(x.title)}</h3><small>${esc(c.t)} · ${x.free ? "ফ্রি" : "Pro"}</small><div class="ebbtn"><a class="btn btn-acc btn-sm" href="watch.html#${esc(x.id)}">Ebook ও ভিডিও</a></div></div></article>`); });
+    let f = "all"; const run = () => { qa(".ebc", g).forEach(e => e.hidden = (f !== "all" && e.dataset.c !== f) || C.isHidden(e.dataset.l)); qa("[data-ef]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ef === f))); };
+    qa("[data-ef]").forEach(b => b.addEventListener("click", () => { f = b.dataset.ef; run(); })); run();
+    qa(".ebc", g).forEach(e => { if (!C.isFree(e.dataset.l) && !C.pro()) e.classList.add("lockd"); });
+  };
+
+  // ---------- আমার শেখা ----------
+  C.learningPage = function(){
+    const p = C.prog(), notes = get("notes", {}), quiz = get("quiz", {}), ids = Object.keys(p).filter(i => p[i].t > 0 || p[i].done);
+    const doneN = ids.filter(i => p[i].done).length, secs = ids.reduce((a, i) => a + Math.min(p[i].t || 0, p[i].d || 1e9) + (p[i].done && !(p[i].t) ? C.durS((D.L[i] || {}).d) : 0), 0), nN = Object.values(notes).reduce((a, x) => a + x.length, 0), qOk = Object.values(quiz).filter(Boolean).length;
+    $("stats").innerHTML = [["▶", "দেখা ভিডিও", bn(ids.length)], ["✓", "শেষ করা", bn(doneN)], ["⏱", "মোট সময়", bn(Math.round(secs / 60)) + " মিনিট"], ["📝", "নোট", bn(nN)], ["🎯", "Quiz-এ ঠিক", bn(qOk)]].map(([i, l, v]) => `<div class="stat"><i aria-hidden="true">${i}</i><b>${v}</b><span>${l}</span></div>`).join("");
+    const cont = ids.filter(i => !p[i].done).sort((a, b) => p[b].at - p[a].at).slice(0, 6), row = $("lcont");
+    row.innerHTML = cont.map(i => { const src = document.querySelector(`template#tpl-${i}`); return `<a class="ccard" href="${C.lessonHref(i)}"><span class="cct">${esc(C.lessonTitle(i))}</span><span class="ccm">${D.L[i] ? esc(D.C[D.L[i].c].t) : ""}</span><span class="cbar"><i style="width:${p[i].d ? Math.round(p[i].t / p[i].d * 100) : 5}%"></i></span><span class="ccr">${mmss(p[i].t)} থেকে চালান →</span></a>`; }).join("");
+    $("lempty").hidden = ids.length > 0; row.hidden = !cont.length;
+    const u = C.user();
+    $("cplist").innerHTML = Object.entries(D.C).map(([cid, c]) => { const dn = c.n.filter(i => (p[i] || {}).done).length, st = c.n.filter(i => p[i]).length; return `<a class="cp" href="course-${cid}.html" style="--cc:${c.color}"><span class="cpt"><b>${esc(c.t)}</b><small>${bn(dn)}/${bn(c.n.length)} শেষ${st && dn < c.n.length ? " · চলছে" : ""}</small></span><span class="cbar"><i style="width:${dn / c.n.length * 100}%"></i></span></a>`; }).join("");
+    const done = Object.entries(D.C).filter(([cid, c]) => c.n.every(i => (p[i] || {}).done));
+    $("certs").innerHTML = done.length ? done.map(([cid, c]) => `<div class="certc" style="--cc:${c.color}"><span aria-hidden="true">🏅</span><b>${esc(c.t)}</b><button class="btn btn-acc btn-sm" type="button" data-cert="${cid}">Certificate দেখুন</button></div>`).join("") : `<p class="note">এখনও কোনো কোর্স পুরো শেষ হয়নি। একটা কোর্সের ৩টা ভিডিও শেষ করলে এখানে certificate আসবে।</p>`;
+    document.addEventListener("click", e => { const b = e.target.closest("[data-cert]"); if (!b) return; const c = D.C[b.dataset.cert];
+      $("certbox").innerHTML = `<small>ক্লাসঘর · Certificate of completion (demo)</small><h2 id="cd-t">${esc(u ? u.name : "শিক্ষার্থী")}</h2><p>সফলভাবে শেষ করেছেন</p><b>${esc(c.t)}</b><p class="cdate">${new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })}</p>`;
+      $("cdlg").showModal(); });
+    $("cprint").addEventListener("click", () => window.print());
+    const nl = []; Object.entries(notes).forEach(([i, a]) => a.forEach(n => nl.push([i, n]))); nl.sort((a, b) => b[1].at - a[1].at);
+    $("allnotes").innerHTML = nl.length ? nl.slice(0, 30).map(([i, n]) => `<li><a href="${C.lessonHref(i)}">${esc(C.lessonTitle(i))}</a><span class="ntb">${mmss(n.t)}</span><p>${esc(n.txt)}</p></li>`).join("") : `<li class="note">ভিডিও দেখার সময় "আমার নোট" tab-এ লিখলে এখানে সব এক জায়গায় দেখাবে।</li>`;
+  };
+
+  // ---------- Plan ----------
+  C.plansPage = function(){
+    const d = $("sdlg"), PL = { pro: ["Pro মাসিক", 299], year: ["Pro বার্ষিক", 2490] }; let cur = "pro";
+    qa("[data-sub]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.sub; $("sd-t").textContent = PL[cur][0] + " নিন"; $("sd-p").textContent = PL[cur][0] + " — ৳" + bn(PL[cur][1].toLocaleString("en-US")); $("sform").hidden = false; $("s-ok").hidden = true; const u = C.user(); if (u) { $("s-name").value = u.name; $("s-phone").value = /^\d/.test(u.phone) ? u.phone : ""; } d.showModal(); $("s-name").focus(); }));
+    $("sform").addEventListener("submit", e => { e.preventDefault(); const nm = $("s-name").value.trim(), ph = $("s-phone").value.replace(/\D/g, ""), trx = $("s-trx").value.trim();
+      if (!nm || !/^01\d{9}$/.test(ph) || trx.length < 6) { $("s-err").hidden = false; return; } $("s-err").hidden = true;
+      const id = "CG-" + String(Date.now()).slice(-5), m = (document.querySelector('[name="pm"]:checked') || {}).value || "bKash";
+      C.adminSave(D.PFX + "-admin:subs", { id, name: nm, phone: ph, plan: PL[cur][0], amount: PL[cur][1], method: m, trx });
+      C.setPro(true); if (!C.user()) put("user", { name: nm, phone: ph });
+      $("s-id").textContent = id; $("sform").hidden = true; $("s-ok").hidden = false; });
+  };
+
+  // ---------- সমস্যা জানান ----------
+  C.reportPage = function(){
+    const h = location.hash.slice(1); if (h && $("r-l").querySelector(`option[value="${CSS.escape(h)}"]`)) $("r-l").value = h;
+    $("rform").addEventListener("submit", e => { e.preventDefault(); const l = $("r-l").value, msg = $("r-msg").value.trim();
+      if (!l || !msg) { $("r-err").hidden = false; return; } $("r-err").hidden = true;
+      const id = "RP-" + String(Date.now()).slice(-5), u = C.user();
+      C.adminSave(D.PFX + "-admin:reports", { id, name: $("r-name").value.trim() || (u ? u.name : "নাম দেননি"), phone: $("r-phone").value.trim() || (u ? u.phone : ""), lesson: l === "other" ? "অন্য কিছু / পুরো website" : C.lessonTitle(l), kind: (document.querySelector('[name="rt"]:checked') || {}).value, msg });
+      $("r-id").textContent = id; $("r-ok").hidden = false; $("rform").querySelector('button[type="submit"]').disabled = true; });
+  };
+  C.helpPage = function(){
+    $("hform").addEventListener("submit", e => { e.preventDefault(); const nm = $("h-name").value.trim(), ph = $("h-phone").value.trim(), msg = $("h-msg").value.trim();
+      if (!nm || !ph || !msg) { $("h-err").hidden = false; return; } $("h-err").hidden = true;
+      C.adminSave(D.PFX + "-admin:msgs", { id: "MS-" + String(Date.now()).slice(-5), name: nm, phone: ph, topic: $("h-topic").value, msg }); $("h-ok").hidden = false; e.target.reset(); });
+  };
+  C.loginPage = function(){
+    let mode = "in"; const ti = $("a-in"), tu = $("a-up");
+    const set = m => { mode = m; ti.setAttribute("aria-selected", String(m === "in")); tu.setAttribute("aria-selected", String(m === "up")); ti.tabIndex = m === "in" ? 0 : -1; tu.tabIndex = m === "up" ? 0 : -1; $("ap").setAttribute("aria-labelledby", m === "in" ? "a-in" : "a-up");
+      $("a-h").textContent = m === "in" ? "আবার স্বাগতম 👋" : "নতুন account খুলুন"; $("a-btn").textContent = m === "in" ? "Login" : "Account খুলুন"; };
+    ti.addEventListener("click", () => set("in")); tu.addEventListener("click", () => set("up"));
+    [ti, tu].forEach(t => t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = t === ti ? tu : ti; set(n === ti ? "in" : "up"); n.focus(); } }));
+    if (location.hash === "#register") set("up");
+    const show = () => { const u = C.user(); $("ap").hidden = !!u; qa(".atabs")[0].hidden = !!u; $("a-out").hidden = !u; qa("[data-uname]").forEach(e => e.textContent = u ? u.name : "Login করুন"); qa("[data-uhi]").forEach(e => e.textContent = u ? "হাই," : "স্বাগতম"); };
+    $("ap").addEventListener("submit", e => { e.preventDefault(); const nm = $("a-name").value.trim(), ph = $("a-phone").value.trim();
+      if (!nm || !ph) { $("a-err").hidden = false; return; } put("user", { name: nm, phone: ph });
+      if (mode === "up") C.adminSave(D.PFX + "-admin:students", { id: "ST-" + String(Date.now()).slice(-5), name: nm, phone: ph.replace(/[^\d]/g, "").length >= 10 ? ph.replace(/[^\d]/g, "") : "", email: ph.includes("@") ? ph : "", plan: C.pro() ? "Pro" : "ফ্রি" });
+      toast(mode === "up" ? "Account খোলা হলো — স্বাগতম " + nm + "!" : "Login হয়েছে ✓"); show(); });
+    $("a-logout").addEventListener("click", () => { localStorage.removeItem(D.PFX + "-user"); show(); toast("Logout হয়েছে"); });
+    setTimeout(show, 0);
+  };
+})();
+CG.watchPage('excel-2', "excel-3");</script>
+<script>window.I18N = {"key": "classghor-lang", "dict": {"# দিয়ে comment — Python এড়িয়ে যায়": "Comments with # — Python ignores them", "'I will design eye-catching Facebook posts for your shop' — ভালো title-এর উদাহরণ।": "'I will design eye-catching Facebook posts for your shop' — an example of a good title.", "'মায়ের রান্না' নামের ঘরোয়া খাবারের ব্যবসার logo।": "A logo for a home-food business called 'Mayer Ranna'.", "'হাতে বানানো কেক · ঢাকার ভেতরে হোম ডেলিভারি · অর্ডার করতে message করুন'": "'Handmade cakes · Home delivery inside Dhaka · Message us to order'", "+ − * / — চার হিসাব": "+ − * / — the four operations", "/ চিরদিন": "/ forever", "/ বছরে": "/ year", "/ মাসে": "/ month", "01XXX-XXXXXX · সকাল ১০টা – রাত ১০টা": "01XXX-XXXXXX · 10 am – 10 pm", "01XXX-XXXXXX নম্বরে Send Money করে Transaction ID দিন (demo)।": "Send money to 01XXX-XXXXXX and enter the transaction ID (demo).", "01XXX-XXXXXX — দ্রুত উত্তর": "01XXX-XXXXXX — quick replies", "= দিয়ে শুরু হওয়া হিসাব": "A calculation that starts with =", "= দিয়ে শুরু — সব formula সমান চিহ্ন দিয়ে": "Start with = — every formula begins with an equals sign", "AVERAGE — গড় বের করা": "AVERAGE — find the average", "Admin থেকে মুছে ফেলা হয়েছে, লুকানো আছে, বা অন্য browser-এ upload করা হয়েছে (demo-তে ভিডিও শুধু যে browser-এ upload হয়েছে সেখানেই থাকে)।": "It was deleted or hidden in Admin, or uploaded in another browser (in the demo, a video only lives in the browser it was uploaded from).", "Alignment — সব কিছু একটা রেখায়": "Alignment — everything lines up", "B কলাম select করে টাকার format দিন": "Select column B and apply a currency format", "B1-এ 'বেতন', C1-এ 'বিভাগ' লিখুন": "Type 'Salary' in B1 and 'Department' in C1", "Brand kit — রং, font, logo এক জায়গায়": "Brand kit — colours, fonts and logo in one place", "Brand kit-এ রং আর font সেভ করুন": "Save the colours and fonts in a brand kit", "Brand রং দিয়ে একটা ছোট ব্যানার দিন": "Add a small banner in your brand colour", "Brand-এর ২টা রং": "Two brand colours", "C কলামের ৫ নম্বর সারি": "Row 5 of column C", "C5 মানে কোন ঘর?": "Which cell is C5?", "Can I take a message? — message রাখা": "Can I take a message? — taking a message", "Canva design, data entry আর video editing — তিনটার তুলনা।": "Comparing Canva design, data entry and video editing.", "Canva দিয়ে Graphics Design": "Graphic Design with Canva", "Canva-তে 'Instagram Post' (square) খুলুন": "Open an 'Instagram Post' (square) in Canva", "Canva-তে 'Logo' খুলে একটা icon বাছুন": "Open 'Logo' in Canva and pick an icon", "Canva-তে Facebook post বানানো": "Making a Facebook post in Canva", "Cell — প্রতিটা ছোট ঘর, নাম যেমন B3": "Cell — each small box, named like B3", "Certificate পাব?": "Do I get a certificate?", "Chart title আর label — না দিলে কেউ বুঝবে না": "Chart title and labels — without them no one understands", "Chart title দিন: 'মাসিক বিক্রি'": "Add the chart title 'Monthly sales'", "Chart আর মাসিক report": "Charts and a monthly report", "Client-এর সাথে কথা আর প্রথম অর্ডার": "Talk to clients and win your first order", "Client-এর সাথে কথা ও প্রথম অর্ডার": "Talking to clients and your first order", "Column chart — মাসে মাসে তুলনা": "Column chart — compare month to month", "Contrast — লেখা যেন background থেকে আলাদা দেখায়": "Contrast — text must stand out from the background", "Contrast, alignment, repetition আর জায়গা — এই চারটা মানলেই design পরিষ্কার দেখায়।": "Contrast, alignment, repetition and space — follow these four and any design looks clean.", "Could you please …? — ভদ্র অনুরোধ": "Could you please …? — a polite request", "Cover-এ অফারসহ নতুন ছবি দিন": "Put a new cover image with an offer", "Ctrl+T চেপে টেবিল বানান": "Press Ctrl+T to make it a table", "D2 নিচে টেনে বাকি সারিতে copy করুন": "Drag D2 down to copy it to the other rows", "D2-এ =IF(B2>20000,\"বেশি\",\"কম\") লিখুন": "In D2, type =IF(B2>20000,\"High\",\"Low\")", "Deadline-এর ১ দিন আগে দেওয়ার পরিকল্পনা করুন": "Plan to deliver 1 day before the deadline", "Demo bar বন্ধ করুন": "Close demo bar", "Demo template — আসল website-এ প্রতিষ্ঠানের নিজের নীতি বসবে।": "Demo template — the real website will carry the organisation's own policy.", "Demo — কাল্পনিক মতামত।": "Demo — fictional reviews.", "Demo — যেকোনো নাম আর মোবাইল দিলেই হবে, password লাগবে না।": "Demo — any name and mobile number works, no password needed.", "Demo-তে Pro চালু করুন": "Turn on Pro in the demo", "Demo: আপনার রঙ, নাম আর logo-তে page কেমন লাগবে দেখুন।": "Demo: see how the page looks with your colours, name and logo.", "Design-এর ৪টা নিয়ম": "4 rules of design", "Digital marketer ও freelancer": "Digital marketer & freelancer", "Ebook PDF · গাইডলাইন PDF": "Ebook PDF · Guideline PDF", "Ebook খুলছে না": "Ebook won't open", "Ebook পড়ুন": "Read ebook", "Ebook লাইব্রেরি": "Ebook library", "Excel খুলে প্রথমে কী দেখবেন, কীভাবে লিখবেন আর কীভাবে টেবিল সাজাবেন — একদম শুরু থেকে।": "What you see when you open Excel, how to type and how to arrange a table — right from the start.", "Excel দিয়ে অফিসের কাজ": "Office Work with Excel", "Excel-এর ঘর চেনা: cell, row, column": "Getting to know Excel: cells, rows and columns", "F-commerce-এর জন্য Facebook Marketing": "Facebook Marketing for F-commerce", "Facebook post, ব্যবসার logo আর বিজ্ঞাপনের ব্যানার — design-এর নিয়ম শিখে Canva-তে নিজে বানান।": "Facebook posts, business logos and ad banners — learn the rules of design and make them yourself in Canva.", "Format — টাকা, তারিখ আর শতাংশ ঠিকভাবে দেখানো": "Format — show money, dates and percentages correctly", "Formula লিখে মোট, গড় আর শর্তসাপেক্ষ হিসাব — হাতে যোগ করার দিন শেষ।": "Use formulas for totals, averages and conditional results — no more adding by hand.", "Freelance designer, ৩০০+ brand-এর জন্য কাজ করেছেন (demo)। Spoken English club চালান।": "Freelance designer who has worked for 300+ brands (demo). Runs a spoken English club.", "Freelancing শুরু": "Getting started with freelancing", "Gig-এর বিবরণ কী দিয়ে শুরু করা ভালো?": "How should a gig description start?", "Goal: Messages বাছুন": "Choose the goal: Messages", "Graphic designer ও English coach": "Graphic designer & English coach", "Header — টেবিলের প্রথম সারিতে শিরোনাম": "Header — titles in the first row of the table", "Hello, this is … speaking. — নিজের নাম": "Hello, this is … speaking. — giving your name", "Hi, I'm … — নাম বলা": "Hi, I'm … — saying your name", "I enjoy … — শখ": "I enjoy … — hobbies", "I think … / In my opinion … — মত দেওয়া": "I think … / In my opinion … — giving an opinion", "I work as … / I study … — কাজ বা পড়া": "I work as … / I study … — work or study", "I'm from … — কোথা থেকে": "I'm from … — where you are from", "IF — শর্ত মিললে এক উত্তর, না মিললে আরেক": "IF — one answer if a condition is met, another if not", "Indentation — ৪টা space জরুরি": "Indentation — 4 spaces matter", "Login করুন": "Log in", "Login বা Register": "Log in or register", "Logo বাছুন (PNG/JPG/SVG)": "Choose a logo (PNG/JPG/SVG)", "May I speak to …? — কারও খোঁজ": "May I speak to …? — asking for someone", "Message প্রতি খরচ মাপুন": "Measure the cost per message", "PDF · ৪ পাতা · বাংলায় · print করা যায়": "PDF · 4 pages · in Bangla · printable", "PNG হিসেবে download করুন": "Download as PNG", "Page Layout থেকে print area ঠিক করুন": "Set the print area from Page Layout", "Page সাজানো, পোস্টের পরিকল্পনা আর কম খরচে boost — Facebook-এ বিক্রি বাড়ানোর কাজের নিয়ম।": "Setting up your page, planning posts and boosting on a small budget — practical rules for selling more on Facebook.", "Payment মাধ্যম": "Payment methods", "Pie chart — মোটের ভাগ": "Pie chart — shares of a total", "Pinned post-এ": "In the pinned post", "Pinned post-এ অর্ডারের নিয়ম": "Ordering rules in the pinned post", "Plan ও": "Plans &", "Plan ও দাম": "Plans & pricing", "Plan ও পেমেন্ট": "Plans & payment", "Plan দেখুন": "See plans", "Plan নিয়ে প্রশ্ন": "Questions about plans", "Plan বেছে \"নিন\" চাপুন": "Pick a plan and press \"Get\"", "Plan, পেমেন্ট, login বা কোনো ভিডিও নিয়ে প্রশ্ন — আমরা আছি।": "Questions about plans, payment, login or a video — we're here.", "Portfolio — ৩টা নমুনা কাজ লাগবেই": "Portfolio — you will need 3 sample pieces", "Print area — এক পাতায় সুন্দর print": "Print area — a neat one-page printout", "Pro নিন": "Get Pro", "Pro নেওয়ার ৩ দিনের মধ্যে ২টার বেশি ভিডিও না দেখলে পুরো টাকা ফেরত।": "Full refund within 3 days of buying Pro if you have watched no more than 2 videos.", "Pro বার্ষিক": "Pro yearly", "Pro বার্ষিক নিন": "Get Pro yearly", "Pro মাসিক": "Pro monthly", "Pro মাসিক নিন": "Get Pro monthly", "Pro মাসিক ৩০ দিন, বার্ষিক ৩৬৫ দিন চলে। মেয়াদ শেষে নিজে থেকে কাটে না — আবার নিতে হয়।": "Pro monthly lasts 30 days, yearly 365 days. It does not renew by itself — you buy it again.", "Pro-তে কোনো কোর্সের সব ভিডিও শেষ করলে certificate পাবেন।": "With Pro, finish every video in a course to get a certificate.", "Pro-তে কোনো কোর্সের সব ভিডিও শেষ করলে নামসহ certificate পাবেন (demo)।": "On Pro, finish every video in a course to get a certificate with your name (demo).", "Pro-তে সব ভিডিও": "All videos with Pro", "Pro-র সব সুবিধা": "Everything in Pro", "Profile আর gig সাজানো": "Setting up your profile and gig", "Profile ছবি, cover, বিবরণ, button আর pinned post — ক্রেতা যা প্রথমে দেখে।": "Profile picture, cover, description, button and pinned post — what buyers see first.", "Profile ছবিতে": "In the profile picture", "Profile-এ logo, cover-এ অফার বা পণ্য": "Logo as profile picture, offer or products on the cover", "Python চালানো আর print": "Run Python and print", "Python চালানো, print দিয়ে লেখা দেখানো আর # দিয়ে comment।": "Running Python, showing text with print and writing comments with #.", "Python প্রোগ্রামিং বেসিক": "Python programming basics", "Python-এ comment কী দিয়ে শুরু হয়?": "What starts a comment in Python?", "Quiz দিন, ebook রাখুন": "Take the quiz, keep the ebook", "Quiz-এ ঠিক": "Quiz correct", "Repetition — একই রং আর font বারবার": "Repetition — the same colours and fonts again and again", "Row আর column — সারি নম্বরে, কলাম অক্ষরে": "Rows and columns — rows by number, columns by letter", "SUM(B2:B6) — একটা range-এর মোট": "SUM(B2:B6) — the total of a range", "SUM, AVERAGE আর IF — হিসাব নিজে থেকে": "SUM, AVERAGE and IF — automatic calculations", "SUM, AVERAGE, IF দিয়ে হিসাব": "Calculate with SUM, AVERAGE and IF", "Skill বাছাইয়ের সময় কোনটা সবচেয়ে জরুরি?": "What matters most when choosing a skill?", "Social media post বানানো": "Create social media posts", "Software engineer ও mentor": "Software engineer & mentor", "Sorry, I'm running late. — দেরি হলে": "Sorry, I'm running late. — when you're late", "Space — ফাঁকা জায়গাও design-এর অংশ": "Space — empty space is part of the design", "Spoken English: প্রতিদিনের কথা": "Spoken English: everyday talk", "Square Facebook post-এর সাধারণ মাপ কত?": "What is the usual size of a square Facebook post?", "Thank you for calling. — শেষ করা": "Thank you for calling. — ending the call", "Thanks for your help. — ধন্যবাদ": "Thanks for your help. — saying thank you", "Title-এ কাজের নাম আর ফল": "Title with the service and the result", "Transaction ID লিখে জমা দিন": "Enter the transaction ID and submit", "Variable আর হিসাব": "Variables and arithmetic", "Variable-এ মান রাখা, যোগ-বিয়োগ-গুণ-ভাগ আর input নেওয়া।": "Storing values in variables, doing + − × ÷ and taking input.", "WhatsApp করুন": "WhatsApp us", "bKash বা Nagad-এ": "With bKash or Nagad,", "bKash বা Nagad-এ পেমেন্ট — অর্ডার করতে কল করুন: 01XXX-XXXXXX": "Pay with bKash or Nagad — to order, call: 01XXX-XXXXXX", "bKash বা Nagad-এ — Plan page থেকে Pro বেছে নিন। দরকার হলে কল করুন: 01XXX-XXXXXX।": "By bKash or Nagad — choose Pro on the Plans page. Call 01XXX-XXXXXX if you need help.", "chart-এর আড়াআড়ি আর খাড়া রেখা": "The horizontal and vertical lines of a chart", "chart-এর কোন রং কী বোঝায়": "What each colour in a chart means", "design-এর ফাঁকা জায়গা": "The empty space in a design", "ebook আর গাইডলাইন": "ebooks and guidelines", "else — শর্ত না মিললে": "else — when the condition fails", "for i in range(5): — ৫ বার": "for i in range(5): — repeat 5 times", "for loop দিয়ে ১ থেকে ১০ print করুন": "Print 1 to 10 with a for loop", "if marks >= 33: — শর্ত": "if marks >= 33: — a condition", "if-else আর loop": "if-else and loops", "if-else আর loop দিয়ে সিদ্ধান্ত": "Decisions with if-else and loops", "if-else দিয়ে পাস/ফেল print করুন": "Print pass/fail with if-else", "input() দিয়ে qty নিন": "Take qty with input()", "input() যা দেয় তা কোন ধরনের?": "What type does input() return?", "input() — ব্যবহারকারীর কাছ থেকে নেওয়া": "input() — take a value from the user", "int() দিয়ে সংখ্যায় বদলান": "Convert it to a number with int()", "int() — লেখাকে সংখ্যা বানানো": "int() — turn text into a number", "like, comment আর share": "Likes, comments and shares", "loop দিয়ে ৫-এর নামতা বানান": "Make the 5 times table with a loop", "marketplace-এ বিক্রির একটা সেবা": "A service listed for sale on a marketplace", "marks = 45 লিখুন": "Type marks = 45", "name = 'Mina' — variable-এ মান": "name = 'Mina' — a value in a variable", "page-এর সবার ওপরে আটকে রাখা post": "A post fixed at the top of the page", "price = 120 আর qty = 3 লিখুন": "Type price = 120 and qty = 3", "print('Hello') — screen-এ লেখা": "print('Hello') — show text on screen", "print('আমার নাম রাফি') — screen-এ দেখাবে: আমার নাম রাফি": "print('My name is Rafi') — the screen shows: My name is Rafi", "print('আসসালামু আলাইকুম') লিখে Run করুন": "Type print('Hello') and click Run", "program-এর ভুলের বার্তা": "A message about a mistake in the program", "range(5) কতবার loop চালায়?": "How many times does range(5) loop?", "task শেষ করেছি": "I finished the task", "total = price * qty লিখে print করুন": "Type total = price * qty and print it", "workbook-এর একটা পাতা": "One page inside a workbook", "© ২০২৬ ক্লাসঘর (demo) ·": "© 2026 Classghor (demo) ·", "। ঠিক হলে জানিয়ে দেব।": ". We'll let you know when it's fixed.", "। যাচাইয়ের পর Pro চালু হবে — demo-তে এখনই চালু করে দেওয়া হলো।": ". Pro turns on after checking — in the demo it's on right now.", "অনুরোধ": "Asking for something politely", "অনুরোধ, ধন্যবাদ, দেরি হলে জানানো আর meeting-এ মত দেওয়া।": "Making requests, saying thanks, saying you're running late and giving opinions in meetings.", "অনুশীলন আর quiz": "Practice and quiz", "অনেক উত্তর FAQ page-এ আছে": "Many answers are on the FAQ page", "অনেক রং আছে কি না": "Whether it has many colours", "অনেকেই চাকরি বা পড়ার পাশে নতুন কিছু শিখতে চান, কিন্তু live ক্লাসের সময় মেলে না। তাই আমরা ক্লাস রেকর্ড করি — ছোট ছোট পর্বে, বাংলায় (demo)।": "Many people want to learn something new alongside a job or studies, but live class times never fit. So we record our classes — in short episodes, in Bangla (demo).", "অন্য কিছু": "Something else", "অন্য কিছু / পুরো website": "Something else / the whole website", "অন্য কোর্সও দেখুন": "See other courses", "অন্য শব্দে খুঁজুন — যেমন \"excel\", \"canva\", \"ইংরেজি\" বা \"freelancing\"।": "Try another word — e.g. \"excel\", \"canva\", \"english\" or \"freelancing\".", "অন্যান্য": "Other", "অফিস": "Office", "অফিস, ডিজাইন, ভাষা, ক্যারিয়ার, কোডিং আর মার্কেটিং — কাজে লাগে এমন skill।": "Office, design, language, career, coding and marketing — skills you can use.", "অফিসে আর দোকানে দরকারি বাক্য": "Useful phrases for work and shops", "অফিসে দরকারি ইংরেজি": "Useful English at work", "অভিজ্ঞতা": "Experience", "অভিনয় করে অভ্যাস": "Practising by acting it out", "অর্ডার করতে কল করুন": "To order, call", "অর্ডার করতে কল করুন:": "To order, call:", "অর্ডারের নিয়ম লিখে post pin করুন": "Write the ordering rules and pin the post", "আগে থেকে বানানো design, যা বদলে নেওয়া যায়": "A ready-made design you can change", "আগে থেকে ভালো চলা post boost করুন": "Boost a post that is already doing well", "আগের": "Previous", "আগের জায়গা থেকে চালাবেন?": "Resume where you left off?", "আগের মতো": "Original", "আগ্রহ আর সময় দিয়ে নম্বর দিন": "Score each by interest and time", "আপনার brand দিয়ে দেখুন": "Try it with your brand", "আপনার অনুরোধ নম্বর": "Your request number", "আপনার তথ্য বিক্রি বা অন্য কাউকে দিই না। account মুছতে চাইলে যোগাযোগ করুন।": "We never sell or give your data to anyone. Contact us to delete your account.", "আপনার নাম": "Your name", "আপনার নাম আর logo শুধু আপনার browser-এ থাকে — কোথাও পাঠানো হয় না।": "Your name and logo stay in your browser only — nothing is sent anywhere.", "আপনার ব্যবসার নাম": "Your business name", "আপনি Pro সদস্য": "You're a Pro member", "আপনি login করা আছেন": "You're logged in", "আপনি এখানে": "You are here", "আবার record করে তুলনা করুন": "Record it again and compare", "আবার দেখুন": "Continue watching", "আবার স্বাগতম 👋": "Welcome back 👋", "আমাদের": "About", "আমাদের কথা": "About us", "আমার": "My", "আমার নোট": "My notes", "আমার শেখা": "My learning", "আমার শেখা →": "My learning →", "আসল": "Original", "উত্তর না পেলে": "Didn't find your answer?", "উত্তর মিলান": "Check answer", "উত্তরের জন্য ৩টা template message লিখে রাখুন": "Prepare 3 template replies", "উদাহরণ": "Example", "উদ্ধৃতি চিহ্নের ভেতরে লেখা (string)": "Text inside quotes (a string)", "উদ্ধৃতি চিহ্নের ভেতরের লেখা": "Text inside quotes", "এই browser-এ সেভ থাকে (demo) — login করলে আসল website-এ সব device-এ পাবেন।": "Saved in this browser (demo) — on the real website, log in to get it on every device.", "এই ebook-এ যা আছে": "What's in this ebook", "এই কোর্সের ebook": "Ebooks in this course", "এই তালিকায় খুঁজুন": "Search this list", "এই ভিডিও শেষে আপনি পারবেন:": "After this video you'll be able to:", "এই ভিডিও, ebook আর গাইডলাইন দেখতে Pro নিন — মাসে ৳২৯৯।": "Get Pro to watch this video and open its ebook and guideline — ৳299 a month.", "এই ভিডিও, ebook আর গাইডলাইন দেখতে Pro নিন — মাসে ৳২৯৯। প্রতিটা কোর্সের প্রথম ভিডিও ফ্রি।": "Get Pro to watch this video and open its ebook and guideline — ৳299 a month. The first video of every course is free.", "এই ভিডিওর সাথে": "With this video", "একজন কাল্পনিক client-এর প্রথম message-এর উত্তর লিখুন।": "Write a reply to an imaginary client's first message.", "একজন সহকর্মীর সাথে অভ্যাস করুন": "Practise with a colleague", "একটা Google Sheet-এ ৩০টা তারিখ লিখুন": "Write 30 dates in a Google Sheet", "একটা ebook (PDF, পড়ে রাখার জন্য) আর একটা learning guideline — লক্ষ্য, ধাপের checklist, practice task আর ছোট quiz।": "An ebook (PDF to keep) and a learning guideline — goals, a step checklist, a practice task and a short quiz.", "একটা online Python editor খুলুন": "Open an online Python editor", "একটা quote ইচ্ছা করে মুছে error দেখুন": "Delete a quote on purpose and look at the error", "একটা কাল্পনিক দোকানের logo আর ৩ রঙের brand kit বানান।": "Make a logo and a 3-colour brand kit for an imaginary shop.", "একটা কাল্পনিক ফোনালাপ ভিডিওর বাক্য দিয়ে লিখুন": "Write an imaginary phone call using the video's phrases", "একটা কেকের দোকানের '২০% ছাড়' post।": "A '20% off' post for a cake shop.", "একটা ছোট email লিখুন": "Write a short email", "একটা দোকানে ফোন করে অর্ডার নেওয়ার ৬ লাইনের কথোপকথন লিখুন।": "Write a 6-line conversation of a shop taking an order on the phone.", "একটা দোকানের bill: দাম × পরিমাণ = মোট।": "A shop bill: price × quantity = total.", "একটা দোকানের ৫ জন কর্মীর নাম, বেতন আর বিভাগ নিয়ে প্রথম টেবিল।": "A first table with the names, salaries and departments of 5 shop employees.", "একটা পুরোনো post খুলে দেখুন কোন নিয়ম ভাঙা": "Open an old post and see which rule is broken", "একটা মাসিক report নিজে বানানো": "Build a monthly report yourself", "একটা মূল ছবি, একটা মূল লেখা": "One main photo, one main message", "একটা সফল page দেখে ৫টা জিনিস নোট করুন": "Note 5 things on a successful page", "এখনও কোনো কোর্স পুরো শেষ হয়নি। একটা কোর্সের ৩টা ভিডিও শেষ করলে এখানে certificate আসবে।": "No course finished yet. Finish all 3 videos of a course and the certificate appears here.", "এখনও কোনো নোট নেই।": "No notes yet.", "এখনও কোনো নোট নেই। নোটের সময়ে ক্লিক করলে ভিডিও সেই জায়গায় যাবে।": "No notes yet. Click a note's time to jump to that moment.", "এখনও কোনো ভিডিও দেখা হয়নি": "You haven't watched any video yet", "এটা Pro ভিডিও": "This is a Pro video", "এরকম website আপনার ব্যবসার জন্য চান?": "Want a website like this for your business?", "এলাকা, বয়স আর আগ্রহ দিয়ে audience": "Audience by area, age and interests", "কঠিন শব্দগুলো আলাদা করে বলুন": "Practise the difficult words on their own", "কথা": "story", "কথা বলে খুঁজুন": "Search by voice", "কবে কী post হবে তার তালিকা": "A schedule of what to post when", "কম বাজেটে boost": "Boosting on a small budget", "কম বাজেটে boost আর ফলাফল মাপা": "Boost on a small budget and measure results", "কাজ শুরুর আগে ৪টা প্রশ্নের checklist বানান": "Make a 4-question checklist before starting work", "কাজ শেষ করার শেষ সময়": "The last time to finish the work", "কাজ শেষে ধন্যবাদ আর review-এর message পাঠান": "After delivery, send thanks and a review request", "কাজে লাগে এমন skill — বাংলায়, ছোট ভিডিওতে, নিজের সময়ে।": "Useful skills — in Bangla, in short videos, at your own time.", "কাজের আগে প্রশ্ন করে নিশ্চিত হওয়া": "Ask questions before starting", "কাজের জগতের মানুষ — যা শেখান, তা নিজে প্রতিদিন করেন (demo)।": "People from the working world — they do every day what they teach (demo).", "কারও সাথে ভাগ করি না": "We don't share it", "কালো": "Black", "কাল্পনিক ৫০০ টাকার boost-এর audience আর goal লিখুন।": "Write the audience and goal for an imaginary 500-taka boost.", "কিছু পাওয়া যায়নি": "Nothing found", "কীভাবে টাকা দেবেন": "How to pay", "কীভাবে দিচ্ছেন": "How you're paying", "কীভাবে শিখবেন": "How you learn", "কেন": "Why", "কেন ক্লাসঘর": "Why Classghor", "কোন post boost করবেন, audience কীভাবে বাছবেন আর ফল কীভাবে মাপবেন।": "Which post to boost, how to choose the audience and how to measure results.", "কোন post boost করা ভালো?": "Which post is best to boost?", "কোন skill দিয়ে শুরু করবেন": "Which skill to start with", "কোন skill বিক্রি করবেন, profile কীভাবে সাজাবেন আর প্রথম কাজ কীভাবে পাবেন — ধাপে ধাপে।": "Which skill to sell, how to set up your profile and how to win your first job — step by step.", "কোন কর্মীর বেতন ২০,০০০-এর বেশি, IF দিয়ে এক ক্লিকে দেখা।": "Use IF to see in one click which employees earn more than 20,000.", "কোন জায়গায়, কোন device-এ সমস্যা হচ্ছে": "Where, and on which device, is the problem?", "কোন তথ্য রাখি": "What we keep", "কোন ভিডিও": "Which video", "কোর্স": "Courses", "কোর্স filter": "Course filter", "কোর্স অনুযায়ী": "By course", "কোর্স নিয়ে প্রশ্ন": "Question about a course", "কোর্স শেষে certificate": "Certificate when you finish a course", "কোর্সের progress": "Course progress", "ক্যারিয়ার": "Career", "ক্রেতাকে কাজ করতে বলা — যেমন message করুন": "A call to action — like 'Message us'", "ক্রেতার মতামত আর তারা": "The buyer's feedback and stars", "ক্রেতার সমস্যা": "The buyer's problem", "ক্লাসঘর": "Classghor", "ক্লাসঘর — হোম": "Classghor — home", "খুঁজুন": "Search", "গত ২ সপ্তাহের সেরা post বাছুন": "Pick your best post from the last 2 weeks", "গতি": "Speed", "গাইডলাইন": "Guideline", "গাইডলাইন PDF": "Guideline PDF", "গাইডলাইন ধরে করুন": "Follow the guideline", "গাইডলাইনে ভুল": "Mistake in the guideline", "গোপনীয়তা": "Privacy", "গোপনীয়তা নীতি": "Privacy policy", "চালান": "Resume", "চাহিদা আর নিজের আগ্রহ": "Demand and your own interest", "চাহিদা — marketplace-এ খুঁজে দেখুন কত কাজ আছে": "Demand — search the marketplace to see how many jobs exist", "ছবি, title, বিবরণ আর দাম — ক্রেতা যেন ৫ সেকেন্ডে বোঝে আপনি কী করেন।": "Photo, title, description and price — buyers should understand what you do in 5 seconds.", "ছোট quiz": "Short quiz", "ছোট quiz-এ যাচাই, ebook PDF রেখে দিন।": "Check yourself with a short quiz and keep the ebook PDF.", "ছোট চিহ্ন বা ছবি": "A small symbol or picture", "ছোট ছোট পর্ব — যেখানে থেমেছিলেন, সেখান থেকেই আবার চলে। গতি ০.৭৫× থেকে ২×।": "Short episodes that resume where you stopped. Speed from 0.75× to 2×.", "ছোট ভিডিও আগে": "Shortest first", "ছোট মাপেও পড়া যায় কি না দেখুন": "Check it is readable at small sizes", "জনপ্রিয় কোর্স": "Popular courses", "জমা দিন": "Submit", "জানান": "Report", "জোরে ৩ বার পড়ুন": "Read it aloud 3 times", "টাকা কীভাবে দেব?": "How do I pay?", "টাকা ফেরত": "Refunds", "ডিজাইন": "Design", "ঢাকা, ১৮–৪০, আগ্রহ দিয়ে audience বানান": "Build an audience: Dhaka, 18–40, interests", "ঢাকার একটা software company-তে ৮ বছর (demo)। নতুনদের প্রথম code লেখা শেখাতে সবচেয়ে বেশি আনন্দ পান।": "8 years at a Dhaka software company (demo). Enjoys helping beginners write their first code the most.", "তাঁদের": "Their", "তানভীর আহমেদ": "Tanvir Ahmed", "তালিকা (list)": "List", "দাম": "pricing", "দাম আর সুবিধার একটা ধাপ": "A tier of price and features", "দাম বাড়িয়ে দেওয়া": "Raising the price", "দামের তালিকা": "The price list", "দিনে ১০০–২০০ টাকা দিয়ে শুরু": "Start with 100–200 taka a day", "দুটো কলাম select করে Insert → Column chart": "Select both columns, then Insert → Column chart", "দুটো জিনিসের পার্থক্য — রং, আকার বা ওজনে": "The difference between two things — in colour, size or weight", "দেখা ভিডিও": "Videos watched", "দেখা শেষ": "Watched", "দেখা, পড়া আর নিজে করা — তিনটা একসাথে হলে শেখা মনে থাকে।": "Watch, read and do it yourself — together, the three make learning stick.", "দেখুন": "Watch", "দেরি হবে জানিয়ে boss-কে একটা ২ লাইনের message লিখুন।": "Write a 2-line message to your boss saying you'll be late.", "দেরিতে উত্তর": "Replying late", "দ্রুত উত্তর আর সময়ের আগে দেওয়া": "Fast replies and early delivery", "দ্রুত উত্তর — ১ ঘণ্টার মধ্যে": "Reply quickly — within an hour", "ধন্যবাদ — রিপোর্ট নম্বর": "Thank you — report number", "ধন্যবাদ! ২৪ ঘণ্টার মধ্যে উত্তর দেব।": "Thank you! We'll reply within 24 hours.", "ধন্যবাদ! 🎉": "Thank you! 🎉", "ধরন": "Type", "ধাপে ধাপে করুন": "Do it step by step", "ধাপে ধাপে কাজ": "Step-by-step work", "ধাপের checklist আর practice task শেষ করুন।": "Finish the step checklist and practice task.", "নতুন account": "New account", "নতুন upload করা ভিডিও তালিকার শেষে।": "Newly uploaded videos are at the end of the list.", "নতুন workbook খুলে A1-এ 'নাম' লিখুন": "Open a new workbook and type 'Name' in A1", "নতুন আগে": "Newest first", "নতুন ক্রেতা অর্ডারের নিয়ম কোথায় সবচেয়ে সহজে পায়?": "Where do new buyers find ordering rules most easily?", "নতুন ভিডিও": "New videos", "নতুন ভিডিওর খবর": "New video alerts", "নমুনা কাজের সংগ্রহ": "A collection of sample work", "নম্বরে Send Money (demo)": "send money to the number (demo)", "না, সব রেকর্ড করা। যখন খুশি, যতবার খুশি দেখতে পারবেন — যেখানে থেমেছিলেন সেখান থেকেই চলবে।": "No, they're all recorded. Watch whenever and as often as you like — it resumes where you stopped.", "নাম": "Name", "নাম আর মোবাইল/email দিন।": "Enter your name and mobile/email.", "নাম লিখে দুটো রং দিন": "Type the name and choose two colours", "নাম, একটা চিহ্ন আর দুটো রং — ছোট ব্যবসার জন্য সহজ logo আর brand kit।": "A name, a symbol and two colours — a simple logo and brand kit for a small business.", "নাম, কোথা থেকে, কী করেন আর কী ভালো লাগে — ৪ বাক্যে পরিচয়।": "Name, where you are from, what you do and what you like — an introduction in 4 sentences.", "নাম, বিষয় বা Banglish…": "Name, topic or Banglish…", "নাম, মোবাইল আর বার্তা দিন।": "Enter your name, mobile and message.", "নাম, মোবাইল/email, কোন ভিডিও কতটা দেখেছেন, নোট আর quiz-এর উত্তর।": "Your name, mobile/email, how much of each video you watched, your notes and quiz answers.", "নাম, ১১ অঙ্কের মোবাইল আর Transaction ID দিন।": "Enter your name, 11-digit mobile and transaction ID.", "নিচে ছোট করে ফোন নম্বর বা page-এর নাম": "Phone number or page name small at the bottom", "নিচের মেনু": "Bottom menu", "নিজের gig-এর title আর ৫ লাইনের বিবরণ লিখুন।": "Write your gig title and a 5-line description.", "নিজের title ৩ ভাবে লিখে সেরাটা বাছুন": "Write your title 3 ways and pick the best", "নিজের আগ্রহ — না থাকলে বেশিদিন টিকবেন না": "Interest — without it you won't last", "নিজের জন্মতারিখ": "Your date of birth", "নিজের নাম আর শহর print করুন": "Print your name and city", "নিজের পরিচয় ঠিকভাবে দেওয়া": "Introduce yourself properly", "নিজের পরিচয় দেওয়া": "Introducing yourself", "নিজের পরিচয়, অফিসের কথা আর ফোনে কথা — ভয় না পেয়ে ইংরেজি বলার অভ্যাস।": "Introducing yourself, talking at work and on the phone — practise speaking English without fear.", "নিজের পরিবারের ৫ জনের নাম, বয়স আর পেশা দিয়ে একটা টেবিল বানান।": "Make a table with the names, ages and occupations of 5 people in your family.", "নিজের বা কাল্পনিক page-এর বিবরণ আর pinned post লিখুন।": "Write the description and pinned post for your own or an imaginary page.", "নিজের বা পরিচিত কারও ব্যবসার জন্য একটা অফারের post বানান।": "Make an offer post for your own business or someone you know.", "নিজের বিক্রিযোগ্য skill খোঁজা": "Find a skill you can sell", "নিজের ব্যবসার প্রথম সপ্তাহের ৭টা post-এর পরিকল্পনা লিখুন।": "Plan the first 7 posts for your business's first week.", "নিজের রঙ দেখুন": "Try your own colour", "নিজের শেখার জন্য দেখা, download আর print করা যাবে। আবার বিক্রি বা অন্য কোথাও upload করা যাবে না।": "You may watch, download and print them for your own learning. You may not resell them or upload them elsewhere.", "নিজের সময়ে, নিজের গতিতে": "Your time, your pace", "নিজের ৩টা সম্ভাব্য skill-এর তুলনার টেবিল বানান।": "Make a comparison table of 3 possible skills for yourself.", "নিজের ৪টা তথ্য বাংলায় লিখুন": "Write 4 facts about yourself in Bangla", "নিজের ৬ মাসের মোবাইল বিল দিয়ে একটা chart বানিয়ে PDF করুন।": "Make a chart of 6 months of your mobile bills and save it as a PDF.", "নির্দিষ্ট ছোট বাজার": "A specific, focused market", "নীতি": "Policy", "নীল": "Blue", "নুসরাত জাহান": "Nusrat Jahan", "নোট": "Notes", "নোট আর progress সেভ": "Notes and progress saved", "নোট নিন": "Take notes", "পণ্য, ক্রেতার কথা, পর্দার পেছনে আর অফার — চার ধরনের post ঘুরিয়ে ঘুরিয়ে।": "Products, customer stories, behind the scenes and offers — rotate four kinds of posts.", "পণ্যের post": "Product posts", "পণ্যের ছবি drag করে বসান": "Drag in the product photo", "পরিচয় দেওয়া": "To present yourself", "পরিবারের ২ জন একসাথে (demo)": "Two family members together (demo)", "পরিষ্কার ছবির file ধরন": "A crisp image file type", "পরিষ্কার মুখের ছবি": "A clear photo of your face", "পরের": "Next", "পাঠান": "Send", "পাশাপাশি কয়েকটা cell, যেমন B2:B6": "A group of neighbouring cells, like B2:B6", "পাশের ঘরে =AVERAGE(B2:B6) লিখুন": "In the next cell, type =AVERAGE(B2:B6)", "পুরো Excel file": "The whole Excel file", "পুরো শেখার প্যাকেজ": "a complete learning pack", "পুরোনো comment-এ": "In old comments", "পূর্ণ সংখ্যা": "A whole number", "প্রতিটা কোর্সের প্রথম ভিডিও": "The first video of every course", "প্রতিটা কোর্সের প্রথম ভিডিও ফ্রি": "The first video of every course is free", "প্রতিটা কোর্সের প্রথম ভিডিও, তার ebook আর গাইডলাইন একদম ফ্রি।": "The first video of every course, with its ebook and guideline, is completely free.", "প্রতিটা কোর্সের প্রথম ভিডিও, তার ebook আর গাইডলাইন — একদম ফ্রি।": "The first video of every course, with its ebook and guideline — completely free.", "প্রতিটা তথ্য ভিডিওর বাক্য দিয়ে ইংরেজিতে লিখুন": "Turn each fact into English using the video's phrases", "প্রতিটা তারিখে post-এর ধরন বসান": "Assign a post type to each date", "প্রতিটা ভিডিও ১৫ মিনিটের কম": "Every video is under 15 minutes", "প্রতিটা ভিডিওর ebook": "An ebook for every video", "প্রতিটা ভিডিওর ebook আর গাইডলাইন": "An ebook and guideline with every video", "প্রতিটা ভিডিওর ebook আর গাইডলাইন PDF এক জায়গায় — ফ্রি ভিডিওরগুলো সবাই, বাকিগুলো Pro সদস্যরা।": "Every video's ebook and guideline PDF in one place — free ones for everyone, the rest for Pro members.", "প্রতিটা ভিডিওর সাথে": "With every video", "প্রতিটা ভিডিওর সাথে কী পাব?": "What comes with each video?", "প্রতিটার ইংরেজি বাক্য ভিডিও থেকে মিলিয়ে নিন": "Match each with an English phrase from the video", "প্রতিটার চাহিদা marketplace-এ খুঁজুন": "Check the demand for each on a marketplace", "প্রতিষ্ঠানের জন্য (team)": "For an organisation (team)", "প্রথম message-এর উত্তর, প্রশ্ন করা, সময়মতো দেওয়া আর ভালো review পাওয়া।": "Replying to the first message, asking questions, delivering on time and earning a good review.", "প্রথম program থেকে if-else আর loop — বাংলায় বোঝানো, ছোট ছোট উদাহরণে।": "From your first program to if-else and loops — explained in Bangla with small examples.", "প্রথম program: print()": "Your first program: print()", "প্রথম অর্ডারে সবচেয়ে বেশি কী সাহায্য করে?": "What helps most with a first order?", "প্রথম ভিডিও দেখুন": "Watch the first video", "প্রধান মেনু": "Main menu", "প্রশ্নের উত্তর ৪৮ ঘণ্টায়": "Questions answered within 48 hours", "প্রশ্নোত্তর": "FAQ", "প্রোগ্রামিং": "Programming", "ফোন ধরা, কারও খোঁজ করা, message রাখা আর ভদ্রভাবে শেষ করা।": "Answering, asking for someone, taking a message and ending politely.", "ফোনে কথা বলা": "Talking on the phone", "ফোনে ভদ্রভাবে কথা বলা": "Speak politely on the phone", "ফ্রি": "Free", "ফ্রি + Pro": "Free + Pro", "ফ্রি দিয়ে শুরু করুন": "Start for free", "ফ্রি ভিডিও দিয়ে শুরু করুন — যেখানে থামবেন, এখানে দেখাবে।": "Start with a free video — wherever you stop will show here.", "ফ্রি ভিডিও দেখুন": "Watch free videos", "ফ্রিতে কী দেখা যায়?": "What can I watch for free?", "ফ্রিতে শুরু করুন। সব ভিডিও, ebook আর certificate চাইলে Pro। অর্ডার করতে কল করুন:": "Start free. Get Pro for every video, ebook and the certificate. To order, call:", "ফ্রিতে শুরু, দরকার হলে": "Start free, upgrade", "বড় করে অফারের লেখা দিন": "Add the offer text in large letters", "বন্ধ করুন": "Close", "বন্ধু কী করছে": "What your friend is doing", "বন্ধুর সাথে role-play করুন": "Role-play it with a friend", "বাতিল": "Cancel", "বারবার চলা কোড": "Code that repeats", "বার্তা": "Information left for someone", "বার্তা পাঠান": "Send message", "বিক্রির উপযোগী page": "A page built to sell", "বিক্রির জন্য page সাজানো": "Setting up a page that sells", "বিবরণ ২ লাইনে লিখুন": "Write the description in 2 lines", "বিবরণ ৫ লাইনে লিখুন": "Write the description in 5 lines", "বিবরণে কী বিক্রি করেন আর কোথায় পাঠান": "Description: what you sell and where you deliver", "বিবরণে ক্রেতার সমস্যা আগে": "Description that starts with the buyer's problem", "বিষয়": "Subject", "বিস্তারিত": "Details", "বেগুনি": "Purple", "বেতন শিট, বিক্রির হিসাব আর মাসিক report — Excel-এর সবচেয়ে কাজের জিনিসগুলো ছোট ছোট ভিডিওতে।": "Salary sheets, sales records and monthly reports — the most useful parts of Excel in short videos.", "বেতনের নিচে =SUM(B2:B6) লিখুন": "Under the salaries, type =SUM(B2:B6)", "ব্যবসার নাম আর একটা শব্দে পরিচয় লিখুন": "Write the business name and a one-word identity", "ব্যবসার রং, font আর logo-র সংগ্রহ": "A business's set of colours, fonts and logos", "ব্যবহারের": "Terms of", "ভদ্রভাবে review চাওয়া": "Ask politely for a review", "ভদ্রভাবে অনুরোধ করতে কোনটা ভালো?": "Which is the most polite request?", "ভালো logo-র একটা পরীক্ষা কী?": "What is one test of a good logo?", "ভালো profile আর gig": "A strong profile and gig", "ভাষা": "Language", "ভিড় করা একটা অফারের post, চার নিয়মে সাজানোর আগে আর পরে।": "A crowded offer post before and after applying the four rules.", "ভিডিও": "videos", "ভিডিও আর ebook": "Videos and ebooks", "ভিডিও খুঁজুন — বাংলা, Banglish বা English…": "Search videos — Bangla, Banglish or English…", "ভিডিও চলছে না": "Video not playing", "ভিডিও চলছে না বা ভুল তথ্য?": "Video not playing or wrong info?", "ভিডিও চলছে না, ebook খুলছে না বা কোথাও ভুল? জানালে ২৪ ঘণ্টার মধ্যে ঠিক করি (demo)।": "Video not playing, ebook not opening or a mistake somewhere? Tell us and we fix it within 24 hours (demo).", "ভিডিও দেখার সময় \"আমার নোট\" tab-এ লিখলে এখানে সব এক জায়গায় দেখাবে।": "Notes you write in the \"My notes\" tab while watching all show up here.", "ভিডিও দেখুন": "Watch the video", "ভিডিও বাছুন আর সমস্যাটা লিখুন।": "Choose a video and describe the problem.", "ভিডিও, কোর্স বা বিষয় খুঁজুন": "Search videos, courses or topics", "ভিডিওগুলো কি live?": "Are the videos live?", "ভিডিওটা পাওয়া যায়নি": "Video not found", "ভিডিওর এই মুহূর্তের নোট": "Note for this moment in the video", "ভিডিওর গতি": "Video speed", "ভিডিওর তালিকা": "Video list", "ভিডিওর সব কথা গুছিয়ে PDF-এ — পড়ুন, print করুন, offline-এ রাখুন।": "Everything in the video, neatly in a PDF — read it, print it, keep it offline.", "ভিডিওর সাথে": "With the video", "ভুল হলে error পড়ে ঠিক করা": "Read the error and fix it when something goes wrong", "ভূমিকা — ভিডিওর সারাংশ": "Introduction — video summary", "মতামত": "What you think", "মাঝারি": "Intermediate", "মান রাখার নাম দেওয়া জায়গা": "A named place to store a value", "মাপ — ১০৮০×১০৮০ (square) বা ১০৮০×১৩৫০": "Size — 1080×1080 (square) or 1080×1350", "মার্কেটিং": "Marketing", "মাস আর বিক্রির দুটো কলাম বানান": "Make two columns: month and sales", "মাসের ৭ দিনের খরচ লিখে মোট আর গড় খরচ বের করুন।": "Write down 7 days of spending and calculate the total and average.", "মাহিয়া রহমান": "Mahiya Rahman", "মূল অংশে যান": "Skip to main content", "মূল কথা": "Key points", "মূল ধারণা (৪টা)": "Key ideas (4)", "মূল রঙ": "Main colour", "মেনু": "Menu", "মেনু খুলুন": "Open menu", "মেরুন": "Maroon", "মোট সময়": "Total time", "মোটের কোন অংশ কত, দেখাতে কোন chart ভালো?": "Which chart best shows the parts of a total?", "মোবাইল": "Mobile", "মোবাইল বা email": "Mobile or email", "মোবাইলে record করে শুনুন": "Record it on your phone and listen", "মোবাইলে দেখা যাবে?": "Can I watch on my phone?", "মৌমিতা, সিলেট": "Moumita, Sylhet", "যা পারেন, যা শিখতে পারেন আর যার চাহিদা আছে — তিনটা মিলিয়ে skill বাছাই।": "What you can do, what you can learn and what's in demand — choose a skill where all three meet.", "যা মনে রাখতে চান লিখুন": "Write what you want to remember", "যা শিখবেন": "What you'll learn", "যাঁরা": "Meet the", "যাঁরা শেখাচ্ছেন": "Your instructors", "যাকে চাইছেন তিনি নেই — কী বলবেন?": "The person isn't there — what do you say?", "যাচাইয়ের পর ১ ঘণ্টার মধ্যে Pro চালু (demo-তে সাথে সাথে)": "Pro is on within 1 hour after checking (instantly in the demo)", "যাদের কাছে বিজ্ঞাপন যাবে": "The people who will see the ad", "যেকোনো একটা বিজ্ঞাপন খুঁজে বের করুন আর লিখুন কোন নিয়ম মানা হয়নি।": "Find any advert and write down which rule it breaks.", "যেকোনো সংখ্যার নামতা দেখানোর program লিখুন।": "Write a program that prints the times table of any number.", "যেখানে থেমেছিলেন": "Where you stopped", "যেখানে থেমেছিলেন সেখান থেকে চালাতে, certificate দিতে আর পেমেন্ট যাচাই করতে।": "To resume where you stopped, issue certificates and check payments.", "যেটা আগে থেকেই ভালো চলছে": "One that is already doing well", "যেটা কেউ দেখেনি": "One nobody has seen", "যেমন 8N7A2KQ9": "e.g. 8N7A2KQ9", "যেমন: SUM-এর range ভুল দিলে মোট ভুল আসে": "e.g. a wrong SUM range gives a wrong total", "যোগাযোগ": "Contact", "যোগাযোগ করুন": "Contact us", "রং, font আর জায়গার নিয়ম": "Rules of colour, font and spacing", "রঙ ও brand": "Colours & brand", "রঙ ও brand বদলে দেখুন": "Try your colours & brand", "রঙ বদলান": "Change colour", "রাশেদ করিম": "Rashed Karim", "রিয়াদ, রাজশাহী": "Riyad, Rajshahi", "রেকর্ড করা ক্লাস, সাথে": "Recorded classes, with", "রেকর্ড করা ক্লাস, সাথে ebook আর learning guideline — নিজের সময়ে, নিজের গতিতে শিখুন (demo)।": "Recorded classes with an ebook and learning guideline — learn at your own time and pace (demo).", "রেকর্ড করা ভিডিও": "Recorded videos", "লক্ষ্য, ধাপ, task আর quiz": "Goals, steps, task and quiz", "লম্বা লেখা আছে কি না": "Whether it has long text", "লাইব্রেরি": "library", "লেখা (string)": "Text (string)", "লেখা আর background-এর contrast বাড়ান": "Increase contrast between text and background", "শখ": "Something you enjoy doing", "শখ বলতে কোন বাক্য?": "Which phrase talks about a hobby?", "শব্দ বা ছবি সমস্যা": "Sound or picture problem", "শব্দকোষ": "Glossary", "শর্ত দিয়ে সিদ্ধান্ত নেওয়া আর for loop দিয়ে বারবার কাজ।": "Making decisions with conditions and repeating work with a for loop.", "শর্তাবলি": "Terms", "শিক্ষার্থী (demo)": "learners (demo)", "শিক্ষার্থীরা বলছেন": "What learners say", "শিখুন": "Learn", "শুধু Pro": "Pro only", "শুধু meme": "Only memes", "শুধু অফার": "Only offers", "শুধু ফ্রি": "Free only", "শুধু ভিডিও দেখে শেখা মনে থাকে না। তাই প্রতিটা ভিডিওর সাথে ebook (পড়ার জন্য) আর learning guideline (করার জন্য) দিই।": "Watching alone doesn't make learning stick. So every video comes with an ebook (to read) and a learning guideline (to practise).", "শুধু ভিডিও না —": "Not just videos —", "শুরু": "Start", "শুরু করুন — ফ্রি": "Start — free", "শুরু থেকে": "Beginner", "শেখা": "learning", "শেখাচ্ছেন": "instructors", "শেখার লক্ষ্য": "Learning goals", "শেখার লক্ষ্য, ধাপের checklist, practice task আর ছোট quiz — শেখাটা মনে থাকে।": "Learning goals, a step checklist, a practice task and a short quiz — so it sticks.", "শেখার সময় — ১–৩ মাসে শেখা যায় এমন skill": "Learning time — a skill you can learn in 1–3 months", "শেষ করা": "Completed", "শেষ করেছি": "Mark as done", "সংখ্যা (int)": "Number (int)", "সংখ্যাকে ছবিতে আনা — column chart, pie chart আর এক পাতার মাসিক report।": "Turn numbers into pictures — column charts, pie charts and a one-page monthly report.", "সকাল ১০টা – রাত ১০টা (প্রতিদিন)": "10 am – 10 pm (every day)", "সঠিক মাপ, ছবি, লেখা আর রং — ১০ মিনিটে একটা অফারের post।": "The right size, photo, text and colours — an offer post in 10 minutes.", "সত্য বা মিথ্যা হয় এমন পরীক্ষা": "A test that is true or false", "সপ্তাহ শেষে কোন post ভালো চলেছে দেখুন": "Check which posts did best at the end of each week", "সপ্তাহে একটা Live রাখুন": "Plan one Live a week", "সফল ৫টা profile দেখে নোট নিন": "Study 5 successful profiles and take notes", "সব": "All", "সব ebook আর গাইডলাইন PDF": "Every ebook and guideline PDF", "সব কোর্স": "All courses", "সব কোর্স ও": "All courses &", "সব কোর্স দেখুন": "See all courses", "সব কোর্স →": "All courses →", "সব দেখুন": "See all", "সব নতুন ভিডিও →": "All new videos →", "সব প্রশ্ন →": "All questions →", "সব ভিডিও": "All videos", "সব ভিডিও আর ebook খোলা।": "Every video and ebook is unlocked.", "সব ভিডিও দেখুন": "See all videos", "সব লেখা বাঁ দিকে align করুন": "Align all text to the left", "সব স্তর": "All levels", "সব ১৮টা ভিডিও আর নতুন ভিডিও": "All 18 videos and every new one", "সব →": "All →", "সবচেয়ে জনপ্রিয়": "Most popular", "সবচেয়ে দামি skill": "The most expensive skill", "সবচেয়ে পুরোনোটা": "The oldest one", "সবচেয়ে বেশি কোন ধরনের post রাখা ভালো?": "Which kind of post should you have the most of?", "সবচেয়ে বেশি দেখা": "Most watched", "সবচেয়ে বেশি নম্বরেরটা বাছুন": "Pick the one with the highest score", "সবাই →": "All →", "সবুজ": "Green", "সময়সহ নোট — ক্লিক করলে ভিডিওর সেই জায়গায় যায়।": "Time-stamped notes — click one to jump to that moment.", "সময়সহ সেভ": "Save with time", "সময়ের আগে দেওয়া": "Deliver before the deadline", "সমস্যা": "Problem", "সমস্যা জানান": "Report a problem", "সমস্যার ধরন": "Type of problem", "সহজ logo আর brand kit": "A simple logo and brand kit", "সহজ logo মনে থাকে": "A simple logo is memorable", "সাইডবার": "Sidebar", "সাইডবার ছোট করুন": "Collapse sidebar", "সাজান": "Sort", "সাদা-কালো version বানান": "Make a black-and-white version", "সাদা-কালোতেও চেনা যায় কি না": "Whether it is recognisable in black and white", "সাদা-কালোতেও যেন চেনা যায়": "It should still work in black and white", "সাদিয়া, মিরপুর": "Sadia, Mirpur", "সাধারণ": "Frequently asked", "সাধারণ প্রশ্ন": "Common questions", "সারাংশ": "Summary", "সারাদিনে অফিসে কী কী বলেন, ৫টা লিখুন": "Write 5 things you say at work every day", "সাহায্য": "Help", "সাহায্য ও": "Help &", "সাহায্য ও যোগাযোগ": "Help & contact", "সুন্দর টেবিল আর chart": "Clean tables and charts", "সেই ভিডিওর ebook আর গাইডলাইন": "That video's ebook and guideline", "সোমবার পণ্য, বুধবার review, শুক্রবার Live, শনিবার অফার।": "Monday product, Wednesday review, Friday Live, Saturday offer.", "স্বাগতম": "Welcome", "হাইলাইট": "Highlight", "হালকা হলুদ background-এ সাদা লেখায় কোন নিয়ম ভাঙে?": "White text on a light yellow background breaks which rule?", "হোম": "Home", "হ্যাঁ, মোবাইল, ট্যাব আর কম্পিউটার — সব জায়গায়। Ebook PDF download করে offline-এও পড়া যায়।": "Yes — on phones, tablets and computers. Download the ebook PDF to read offline too.", "১০ বছর ধরে অফিসের কর্মীদের Excel আর Google Sheets শেখান (demo)। জটিল হিসাবকে সহজ ধাপে ভাঙতে ভালোবাসেন।": "Has taught Excel and Google Sheets to office staff for 10 years (demo). Loves breaking complex calculations into simple steps.", "১০০০ বার দেখানোর খরচ": "The cost of 1,000 views", "১০–১৫ মিনিটের পর্ব, দরকার হলে গতি কমান।": "10–15 minute episodes — slow down if you need to.", "১২ বছরের freelancing আর F-commerce marketing অভিজ্ঞতা (demo)। ছোট ব্যবসাকে online-এ আনতে সাহায্য করেন।": "12 years of freelancing and F-commerce marketing (demo). Helps small businesses grow online.", "১৮টা ভিডিও, সব ebook আর certificate — ৳২৯৯/মাস": "18 videos, every ebook and a certificate — ৳299/month", "২টা সংখ্যা নিয়ে যোগফল আর গুণফল দেখানোর program লিখুন।": "Write a program that takes 2 numbers and shows their sum and product.", "২টার বেশি font বাদ দিন": "Remove any fonts beyond two", "২০% অফার আর Live": "20% offers and Lives", "২০% ক্রেতার review": "20% customer reviews", "২০% পর্দার পেছনের গল্প": "20% behind-the-scenes stories", "৩ দিন চালিয়ে message প্রতি খরচ লিখুন": "Run for 3 days and note the cost per message", "৩ ধাপের দাম — Basic, Standard, Premium": "3 price tiers — Basic, Standard, Premium", "৩ লাইনে নিজের পরিচয় print করার program লিখুন।": "Write a program that prints a 3-line introduction about you.", "৩টা portfolio ছবি যোগ করুন": "Add 3 portfolio images", "৩০ দিনের post plan": "A 30-day post plan", "৩০ সেকেন্ডের একটা পরিচয় record করুন।": "Record a 30-second introduction.", "৩০% সাশ্রয় (মাসে ৳২০৮)": "Save 30% (৳208 a month)", "৩৩ বা বেশি হলে 'পাস', নইলে 'আবার চেষ্টা করো'।": "33 or above prints 'Pass', otherwise 'Try again'.", "৪ ধাপে একটা ভিডিও": "One video in 4 steps", "৪ পাতা · পড়ুন বা download করুন": "4 pages · read or download", "৪০% পণ্যের post": "40% product posts", "৫ জন কর্মীর তথ্য বসান": "Enter data for 5 employees", "৫ তারা": "5 stars", "৫ নম্বর কলামের C সারি": "Row C of column 5", "৫টা cell একসাথে": "5 cells together", "৫টা skill-এর তালিকা বানান": "List 5 skills", "৫টা সংখ্যার গড়ের জন্য কোন formula?": "Which formula gives the average of 5 numbers?", "৬ মাসের বিক্রির column chart আর পাশে মোট বিক্রি।": "A column chart of 6 months of sales with the total beside it.", "৬টা কোর্স, ১৮টা ভিডিও — প্রতিটা ভিডিওর সাথে PDF ebook, ধাপের checklist আর ছোট quiz। প্রতিটা কোর্সের প্রথম ভিডিও ফ্রি।": "6 courses, 18 videos — every video comes with a PDF ebook, a step checklist and a short quiz. The first video of every course is free.", "৬টা কোর্স, ১৮টা ভিডিও — প্রতিটার সাথে ebook আর গাইডলাইন।": "6 courses, 18 videos — each with an ebook and guideline.", "৬০০ টাকায় ৪০টা message = message প্রতি ১৫ টাকা।": "40 messages for 600 taka = 15 taka per message.", "— বাছুন —": "— choose —", "“Freelancing-এর তিনটা ভিডিও দেখে profile ঠিক করেছি, দুই সপ্তাহে প্রথম অর্ডার পেয়েছি (demo)।”": "“After the three freelancing videos I fixed my profile and got my first order in two weeks (demo).”", "“চাকরির পাশাপাশি রাতে ১৫ মিনিট করে দেখেছি। Excel-এর ebook-টা অফিসে প্রিন্ট করে রেখেছি — boss-ও খুশি।”": "“I watched 15 minutes a night alongside my job. I printed the Excel ebook for the office — even my boss is happy.”", "“প্রতিটা ভিডিওর পর গাইডলাইনের checklist ধরে কাজ করলে সত্যিই মনে থাকে। Canva-র post এখন নিজেই বানাই।”": "“Working through the guideline checklist after each video really makes it stick. I make my own Canva posts now.”", "বাংলায় দেখুন": "View in Bangla", "শুরু করুন — Free": "Start — Free", "রেকর্ড করা ক্লাস, সাথে ebook ও গাইডলাইন": "Recorded classes with ebooks & guidelines", "সব কোর্স ও ভিডিও": "All courses & videos", "ফ্রি শুরু করুন": "Start free", "Pro": "Pro", "নতুন": "New", "শব্দ নেই / কম": "No / low sound", "Login / account": "Login / account", "চিরদিন": "forever", "মাসে": "per month", "বছরে": "per year", "চাকরির পাশাপাশি রাতে ১৫ মিনিট করে দেখেছি। Excel-এর ebook-টা অফিসে প্রিন্ট করে রেখেছি — boss-ও খুশি।": "I watched 15 minutes a night alongside my job. I printed the Excel ebook for the office — even my boss is happy.", "প্রতিটা ভিডিওর পর গাইডলাইনের checklist ধরে কাজ করলে সত্যিই মনে থাকে। Canva-র post এখন নিজেই বানাই।": "Following the guideline checklist after each video really makes it stick. I make my own Canva posts now.", "Freelancing-এর তিনটা ভিডিও দেখে profile ঠিক করেছি, দুই সপ্তাহে প্রথম অর্ডার পেয়েছি (demo)।": "After the three freelancing videos I fixed my profile and got my first order in two weeks (demo).", "১০৮০×১০৮০": "1080×1080", "১৯২০×১০৮০": "1920×1080", "৫০০×২০০": "500×200", "৪": "4", "৫": "5", "৬": "6", "'Send message' button": "A 'Send message' button"}, "rx": [["^(.+) \\| ক্লাসঘর \\(Demo\\)$", "$1 | Classghor (Demo)"], ["^পর্ব (\\S+)$", "Episode $1"], ["^পর্ব (\\S+)/(\\S+)$", "Episode $1/$2"], ["^পর্ব (\\S+) · (.+)$", "Episode $1 · $2"], ["^(\\S+)টা ভিডিও$", "$1 videos"], ["^(\\S+)টা ebook$", "$1 ebooks"], ["^(\\S+) মিনিট$", "$1 min"], ["^ভিডিও দেখুন: (.+)$", "Watch video: $1"], ["^ভিডিও: (.+)$", "Video: $1"], ["^Ebook খুলুন: (.+)$", "Open ebook: $1"], ["^Ebook পড়ুন: (.+)$", "Read ebook: $1"], ["^গাইডলাইন: (.+)$", "Guideline: $1"], ["^/ (.+)$", "/ $1"], ["^(\\S+)টা ভিডিও পাওয়া গেছে$", "$1 videos found"], ["^(\\S+)/(\\S+) শেষ$", "$1/$2 done"], ["^(\\S+)% শেষ$", "$1% done"], ["^হাই, (.+)$", "Hi, $1"], ["^(.+) · (.+)$", "$1 · $2"], ["^(.+) — (.+)$", "$1 — $2"], ["^(\\S+) · (\\S+)$", "$1 · $2"], ["^(\\S+)\\. (.+)$", "$1. $2"], ["^✓ (.+)$", "✓ $1"], ["^(.+) \\((.+)\\)$", "$1 ($2)"]], "blocks": {}};
+/* BanglaAI i18n kit — বাংলা/English toggle (reusable)
+   ব্যবহার: page-এর শেষে  window.I18N = { key:"site-lang", dict:{ "বাংলা": "English", ... }, rx:[["regex","replacement"], ...] }
+   তারপর এই script। Header-এ <button data-i18n-toggle> রাখলে সেটাই toggle হয়।
+   - text node + placeholder/aria-label/alt/title + <title> + meta description বদলায়
+   - MutationObserver: JS দিয়ে পরে আসা লেখাও অনুবাদ হয়
+   - dict-এ না পেলে rx নিয়ম (সংখ্যা-সহ dynamic লেখা), তারপর বাংলা অঙ্ক → 0-9
+   - blocks: { "<heading-এর বাংলা innerHTML>": "<English HTML>" } — যেখানে টুকরো টুকরো অনুবাদে শব্দের ক্রম ভুল হয় (h1/h2/h3)
+   - মূল বাংলা WeakMap-এ রাখা থাকে, তাই আবার বাংলায় ফেরা যায়; ভাষা localStorage-এ, ?lang=en দিয়েও খোলা যায় */
+(function () {
+  const C = window.I18N || {}, D = C.dict || {}, KEY = C.key || "site-lang";
+  const RX = (C.rx || []).map(([p, r]) => [new RegExp(p), r]);
+  const BN = /[ঀ-৿]/, DIG = /[০-৯]/g;
+  const asc = s => s.replace(DIG, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+  const tr = s => {
+    const t = s.trim(); if (!t) return s;
+    let o = D[t];
+    if (o === undefined) for (const [re, r] of RX) if (re.test(t)) { o = t.replace(re, (...m) => r.replace(/\$(\d)/g, (_, i) => tr(m[+i] || ""))); break; }
+    if (o === undefined) { if (!/[০-৯]/.test(t)) return s; o = asc(t); }
+    return s.replace(t, asc(o));
+  };
+  const B = C.blocks || {}, borig = new WeakMap(), norm = h => h.replace(/\s+/g, " ").trim();
+  function doBlocks(root) {
+    if (root.nodeType !== 1) return;
+    const els = [...(root.matches("h1,h2,h3") ? [root] : []), ...root.querySelectorAll("h1,h2,h3")];
+    els.forEach(el => {
+      if (lang === "en") { if (borig.has(el)) return; const k = norm(el.innerHTML); if (B[k] !== undefined) { borig.set(el, el.innerHTML); el.innerHTML = B[k]; } }
+      else if (borig.has(el)) { el.innerHTML = borig.get(el); borig.delete(el); }
+    });
+  }
+  const orig = new WeakMap(), oattr = new WeakMap(), ATTR = ["placeholder", "aria-label", "alt", "title"];
+  let lang = "bn", busy = false;
+  const skip = el => !el || el.closest("script,style,[data-i18n-skip]");
+  function doText(n) {
+    if (skip(n.parentElement)) return;
+    if (lang === "en") {
+      const cur = n.nodeValue; if (!BN.test(cur) && !/[০-৯]/.test(cur)) return;
+      const out = tr(cur); if (out !== cur) { orig.set(n, cur); n.nodeValue = out; }
+    } else if (orig.has(n)) { n.nodeValue = orig.get(n); orig.delete(n); }
+  }
+  function doAttrs(el) {
+    if (skip(el)) return;
+    let saved = oattr.get(el);
+    ATTR.forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      if (lang === "en") { const v = el.getAttribute(a); if (!BN.test(v)) return; const o = tr(v); if (o !== v) { (saved = saved || {})[a] = v; oattr.set(el, saved); el.setAttribute(a, o); } }
+      else if (saved && a in saved) el.setAttribute(a, saved[a]);
+    });
+    if (lang === "bn") oattr.delete(el);
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    doBlocks(root);
+    if (root.nodeType !== 1) return;
+    doAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = w.nextNode())) n.nodeType === 3 ? doText(n) : doAttrs(n);
+  }
+  const meta = document.querySelector('meta[name="description"]'), T0 = document.title, M0 = meta && meta.content;
+  function apply(l) {
+    lang = l; busy = true;
+    document.documentElement.lang = l === "en" ? "en" : "bn";
+    document.title = l === "en" ? tr(T0) : T0; if (meta) meta.content = l === "en" ? tr(M0) : M0;
+    walk(document.body);
+    document.querySelectorAll("[data-i18n-toggle]").forEach(b => { b.textContent = l === "en" ? "বাং" : "EN"; b.setAttribute("aria-label", l === "en" ? "বাংলায় দেখুন" : "View in English"); b.setAttribute("lang", l === "en" ? "bn" : "en"); });
+    busy = false;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  new MutationObserver(ms => {
+    if (busy || lang !== "en") return; busy = true;
+    ms.forEach(m => m.type === "characterData" ? doText(m.target) : m.type === "attributes" ? doAttrs(m.target) : m.addedNodes.forEach(walk));
+    busy = false;
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+  document.addEventListener("click", e => { if (e.target.closest("[data-i18n-toggle]")) apply(lang === "en" ? "bn" : "en"); });
+  let start = "bn"; try { start = localStorage.getItem(KEY) || "bn"; } catch (e) {}
+  const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "bn") start = q;
+  window.I18N.set = apply;
+  apply(start);
+})();
+</script>
+<!-- THEMEKIT:START -->
+<script>
+// ThemeKit config — ক্লাসঘর। brand = ink navy (sidebar Pro box, player, footer), accent = tangerine (বোতাম, active)।
+window.THEMEKIT = {
+  site: "classghor-learning",
+  demo: "ক্লাসঘর (Video Learning)",
+  brand: { names: ["ক্লাসঘর"] },
+  presets: [
+    { name: "আসল", base: true, sw: ["#17182F", "#CF4410"] },
+    { name: "সবুজ", brand: "#12372A", accent: "#E0A21B" },
+    { name: "বেগুনি", brand: "#2A1B4E", accent: "#E0457B" },
+    { name: "নীল", brand: "#0F2A4A", accent: "#14B8A6" },
+    { name: "মেরুন", brand: "#3A1020", accent: "#E8632A" },
+    { name: "কালো", brand: "#111111", accent: "#F59E0B" }
+  ],
+  custom: true,
+  map: (brand, accent, U) => {
+    const a = U.readable(accent, "#FFFFFF", 4.6);
+    return {
+      "--night": U.shade(brand, 13, 45), "--night2": U.shade(brand, 22, 45), "--ink": U.shade(brand, 12, 35),
+      "--acc": a, "--acc-t": U.readable(U.shade(accent, 38, 60), "#F5F3EE", 4.9), "--acc-soft": U.shade(accent, 94, 50)
+    };
+  }
+};
+</script>
+<!-- ===== ThemeKit v2 (রঙ + আপনার brand + BanglaAI demo ribbon) — demo রঙ বদলানোর toggle (BanglaAI demo) =====
+     ব্যবহার: </body>-এর আগে প্রথমে page-এর নিজের <script>window.THEMEKIT = {...}</script>, তারপর এই পুরো block।
+     THEMEKIT = {
+       presets: [ {name:"আসল", base:true, sw:["#hex","#hex"]}, {name:"নাম", brand:"#hex", accent:"#hex"} ... ],
+       custom: true,                       // "নিজের রঙ" picker দেখাবে কিনা
+       map: (brand, accent, U) => ({ "--var": "#hex", ... })   // brand/accent থেকে page-এর সব variable
+     }
+     U (helper): U.shade(hex, L) একই রঙ নির্দিষ্ট lightness-এ, U.light(hex, pct) সাদার সাথে মেশানো,
+                 U.textOn(bg) কালো/সাদা লেখা, U.readable(hex, bg, 4.6) bg-তে পড়ার মতো করা (গাঢ় bg-তে হালকা, হালকা bg-তে গাঢ়), U.L(hex) lightness -->
+<style>
+.tk-btn{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#fff;color:#1d1d24;font:600 15px 'Hind Siliguri',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.22);cursor:pointer}
+.tk-btn:hover{transform:translateY(-2px)}
+.tk-btn .dots{display:flex}.tk-btn .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+.tk-btn .dots i:first-child{margin-left:0}
+.tk-panel{position:fixed;left:18px;bottom:78px;z-index:71;width:min(310px,calc(100vw - 36px));background:#fff;color:#1d1d24;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:16px;font:15px/1.5 'Hind Siliguri',system-ui,sans-serif}
+.tk-panel[hidden]{display:none!important}
+.tk-panel h4{margin:0;font-size:16px}
+.tk-panel p{margin:2px 0 12px;color:#5d5d6b;font-size:13px}
+.tk-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tk-sw button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:2px solid #ececf2;background:#fff;cursor:pointer;font:600 12px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24}
+.tk-sw button[aria-pressed="true"]{border-color:#1d1d24}
+.tk-sw .c{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tk-cu{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tk-cu label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border:2px solid #ececf2;border-radius:12px;padding:6px 8px;cursor:pointer}
+.tk-cu input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;flex:0 0 auto}
+.tk-cu .tk-go{grid-column:1/-1;min-height:40px;border-radius:12px;border:0;background:#1d1d24;color:#fff;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#f1f1f5;color:#1d1d24;font-size:18px;cursor:pointer}
+@media (max-width:860px){.tk-btn{bottom:86px;height:44px;padding:0 12px 0 10px}.tk-btn b{display:none}.tk-panel{bottom:140px;max-height:calc(100dvh - 170px)}}
+.tk-panel{max-height:calc(100dvh - 110px);overflow:auto}
+.tk-br{margin-top:12px;padding-top:12px;border-top:1px dashed #e3e3ea;display:grid;gap:8px}
+.tk-br h5{margin:0;font-size:14px}
+.tk-br input[type=text]{min-height:40px;border:2px solid #ececf2;border-radius:10px;padding:6px 10px;font:500 14px 'Hind Siliguri',system-ui,sans-serif;color:#1d1d24;width:100%;box-sizing:border-box}
+.tk-br .up{display:flex;align-items:center;gap:8px;border:2px dashed #d6d6e0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.tk-br .up input{position:absolute;opacity:0;width:1px;height:1px}
+.tk-br .row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.tk-br .row2 button{min-height:40px;border-radius:10px;border:0;font:700 14px 'Hind Siliguri',system-ui,sans-serif;cursor:pointer}
+.tk-br .row2 .go{background:#1d1d24;color:#fff}.tk-br .row2 .rs{background:#f1f1f5;color:#1d1d24}
+.tk-br small{color:#5d5d6b;font-size:12px}
+img.tk-logo-img{height:1.5em;width:auto;max-width:3em;object-fit:contain;vertical-align:middle;margin-right:.35em;border-radius:6px}
+[data-brand-logo].tk-has-img{background:#fff!important;overflow:hidden}
+[data-brand-logo].tk-has-img img{width:100%;height:100%;object-fit:contain}
+.bai-rib{position:relative;z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:7px 44px 7px 14px;background:#0B1533;color:#E8ECF8;font:500 14px/1.4 'Hind Siliguri',system-ui,sans-serif;text-align:center}
+.bai-rib .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,138,31,.16);border:1px solid rgba(255,138,31,.5);color:#FFB067;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}
+.bai-rib .pill b{color:#fff}.bai-rib .pill b span{color:#FF9A3D}
+.bai-rib a{color:#FFB067;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.bai-rib a.wa{display:inline-flex;align-items:center;gap:5px;background:#25D366;color:#06260F;text-decoration:none;border-radius:999px;padding:2px 12px}
+.bai-rib .rx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+@media (max-width:560px){.bai-rib{font-size:13px;padding-right:40px}.bai-rib .hide-sm{display:none}}
+</style>
+<button class="tk-btn" type="button" id="tkBtn" aria-expanded="false" aria-controls="tkPanel" aria-label="রঙ ও brand বদলে দেখুন"><span class="dots" id="tkDots"></span><b>রঙ ও brand</b></button>
+<div class="tk-panel" id="tkPanel" role="dialog" aria-label="রঙ বদলান" hidden>
+  <button class="tk-x" type="button" id="tkX" aria-label="বন্ধ করুন">×</button>
+  <h4>রঙ ও brand বদলে দেখুন</h4>
+  <p>Demo: আপনার রঙ, নাম আর logo-তে page কেমন লাগবে দেখুন।</p>
+  <div class="tk-sw" id="tkSw"></div>
+  <div class="tk-cu" id="tkCu" hidden>
+    <label>মূল রঙ<input type="color" id="tkBrand" value="#1E4A2E"></label>
+    <label>হাইলাইট<input type="color" id="tkAccent" value="#E9A21B"></label>
+    <button class="tk-go" type="button" id="tkGo">নিজের রঙ দেখুন</button>
+  </div>
+  <div class="tk-br" id="tkBr">
+    <h5>আপনার brand দিয়ে দেখুন</h5>
+    <input type="text" id="tkName" maxlength="30" placeholder="আপনার ব্যবসার নাম" aria-label="আপনার ব্যবসার নাম">
+    <label class="up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span id="tkLogoLbl">Logo বাছুন (PNG/JPG/SVG)</span><input type="file" id="tkLogo" accept="image/*"></label>
+    <div class="row2"><button class="go" type="button" id="tkBrandGo">দেখুন</button><button class="rs" type="button" id="tkBrandReset">আগের মতো</button></div>
+    <small>আপনার নাম আর logo শুধু আপনার browser-এ থাকে — কোথাও পাঠানো হয় না।</small>
+  </div>
+</div>
+<script>
+(function(){
+  const C = window.THEMEKIT; if (!C) return;
+  const $ = id => document.getElementById(id);
+  // ---- color helpers ----
+  const hex2rgb = h => { h = h.replace('#',''); if (h.length === 3) h = h.split('').map(x => x+x).join(''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)); };
+  const rgb2hex = a => '#' + a.map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const rgb2hsl = ([r,g,b]) => { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+    if (mx !== mn) { const d=mx-mn; s = l>.5 ? d/(2-mx-mn) : d/(mx+mn); h = mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4; h/=6; } return [h*360,s*100,l*100]; };
+  const hsl2hex = (h,s,l) => { s/=100; l/=100; const k = n => (n + h/30) % 12, a = s*Math.min(l,1-l); const f = n => l - a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)); return rgb2hex([f(0)*255,f(8)*255,f(4)*255]); };
+  const lum = hx => { const f = v => { v/=255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }; const [r,g,b] = hex2rgb(hx); return .2126*f(r)+.7152*f(g)+.0722*f(b); };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const U = {
+    L: hx => rgb2hsl(hex2rgb(hx))[2],
+    shade: (hx, L, sMax) => { const [h,s] = rgb2hsl(hex2rgb(hx)); return hsl2hex(h, Math.min(s, sMax || 100), L); },
+    light: (hx, pct) => { const a = hex2rgb(hx); return rgb2hex(a.map(v => 255 - (255-v)*pct/100)); },
+    mix: (a, b, pct) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v,i) => v*pct/100 + y[i]*(1-pct/100))); },
+    textOn: bg => ratio(bg,'#FFFFFF') >= ratio(bg,'#1A1A1A') ? '#FFFFFF' : U.shade(bg, 9, 70),
+    readable: (hx, bg, need) => { let [h,s,l] = rgb2hsl(hex2rgb(hx)); let out = hx; const up = lum(bg) < .2; while (ratio(out,bg) < (need||4.6) && l > 2 && l < 98) { l += up ? 2 : -2; out = hsl2hex(h,s,l); } return out; },  // গাঢ় bg হলে হালকা করে, হালকা bg হলে গাঢ় করে
+    ratio
+  };
+  window.ThemeKitUtil = U;
+  // ---- apply ----
+  const root = document.documentElement; let applied = [];
+  const clear = () => { applied.forEach(k => root.style.removeProperty(k)); applied = []; };
+  const setVars = vars => { clear(); Object.entries(vars).forEach(([k,v]) => { root.style.setProperty(k, v); applied.push(k); }); };
+  // multi-page site: config-এ site:"নাম" দিলে সব page-এ একই রঙ/brand মনে রাখে
+  const SCOPE = C.site ? 'site:' + C.site : location.pathname;
+  const KEY = 'themekit:' + SCOPE;
+  const save = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
+  let cur = 0;
+  function apply(i, custom){
+    cur = i;
+    if (custom) setVars(C.map(custom.brand, custom.accent, U));
+    else { const p = C.presets[i]; if (p.base) clear(); else setVars(C.map(p.brand, p.accent, U)); }
+    $('tkSw').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-pressed', !custom && k === i));
+    const sw = custom ? [custom.brand, custom.accent] : (C.presets[i].sw || [C.presets[i].brand, C.presets[i].accent]);
+    $('tkDots').innerHTML = sw.map(c => `<i style="background:${c}"></i>`).join('');
+    if (typeof C.onApply === 'function') C.onApply(U);
+    save(custom ? { custom } : { i });
+  }
+
+  // ---- BanglaAI demo ribbon ----
+  const BAI = { wa: "8801400857305", site: "https://www.banglaai.io" };
+  if (C.ribbon !== false) {
+    const demo = C.demo || document.title.split(/[—|-]/)[0].trim();
+    const msg = encodeURIComponent("আসসালামু আলাইকুম, আমি BanglaAI-এর \"" + demo + "\" demo দেখেছি। আমার ব্যবসার জন্য এরকম website চাই।");
+    let closed = false; try { closed = sessionStorage.getItem("bai-rib") === "x"; } catch(e){}
+    if (!closed) {
+      document.querySelectorAll(".bai-rib").forEach(x => x.remove());
+      const r = document.createElement("div"); r.className = "bai-rib"; r.setAttribute("role", "region"); r.setAttribute("aria-label", "BanglaAI demo");
+      r.innerHTML = `<span class="pill">Demo by <b>Bangla<span>AI</span></b></span><span class="hide-sm">এরকম website আপনার ব্যবসার জন্য চান?</span><a class="wa" href="https://wa.me/${BAI.wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp করুন</a><a class="hide-sm" href="${BAI.site}" target="_blank" rel="noopener">www.banglaai.io</a><button class="rx" type="button" aria-label="Demo bar বন্ধ করুন">×</button>`;
+      document.body.insertBefore(r, document.body.firstChild);
+      r.querySelector(".rx").addEventListener("click", () => { r.remove(); try { sessionStorage.setItem("bai-rib", "x"); } catch(e){} });
+    }
+  }
+  // ---- আপনার brand দিয়ে দেখুন ----
+  const nameEls = [...document.querySelectorAll("[data-brand-name]")];
+  const names = (C.brand && C.brand.names) || (nameEls[0] ? [nameEls[0].textContent.trim()] : []);
+  const origTitle = document.title, origText = new Map(), origHTML = new Map();
+  let logoData = null;
+  const textNodes = () => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("script,style,#tkPanel,.bai-rib,[data-brand-name]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); while (w.nextNode()) out.push(w.currentNode); return out; };
+  function brandReset(){
+    origHTML.forEach((h, el) => { el.innerHTML = h; el.classList.remove("tk-has-img"); }); origHTML.clear();
+    origText.forEach((t, n) => { n.nodeValue = t; }); origText.clear();
+    document.querySelectorAll("img.tk-logo-img").forEach(i => i.remove());
+    document.title = origTitle;
+  }
+  function brandApply(name, logo){
+    brandReset();
+    if (name) {
+      nameEls.forEach(el => { origHTML.set(el, el.innerHTML); el.textContent = name; });
+      textNodes().forEach(n => { let v = n.nodeValue, c = v; names.forEach(o => { if (o) c = c.split(o).join(name); }); if (c !== v) { origText.set(n, v); n.nodeValue = c; } });
+      let t = origTitle; names.forEach(o => { if (o) t = t.split(o).join(name); }); document.title = t;
+    }
+    if (logo) {
+      const marks = document.querySelectorAll("[data-brand-logo]");
+      if (marks.length) marks.forEach(el => { if (!origHTML.has(el)) origHTML.set(el, el.innerHTML); el.innerHTML = ""; const i = new Image(); i.src = logo; i.alt = ""; el.appendChild(i); el.classList.add("tk-has-img"); });
+      else document.querySelectorAll("a.logo, .logo").forEach(a => { const i = new Image(); i.src = logo; i.alt = ""; i.className = "tk-logo-img"; a.insertBefore(i, a.firstChild); });
+    }
+  }
+  const BKEY = "themekit-brand:" + SCOPE;
+  $("tkLogo").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 192 / Math.max(img.width, img.height)); const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s) || 192; cv.height = Math.round(img.height * s) || 192; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); logoData = cv.toDataURL("image/png"); $("tkLogoLbl").textContent = "✓ " + f.name.slice(0, 26); }; img.src = rd.result; };
+    rd.readAsDataURL(f);
+  });
+  $("tkBrandGo").addEventListener("click", () => { const n = $("tkName").value.trim(); brandApply(n, logoData); try { localStorage.setItem(BKEY, JSON.stringify({ n, l: logoData })); } catch(e){} });
+  $("tkBrandReset").addEventListener("click", () => { brandReset(); logoData = null; $("tkName").value = ""; $("tkLogoLbl").textContent = "Logo বাছুন (PNG/JPG/SVG)"; try { localStorage.removeItem(BKEY); } catch(e){} });
+  try { const b = JSON.parse(localStorage.getItem(BKEY) || "null"); if (b && (b.n || b.l)) { $("tkName").value = b.n || ""; logoData = b.l || null; brandApply(b.n, b.l); } } catch(e){}
+  if (C.brand === false) $("tkBr").hidden = true;
+  window.ThemeKitBrand = { apply: brandApply, reset: brandReset };
+  window.ThemeKit = { apply, count: () => C.presets.length };
+  $('tkSw').innerHTML = C.presets.map(p => { const sw = p.sw || [p.brand, p.accent]; return `<button type="button" aria-pressed="false"><span class="c" style="background:linear-gradient(135deg,${sw[0]} 50%,${sw[1]} 50%)"></span>${p.name}</button>`; }).join('');
+  $('tkSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) apply([...$('tkSw').children].indexOf(b)); });
+  if (C.custom !== false) $('tkCu').hidden = false;
+  const s0 = C.presets[0].sw || [C.presets[0].brand, C.presets[0].accent]; $('tkBrand').value = s0[0]; $('tkAccent').value = s0[1];
+  $('tkGo').addEventListener('click', () => apply(-1, { brand: $('tkBrand').value, accent: $('tkAccent').value }));
+  const toggle = open => { $('tkPanel').hidden = !open; $('tkBtn').setAttribute('aria-expanded', open); };
+  $('tkBtn').addEventListener('click', () => toggle($('tkPanel').hidden));
+  $('tkX').addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  const s = load();
+  if (s && s.custom) { $('tkBrand').value = s.custom.brand; $('tkAccent').value = s.custom.accent; apply(-1, s.custom); }
+  else apply(s && Number.isInteger(s.i) && s.i < C.presets.length ? s.i : 0);
+})();
+</script>
+<!-- ===== /ThemeKit ===== -->
+<!-- THEMEKIT:END -->
+<script src="/visit.js" defer></script>
+</body>
+</html>
