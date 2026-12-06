@@ -210,7 +210,7 @@ input,select,textarea{min-height:44px;padding:9px 13px;border:1px solid var(--li
 .filters select{width:auto;min-width:150px}
 input:focus,select:focus,textarea:focus{outline:0;border-color:#8B5CF6;box-shadow:0 0 0 4px var(--acc-soft)}
 label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 5px}
-label.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:12px 0 4px}label.chk input{width:18px;height:18px;min-height:0;accent-color:#7C3AED}
+label.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:12px 0 4px;min-height:36px;cursor:pointer}label.chk input{width:18px;height:18px;min-height:0;accent-color:#7C3AED}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fs{border:1px dashed var(--line);border-radius:14px;padding:4px 14px 12px;margin:14px 0 0}.fs legend{font-weight:800;font-size:13px;padding:0 6px}
 .mt{margin-top:18px}
@@ -285,7 +285,7 @@ html.dark .lt tr.bad td{background:#3B1229}
 .cr{font-size:12.5px;color:var(--muted);margin:18px 0 0;text-align:center}.cr a{color:var(--acc-b)}
 .soc{display:flex;gap:8px;justify-content:center;margin-top:12px}.soc a{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-b)}.soc a:hover{background:var(--grad);color:#fff}
 /* responsive */
-@media (max-width:1250px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2.lb{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:1fr 1fr}.mk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1250px){.g3>*:last-child:nth-child(odd){grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2.lb{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:1fr 1fr}.mk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1000px){
   .side{transform:translateX(-105%);transition:transform .25s;width:280px;box-shadow:0 0 50px rgba(0,0,0,.5)}
   body.drawer .side{transform:none}
@@ -309,6 +309,23 @@ html.dark .lt tr.bad td{background:#3B1229}
   .ph .pa{width:100%}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pcard{padding:10px;border-radius:16px}.pcw{display:none}
   .floats{display:none}
+  .g3>*:last-child:nth-child(odd){grid-column:auto}
+  /* line editor → card per row */
+  .le .tw{overflow:visible;border:0;box-shadow:none;background:none}
+  .lt thead{display:none}.lt,.lt tbody{display:block}
+  .lt tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);position:relative}
+  .lt td{padding:0;border:0!important;text-align:left}
+  .lt td:first-child{grid-column:1/-1;padding-right:40px}
+  .lt td:last-child{position:absolute;top:12px;right:10px}
+  .lt td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;text-align:left}
+  .lt select,.lt input{min-width:0;width:100%}.lt input{text-align:left}
+  .lt .ls{padding-top:0;font-weight:800;font-size:15px;align-self:end}
+  .lt tr.bad td{background:none}.lt tr.bad{background:#FFF1F2;border-color:#FDA4AF}
+  html.dark .lt tr.bad{background:#3B1229}
+  .ltot{width:100%;text-align:right}
+  /* dialog action bar: not sticky on phones */
+  .dbar{position:static;background:none;padding-top:6px}
+  .dbar .btn{flex:1 1 calc(50% - 8px)}
 }
 @media (max-width:420px){.kpis,.kpis.three{grid-template-columns:minmax(0,1fr)}.kpi{flex-direction:row}.mk4{grid-template-columns:1fr 1fr}}
 @media print{
@@ -989,7 +1006,7 @@ function linesBox(id, mode, whSel) {
 }
 function addLine(id, l) {
   const box = $("#" + id), mode = box.dataset.mode, c = LM[mode], tb = box.querySelector("tbody"), tr = document.createElement("tr"); l = l || {};
-  tr.innerHTML = `<td><select class="lp" aria-label="${t("পণ্য", "Product")}"><option value="">— ${t("পণ্য বাছুন", "Choose product")} —</option>${prodOpts()}</select><small class="lst"></small></td><td class="r"><input class="lq" type="number" min="0" step="any" value="${l.qty || ""}" aria-label="${t("পরিমাণ", "Qty")}"></td>${c.includes("cost") ? `<td class="r"><input class="lc" type="number" min="0" step="0.01" value="${l.cost || ""}" aria-label="${t("ক্রয় দাম", "Cost")}"></td>` : ""}${c.includes("price") ? `<td class="r"><input class="lc" type="number" min="0" step="0.01" value="${l.price || ""}" aria-label="${t("দাম", "Price")}"></td>` : ""}${c.includes("exp") ? `<td><input class="le2" type="date" value="${l.exp ? iso(l.exp) : ""}" aria-label="${t("মেয়াদ", "Expiry")}"></td>` : ""}<td class="r mono ls"></td><td><button type="button" class="ib sm lx" aria-label="${t("এই সারি মুছুন", "Remove row")}">✕</button></td>`;
+  tr.innerHTML = `<td><select class="lp" aria-label="${t("পণ্য", "Product")}"><option value="">— ${t("পণ্য বাছুন", "Choose product")} —</option>${prodOpts()}</select><small class="lst"></small></td><td class="r" data-l="${t("পরিমাণ", "Qty")}"><input class="lq" type="number" min="0" step="any" value="${l.qty || ""}" aria-label="${t("পরিমাণ", "Qty")}"></td>${c.includes("cost") ? `<td class="r" data-l="${t("ক্রয় দাম", "Unit cost")}"><input class="lc" type="number" min="0" step="0.01" value="${l.cost || ""}" aria-label="${t("ক্রয় দাম", "Cost")}"></td>` : ""}${c.includes("price") ? `<td class="r" data-l="${t("দাম", "Price")}"><input class="lc" type="number" min="0" step="0.01" value="${l.price || ""}" aria-label="${t("দাম", "Price")}"></td>` : ""}${c.includes("exp") ? `<td data-l="${t("মেয়াদ", "Expiry")}"><input class="le2" type="date" value="${l.exp ? iso(l.exp) : ""}" aria-label="${t("মেয়াদ", "Expiry")}"></td>` : ""}<td class="r mono ls" data-l="${c.length ? t("মোট", "Total") : t("স্টক", "Stock")}"></td><td><button type="button" class="ib sm lx" aria-label="${t("এই সারি মুছুন", "Remove row")}">✕</button></td>`;
   tb.appendChild(tr); if (l.pid) { tr.querySelector(".lp").value = l.pid; fillLine(tr, !l.qty); } recalc(id); return tr;
 }
 function fillLine(tr, defaults) {
