@@ -67,10 +67,14 @@
     const bell = $("bell"), np = $("npanel");
     window.closeN = () => { if (!np.hidden) { np.hidden = true; bell.setAttribute("aria-expanded", "false"); } };
     const closeN = window.closeN;
-    const ups = (live().items || []).slice().sort((a, b) => b.t - a.t), seen = get("seenN", 0), news = ups.filter(x => x.t > seen).length;
+    const ups = (live().items || []).slice().sort((a, b) => b.t - a.t), seen = get("seenN", 0), NT = (aget(PFX + "-admin:notices-live", null) || (D.NT0 || []).map(x => Object.assign({}, x, { t: Date.now() - x.ago * 6e4 }))).slice().sort((a, b) => b.t - a.t), news = ups.filter(x => x.t > seen).length + NT.filter(x => x.t > seen).length;
     $("bdot").hidden = !(news || !seen);
-    const rows = ups.slice(0, 3).map(x => `<a class="nrow" href="watch.html#${esc(x.id)}"><span class="nb">নতুন</span><span><b>${esc(x.title)}</b><small>${esc((D.C[x.group] || {}).t || "")}</small></span></a>`)
-      .concat(D.NEW.filter(i => !isHidden(i)).slice(0, 4 - Math.min(3, ups.length)).map(i => `<a class="nrow" href="watch-${i}.html"><span class="nb old">ভিডিও</span><span><b>${esc(D.L[i].t)}</b><small>${esc(D.C[D.L[i].c].t)}</small></span></a>`));
+    // admin-এর নোটিশ: banner (বন্ধ করলে আর দেখায় না)
+    const shut = get("shutN", []), bn1 = NT.find(x => x.banner && !shut.includes(x.id)), mn = $("main");
+    if (bn1 && mn) { mn.insertAdjacentHTML("afterbegin", `<div class="wrap"><div class="nban" role="status"><span aria-hidden="true">📢</span><p><b>${esc(bn1.title)}</b> ${esc(bn1.msg)}</p>${bn1.link ? `<a class="btn btn-acc btn-sm" href="${esc(bn1.link)}">দেখুন</a>` : ""}<button class="nbx" type="button" aria-label="নোটিশ বন্ধ করুন">✕</button></div></div>`);
+      mn.querySelector(".nbx").addEventListener("click", e => { put("shutN", shut.concat([bn1.id])); e.target.closest(".wrap").remove(); }); }
+    const rows = NT.slice(0, 2).map(x => `<a class="nrow" href="${esc(x.link || "#")}"><span class="nb" style="background:#6D28D9">নোটিশ</span><span><b>${esc(x.title)}</b><small>${esc(x.msg)}</small></span></a>`).concat(ups.slice(0, 3).map(x => `<a class="nrow" href="watch.html#${esc(x.id)}"><span class="nb">নতুন</span><span><b>${esc(x.title)}</b><small>${esc((D.C[x.group] || {}).t || "")}</small></span></a>`))
+      .concat(D.NEW.filter(i => !isHidden(i)).slice(0, Math.max(1, 4 - Math.min(3, ups.length) - Math.min(2, NT.length))).map(i => `<a class="nrow" href="watch-${i}.html"><span class="nb old">ভিডিও</span><span><b>${esc(D.L[i].t)}</b><small>${esc(D.C[D.L[i].c].t)}</small></span></a>`));
     $("nlist").innerHTML = rows.join("");
     bell.addEventListener("click", e => { e.stopPropagation(); const v = np.hidden; np.hidden = !v; bell.setAttribute("aria-expanded", String(v)); if (v) { put("seenN", Date.now()); $("bdot").hidden = true; } });
     document.addEventListener("click", e => { if (!e.target.closest(".notif")) closeN(); });

@@ -28,6 +28,20 @@ window.ADMIN = {
     page: r => "watch-" + r.id + ".html", upPage: "watch.html",
     seed: [{"id": "excel-1", "title": "Excel-এর ঘর চেনা: cell, row, column", "group": "excel", "dur": "09:12", "free": true, "views": 1240, "hasEbook": true, "t": 0}, {"id": "excel-2", "title": "SUM, AVERAGE আর IF — হিসাব নিজে থেকে", "group": "excel", "dur": "11:40", "free": false, "views": 860, "hasEbook": true, "t": 0}, {"id": "excel-3", "title": "Chart আর মাসিক report", "group": "excel", "dur": "13:05", "free": false, "views": 610, "hasEbook": true, "t": 0}, {"id": "design-1", "title": "Design-এর ৪টা নিয়ম", "group": "design", "dur": "08:45", "free": true, "views": 980, "hasEbook": true, "t": 0}, {"id": "design-2", "title": "Canva-তে Facebook post বানানো", "group": "design", "dur": "12:20", "free": false, "views": 540, "hasEbook": true, "t": 0}, {"id": "design-3", "title": "সহজ logo আর brand kit", "group": "design", "dur": "10:58", "free": false, "views": 420, "hasEbook": true, "t": 0}, {"id": "english-1", "title": "নিজের পরিচয় দেওয়া", "group": "english", "dur": "07:30", "free": true, "views": 1510, "hasEbook": true, "t": 0}, {"id": "english-2", "title": "অফিসে দরকারি ইংরেজি", "group": "english", "dur": "09:55", "free": false, "views": 720, "hasEbook": true, "t": 0}, {"id": "english-3", "title": "ফোনে কথা বলা", "group": "english", "dur": "08:40", "free": false, "views": 480, "hasEbook": true, "t": 0}, {"id": "freelance-1", "title": "কোন skill দিয়ে শুরু করবেন", "group": "freelance", "dur": "10:10", "free": true, "views": 690, "hasEbook": true, "t": 0}, {"id": "freelance-2", "title": "Profile আর gig সাজানো", "group": "freelance", "dur": "12:35", "free": false, "views": 450, "hasEbook": true, "t": 0}, {"id": "freelance-3", "title": "Client-এর সাথে কথা ও প্রথম অর্ডার", "group": "freelance", "dur": "11:15", "free": false, "views": 300, "hasEbook": true, "t": 0}, {"id": "python-1", "title": "প্রথম program: print()", "group": "python", "dur": "09:30", "free": true, "views": 1130, "hasEbook": true, "t": 0}, {"id": "python-2", "title": "Variable আর হিসাব", "group": "python", "dur": "11:05", "free": false, "views": 640, "hasEbook": true, "t": 0}, {"id": "python-3", "title": "if-else আর loop", "group": "python", "dur": "13:40", "free": false, "views": 410, "hasEbook": true, "t": 0}, {"id": "fbmarketing-1", "title": "বিক্রির জন্য page সাজানো", "group": "fbmarketing", "dur": "08:55", "free": true, "views": 880, "hasEbook": true, "t": 0}, {"id": "fbmarketing-2", "title": "৩০ দিনের post plan", "group": "fbmarketing", "dur": "10:45", "free": false, "views": 530, "hasEbook": true, "t": 0}, {"id": "fbmarketing-3", "title": "কম বাজেটে boost", "group": "fbmarketing", "dur": "12:15", "free": false, "views": 370, "hasEbook": true, "t": 0}]
   },
+  lms: {
+    prog: "classghor-prog", quiz: "classghor-quiz", notes: "classghor-notes", reportSec: "reports",
+    renew: { section: "subs", active: "active", key: "classghor-admin:renew", soon: 5, days: { "মাসিক": 30, "বার্ষিক": 365, "বাৎসরিক": 365 }, code: "BACK20" },
+    notices: { key: "classghor-admin:notices", live: "classghor-admin:notices-live", seed: [
+      { ago: 180, title: "নতুন কোর্স আসছে: Google Sheets", msg: "আগামী সপ্তাহে ৫টা নতুন ভিডিও — Pro সদস্যরা আগে পাবেন।", link: "courses.html", banner: false },
+      { ago: 30, title: "বিজয় দিবসের ছাড় — বার্ষিক Pro-তে ৳৫০০ কম", msg: "Code BIJOY500 — ১৬ ডিসেম্বর পর্যন্ত।", link: "plans.html", banner: true } ] },
+    coupons: { key: "classghor-admin:coupons", live: "classghor-admin:coupons-live",
+      seedUsed: { NEW20: 46, YEAR500: 18, BIJOY500: 7, BACK20: 12 },
+      seed: [
+        { code: "NEW20", type: "pct", val: 20, plan: "pro", until: 0, limit: 0, note: "নতুন শিক্ষার্থী — প্রথম মাস" },
+        { code: "BIJOY500", type: "tk", val: 500, plan: "year", until: new Date(new Date().getFullYear(), 11, 16, 23, 59).getTime(), limit: 200, note: "বিজয় দিবস campaign" },
+        { code: "YEAR500", type: "tk", val: 500, plan: "year", until: 0, limit: 0, note: "বার্ষিক plan-এ সবসময়" },
+        { code: "BACK20", type: "pct", val: 20, plan: "all", until: 0, limit: 0, note: "মেয়াদ শেষ হওয়া শিক্ষার্থী ফেরানো" } ] }
+  },
   finance: {
     mode: "retail", months: 24, base: 420000, growth: 0.05, inflation: 0.004, target: 800000, avgOrder: 299,
     // ভর্তি/পরীক্ষার পর (জানুয়ারি, জুলাই) আর ঈদের পরে নতুন subscription বেশি
@@ -48,9 +62,9 @@ window.ADMIN = {
     { id: "subs", key: "classghor-admin:subs", prefix: "SB", emoji: "💳", label: "Subscription", kpiLabel: "আজকের subscription", title: "name", amount: "amount", amountLabel: "আজকের আয়", cancel: "cancel",
       hint: "Plans page থেকে আসা Pro request। bKash/Nagad-এর Trx ID মিলিয়ে দেখে 'চালু' করুন — শিক্ষার্থী তখন সব ভিডিও, ebook আর গাইডলাইন পাবে।",
       statuses: [["new", "Trx যাচাই বাকি", "#1D4ED8"], ["active", "চালু", "#15803D"], ["expired", "মেয়াদ শেষ", "#B45309"], ["cancel", "বাতিল", "#6B7280"]],
-      cols: [["id", "নং", ""], ["name", "শিক্ষার্থী", ""], ["plan", "Plan", ""], ["amount", "টাকা", "money"], ["method", "মাধ্যম", "", 1], ["trx", "Trx ID", "", 1]],
-      detail: [["name", "নাম"], ["phone", "ফোন"], ["plan", "Plan"], ["amount", "টাকা", "money"], ["method", "মাধ্যম"], ["trx", "Trx ID"]],
-      seed: [{"ago": 25, "status": "new", "name": "তানভীর হাসান", "phone": "01712000101", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK7Q2M81"}, {"ago": 140, "status": "active", "name": "সুমাইয়া ইসলাম", "phone": "01712000102", "plan": "বাৎসরিক", "amount": 2490, "method": "Nagad", "trx": "NG4T8K20"}, {"ago": 900, "status": "active", "name": "রাকিব উদ্দিন", "phone": "01712000103", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK2X9P44"}, {"ago": 2600, "status": "active", "name": "মিতু আক্তার", "phone": "01712000104", "plan": "Pro মাসিক", "amount": 299, "method": "Card", "trx": "CD-551209"}, {"ago": 9000, "status": "expired", "name": "জাহিদ হোসেন", "phone": "01712000105", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK0L3H17"}] },
+      cols: [["id", "নং", ""], ["name", "শিক্ষার্থী", ""], ["plan", "Plan", ""], ["amount", "টাকা", "money"], ["coupon", "Coupon", "", 1], ["method", "মাধ্যম", "", 1], ["trx", "Trx ID", "", 1]],
+      detail: [["name", "নাম"], ["phone", "ফোন"], ["plan", "Plan"], ["list", "আসল দাম", "money"], ["coupon", "Coupon"], ["amount", "দিয়েছেন", "money"], ["method", "মাধ্যম"], ["trx", "Trx ID"]],
+      seed: [{"ago": 25, "status": "new", "name": "তানভীর হাসান", "phone": "01712000101", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK7Q2M81"}, {"ago": 140, "status": "active", "name": "সুমাইয়া ইসলাম", "phone": "01712000102", "plan": "বাৎসরিক", "amount": 2490, "method": "Nagad", "trx": "NG4T8K20"}, {"ago": 900, "status": "active", "name": "রাকিব উদ্দিন", "phone": "01712000103", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK2X9P44"}, {"ago": 2600, "status": "active", "name": "মিতু আক্তার", "phone": "01712000104", "plan": "Pro মাসিক", "amount": 299, "method": "Card", "trx": "CD-551209"}, {"ago": 9000, "status": "expired", "name": "জাহিদ হোসেন", "phone": "01712000105", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK0L3H17"}, {"ago": 38500, "status": "active", "name": "ফাহিম মুনতাসির", "phone": "01712000106", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK6P1R55"}, {"ago": 41200, "status": "active", "name": "লামিয়া হক", "phone": "01712000107", "plan": "Pro মাসিক", "amount": 239, "list": 299, "coupon": "NEW20", "method": "Nagad", "trx": "NG2W8E31"}, {"ago": 47500, "status": "active", "name": "সাকিব আল মামুন", "phone": "01712000108", "plan": "Pro মাসিক", "amount": 299, "method": "bKash", "trx": "BK9K4T08"}, {"ago": 520000, "status": "active", "name": "তাসনিম জাহান", "phone": "01712000109", "plan": "Pro বার্ষিক", "amount": 1990, "list": 2490, "coupon": "YEAR500", "method": "Card", "trx": "CD-480211"}] },
     { id: "students", key: "classghor-admin:students", prefix: "ST", emoji: "🎓", label: "নতুন শিক্ষার্থী", kpiLabel: "আজ নতুন account", title: "name",
       hint: "Login page থেকে account খোলা শিক্ষার্থী। ফোন করে স্বাগত জানান বা Pro offer দিন।",
       statuses: [["new", "নতুন", "#1D4ED8"], ["called", "কল করা হয়েছে", "#15803D"]],
@@ -63,6 +77,12 @@ window.ADMIN = {
       cols: [["id", "নং", ""], ["lesson", "ভিডিও", ""], ["kind", "সমস্যা", ""], ["name", "কে জানালো", "", 1], ["t", "সময়", "time", 1]],
       detail: [["lesson", "ভিডিও"], ["kind", "সমস্যা"], ["msg", "বিস্তারিত"], ["name", "নাম"], ["phone", "ফোন"]],
       seed: [{"ago": 35, "status": "new", "lesson": "Chart আর মাসিক report", "kind": "শব্দ নেই / কম", "name": "রাকিব উদ্দিন", "phone": "01712000103", "msg": "৪ মিনিটের পর থেকে শব্দ খুব কম।"}, {"ago": 1300, "status": "fixed", "lesson": "Python কেন, প্রথম program", "kind": "Ebook খোলে না", "name": "সুমাইয়া ইসলাম", "phone": "01712000102", "msg": "Ebook download হচ্ছে না।"}] },
+    { id: "certs", key: "classghor-admin:certs", prefix: "CT", emoji: "🏅", label: "Certificate", kpiLabel: "আজকের certificate", title: "name",
+      hint: "কোর্স শেষ করে শিক্ষার্থী certificate নিলে এখানে আসে। যাচাই করে 'পাঠানো হয়েছে' দিন — চাইলে LinkedIn-এ share করার জন্য PDF পাঠান।",
+      statuses: [["new", "নতুন", "#1D4ED8"], ["sent", "পাঠানো হয়েছে", "#15803D"]],
+      cols: [["id", "নং", ""], ["name", "শিক্ষার্থী", ""], ["course", "কোর্স", ""], ["phone", "ফোন", "", 1], ["t", "সময়", "time", 1]],
+      detail: [["name", "নাম"], ["phone", "ফোন"], ["course", "কোর্স"]],
+      seed: [{"ago": 300, "status": "new", "name": "সুমাইয়া ইসলাম", "phone": "01712000102", "course": "Excel দিয়ে অফিসের কাজ"}, {"ago": 4300, "status": "sent", "name": "মিতু আক্তার", "phone": "01712000104", "course": "Canva দিয়ে Graphics Design"}] },
     { id: "msgs", key: "classghor-admin:msgs", prefix: "MS", emoji: "💬", label: "বার্তা", kpiLabel: "আজকের বার্তা", title: "name",
       hint: "সাহায্য page-এর প্রশ্ন — payment, কোর্স, certificate।",
       statuses: [["new", "নতুন", "#1D4ED8"], ["replied", "উত্তর দেওয়া হয়েছে", "#15803D"]],
@@ -180,6 +200,7 @@ input[type=file]{padding:8px;background:#fff;border:1px dashed var(--line, #ccc)
 .lg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
 .lg li i{width:12px;height:12px;border-radius:3px;background:var(--c)}
 .lg li span{line-height:1.3}
+.lmbar{display:inline-block;width:70px;height:8px;border-radius:9px;background:var(--bg);overflow:hidden;vertical-align:middle;margin-right:8px}.lmbar i{display:block;height:100%;border-radius:9px}
 .prog{height:14px;border-radius:999px;background:var(--bg);overflow:hidden;margin:10px 0 6px}
 .prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--a))}
 
@@ -433,7 +454,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   A.sections.forEach(s => load(s).forEach(x => known.add(s.id + x.id)));
 
   const PAGES = () => [["grp", "ব্যবসা"], ["dash", "📊", "ড্যাশবোর্ড"]].concat(A.sections.map(s => [s.id, s.emoji, s.label]))
-    .concat(A.content ? [[A.content.id, A.content.emoji, A.content.label]] : []).concat([["cus", A.cusEmoji || "👥", A.cusLabel || "গ্রাহক"]]).concat(A.stock ? [["stk", "📦", "স্টক"]] : [])
+    .concat(A.content ? [[A.content.id, A.content.emoji, A.content.label]] : []).concat(A.lms ? [["grp", "শিক্ষা"], ["an", "📈", "শেখার analytics"], ["rn", "🔁", "Renewal"], ["nt", "📢", "নোটিশ"], ["cp", "🏷️", "Coupon"], ["grp", "গ্রাহক"]] : []).concat([["cus", A.cusEmoji || "👥", A.cusLabel || "গ্রাহক"]]).concat(A.stock ? [["stk", "📦", "স্টক"]] : [])
     .concat(F ? [["grp", "হিসাব"], ["pay", "💳", "পেমেন্ট হিস্টরি"], ["exp", "🧾", "খরচ"], ["pl", "⚖️", "লাভ-ক্ষতি"], ["rep", "📅", "মাসিক / বাৎসরিক"]] : []);
   function nav(){
     const L = F ? ledger() : null;
@@ -443,6 +464,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       let n = s ? load(s).filter(x => x.status === s.statuses[0][0]).length : 0, lab = "টা নতুন";
       if (id === "pay") { n = L.pays.filter(p => p.status === "due" || p.status === "overdue").length; lab = "টা বকেয়া"; }
       if (id === "stk") { n = stockRows().filter(r => r.left <= r.min).length; lab = "টার স্টক কম"; }
+      if (id === "rn" && A.lms) { n = rnSoon(); lab = "জনের মেয়াদ শেষ হচ্ছে"; }
       return `<button class="nv" type="button" data-v="${id}"${view === id ? ' aria-current="page"' : ""}><span aria-hidden="true">${e}</span>${l}${n ? `<span class="cnt" aria-label="${bn(n)}${lab}">${bn(n)}</span>` : ""}</button>`;
     }).join("");
   }
@@ -487,7 +509,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       const tp = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = tp.length ? tp[0][1] : 1;
       top = `<div class="card"><h2>${A.chart.title}</h2><div class="bars">${tp.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><b>${bn(v)}</b><i style="--w:${Math.round(v / mx * 100)}%"></i></div>`).join("") || '<p class="empty">এখনো তথ্য নেই</p>'}</div></div>`;
     }
-    const lowS = stockRows().filter(r => r.left <= r.min), alert = lowS.length ? `<div class="alert" role="status"><span>⚠ ${bn(lowS.length)}টা পণ্যের স্টক কম: ${lowS.slice(0, 3).map(r => esc(r.name)).join(", ")}${lowS.length > 3 ? " …" : ""}</span><button class="btn btn-l btn-sm" type="button" data-v="stk">স্টক দেখুন →</button></div>` : "";
+    const rnN = A.lms ? rnSoon() : 0;
+    const lowS = stockRows().filter(r => r.left <= r.min), alert = (lowS.length ? `<div class="alert" role="status"><span>⚠ ${bn(lowS.length)}টা পণ্যের স্টক কম: ${lowS.slice(0, 3).map(r => esc(r.name)).join(", ")}${lowS.length > 3 ? " …" : ""}</span><button class="btn btn-l btn-sm" type="button" data-v="stk">স্টক দেখুন →</button></div>` : "") + (rnN ? `<div class="alert" role="status"><span>⏰ ${bn(rnN)} জন শিক্ষার্থীর Pro-র মেয়াদ ${bn(A.lms.renew.soon)} দিনের মধ্যে শেষ হচ্ছে — এখনই মনে করান</span><button class="btn btn-l btn-sm" type="button" data-v="rn">Renewal দেখুন →</button></div>` : "");
     const head = alert + `<div class="top"><div><h1>ড্যাশবোর্ড</h1><p>${NOW.toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${A.brand}-এর ব্যবসা এক নজরে</p></div><div class="acts"><span class="live">Website থেকে live</span></div></div>`;
     if (!F) return head + `<div class="kpis">${sec.slice(0, 4).join("")}</div><div class="grid2">${feedHtml}${top}</div>`;
     const L = ledger(), d0 = mStart(CUR), nowT = Date.now();
@@ -973,11 +996,112 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     $("lb-del").addEventListener("click", () => { jput(LB.key, lbMine().filter(r => r.id !== id)); lbDel(id + ":video"); lbDel(id + ":ebook"); lbWriteLive(); $("det").close(); render(); toast("মুছে ফেলা হয়েছে"); });
   }
 
+  // ---------- LMS (online course ব্যবসা): শেখার analytics, renewal, নোটিশ, coupon ----------
+  const LM = A.lms || null;
+  const lmH = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 100003; return h / 100003; };
+  const lmPlanDays = p => { const d = LM.renew.days; for (const k in d) if (String(p || "").includes(k)) return d[k]; return 30; };
+  function lmStats(){
+    // demo সংখ্যা (seed views থেকে, সবসময় একই) + এই browser-এর আসল progress/quiz/নোট
+    const P = jget(LM.prog, {}), Q = jget(LM.quiz, {}), N = jget(LM.notes, {}), reps = (A.sections.find(s => s.id === LM.reportSec) ? load(A.sections.find(s => s.id === LM.reportSec)) : []);
+    const rows = (LB ? lbRows() : []).map(r => {
+      const ep = +(String(r.id).split("-")[1] || 1), base = r.views || 0, h = lmH(r.id);
+      let views = base, done = Math.round(base * Math.max(.28, (.86 - (ep - 1) * .13 - h * .18))), watch = Math.round(58 + (1 - ep * .08) * 20 + h * 14), qn = Math.round(done * .7), qok = Math.round(qn * (.55 + (1 - h) * .35)), notes = Math.round(done * .22);
+      const p = P[r.id]; if (p && (p.t > 0 || p.done)) { views++; if (p.done) done++; }
+      if (r.id in Q) { qn++; if (Q[r.id]) qok++; } notes += (N[r.id] || []).length;
+      const rp = reps.filter(x => x.lesson === r.title).length;
+      return Object.assign({}, r, { ep, views, done, comp: views ? Math.round(done / views * 100) : 0, watch: Math.min(97, watch), qpct: qn ? Math.round(qok / qn * 100) : null, notes, rp, mine: !!(p && (p.t > 0 || p.done)) });
+    });
+    return rows;
+  }
+  function an(){
+    const rows = lmStats(), tv = rows.reduce((a, r) => a + r.views, 0), td = rows.reduce((a, r) => a + r.done, 0);
+    const qs = rows.filter(r => r.qpct != null), qavg = qs.length ? Math.round(qs.reduce((a, r) => a + r.qpct, 0) / qs.length) : 0;
+    const P = jget(LM.prog, {}), mineN = Object.values(P).filter(x => x.t > 0 || x.done).length;
+    const groups = (LB ? LB.groups : []).map(([g, l]) => { const rs = rows.filter(r => r.group === g && r.status === "pub").sort((a, b) => a.ep - b.ep); const first = rs[0] ? rs[0].views : 0, last = rs.length ? rs[rs.length - 1].done : 0;
+      let drop = null, worst = 0; rs.forEach((r, i) => { const nxt = rs[i + 1]; const lost = nxt ? r.views - nxt.views : 0; if (lost > worst) { worst = lost; drop = r; } });
+      return { g, l, n: rs.length, first, fin: first ? Math.round(last / first * 100) : 0, drop, qavg: rs.filter(r => r.qpct != null).length ? Math.round(rs.filter(r => r.qpct != null).reduce((a, r) => a + r.qpct, 0) / rs.filter(r => r.qpct != null).length) : 0 }; });
+    const weak = rows.filter(r => r.status === "pub" && r.views >= 5 && (r.comp < 45 || (r.qpct != null && r.qpct < 55) || r.rp)).sort((a, b) => a.comp - b.comp).slice(0, 5);
+    const bar = (v, c) => `<span class="lmbar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, v))}%;background:${c || "var(--p)"}"></i></span>`;
+    return `<div class="top"><div><h1>শেখার analytics</h1><p>কোন ভিডিও শিক্ষার্থীরা শেষ করছে, কোথায় ছেড়ে যাচ্ছে, quiz-এ কেমন করছে — কোন ভিডিও আবার বানানো বা ছোট করা দরকার বোঝা যায়। সংখ্যা demo; "এই browser" অংশে website-এ আপনার নিজের দেখা মিলে যায়।</p></div><div class="acts"><button class="btn btn-l btn-sm" type="button" id="anCsv">⬇ CSV</button></div></div>
+    <div class="sum"><div><span>মোট দেখা</span><b>${bn(tv.toLocaleString("en-US"))}</b><small>${bn(rows.length)}টা ভিডিও</small></div><div><span>পুরো শেষ করেছে</span><b>${bn(tv ? Math.round(td / tv * 100) : 0)}%</b><small>${bn(td.toLocaleString("en-US"))} বার</small></div><div><span>Quiz-এ ঠিক উত্তর</span><b>${bn(qavg)}%</b><small>গড়</small></div><div><span>এই browser থেকে (live)</span><b>${bn(mineN)}</b><small>টা ভিডিও দেখা শুরু</small></div></div>
+    ${weak.length ? `<div class="card" style="margin-bottom:16px;border-color:#F3C9A8;background:#FFF8F2"><h2>⚠ মনোযোগ দরকার</h2><ul class="hist">${weak.map(r => `<li><span><b>${esc(r.title)}</b><br><small>${esc(gname(r.group))}</small></span><small style="text-align:right">${r.comp < 45 ? `মাত্র ${bn(r.comp)}% শেষ করে` : ""}${r.qpct != null && r.qpct < 55 ? ` · quiz-এ ${bn(r.qpct)}% ঠিক` : ""}${r.rp ? ` · ${bn(r.rp)}টা সমস্যা রিপোর্ট` : ""}</small></li>`).join("")}</ul><p class="note" style="margin:8px 0 0">পরামর্শ: ভিডিও ছোট পর্বে ভাগ করুন, শুরুতে "আজ কী শিখবেন" দেখান, আর গাইডলাইনে বেশি উদাহরণ দিন।</p></div>` : ""}
+    <div class="card" style="margin-bottom:16px"><h2>কোর্স অনুযায়ী</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>কোর্স</th><th>শুরু করেছে</th><th>পুরো কোর্স শেষ</th><th class="hide-m">সবচেয়ে বেশি ছেড়ে যায়</th><th class="hide-m">Quiz গড়</th></tr></thead><tbody>
+    ${groups.map(c => `<tr><td><b style="font-weight:600">${esc(c.l)}</b><br><small style="color:var(--muted)">${bn(c.n)}টা ভিডিও</small></td><td class="mono">${bn(c.first.toLocaleString("en-US"))}</td><td>${bar(c.fin, c.fin < 30 ? "#B45309" : "#15803D")}<span class="mono">${bn(c.fin)}%</span></td><td class="hide-m">${c.drop ? `পর্ব ${bn(c.drop.ep)}-এর পরে` : "—"}</td><td class="hide-m mono">${bn(c.qavg)}%</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><h2>ভিডিও অনুযায়ী</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ভিডিও</th><th>দেখা</th><th>শেষ করেছে</th><th class="hide-m">গড়ে কতটা দেখে</th><th class="hide-m">Quiz ঠিক</th><th class="hide-m">নোট</th></tr></thead><tbody>
+    ${rows.slice().sort((a, b) => a.group === b.group ? a.ep - b.ep : (LB.groups.findIndex(g => g[0] === a.group) - LB.groups.findIndex(g => g[0] === b.group))).map(r => `<tr><td><b style="font-weight:600">${esc(r.title)}</b>${r.mine ? '<span class="mine">আপনি দেখেছেন</span>' : ""}<br><small style="color:var(--muted)">${esc(gname(r.group))}${r.ep && r.seed ? ` · পর্ব ${bn(r.ep)}` : ""}</small></td><td class="mono">${bn(r.views.toLocaleString("en-US"))}</td><td>${bar(r.comp, r.comp < 45 ? "#B45309" : "var(--p)")}<span class="mono">${bn(r.comp)}%</span></td><td class="hide-m mono">${bn(r.watch)}%</td><td class="hide-m mono">${r.qpct == null ? "—" : bn(r.qpct) + "%"}</td><td class="hide-m mono">${bn(r.notes)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  }
+  // Renewal: কার মেয়াদ শেষ হচ্ছে
+  function rnRows(){
+    const s = A.sections.find(x => x.id === LM.renew.section); if (!s) return [];
+    const R = jget(LM.renew.key, {}), now = Date.now();
+    const lastBy = {}; load(s).filter(x => x.status === LM.renew.active).forEach(x => { const k = x.phone || x.name; if (!lastBy[k] || x.t > lastBy[k].t) lastBy[k] = x; });
+    return Object.values(lastBy).map(x => { const end = x.t + lmPlanDays(x.plan) * 864e5, left = Math.ceil((end - now) / 864e5); return Object.assign({}, x, { end, left, rem: R[x.id] || 0 }); }).sort((a, b) => a.end - b.end);
+  }
+  const rnSoon = () => LM ? rnRows().filter(r => r.left <= LM.renew.soon).length : 0;
+  function rn(){
+    const rows = rnRows(), soon = rows.filter(r => r.left <= LM.renew.soon && r.left >= 0), gone = rows.filter(r => r.left < 0), ok = rows.filter(r => r.left > LM.renew.soon);
+    const wa = r => `https://wa.me/88${String(r.phone || "").replace(/\D/g, "")}?text=${encodeURIComponent(`আসসালামু আলাইকুম ${r.name}, ${A.brand}-এ আপনার ${r.plan}-এর মেয়াদ ${r.left < 0 ? "শেষ হয়ে গেছে" : bn(r.left) + " দিনের মধ্যে শেষ হবে"}। একই নম্বরে bKash/Nagad করে renew করুন — চাইলে ${LM.renew.code || ""} code-এ ছাড় পাবেন। ধন্যবাদ!`)}`;
+    const tr = r => `<tr><td><b style="font-weight:600">${esc(r.name)}</b><br><small class="mono" style="color:var(--muted)">${esc(r.phone || "")}</small></td><td>${esc(r.plan)}</td><td class="mono">${new Date(r.end).toLocaleDateString("bn-BD", { day: "numeric", month: "short" })}</td><td><span class="st" style="--c:${r.left < 0 ? "#B91C1C" : r.left <= LM.renew.soon ? "#B45309" : "#15803D"}">${r.left < 0 ? bn(-r.left) + " দিন আগে শেষ" : r.left === 0 ? "আজ শেষ" : bn(r.left) + " দিন বাকি"}</span></td><td class="act">${r.phone ? `<a class="btn btn-l btn-sm" href="${wa(r)}" target="_blank" rel="noopener" data-rnd="${esc(r.id)}">💬 WhatsApp</a>` : ""}${r.rem ? `<small style="color:var(--muted)">মনে করানো: ${ago(r.rem)}</small>` : ""}</td></tr>`;
+    const tbl = (list, empty) => `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>শিক্ষার্থী</th><th>Plan</th><th>মেয়াদ শেষ</th><th>অবস্থা</th><th><span class="sr-only">কাজ</span></th></tr></thead><tbody>${list.map(tr).join("") || `<tr><td colspan="5" class="empty">${empty}</td></tr>`}</tbody></table></div>`;
+    const lost = gone.reduce((a, r) => a + (+r.amount || 0), 0), risk = soon.reduce((a, r) => a + (+r.amount || 0), 0);
+    return `<div class="top"><div><h1>Renewal</h1><p>Subscription-এর মেয়াদ নিজে থেকে নবায়ন হয় না — শেষ হওয়ার আগে মনে করালে বেশিরভাগ শিক্ষার্থী আবার নেয়। WhatsApp বোতাম চাপলে লেখা message তৈরি থাকে।</p></div></div>
+    <div class="sum"><div><span>${bn(LM.renew.soon)} দিনের মধ্যে শেষ</span><b class="${soon.length ? "neg" : ""}">${bn(soon.length)}</b><small>ঝুঁকিতে ${tk(risk)}</small></div><div><span>মেয়াদ শেষ, renew করেনি</span><b>${bn(gone.length)}</b><small>হারানো আয় ${tk(lost)}</small></div><div><span>চালু আছে</span><b>${bn(ok.length)}</b><small>নিরাপদ</small></div><div><span>মোট সক্রিয় Pro</span><b>${bn(rows.filter(r => r.left >= 0).length)}</b><small>এই হিসাব subscription থেকে</small></div></div>
+    <div class="card" style="margin-bottom:16px"><h2>⏰ শীঘ্রই শেষ হচ্ছে</h2>${tbl(soon, "এই সপ্তাহে কারো মেয়াদ শেষ হচ্ছে না")}</div>
+    <div class="card" style="margin-bottom:16px"><h2>মেয়াদ শেষ — আবার ফেরানোর চেষ্টা করুন</h2>${tbl(gone, "কেউ নেই")}</div>
+    <div class="card"><h2>চালু আছে</h2>${tbl(ok, "কেউ নেই")}</div>`;
+  }
+  // নোটিশ → website-এর ঘণ্টা আর banner
+  const ntList = () => jget(LM.notices.key, null) || LM.notices.seed.map((x, i) => Object.assign({ id: "NT-" + (100 + i), t: Date.now() - (x.ago || 0) * 6e4, on: true }, x));
+  const ntSave = a => { jput(LM.notices.key, a); jput(LM.notices.live, a.filter(x => x.on).map(x => ({ id: x.id, title: x.title, msg: x.msg, link: x.link || "", banner: !!x.banner, t: x.t }))); };
+  function nt(){
+    const a = ntList(); ntSave(a);
+    return `<div class="top"><div><h1>নোটিশ</h1><p>নতুন কোর্স, ছাড়, live Q&A বা server বন্ধের খবর — এখানে লিখলে website-এর 🔔 ঘণ্টায় যায়; "Banner" চালু করলে সব page-এর উপরে বড় করে দেখায়।</p></div><div class="acts"><button class="btn btn-a btn-sm" type="button" id="ntAdd">＋ নতুন নোটিশ</button></div></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>নোটিশ</th><th class="hide-m">কখন</th><th>কোথায়</th><th>Status</th><th><span class="sr-only">কাজ</span></th></tr></thead><tbody>
+    ${a.slice().sort((x, y) => y.t - x.t).map(x => `<tr><td><b style="font-weight:600">${esc(x.title)}</b><br><small style="color:var(--muted)">${esc(x.msg)}</small></td><td class="hide-m">${ago(x.t)}</td><td>${x.banner ? "📢 Banner + 🔔" : "🔔 ঘণ্টা"}</td><td><span class="st" style="--c:${x.on ? "#15803D" : "#6B7280"}">${x.on ? "চালু" : "বন্ধ"}</span></td><td class="act"><button class="btn btn-l btn-sm" type="button" data-ntt="${x.id}">${x.on ? "বন্ধ করুন" : "চালু করুন"}</button><button class="btn btn-l btn-sm" type="button" data-ntd="${x.id}" aria-label="মুছুন: ${esc(x.title)}">🗑</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">কোনো নোটিশ নেই</td></tr>'}</tbody></table></div>
+    <p class="note">Website খুললেই নতুন নোটিশ দেখা যায় (demo-তে এই browser-এ)। আসল website-এ চাইলে SMS/email-ও পাঠানো যাবে।</p>`;
+  }
+  function ntForm(){
+    openDlg("নতুন নোটিশ", "শিক্ষার্থীরা website-এ দেখবে", `<div><label for="nt-t">শিরোনাম</label><input id="nt-t" placeholder="যেমন: নতুন কোর্স — Google Sheets"></div>
+      <div><label for="nt-m">বিস্তারিত</label><textarea id="nt-m" placeholder="১–২ লাইন"></textarea></div>
+      <div><label for="nt-l">Link (ঐচ্ছিক)</label><input id="nt-l" placeholder="যেমন plans.html বা courses.html"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="nt-b" style="width:auto"> সব page-এর উপরে banner হিসেবে দেখান</label>
+      <p class="err" id="nt-err" hidden>শিরোনাম আর বিস্তারিত দিন।</p><div class="row2"><button class="btn btn-a" type="button" id="nt-save">প্রকাশ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    $("nt-save").addEventListener("click", () => { const t = $("nt-t").value.trim(), m = $("nt-m").value.trim(); if (!t || !m) { $("nt-err").hidden = false; return; }
+      ntSave(ntList().concat([{ id: "NT-" + String(Date.now()).slice(-5), t: Date.now(), title: t, msg: m, link: $("nt-l").value.trim(), banner: $("nt-b").checked, on: true }])); $("det").close(); render(); toast("নোটিশ website-এ গেছে ✓"); });
+    $("nt-t").focus();
+  }
+  // Coupon
+  const cpList = () => jget(LM.coupons.key, null) || LM.coupons.seed.map(x => Object.assign({ on: true, t: Date.now() }, x));
+  const cpSave = a => { jput(LM.coupons.key, a); jput(LM.coupons.live, a.map(x => ({ code: x.code, type: x.type, val: x.val, plan: x.plan, until: x.until || 0, limit: x.limit || 0, on: !!x.on, used: cpUsed(x.code) }))); };
+  const cpUsed = code => { const s = A.sections.find(x => x.id === LM.renew.section); return (s ? load(s) : []).filter(x => String(x.coupon || "").toUpperCase() === code && x.status !== "cancel").length + (LM.coupons.seedUsed[code] || 0); };
+  const cpOff = x => x.type === "pct" ? bn(x.val) + "%" : tk(x.val);
+  function cp(){
+    const a = cpList(); cpSave(a); const s = A.sections.find(x => x.id === LM.renew.section), subs = s ? load(s) : [];
+    const disc = subs.filter(x => x.coupon && x.coupon !== "—" && x.status !== "cancel").reduce((t, x) => t + Math.max(0, (+x.list || 0) - (+x.amount || 0)), 0);
+    return `<div class="top"><div><h1>Coupon</h1><p>ছাড়ের code বানান — % বা টাকা, কোন plan-এ, কতদিন, কতবার। শিক্ষার্থী Plans page-এ code দিলে দাম নিজে থেকে কমে, আর এখানে কতবার ব্যবহার হলো দেখা যায়।</p></div><div class="acts"><button class="btn btn-a btn-sm" type="button" id="cpAdd">＋ নতুন coupon</button></div></div>
+    <div class="sum"><div><span>চালু coupon</span><b>${bn(a.filter(x => x.on && !(x.until && x.until < Date.now())).length)}</b></div><div><span>মোট ব্যবহার</span><b>${bn(a.reduce((t, x) => t + cpUsed(x.code), 0))}</b></div><div><span>Website-এ ছাড় দেওয়া</span><b>${tk(disc)}</b><small>এই browser-এর subscription থেকে</small></div><div><span>সবচেয়ে বেশি চলে</span><b style="font-size:16px">${esc((a.slice().sort((x, y) => cpUsed(y.code) - cpUsed(x.code))[0] || {}).code || "—")}</b></div></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th>ছাড়</th><th class="hide-m">কোন plan</th><th class="hide-m">মেয়াদ</th><th>ব্যবহার</th><th>Status</th><th><span class="sr-only">কাজ</span></th></tr></thead><tbody>
+    ${a.map(x => { const used = cpUsed(x.code), exp = x.until && x.until < Date.now(), full = x.limit && used >= x.limit, live = x.on && !exp && !full; return `<tr><td class="mono"><b>${esc(x.code)}</b>${x.note ? `<br><small style="color:var(--muted);font-family:inherit">${esc(x.note)}</small>` : ""}</td><td class="mono">${cpOff(x)}</td><td class="hide-m">${x.plan === "all" ? "সব plan" : x.plan === "pro" ? "Pro মাসিক" : "Pro বার্ষিক"}</td><td class="hide-m">${x.until ? new Date(x.until).toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" }) : "সবসময়"}</td><td class="mono">${bn(used)}${x.limit ? " / " + bn(x.limit) : ""}</td><td><span class="st" style="--c:${live ? "#15803D" : "#6B7280"}">${live ? "চালু" : exp ? "মেয়াদ শেষ" : full ? "সীমা শেষ" : "বন্ধ"}</span></td><td class="act"><button class="btn btn-l btn-sm" type="button" data-cpt="${esc(x.code)}">${x.on ? "বন্ধ" : "চালু"}</button><button class="btn btn-l btn-sm" type="button" data-cpd="${esc(x.code)}" aria-label="মুছুন: ${esc(x.code)}">🗑</button></td></tr>`; }).join("") || '<tr><td colspan="7" class="empty">কোনো coupon নেই</td></tr>'}</tbody></table></div>`;
+  }
+  function cpForm(){
+    openDlg("নতুন coupon", "Plans page-এ শিক্ষার্থী এই code দেবে", `<div class="f2"><div><label for="cp-c">Code</label><input id="cp-c" placeholder="যেমন EID30" style="text-transform:uppercase"></div><div><label for="cp-p">কোন plan</label><select id="cp-p"><option value="all">সব plan</option><option value="pro">Pro মাসিক</option><option value="year">Pro বার্ষিক</option></select></div></div>
+      <div class="f2"><div><label for="cp-ty">ছাড়ের ধরন</label><select id="cp-ty"><option value="pct">% ছাড়</option><option value="tk">টাকা ছাড় (৳)</option></select></div><div><label for="cp-v">কত</label><input id="cp-v" type="number" min="1" placeholder="যেমন 30"></div></div>
+      <div class="f2"><div><label for="cp-u">শেষ তারিখ (ঐচ্ছিক)</label><input id="cp-u" type="date"></div><div><label for="cp-l">সর্বোচ্চ কতবার (ঐচ্ছিক)</label><input id="cp-l" type="number" min="1" placeholder="যেমন 100"></div></div>
+      <div><label for="cp-n">নোট (ঐচ্ছিক)</label><input id="cp-n" placeholder="যেমন ঈদ campaign"></div>
+      <p class="err" id="cp-err" hidden></p><div class="row2"><button class="btn btn-a" type="button" id="cp-save">Coupon চালু করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    $("cp-save").addEventListener("click", () => { const code = $("cp-c").value.trim().toUpperCase().replace(/\s+/g, ""), ty = $("cp-ty").value, v = +$("cp-v").value, a = cpList(), err = m => { $("cp-err").textContent = m; $("cp-err").hidden = false; };
+      if (!/^[A-Z0-9]{3,15}$/.test(code)) return err("Code ৩–১৫ অক্ষরের, শুধু ইংরেজি অক্ষর আর সংখ্যা।"); if (a.some(x => x.code === code)) return err("এই code আগে থেকেই আছে।");
+      if (!v || v <= 0 || (ty === "pct" && v > 90)) return err(ty === "pct" ? "ছাড় ১–৯০% দিন।" : "ছাড়ের টাকা দিন।");
+      const u = $("cp-u").value; cpSave(a.concat([{ code, type: ty, val: v, plan: $("cp-p").value, until: u ? new Date(u + "T23:59:59").getTime() : 0, limit: +$("cp-l").value || 0, note: $("cp-n").value.trim(), on: true, t: Date.now() }])); $("det").close(); render(); toast(`Coupon ${code} চালু — website-এ কাজ করবে ✓`); });
+    $("cp-c").focus();
+  }
+
   function render(focusQ){
     if (ST.live && view !== "stk") writeLive(stockRows());
+    if (A.lms) { ntSave(ntList()); cpSave(cpList()); }
     nav();
     const s = A.sections.find(x => x.id === view);
-    $("main").innerHTML = s ? section(s) : LB && view === LB.id ? lib() : view === "cus" ? cus() : view === "stk" && A.stock ? stk() : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
+    $("main").innerHTML = s ? section(s) : LB && view === LB.id ? lib() : A.lms && view === "an" ? an() : A.lms && view === "rn" ? rn() : A.lms && view === "nt" ? nt() : A.lms && view === "cp" ? cp() : view === "cus" ? cus() : view === "stk" && A.stock ? stk() : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
     const qi = $("q"); if (qi) { qi.addEventListener("input", e => { q = e.target.value; page = 1; render(true); }); if (focusQ) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
   }
   const go = v => { view = v; filter = "all"; q = ""; page = 1; dr = "all"; cseg = "all"; sf = "all"; mvf = "all"; render(); window.scrollTo(0, 0); };
@@ -1058,6 +1182,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const lt = c("[data-lbt]"); if (lt) return lbToggle(lt.dataset.lbt, "status");
     const lf = c("[data-lbf]"); if (lf) return lbToggle(lf.dataset.lbf, "free");
     const ld = c("[data-lbd]"); if (ld) return lbRemove(ld.dataset.lbd);
+    const ntt = c("[data-ntt]"); if (ntt) { const a = ntList(), x = a.find(z => z.id === ntt.dataset.ntt); x.on = !x.on; ntSave(a); render(); return toast(x.on ? "নোটিশ আবার website-এ" : "নোটিশ website থেকে সরানো হয়েছে"); }
+    const ntd = c("[data-ntd]"); if (ntd) { ntSave(ntList().filter(z => z.id !== ntd.dataset.ntd)); render(); return toast("নোটিশ মুছে ফেলা হয়েছে"); }
+    const cpt = c("[data-cpt]"); if (cpt) { const a = cpList(), x = a.find(z => z.code === cpt.dataset.cpt); x.on = !x.on; cpSave(a); render(); return toast(x.on ? `${x.code} চালু` : `${x.code} বন্ধ — website-এ আর কাজ করবে না`); }
+    const cpd = c("[data-cpd]"); if (cpd) { cpSave(cpList().filter(z => z.code !== cpd.dataset.cpd)); render(); return toast("Coupon মুছে ফেলা হয়েছে"); }
+    const rnd = c("[data-rnd]"); if (rnd) { const R = jget(LM.renew.key, {}); R[rnd.dataset.rnd] = Date.now(); jput(LM.renew.key, R); setTimeout(render, 300); return; }
     const f = c("[data-f]"); if (f) { filter = f.dataset.f; return render(); }
     const drb = c("[data-dr]"); if (drb) { dr = drb.dataset.dr; return render(); }
     const cs = c("[data-cseg]"); if (cs) { cseg = cs.dataset.cseg; return render(); }
@@ -1082,6 +1211,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const id = T.closest("button") && T.closest("button").id;
     if (id === "addPay") return form("pay"); if (id === "addExp") return form("exp"); if (id === "tgtBtn") return target();
     if (id === "morePay" || id === "moreExp" || id === "moreMv") { page++; return render(); }
+    if (id === "ntAdd") return ntForm(); if (id === "cpAdd") return cpForm();
+    if (id === "anCsv") return download("learning-analytics", [["ভিডিও", "কোর্স", "দেখা", "শেষ করেছে %", "গড়ে কতটা দেখে %", "Quiz ঠিক %", "নোট"]].concat(lmStats().map(r => [r.title, gname(r.group), r.views, r.comp, r.watch, r.qpct == null ? "" : r.qpct, r.notes])));
     if (id === "lbAdd") return lbForm(); if (id === "lbCsv") return download("videos", [["ভিডিও", "কোর্স", "সময়", "ফ্রি/Pro", "Status", "দেখা"]].concat(lbRows().map(r => [r.title, gname(r.group), r.dur, r.free ? "ফ্রি" : "Pro", r.status === "pub" ? "প্রকাশিত" : "লুকানো", r.views || 0])));
     if (id === "newProd") return newProd(); if (id === "reorder") return reorderList();
     if (id === "csvStk") return download("stock", [["পণ্য", "ধরন", "সাইজ/সেট", "বিক্রয়মূল্য", "কেনা দাম", "শুরু", "নতুন মাল/সমন্বয়", "বিক্রি", "বাকি", "একক", "Status", "Website-এ লুকানো"]].concat(stockRows().flatMap(r => r.vars ? r.vrows.map(z => [r.name, r.cat, z.v, r.price, r.cost, z.start, z.added, z.sold, z.left, r.unit, STS[r.st][0], r.hidden ? "হ্যাঁ" : ""]) : [[r.name, r.cat, "", r.price, r.cost, r.start, r.added, r.sold, r.left, r.unit, STS[r.st][0], r.hidden ? "হ্যাঁ" : ""]])).concat(matRows().map(m => [m.name, ST.matLabel || "কাঁচামাল", "", "", m.cost, m.start, m.added, m.used, m.left, m.unit, STS[m.st][0], ""])));
@@ -1111,7 +1242,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   $("lgo").addEventListener("click", enter);
   let ok = false; try { ok = sessionStorage.getItem("adm:" + A.prefix) === "1"; } catch (e) {}
   const h = location.hash.slice(1);
-  if (ok || h === "demo" || /^(dash|pay|exp|pl|rep|cus|stk)$/.test(h) || (A.content && h === A.content.id) || A.sections.some(s => s.id === h)) { if (/^(pay|exp|pl|rep)$/.test(h) && F) view = h; if (h === "cus" || (h === "stk" && A.stock) || (A.content && h === A.content.id) || A.sections.some(s => s.id === h)) view = h; enter(); }
+  if (ok || h === "demo" || /^(dash|pay|exp|pl|rep|cus|stk)$/.test(h) || (A.content && h === A.content.id) || (A.lms && /^(an|rn|nt|cp)$/.test(h)) || A.sections.some(s => s.id === h)) { if (/^(pay|exp|pl|rep)$/.test(h) && F) view = h; if (h === "cus" || (h === "stk" && A.stock) || (A.content && h === A.content.id) || (A.lms && /^(an|rn|nt|cp)$/.test(h)) || A.sections.some(s => s.id === h)) view = h; enter(); }
 })();
 </script>
 
