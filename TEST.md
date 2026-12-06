@@ -31,7 +31,7 @@
 | Responsive | ৩৯০ আর ৮২০px-এ home, watch, courses — overflow নেই; mobile-এ নিচে tabbar, drawer sidebar ✅ |
 | Quality | Lighthouse mobile: Performance ৯২, Accessibility ১০০, Best Practices ৯৬ (ছবি না আসায় 404), SEO ১০০; Contrast সব theme + custom রঙে ০ ✅ |
 | Media | ১৮ MP4 + ৩৬ PDF (মোট ~৮.৪MB); PDF-এ বাংলা ঠিকমতো (Noto Sans Bengali), guideline এক পাতায় ✅ |
-| User review | বাকি |
+| User review | ক্লাসঘর — "perfect" ✅ (2026-12-06) |
 
 ### 2026-12-03 — Search fix (রঙিলা + নকশিঘর)
 
