@@ -57,7 +57,7 @@ const MT = { in: ["মাল কেনা", "Purchase", "#15803D"], out: ["ব�
 const mtl = k => { const x = MT[k] || [k, k, "#666"]; return `<span class="pill" style="--c:${x[2]}">${t(x[0], x[1])}</span>`; };
 
 // ---------- বিক্রি, invoice, পেমেন্ট ----------
-const CH = { pos: ["দোকান / POS", "Shop / POS", "#8E1B2C"], wa: ["WhatsApp", "WhatsApp", "#15803D"], inv: ["Invoice (বাকিতে)", "Credit invoice", "#1D4ED8"] };
+const CH = { pos: ["দোকান / POS", "Shop / POS", "#059669"], wa: ["WhatsApp", "WhatsApp", "#15803D"], inv: ["Invoice (বাকিতে)", "Credit invoice", "#1D4ED8"] };
 const PM = { cash: ["নগদ", "Cash"], bkash: ["bKash", "bKash"], nagad: ["Nagad", "Nagad"], card: ["Card", "Card"], bank: ["Bank", "Bank"], cod: ["Cash on delivery", "Cash on delivery"], due: ["বাকি", "Credit"] };
 const invSt = s => s.paid >= s.total - 0.5 ? "paid" : s.dueAt && s.dueAt < now() ? "overdue" : s.paid > 0 ? "partial" : "due";
 const IST = { paid: ["পরিশোধিত", "Paid", "#15803D"], partial: ["আংশিক", "Partial", "#B45309"], due: ["বাকি", "Due", "#1D4ED8"], overdue: ["মেয়াদ পার", "Overdue", "#BE123C"] };
