@@ -12,6 +12,7 @@
  *    biz-<name>   -> business   (price 8000)
  *    ecom-<name>  -> ecommerce  (price 25000)
  *    (no prefix)  -> landing    (price 4000)
+ * Software projects live one level down in software/<name>/ (scanned too, url software/<name>/).
  * OVERRIDES below pin the original 17 demos to their curated title/type/price;
  * any folder not in OVERRIDES is handled automatically by the rules above.
  */
@@ -38,7 +39,7 @@ const TYPE = {
 }
 
 // Folders to skip (not demos)
-const SKIP = new Set(['.git', '.github', 'node_modules', 'dist', 'tools', 'templates', 'docs', 'img'])
+const SKIP = new Set(['.git', '.github', 'node_modules', 'dist', 'tools', 'templates', 'docs', 'img', 'software'])
 
 // ---- curated overrides for the original demos ------------------------------
 // name -> { type, title?, icon?, old_price? }  (price comes from type unless set)
@@ -122,18 +123,25 @@ const entries = readdirSync(ROOT)
   })
   .sort()
 
-const demos = entries.map((name) => {
+// software/<name>/ — software projects (inventory, POS…) kept in their own folder
+const isDemo = (p) => { try { return statSync(p).isDirectory() && existsSync(join(p, 'index.html')) } catch { return false } }
+const SW = existsSync(join(ROOT, 'software'))
+  ? readdirSync(join(ROOT, 'software')).filter((n) => !n.startsWith('.') && isDemo(join(ROOT, 'software', n))).sort()
+  : []
+const paths = [...entries.map((n) => [n, n]), ...SW.map((n) => [n, `software/${n}`])]
+
+const demos = paths.map(([name, path]) => {
   const ov = OVERRIDES[name] || {}
   const type = ov.type || typeFromName(name)
   const t = TYPE[type] || TYPE.landing
   let title = ov.title
   if (!title) {
-    try { title = titleFromHtml(readFileSync(join(ROOT, name, 'index.html'), 'utf8'), name) }
+    try { title = titleFromHtml(readFileSync(join(ROOT, path, 'index.html'), 'utf8'), name) }
     catch { title = prettify(name) }
   }
   // prefer a clean homepage screenshot (preview.jpg) over the marketing og.jpg
-  const hasPreview = existsSync(join(ROOT, name, 'preview.jpg'))
-  const hasOg = existsSync(join(ROOT, name, 'og.jpg'))
+  const hasPreview = existsSync(join(ROOT, path, 'preview.jpg'))
+  const hasOg = existsSync(join(ROOT, path, 'og.jpg'))
   const thumbFile = hasPreview ? 'preview.jpg' : hasOg ? 'og.jpg' : null
   return {
     name,
@@ -145,8 +153,9 @@ const demos = entries.map((name) => {
     icon: ov.icon || t.icon,
     description: ov.description || t.desc,
     features: [...(ov.features || t.features), ...COMMON_FEATURES],
-    thumbnail: thumbFile ? `https://demos.banglaai.io/${name}/${thumbFile}` : null,
-    url: `https://demos.banglaai.io/${name}/`,
+    thumbnail: thumbFile ? `https://demos.banglaai.io/${path}/${thumbFile}` : null,
+    url: `https://demos.banglaai.io/${path}/`,
+    folder: path.startsWith('software/') ? 'software' : 'root',
   }
 })
 

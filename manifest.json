@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T09:31:44.907Z",
+  "generated_at": "2026-12-06T11:23:42.271Z",
   "count": 22,
   "demos": [
     {
@@ -20,7 +20,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/arogya-clinic/preview.jpg",
-      "url": "https://demos.banglaai.io/arogya-clinic/"
+      "url": "https://demos.banglaai.io/arogya-clinic/",
+      "folder": "root"
     },
     {
       "name": "auren-leather",
@@ -40,7 +41,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/auren-leather/preview.jpg",
-      "url": "https://demos.banglaai.io/auren-leather/"
+      "url": "https://demos.banglaai.io/auren-leather/",
+      "folder": "root"
     },
     {
       "name": "bitebari-restaurant",
@@ -60,7 +62,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/bitebari-restaurant/preview.jpg",
-      "url": "https://demos.banglaai.io/bitebari-restaurant/"
+      "url": "https://demos.banglaai.io/bitebari-restaurant/",
+      "folder": "root"
     },
     {
       "name": "brightnest-cleaning",
@@ -80,7 +83,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/brightnest-cleaning/preview.jpg",
-      "url": "https://demos.banglaai.io/brightnest-cleaning/"
+      "url": "https://demos.banglaai.io/brightnest-cleaning/",
+      "folder": "root"
     },
     {
       "name": "classghor-learning",
@@ -100,7 +104,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/classghor-learning/preview.jpg",
-      "url": "https://demos.banglaai.io/classghor-learning/"
+      "url": "https://demos.banglaai.io/classghor-learning/",
+      "folder": "root"
     },
     {
       "name": "claude-masterclass",
@@ -120,7 +125,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/claude-masterclass/preview.jpg",
-      "url": "https://demos.banglaai.io/claude-masterclass/"
+      "url": "https://demos.banglaai.io/claude-masterclass/",
+      "folder": "root"
     },
     {
       "name": "fixflow-plumbing",
@@ -140,7 +146,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/fixflow-plumbing/preview.jpg",
-      "url": "https://demos.banglaai.io/fixflow-plumbing/"
+      "url": "https://demos.banglaai.io/fixflow-plumbing/",
+      "folder": "root"
     },
     {
       "name": "haventa-real-estate",
@@ -160,7 +167,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/haventa-real-estate/preview.jpg",
-      "url": "https://demos.banglaai.io/haventa-real-estate/"
+      "url": "https://demos.banglaai.io/haventa-real-estate/",
+      "folder": "root"
     },
     {
       "name": "kaaru-leather",
@@ -180,7 +188,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/kaaru-leather/preview.jpg",
-      "url": "https://demos.banglaai.io/kaaru-leather/"
+      "url": "https://demos.banglaai.io/kaaru-leather/",
+      "folder": "root"
     },
     {
       "name": "labonno-beauty",
@@ -200,7 +209,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/labonno-beauty/preview.jpg",
-      "url": "https://demos.banglaai.io/labonno-beauty/"
+      "url": "https://demos.banglaai.io/labonno-beauty/",
+      "folder": "root"
     },
     {
       "name": "modhubon-fcommerce",
@@ -220,27 +230,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/modhubon-fcommerce/preview.jpg",
-      "url": "https://demos.banglaai.io/modhubon-fcommerce/"
-    },
-    {
-      "name": "mojud-inventory",
-      "title": "মজুদ — Stock & Inventory Management Software",
-      "type": "business",
-      "price": 10000,
-      "old_price": 45000,
-      "tag": "বিজনেস",
-      "icon": "📦",
-      "description": "পণ্য, গুদাম, batch-মেয়াদ (FEFO), Stock In/Out, POS invoice, transfer, physical count, PO, barcode আর report — এক software-এ।",
-      "features": [
-        "৩ গুদাম, FEFO batch ও মেয়াদ",
-        "POS বিক্রি, GRN, transfer, count",
-        "PO + নিজে থেকে reorder পরামর্শ",
-        "ABC, dead stock, turnover, লাভ report",
-        "২৪/৭ কাস্টমার সার্ভিস",
-        "৭২ ঘণ্টায় ডেলিভারি"
-      ],
-      "thumbnail": "https://demos.banglaai.io/mojud-inventory/preview.jpg",
-      "url": "https://demos.banglaai.io/mojud-inventory/"
+      "url": "https://demos.banglaai.io/modhubon-fcommerce/",
+      "folder": "root"
     },
     {
       "name": "mrinmoy-crockery",
@@ -260,7 +251,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/mrinmoy-crockery/preview.jpg",
-      "url": "https://demos.banglaai.io/mrinmoy-crockery/"
+      "url": "https://demos.banglaai.io/mrinmoy-crockery/",
+      "folder": "root"
     },
     {
       "name": "nexora-agency",
@@ -280,7 +272,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/nexora-agency/preview.jpg",
-      "url": "https://demos.banglaai.io/nexora-agency/"
+      "url": "https://demos.banglaai.io/nexora-agency/",
+      "folder": "root"
     },
     {
       "name": "nokshighor-fcommerce",
@@ -300,7 +293,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/nokshighor-fcommerce/preview.jpg",
-      "url": "https://demos.banglaai.io/nokshighor-fcommerce/"
+      "url": "https://demos.banglaai.io/nokshighor-fcommerce/",
+      "folder": "root"
     },
     {
       "name": "prosar-consulting",
@@ -320,7 +314,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/prosar-consulting/preview.jpg",
-      "url": "https://demos.banglaai.io/prosar-consulting/"
+      "url": "https://demos.banglaai.io/prosar-consulting/",
+      "folder": "root"
     },
     {
       "name": "reelora-streaming",
@@ -340,7 +335,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/reelora-streaming/preview.jpg",
-      "url": "https://demos.banglaai.io/reelora-streaming/"
+      "url": "https://demos.banglaai.io/reelora-streaming/",
+      "folder": "root"
     },
     {
       "name": "rongila-fcommerce",
@@ -360,7 +356,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/rongila-fcommerce/preview.jpg",
-      "url": "https://demos.banglaai.io/rongila-fcommerce/"
+      "url": "https://demos.banglaai.io/rongila-fcommerce/",
+      "folder": "root"
     },
     {
       "name": "rydora-car-rental",
@@ -380,7 +377,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/rydora-car-rental/preview.jpg",
-      "url": "https://demos.banglaai.io/rydora-car-rental/"
+      "url": "https://demos.banglaai.io/rydora-car-rental/",
+      "folder": "root"
     },
     {
       "name": "sarathi-consulting",
@@ -400,7 +398,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/sarathi-consulting/preview.jpg",
-      "url": "https://demos.banglaai.io/sarathi-consulting/"
+      "url": "https://demos.banglaai.io/sarathi-consulting/",
+      "folder": "root"
     },
     {
       "name": "toastiwala-sandwich",
@@ -420,7 +419,8 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/toastiwala-sandwich/preview.jpg",
-      "url": "https://demos.banglaai.io/toastiwala-sandwich/"
+      "url": "https://demos.banglaai.io/toastiwala-sandwich/",
+      "folder": "root"
     },
     {
       "name": "tripnest-travel",
@@ -440,7 +440,29 @@
         "৭২ ঘণ্টায় ডেলিভারি"
       ],
       "thumbnail": "https://demos.banglaai.io/tripnest-travel/preview.jpg",
-      "url": "https://demos.banglaai.io/tripnest-travel/"
+      "url": "https://demos.banglaai.io/tripnest-travel/",
+      "folder": "root"
+    },
+    {
+      "name": "mojud-inventory",
+      "title": "মজুদ — Stock & Inventory Management Software",
+      "type": "business",
+      "price": 10000,
+      "old_price": 45000,
+      "tag": "বিজনেস",
+      "icon": "📦",
+      "description": "পণ্য, গুদাম, batch-মেয়াদ (FEFO), Stock In/Out, POS invoice, transfer, physical count, PO, barcode আর report — এক software-এ।",
+      "features": [
+        "৩ গুদাম, FEFO batch ও মেয়াদ",
+        "POS বিক্রি, GRN, transfer, count",
+        "PO + নিজে থেকে reorder পরামর্শ",
+        "ABC, dead stock, turnover, লাভ report",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
+      ],
+      "thumbnail": "https://demos.banglaai.io/software/mojud-inventory/preview.jpg",
+      "url": "https://demos.banglaai.io/software/mojud-inventory/",
+      "folder": "software"
     }
   ]
 }

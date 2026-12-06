@@ -49,7 +49,7 @@
 | পণ্যের grid | ছবি, দাম, স্টক bar; list/grid বদল মনে রাখে ✅ |
 | Mobile 390px | login (সাদা ফাঁক ছিল ❌ → ঠিক), dashboard, পণ্য, বিক্রি, report, PO — overflow নেই ✅ |
 | Quality | Lighthouse: Performance ৯২, Accessibility ১০০, SEO ১০০; contrast ০ ✅ |
-| User review | বাকি |
+| User review | **"perfect"** ✅ (responsive fix-এর পর) |
 
 ### 2026-12-06 — মজুদ responsive test
 
@@ -65,6 +65,7 @@
 | Tablet ৭৬৮–১২৫০ | ৩-কলামের শেষ একা card (গুদাম) এখন পুরো চওড়া, পাশে ফাঁকা নেই ✅ |
 | Barcode "দাম দেখান" checkbox | label-এ ক্লিক হয়, label উচ্চতা ৩৬px ✅ |
 | আগের ৩০টা flow test | ২৮ pass, JS error ০ (আগের মতোই ২টা test-এর নিজের) ✅ |
+| User review | **"perfect"** ✅ → এরপর `software/` folder-এ সরানো, পুরনো URL 301 redirect |
 
 ### 2026-12-06 — ক্লাসঘর Admin: LMS module
 

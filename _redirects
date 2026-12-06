@@ -1,0 +1,3 @@
+# পুরনো link → নতুন software/ folder
+/mojud-inventory    /software/mojud-inventory/        301
+/mojud-inventory/*  /software/mojud-inventory/:splat  301
