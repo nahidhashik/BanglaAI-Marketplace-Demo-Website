@@ -51,6 +51,21 @@
 | Quality | Lighthouse: Performance ৯২, Accessibility ১০০, SEO ১০০; contrast ০ ✅ |
 | User review | বাকি |
 
+### 2026-12-06 — মজুদ responsive test
+
+৭টা width (৩২০, ৩৭৫, ৩৯০, ৭৬৮, ১০২৪, ১২৮০, ১৪৪০px) × ১৮টা page + ৫টা dialog + stock card, Playwright দিয়ে।
+
+| Test | Result |
+|---|---|
+| Page overflow (horizontal scroll) | সব width-এ সব page-এ ০ ✅ |
+| Dialog overflow | বিক্রি, মাল গ্রহণ, PO, transfer, পণ্য, stock card — ০ ✅ |
+| Login blob (৩২০–৭৬৮) | decoration, `.lh{overflow:hidden}`-এর ভেতরে — page scroll হয় না ✅ |
+| Phone-এ পণ্যের line (বিক্রি/GRN/PO) | আগে table পাশে কেটে যেত ❌ → এখন প্রতি পণ্য একটা card (পরিমাণ/দাম/মোট label সহ) ✅ |
+| Phone-এ dialog-এর বোতাম | sticky bar line-এর ওপর বসে ঢেকে দিত ❌ → phone-এ নিচে সাধারণ সারি ✅ |
+| Tablet ৭৬৮–১২৫০ | ৩-কলামের শেষ একা card (গুদাম) এখন পুরো চওড়া, পাশে ফাঁকা নেই ✅ |
+| Barcode "দাম দেখান" checkbox | label-এ ক্লিক হয়, label উচ্চতা ৩৬px ✅ |
+| আগের ৩০টা flow test | ২৮ pass, JS error ০ (আগের মতোই ২টা test-এর নিজের) ✅ |
+
 ### 2026-12-06 — ক্লাসঘর Admin: LMS module
 
 | Test | Result |
