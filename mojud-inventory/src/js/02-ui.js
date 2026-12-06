@@ -7,7 +7,7 @@ function img(p, sz) { sz = sz || 40; const c = C(p.cat).c; return `<span class="
 function openDlg(title, sub, body, wide) {
   const d = $("#dlg"); d.className = "dlg" + (wide ? " wide" : "");
   d.innerHTML = `<form method="dialog" class="dh"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="ib" value="x" aria-label="${t("বন্ধ করুন", "Close")}">✕</button></form><div class="db">${body}</div>`;
-  if (!d.open) d.showModal(); const f = d.querySelector(".db input, .db select, .db textarea"); if (f) f.focus(); return d;
+  iconize(d); if (!d.open) d.showModal(); const f = d.querySelector(".db input, .db select, .db textarea"); if (f) f.focus(); return d;
 }
 const closeDlg = () => $("#dlg").close();
 const sel = (id, opts, v, extra) => `<select id="${id}" ${extra || ""}>${opts.map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(v) ? " selected" : ""}>${esc(o[1])}</option>`).join("")}</select>`;
@@ -20,7 +20,7 @@ const prodOpts = () => DB.cats.map(c => `<optgroup label="${esc(L(c))}">${DB.pro
 const qtyU = (q, p) => `${N(q)} <small>${esc(L(U(p.unit)))}</small>`;
 function csv(name, rows) { const s = "﻿" + rows.map(r => r.map(x => { x = String(x == null ? "" : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s], { type: "text/csv;charset=utf-8" })); a.download = name + "-" + iso(now()) + ".csv"; document.body.appendChild(a); a.click(); a.remove(); toast(t("CSV download হচ্ছে", "CSV downloading")); }
 const head = (h, p, acts) => `<div class="ph"><div><h1>${h}</h1>${p ? `<p>${p}</p>` : ""}</div>${acts ? `<div class="pa">${acts}</div>` : ""}</div>`;
-const kpi = (ic, lab, val, sub, tone, link) => `<div class="kpi ${tone || ""}">${ic ? `<span class="ki" aria-hidden="true">${ic}</span>` : ""}<div><span>${lab}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ""}${link ? `<a href="#${link[0]}">${link[1]} →</a>` : ""}</div></div>`;
+const kpi = (ic, lab, val, sub, tone, link) => `<div class="kpi ${tone || ""}">${ic ? `<span class="ki">${EMAP[ic] ? I(EMAP[ic], 22) : ic}</span>` : ""}<div><span>${lab}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ""}${link ? `<a href="#${link[0]}">${link[1]} →</a>` : ""}</div></div>`;
 const empty = m => `<div class="empty">${m}</div>`;
 // SVG area chart
 function area(pts, opts) {
@@ -60,21 +60,23 @@ const NAV = [
   ["সেটআপ|Setup", [["setup", "🏬", "গুদাম ও category", "Warehouses & categories"], ["settings", "⚙️", "Settings", "Settings"], ["activity", "🕘", "Activity log", "Activity log"]]]
 ];
 const PERM = { adjust: "adjust", count: "count", po: "po", reports: "reports", settings: "settings", activity: "activity" };
+const NAVC = ["#A78BFA", "#34D399", "#60A5FA", "#FBBF24", "#F472B6"];
 function shell() {
-  const al = alerts(), lowN = lowList().length;
+  const al = alerts(), lowN = lowList().length, dark = THEME() === "dark";
   $("#app").innerHTML = `<a class="skip" href="#main">${t("মূল অংশে যান", "Skip to content")}</a>
-  <aside class="side" id="side" aria-label="${t("মেনু", "Menu")}"><div class="brand"><span class="mk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></span><span><b>${t("মজুদ", "Mojud")}</b><small>Stock Manager</small></span></div>
-  <div class="bizc"><small>${t("ব্যবসা", "Business")}</small><b>${esc(S.lang === "en" ? DB.settings.bizEn : DB.settings.biz)}</b></div>
-  <nav>${NAV.map(([g, items]) => `${g ? `<p class="ng">${t(...g.split("|"))}</p>` : ""}${items.filter(i => !PERM[i[0]] || can(PERM[i[0]])).map(i => `<a href="#${i[0]}" data-nav="${i[0]}"${S.view === i[0] ? ' aria-current="page"' : ""}><span aria-hidden="true">${i[1]}</span><em>${t(i[2], i[3])}</em>${i[0] === "products" && lowN ? `<i class="nb">${N(lowN)}</i>` : ""}${i[0] === "expiry" && expList(0).length ? `<i class="nb">${N(expList(0).length)}</i>` : ""}</a>`).join("")}`).join("")}</nav>
-  <div class="sfoot"><div class="pot" aria-hidden="true">🫙</div><p>${t("অর্ডার করতে কল করুন", "To order, call")}: <b>01XXX-XXXXXX</b></p><p class="cr">Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p></div></aside>
+  <aside class="side" id="side" aria-label="${t("মেনু", "Menu")}"><div class="brand"><span class="mk" aria-hidden="true">${I("box", 24)}</span><span><b>${t("মজুদ", "Mojud")}</b><small>Stock Manager</small></span></div>
+  <div class="bizc"><span class="bav" aria-hidden="true">${esc((S.lang === "en" ? DB.settings.bizEn : DB.settings.biz).slice(0, 1))}</span><span><small>${t("ব্যবসা", "Business")}</small><b>${esc(S.lang === "en" ? DB.settings.bizEn : DB.settings.biz)}</b></span></div>
+  <nav>${NAV.map(([g, items], gi) => `${g ? `<p class="ng">${t(...g.split("|"))}</p>` : ""}${items.filter(i => !PERM[i[0]] || can(PERM[i[0]])).map(i => `<a href="#${i[0]}" data-nav="${i[0]}" style="--nc:${NAVC[gi]}"${S.view === i[0] ? ' aria-current="page"' : ""}><span class="nic">${I(EMAP[i[1]] || "box", 18)}</span><em>${t(i[2], i[3])}</em>${i[0] === "products" && lowN ? `<i class="nb">${N(lowN)}</i>` : ""}${i[0] === "expiry" && expList(0).length ? `<i class="nb">${N(expList(0).length)}</i>` : ""}</a>`).join("")}`).join("")}</nav>
+  <div class="promo"><span class="pg" aria-hidden="true">${I("spark", 20)}</span><b>${t("স্টক কখনো শেষ হবে না", "Never run out again")}</b><p>${t("কম স্টক থেকে এক click-এ PO", "Turn low stock into a PO in one click")}</p>${can("po") ? `<a class="btn glow sm" href="#po">${t("PO দেখুন", "Open POs")} →</a>` : ""}</div>
+  <div class="sfoot"><p>${t("অর্ডার করতে কল করুন", "To order, call")}: <b>01XXX-XXXXXX</b></p><p>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p></div></aside>
   <div class="scrim" id="scrim" hidden></div>
-  <div class="mainw"><header class="top"><button class="ib burger" id="burger" aria-label="${t("মেনু খুলুন", "Open menu")}" aria-controls="side" aria-expanded="false">☰</button>
-    <button class="sbox" id="sopen" type="button"><span aria-hidden="true">🔍</span><span>${t("পণ্য, SKU বা page খুঁজুন — বাংলা/Banglish/English", "Search products, SKU or pages")}</span><kbd>Ctrl K</kbd></button>
-    <div class="tr"><button class="ib" id="lang" type="button" aria-label="${t("English-এ দেখুন", "View in Bangla")}">${S.lang === "en" ? "বাং" : "EN"}</button>
-    <div class="nwrap"><button class="ib" id="bell" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t("সতর্কবার্তা", "Alerts")}">🔔${al.length ? `<i class="bd">${N(al.length)}</i>` : ""}</button>
-    <div class="npan" id="npan" hidden><b>${t("সতর্কবার্তা", "Alerts")}</b>${al.map(x => `<a class="nr ${x[0]}" href="#${x[3]}"><span aria-hidden="true">${x[1]}</span><span>${esc(x[2])}</span></a>`).join("") || `<p class="muted">${t("সব ঠিক আছে ✓", "All good ✓")}</p>`}</div></div>
-    <div class="nwrap"><button class="uc" id="ubtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="av" aria-hidden="true">${esc(uname(S.user).slice(0, 1))}</span><span class="ut"><b>${esc(uname(S.user))}</b><small>${t(...ROLES[S.user.role])}</small></span><span aria-hidden="true">▾</span></button>
-    <div class="npan up" id="upan" hidden><b>${t("User বদলান (demo)", "Switch user (demo)")}</b>${DB.users.map(u => `<button type="button" class="nr" data-su="${u.id}"><span class="av sm" aria-hidden="true">${esc(uname(u).slice(0, 1))}</span><span>${esc(uname(u))}<small> — ${t(...ROLES[u.role])}</small></span></button>`).join("")}<button type="button" class="nr" id="logout"><span aria-hidden="true">🚪</span><span>${t("Logout", "Log out")}</span></button></div></div></div></header>
+  <div class="mainw"><header class="top"><button class="ib burger" id="burger" aria-label="${t("মেনু খুলুন", "Open menu")}" aria-controls="side" aria-expanded="false">${I("rows", 20)}</button>
+    <button class="sbox" id="sopen" type="button">${I("search", 18)}<span>${t("পণ্য, SKU বা page খুঁজুন — বাংলা/Banglish/English", "Search products, SKU or pages")}</span><kbd>Ctrl K</kbd></button>
+    <div class="tr"><button class="ib" id="theme" type="button" aria-label="${dark ? t("হালকা রঙে দেখুন", "Light mode") : t("গাঢ় রঙে দেখুন", "Dark mode")}">${I(dark ? "sun" : "moon", 19)}</button><button class="ib lg" id="lang" type="button" aria-label="${t("English-এ দেখুন", "View in Bangla")}">${S.lang === "en" ? "বাং" : "EN"}</button>
+    <div class="nwrap"><button class="ib" id="bell" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t("সতর্কবার্তা", "Alerts")}">${I("bell", 19)}${al.length ? `<i class="bd">${N(al.length)}</i>` : ""}</button>
+    <div class="npan" id="npan" hidden><b>${t("সতর্কবার্তা", "Alerts")} <small>${N(al.length)}</small></b>${al.map(x => `<a class="nr ${x[0]}" href="#${x[3]}"><span class="nri" aria-hidden="true">${I(x[0] === "blue" ? "truck" : x[1] === "🗓️" || x[1] === "⏳" ? "calendar" : "alert", 16)}</span><span>${esc(x[2])}</span></a>`).join("") || `<p class="muted">${t("সব ঠিক আছে ✓", "All good ✓")}</p>`}</div></div>
+    <div class="nwrap"><button class="uc" id="ubtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="av" aria-hidden="true">${esc(uname(S.user).slice(0, 1))}</span><span class="ut"><b>${esc(uname(S.user))}</b><small>${t(...ROLES[S.user.role])}</small></span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="npan up" id="upan" hidden><b>${t("User বদলান (demo)", "Switch user (demo)")}</b>${DB.users.map(u => `<button type="button" class="nr" data-su="${u.id}"><span class="av sm" aria-hidden="true">${esc(uname(u).slice(0, 1))}</span><span>${esc(uname(u))}<small> — ${t(...ROLES[u.role])}</small></span></button>`).join("")}<button type="button" class="nr" id="logout"><span class="nri" aria-hidden="true">${I("logout", 16)}</span><span>${t("Logout", "Log out")}</span></button></div></div></div></header>
     <main id="main" tabindex="-1"></main></div>
   <dialog class="dlg" id="dlg"></dialog><dialog class="pal" id="pal" aria-label="${t("খুঁজুন", "Search")}"></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
   document.documentElement.lang = S.lang === "en" ? "en" : "bn";
@@ -87,20 +89,24 @@ function route() {
   document.title = (($("h1", m) || {}).textContent || "") + " — " + t("মজুদ Stock Manager", "Mojud Stock Manager");
   document.body.classList.remove("drawer"); $("#scrim").hidden = true;
   if (PG[S.view].after) PG[S.view].after(h[1]);
+  iconize(m);
   if (h[1] && S.view === "products") setTimeout(() => productCard(h[1]), 0);
 }
 function rerender() { const sy = scrollY; shell(); route(); scrollTo(0, sy); }
 
 // ---------- login ----------
 function login() {
-  $("#app").innerHTML = `<main class="login"><section class="lh"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="lht"><span class="mk lg" aria-hidden="true">📦</span><h1>${t("স্টকের হিসাব, এখন হাতের মুঠোয়", "Your stock, always under control")}</h1><p>${t("পণ্য, গুদাম, batch-মেয়াদ, ক্রয়-বিক্রি, ফেরত আর হিসাব — এক জায়গায়। কম স্টক বা মেয়াদের আগেই সতর্ক করে।", "Products, warehouses, batches and expiry, buying, selling, returns and reports — in one place, with alerts before you run out.")}</p>
-    <ul><li>✓ ${t("FEFO/FIFO — আগে মেয়াদ শেষ হওয়া মাল আগে বের হয়", "FEFO/FIFO — earliest expiry goes out first")}</li><li>✓ ${t("একাধিক গুদাম ও শাখা, transfer", "Multiple warehouses and branches")}</li><li>✓ ${t("Barcode, physical count, purchase order", "Barcodes, stock counts, purchase orders")}</li></ul></div></section>
-    <section class="lf"><form id="lform" class="card"><div class="brand dark"><span class="mk" aria-hidden="true">📦</span><span><b>${t("মজুদ", "Mojud")}</b><small>Stock Manager</small></span></div><h2>${t("Login করুন", "Log in")}</h2><p class="muted">${t("Demo — যেকোনো user বেছে ঢুকুন, password লাগবে না।", "Demo — pick any user, no password needed.")}</p>
+  const v = Math.round(totalVal()), low = lowList().length;
+  $("#app").innerHTML = `<main class="login"><section class="lh"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="lht"><span class="chip">${I("spark", 14)} ${t("বাংলায় Stock & Inventory software", "Stock & inventory software in Bangla")}</span><h1>${t("স্টকের হিসাব,", "Your stock,")} <span class="grad">${t("এখন হাতের মুঠোয়", "fully under control")}</span></h1><p>${t("পণ্য, গুদাম, batch-মেয়াদ, ক্রয়-বিক্রি, ফেরত আর report — এক জায়গায়। স্টক শেষ হওয়ার বা মেয়াদ পেরোনোর আগেই সতর্ক করে।", "Products, warehouses, batches and expiry, buying, selling, returns and reports — with alerts before you run out.")}</p>
+    <div class="floats"><div class="fl f1"><span class="fi" style="--c:#7C3AED">${I("coins", 18)}</span><span><small>${t("স্টকের মূল্য", "Stock value")}</small><b>${TK(v)}</b></span></div><div class="fl f2"><span class="fi" style="--c:#E11D48">${I("alert", 18)}</span><span><small>${t("কম স্টক", "Low stock")}</small><b>${N(low)} ${t("টা পণ্য", "items")}</b></span></div><div class="fl f3"><span class="fi" style="--c:#059669">${I("check", 18)}</span><span><small>FEFO</small><b>${t("আগে মেয়াদ, আগে বিক্রি", "Earliest expiry first")}</b></span></div></div>
+    <ul class="feat"><li>${I("building", 16)} ${t("একাধিক গুদাম ও শাখা", "Multiple warehouses")}</li><li>${I("barcode", 16)} ${t("Barcode ও POS", "Barcode & POS")}</li><li>${I("chart", 16)} ${t("ABC, dead stock, লাভ", "ABC, dead stock, profit")}</li></ul></div></section>
+    <section class="lf"><form id="lform" class="card"><div class="brand dark"><span class="mk" aria-hidden="true">${I("box", 24)}</span><span><b>${t("মজুদ", "Mojud")}</b><small>Stock Manager</small></span></div><h2>${t("আবার স্বাগতম 👋", "Welcome back 👋")}</h2><p class="muted">${t("Demo — যেকোনো user বেছে ঢুকুন, password লাগবে না।", "Demo — pick any user, no password needed.")}</p>
     <label for="lu">${t("কে ঢুকছেন", "Who is logging in")}</label>${sel("lu", DB.users.map(u => [u.id, uname(u) + " — " + t(...ROLES[u.role])]), "u1")}
     <label for="lp">Password</label><input id="lp" type="password" value="demo1234" autocomplete="current-password">
-    <button class="btn acc big" type="submit">${t("Demo-তে ঢুকুন →", "Enter the demo →")}</button>
-    <button class="ib lgb" type="button" id="lang2">${S.lang === "en" ? "বাংলা" : "English"}</button>
-    <p class="cr">${t("অর্ডার করতে কল করুন", "To order, call")}: 01XXX-XXXXXX<br>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p>
+    <button class="btn acc big" type="submit">${t("Demo-তে ঢুকুন", "Enter the demo")} →</button>
+    <button class="btn line big lgb" type="button" id="lang2">${I("globe", 17)} ${S.lang === "en" ? "বাংলায় দেখুন" : "View in English"}</button>
+    <p class="cr">${t("অর্ডার করতে কল করুন", "To order, call")}: <b>01XXX-XXXXXX</b><br>Designed &amp; developed by <a href="https://www.banglaai.io" target="_blank" rel="noopener">www.banglaai.io</a></p>
     <div class="soc">${SOC}</div></form></section></main><div class="toast" id="toast" role="status"></div>`;
   $("#lform").addEventListener("submit", e => { e.preventDefault(); S.user = DB.users.find(u => u.id === $("#lu").value); localStorage.setItem(SKEY, S.user.id); act(t("Login করেছেন", "Logged in")); save(); start(); });
   $("#lang2").addEventListener("click", () => { S.lang = S.lang === "en" ? "bn" : "en"; localStorage.setItem(LKEY, S.lang); login(); });
@@ -110,14 +116,14 @@ const SOC = [["Facebook", "M14 9h3V5h-3c-2.8 0-4 1.8-4 4v2H8v4h2v8h4v-8h3l1-4h-4
 // ---------- search palette (Ctrl+K) ----------
 function palette() {
   const d = $("#pal");
-  d.innerHTML = `<div class="pin"><span aria-hidden="true">🔍</span><input id="pq" placeholder="${t("যেমন: চাল, chal, rice, OIL-1L, transfer…", "e.g. rice, chal, OIL-1L, transfer…")}" autocomplete="off" aria-label="${t("খুঁজুন", "Search")}"><kbd>Esc</kbd></div><div class="pres" id="pres" role="listbox"></div>`;
+  d.innerHTML = `<div class="pin">${I("search", 19)}<input id="pq" placeholder="${t("যেমন: চাল, chal, rice, OIL-1L, transfer…", "e.g. rice, chal, OIL-1L, transfer…")}" autocomplete="off" aria-label="${t("খুঁজুন", "Search")}"><kbd>Esc</kbd></div><div class="pres" id="pres" role="listbox"></div>`;
   d.showModal(); const q = $("#pq"), pages = NAV.flatMap(g => g[1]).filter(i => !PERM[i[0]] || can(PERM[i[0]]));
   const acts = [["in", "➕", "নতুন মাল গ্রহণ (GRN)", "New goods receipt", "kena grn receive purchase stock in"], ["sale", "🧾", "নতুন বিক্রি / invoice", "New sale / invoice", "bikri sale invoice pos"], ["po", "📝", "নতুন purchase order", "New purchase order", "po order kena"], ["products", "📦", "নতুন পণ্য যোগ", "Add new product", "notun ponno add product"]];
   const draw = () => { const v = q.value.trim(); let r = [];
     const ps = DB.products.filter(p => !v || match([p.bn, p.en, p.sku, p.kw, p.barcode, C(p.cat).bn, C(p.cat).en].join(" "), v)).slice(0, v ? 8 : 5);
     r = r.concat(ps.map(p => `<a role="option" href="#products/${p.id}">${img(p, 34)}<span><b>${esc(pn(p))}</b><small>${p.sku} · ${t("স্টক", "Stock")} ${N(stock(p.id))} ${esc(L(U(p.unit)))}</small></span><em class="st ${status(p)}">${status(p) === "ok" ? t("আছে", "In stock") : status(p) === "low" ? t("কম", "Low") : t("শেষ", "Out")}</em></a>`));
-    r = r.concat(pages.filter(i => v && match(i[2] + " " + i[3] + " " + i[0], v)).map(i => `<a role="option" href="#${i[0]}"><span class="pic" aria-hidden="true">${i[1]}</span><span><b>${t(i[2], i[3])}</b><small>Page</small></span></a>`));
-    r = r.concat(acts.filter(a => !v || match(a.join(" "), v)).slice(0, v ? 4 : 2).map(a => `<a role="option" href="#${a[0]}" data-act="${a[0]}"><span class="pic" aria-hidden="true">${a[1]}</span><span><b>${t(a[2], a[3])}</b><small>${t("কাজ", "Action")}</small></span></a>`));
+    r = r.concat(pages.filter(i => v && match(i[2] + " " + i[3] + " " + i[0], v)).map(i => `<a role="option" href="#${i[0]}"><span class="pic" aria-hidden="true">${I(EMAP[i[1]] || "box", 17)}</span><span><b>${t(i[2], i[3])}</b><small>Page</small></span></a>`));
+    r = r.concat(acts.filter(a => !v || match(a.join(" "), v)).slice(0, v ? 4 : 2).map(a => `<a role="option" href="#${a[0]}" data-act="${a[0]}"><span class="pic" aria-hidden="true">${I(EMAP[a[1]] || "plus", 17)}</span><span><b>${t(a[2], a[3])}</b><small>${t("কাজ", "Action")}</small></span></a>`));
     $("#pres").innerHTML = r.join("") || `<p class="muted pad">${t("কিছু পাওয়া যায়নি — অন্য বানানে চেষ্টা করুন (chal / চাল / rice)", "Nothing found — try another spelling (chal / rice)")}</p>`; };
   q.addEventListener("input", draw); draw(); q.focus();
   q.addEventListener("keydown", e => { const it = $$("#pres a"); if (e.key === "Enter" && it[0]) { e.preventDefault(); it[0].click(); } if (e.key === "ArrowDown" && it[0]) { e.preventDefault(); it[0].focus(); } });

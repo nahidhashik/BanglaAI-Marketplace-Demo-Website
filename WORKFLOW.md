@@ -4,7 +4,7 @@
 > এটা এই repo-র **"master playbook"**: diagram, ধাপ, চার্ট, command, gate আর নিয়ম সব এক জায়গায়।
 > প্রতিটা পরিবর্তনের পরে এই file update হয় (নিয়ম §৯)।
 >
-> **Workflow version:** v4.4 · **শেষ update:** 2026-12-06
+> **Workflow version:** v4.5 · **শেষ update:** 2026-12-06
 
 ---
 
@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v4.5 | 2026-12-06 | **মজুদ নতুন design** — vivid indigo/violet gradient, SVG icon set + `iconize()` (emoji → icon), dark mode, পণ্যের grid view, dashboard-এ donut/সেরা ৫/গুদাম ring; software demo-তে emoji icon না ব্যবহার করা |
 | v4.4 | 2026-12-06 | **Software demo ধরন** — মজুদ: website-এর বদলে single-page app (`src/js/*` → `build.py` → এক `index.html`), login + role, data localStorage, `t(bn,en)` দিয়ে দুই ভাষা, seed RNG দিয়ে ৯০ দিনের ইতিহাস |
 | v4.3 | 2026-12-06 | **Admin LMS module** (`A.lms`) — শেখার analytics, renewal + WhatsApp, নোটিশ → website banner, coupon → Plans page, certificate; online course/subscription ব্যবসার demo-তে বাধ্যতামূলক |
 | v4.2 | 2026-12-06 | **ক্লাসঘর** — video learning website (৩৯ page): admin engine-এ `A.content` ভিডিও লাইব্রেরি (video + ebook upload → IndexedDB → website-এ live); `make_media.py` দিয়ে demo MP4 + ebook/guideline PDF; Bangla font npm fontsource থেকে |

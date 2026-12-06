@@ -3,7 +3,7 @@
 const CAT = window.MOJUD_CATALOG;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const KEY = "mojud-db", SKEY = "mojud-session", LKEY = "mojud-lang", DAY = 864e5;
-const S = { lang: localStorage.getItem(LKEY) || "bn", user: null, view: "dash", q: {}, range: 30 };
+const S = { lang: localStorage.getItem(LKEY) || "bn", user: null, view: "dash", q: {}, range: 30, pv: localStorage.getItem("mojud-pv") || "grid" };
 const t = (b, e) => S.lang === "en" ? e : b;
 const BND = "০১২৩৪৫৬৭৮৯", bnd = s => String(s).replace(/[0-9]/g, d => BND[d]);
 const N = (n, dec) => { const s = Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: dec || 0 }); return S.lang === "en" ? s : bnd(s); };
@@ -101,7 +101,7 @@ function seed() {
     if (R() < 0.12) { const p = pickPop(R), wh = "W2"; if (stock(p.id, wh) > 2) { const ts = hr(d, 18), id = no("ADJ"), q = 1 + Math.floor(R() * 2), parts = take(p.id, wh, q), c = parts.reduce((a, x) => a + x.qty * x.cost, 0); const why = R() < 0.6 ? "damage" : "lost"; mv({ t: ts, type: "adj", pid: p.id, wh, qty: -q, cost: c / q, ref: id, note: why, user: "নাসরিন সুলতানা" }); DB.adjs.push({ id, t: ts, wh, pid: p.id, qty: -q, why, value: c, note: why === "damage" ? "বস্তা ছিঁড়ে গেছে" : "গণনায় কম", user: "নাসরিন সুলতানা" }); } }
   }
   // কয়েকটা জনপ্রিয় পণ্য প্রায় শেষ — বড় পাইকারি অর্ডারে (demo-র "কম স্টক")
-  [8, 5, 0, 12, 3].forEach((left, i) => { const pid = starve[i], p = P(pid); let need = stock(pid) - left; ["W1", "W3", "W2"].forEach((wh, k) => { if (need <= 0) return; const q = Math.min(need, stock(pid, wh)); if (q <= 0) return; const ts = now() - (2 + k + i) * 36e5 * 5, id = no("INV"), parts = take(pid, wh, q), c = parts.reduce((a, x) => a + x.qty * x.cost, 0); mv({ t: ts, type: "out", pid, wh, qty: -q, cost: c / q, ref: id, user: "রফিক আহমেদ" }); const cus = ["C3", "C6", "C2"][k], tot = q * p.price; DB.sales.push({ id, t: ts, cus, wh, lines: [{ pid, qty: q, price: p.price, cost: c }], disc: 0, total: tot, paid: Math.round(tot * 0.6), cogs: c, method: "bank", user: "রফিক আহমেদ" }); CUS(cus).due += tot - Math.round(tot * 0.6); need -= q; }); });
+  [8, 5, 0, 12, 3].forEach((left, i) => { const pid = starve[i], p = P(pid); let need = stock(pid) - left; ["W1", "W3", "W2"].forEach((wh, k) => { if (need <= 0) return; const q = Math.min(need, stock(pid, wh)); if (q <= 0) return; const ts = day0(now()) - (2 + i + k * 3) * DAY + 15 * 36e5, id = no("INV"), parts = take(pid, wh, q), c = parts.reduce((a, x) => a + x.qty * x.cost, 0); mv({ t: ts, type: "out", pid, wh, qty: -q, cost: c / q, ref: id, user: "রফিক আহমেদ" }); const cus = ["C3", "C6", "C2"][k], tot = q * p.price; DB.sales.push({ id, t: ts, cus, wh, lines: [{ pid, qty: q, price: p.price, cost: c }], disc: 0, total: tot, paid: Math.round(tot * 0.6), cogs: c, method: "bank", user: "রফিক আহমেদ" }); CUS(cus).due += tot - Math.round(tot * 0.6); need -= q; }); });
   DB.products.forEach(p => { if (!starve.includes(p.id) && stock(p.id) <= p.reorder) { const q = p.reorder * 3; addBatch(p.id, "W1", q, p.cost, p.shelf ? now() + p.shelf * DAY : 0, "GRN-TOPUP", now() - 3 * DAY); mv({ t: now() - 3 * DAY, type: "in", pid: p.id, wh: "W1", qty: q, cost: p.cost, ref: "GRN-TOPUP", user: "রফিক আহমেদ" }); } });
   // মেয়াদ শেষ / শেষের পথে কিছু batch (demo)
   const mk = (sku, wh, q, days) => { const p = DB.products.find(x => x.sku === sku); addBatch(p.id, wh, q, p.cost, now() + days * DAY, "GRN-OLD", now() - 60 * DAY); };

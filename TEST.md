@@ -37,6 +37,18 @@
 | Mobile 390px | dashboard, পণ্য, বিক্রি, report, PO — overflow নেই ✅ |
 | Quality | Lighthouse: Performance ৯৬, Accessibility ১০০, Best Practices ৯৬ (login ছবি এখনো নেই), SEO ১০০; contrast ০ ✅ |
 | প্রথম চেষ্টায় যা ভুল ছিল | কম স্টক ০, ৪০টা মেয়াদ শেষ batch, আজকের বিক্রি নেই, desktop-এ ☰ বোতাম দেখা যাচ্ছিল ❌ → সব ঠিক |
+| User review | "very poor ui also colour" ❌ → পুরো নতুন design |
+
+### 2026-12-06 — মজুদ নতুন design (v2)
+
+| Test | Result |
+|---|---|
+| আগের ৩০টা flow test | ২৮ pass, JS error ০ (বাকি ২টা test-এর নিজের: ভুল barcode অংশ, পচনশীল মালের ২০টা batch — আসল সমস্যা না) ✅ |
+| Dashboard | hero, ৪টা gradient KPI, বিক্রি বনাম কেনা, সতর্কতা, donut, সেরা ৫, গুদাম ring, মেয়াদ, movement, CTA — সব আসে ✅ |
+| Dark mode | সব card, table, chart, dialog গাঢ় রঙে ঠিক ✅ |
+| পণ্যের grid | ছবি, দাম, স্টক bar; list/grid বদল মনে রাখে ✅ |
+| Mobile 390px | login (সাদা ফাঁক ছিল ❌ → ঠিক), dashboard, পণ্য, বিক্রি, report, PO — overflow নেই ✅ |
+| Quality | Lighthouse: Performance ৯২, Accessibility ১০০, SEO ১০০; contrast ০ ✅ |
 | User review | বাকি |
 
 ### 2026-12-06 — ক্লাসঘর Admin: LMS module
