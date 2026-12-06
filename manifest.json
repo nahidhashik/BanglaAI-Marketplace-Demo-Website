@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T06:53:52.407Z",
-  "count": 21,
+  "generated_at": "2026-12-06T08:52:48.920Z",
+  "count": 22,
   "demos": [
     {
       "name": "arogya-clinic",
@@ -221,6 +221,26 @@
       ],
       "thumbnail": "https://demos.banglaai.io/modhubon-fcommerce/preview.jpg",
       "url": "https://demos.banglaai.io/modhubon-fcommerce/"
+    },
+    {
+      "name": "mojud-inventory",
+      "title": "মজুদ — Stock & Inventory Management Software",
+      "type": "business",
+      "price": 10000,
+      "old_price": 45000,
+      "tag": "বিজনেস",
+      "icon": "📦",
+      "description": "পণ্য, গুদাম, batch-মেয়াদ (FEFO), Stock In/Out, POS invoice, transfer, physical count, PO, barcode আর report — এক software-এ।",
+      "features": [
+        "৩ গুদাম, FEFO batch ও মেয়াদ",
+        "POS বিক্রি, GRN, transfer, count",
+        "PO + নিজে থেকে reorder পরামর্শ",
+        "ABC, dead stock, turnover, লাভ report",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
+      ],
+      "thumbnail": "https://demos.banglaai.io/mojud-inventory/preview.jpg",
+      "url": "https://demos.banglaai.io/mojud-inventory/"
     },
     {
       "name": "mrinmoy-crockery",
