@@ -32,7 +32,7 @@
 | Quality | Lighthouse mobile: Performance ৯২, Accessibility ১০০, Best Practices ৯৬ (ছবি না আসায় 404), SEO ১০০; Contrast সব theme + custom রঙে ০ ✅ |
 | Media | ১৮ MP4 + ৩৬ PDF (মোট ~৮.৪MB); PDF-এ বাংলা ঠিকমতো (Noto Sans Bengali), guideline এক পাতায় ✅ |
 | User review | ক্লাসঘর — "perfect" ✅ (2026-12-06) |
-| ছবি (১০টা: আগের ৮ + english, design) | Desktop + ৩৯০px: hero, নতুন ভিডিও তালিকা, কোর্স card, instructor, about studio — ঠিক crop, মুখ কাটা নেই; নকল brand blur ✅ |
+| ছবি (১১টা: আগের ৮ + english, design, freelance) | Desktop + ৩৯০px: hero, নতুন ভিডিও তালিকা, কোর্স card, instructor, about studio — ঠিক crop, মুখ কাটা নেই; নকল brand blur ✅ |
 
 ### 2026-12-03 — Search fix (রঙিলা + নকশিঘর)
 
