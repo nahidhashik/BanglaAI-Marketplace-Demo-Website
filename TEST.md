@@ -20,6 +20,19 @@
 
 ## Test result
 
+### 2026-12-06 — ক্লাসঘর (Video learning, ৩৮ page + Admin)
+
+| Test | Result |
+|---|---|
+| Flow (`/tmp/cg_flow.py`, file://) | ফ্রি ভিডিও চলে (৯.৬s), ৯৫%-এ progress "শেষ" সেভ, নোট, গাইডলাইন checklist, quiz ঠিক উত্তর, Pro ভিডিও lock → "Demo-তে Pro" খোলে, Plans form → admin subscription, রিপোর্ট, সাহায্য, login ✅ |
+| Admin upload | লাইব্রেরিতে ১৮টা seed; MP4 + ebook PDF upload → duration নিজে থেকে (০০:১০) → website-এর কোর্স তালিকায় card, `watch.html#id`-এ ভিডিও চলে; admin-এ নতুন subscription আর রিপোর্ট দেখা যায় ✅ |
+| Search | পাইথন, paithon, excel, canva, ইংরেজি → শুধু সেই কোর্সের ভিডিও আর কোর্স card ✅ (আগে কোর্স card সব দেখাত, "পাইথন" ০ ❌ → ঠিক) |
+| English mode | সব page-এ বাংলা বাকি শুধু ৳ চিহ্ন আর "বাংলায় দেখুন" বোতাম ✅ |
+| Responsive | ৩৯০ আর ৮২০px-এ home, watch, courses — overflow নেই; mobile-এ নিচে tabbar, drawer sidebar ✅ |
+| Quality | Lighthouse mobile: Performance ৯২, Accessibility ১০০, Best Practices ৯৬ (ছবি না আসায় 404), SEO ১০০; Contrast সব theme + custom রঙে ০ ✅ |
+| Media | ১৮ MP4 + ৩৬ PDF (মোট ~৮.৪MB); PDF-এ বাংলা ঠিকমতো (Noto Sans Bengali), guideline এক পাতায় ✅ |
+| User review | বাকি |
+
 ### 2026-12-03 — Search fix (রঙিলা + নকশিঘর)
 
 | Test | Result |

@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # mark: 24x24 viewBox, stroke = currentColor (header-এ রঙ CSS থেকে আসে)
 BRANDS = {
+  "classghor-learning": dict(name="ক্লাসঘর", tag="Recorded Classes", bg="#CF4410", fg="#FFFFFF",
+    mark='<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/>'),
   "nokshighor-fcommerce": dict(name="নকশিঘর", tag="F-Commerce", bg="#1F6E6E", fg="#FFFFFF",
     mark='<path d="M12 4c2 3 2 7 0 10-2-3-2-7 0-10z"/><path d="M4 10c3.6.2 6.6 1.8 8 5-1.6 2.6-5 2.8-8 1.6"/><path d="M20 10c-3.6.2-6.6 1.8-8 5 1.6 2.6 5 2.8 8 1.6"/><path d="M7 20h10"/>'),
   "rongila-fcommerce": dict(name="রঙিলা", tag="F-Commerce", bg="#0C6F73", fg="#FFFFFF",

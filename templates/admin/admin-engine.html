@@ -88,6 +88,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bar i{grid-column:1/-1;height:9px;border-radius:999px;background:var(--bg);overflow:hidden;display:block}
 .bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--a));border-radius:999px}
 .empty{color:var(--muted);text-align:center;padding:24px 10px}
+small.hint{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+input[type=file]{padding:8px;background:#fff;border:1px dashed var(--line, #ccc);border-radius:10px;width:100%;font:inherit}
 
 /* charts */
 .chart svg{width:100%;height:auto;display:block}
@@ -356,7 +358,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   A.sections.forEach(s => load(s).forEach(x => known.add(s.id + x.id)));
 
   const PAGES = () => [["grp", "ব্যবসা"], ["dash", "📊", "ড্যাশবোর্ড"]].concat(A.sections.map(s => [s.id, s.emoji, s.label]))
-    .concat([["cus", "👥", "গ্রাহক"]]).concat(A.stock ? [["stk", "📦", "স্টক"]] : [])
+    .concat(A.content ? [[A.content.id, A.content.emoji, A.content.label]] : []).concat([["cus", A.cusEmoji || "👥", A.cusLabel || "গ্রাহক"]]).concat(A.stock ? [["stk", "📦", "স্টক"]] : [])
     .concat(F ? [["grp", "হিসাব"], ["pay", "💳", "পেমেন্ট হিস্টরি"], ["exp", "🧾", "খরচ"], ["pl", "⚖️", "লাভ-ক্ষতি"], ["rep", "📅", "মাসিক / বাৎসরিক"]] : []);
   function nav(){
     const L = F ? ledger() : null;
@@ -406,7 +408,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     let top = "";
     if (A.chart) {
       const s = A.sections.find(x => x.id === A.chart.section), cnt = {};
-      load(s).forEach(x => (x[A.chart.field] || []).forEach(([n, qn]) => cnt[n] = (cnt[n] || 0) + (+qn || 1)));
+      load(s).forEach(x => (Array.isArray(x[A.chart.field]) ? x[A.chart.field] : x[A.chart.field] ? [[x[A.chart.field], 1]] : []).forEach(([n, qn]) => cnt[n] = (cnt[n] || 0) + (+qn || 1)));
       const tp = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = tp.length ? tp[0][1] : 1;
       top = `<div class="card"><h2>${A.chart.title}</h2><div class="bars">${tp.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><b>${bn(v)}</b><i style="--w:${Math.round(v / mx * 100)}%"></i></div>`).join("") || '<p class="empty">এখনো তথ্য নেই</p>'}</div></div>`;
     }
@@ -825,11 +827,82 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     ($("mf-" + M.fields[0][0]) || {}).focus && $("mf-" + M.fields[0][0]).focus();
   }
 
+  // ---------- content library (ভিডিও/ebook/গাইডলাইন upload → IndexedDB → website-এ live) ----------
+  const LB = A.content || null;
+  let lbg = "all";
+  const lbIdb = () => new Promise((ok, no) => { if (!window.indexedDB) return no(new Error("no idb")); const r = indexedDB.open(LB.db, 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const lbPut = (k, v) => lbIdb().then(d => new Promise((ok, no) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").put(v, k); t.oncomplete = () => ok(); t.onerror = () => no(t.error); }));
+  const lbDel = k => lbIdb().then(d => new Promise(ok => { const t = d.transaction("files", "readwrite"); t.objectStore("files").delete(k); t.oncomplete = () => ok(); t.onerror = () => ok(); })).catch(() => {});
+  const lbMine = () => jget(LB.key, []), lbState = () => jget(LB.key + ":state", {});
+  function lbRows(){
+    const S = lbState();
+    return LB.seed.map(x => Object.assign({}, x, { seed: true, status: (S[x.id] && S[x.id].status) || "pub", free: S[x.id] && "free" in S[x.id] ? S[x.id].free : x.free }))
+      .concat(lbMine().map(x => Object.assign({ status: "pub" }, x))).sort((a, b) => (b.t || 0) - (a.t || 0));
+  }
+  function lbWriteLive(){
+    const rows = lbRows();
+    jput(LB.live, { at: Date.now(), hidden: rows.filter(r => r.seed && r.status !== "pub").map(r => r.id), free: Object.fromEntries(rows.filter(r => r.seed).map(r => [r.id, !!r.free])),
+      items: rows.filter(r => !r.seed && r.status === "pub").map(r => ({ id: r.id, title: r.title, group: r.group, dur: r.dur, free: !!r.free, sum: r.sum || "", obj: r.obj || [], steps: r.steps || [], task: r.task || "", ebook: r.ebook || "", hasVideo: !!r.hasVideo, url: r.url || "", hasEbook: !!r.hasEbook, t: r.t })) });
+  }
+  const gname = g => (LB.groups.find(x => x[0] === g) || [g, g])[1];
+  function lib(){
+    lbWriteLive();
+    const rows = lbRows(), ql = q.toLowerCase(), list = rows.filter(r => (lbg === "all" || r.group === lbg) && (!ql || (r.title + " " + gname(r.group)).toLowerCase().includes(ql)));
+    const pub = rows.filter(r => r.status === "pub").length, views = rows.reduce((a, r) => a + (r.views || 0), 0), mine = rows.filter(r => !r.seed).length;
+    return `<div class="top"><div><h1>${LB.label}</h1><p>${LB.hint}</p></div><div class="acts"><button class="btn btn-a btn-sm" type="button" id="lbAdd">＋ নতুন ভিডিও upload</button><button class="btn btn-l btn-sm" type="button" id="lbCsv">⬇ CSV</button></div></div>
+    <div class="sum"><div><span>মোট ভিডিও</span><b>${bn(rows.length)}</b><small>${bn(mine)}টা আপনি upload করেছেন</small></div><div><span>Website-এ প্রকাশিত</span><b>${bn(pub)}</b><small>${bn(rows.length - pub)}টা লুকানো</small></div><div><span>Ebook + গাইডলাইন আছে</span><b>${bn(rows.filter(r => r.hasEbook || r.ebook).length)}</b><small>প্রতিটা ভিডিওর সাথে</small></div><div><span>মোট দেখা (demo)</span><b>${bn(views.toLocaleString("en-US"))}</b><small>ফ্রি: ${bn(rows.filter(r => r.free).length)}টা</small></div></div>
+    <div class="chips" role="group" aria-label="কোর্স filter">${[["all", "সব"]].concat(LB.groups).map(([k, l]) => `<button class="chip" type="button" data-lbg="${k}" aria-pressed="${lbg === k}">${esc(l)} <span>${bn(k === "all" ? rows.length : rows.filter(r => r.group === k).length)}</span></button>`).join("")}</div>
+    <div class="tools"><label class="sr-only" for="q">ভিডিও খুঁজুন</label><input id="q" type="search" placeholder="ভিডিওর নাম দিয়ে খুঁজুন" value="${esc(q)}"></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>ভিডিও</th><th class="hide-m">সময়</th><th class="hide-m">Ebook</th><th class="hide-m">গাইডলাইন</th><th>ধরন</th><th>Status</th><th><span class="sr-only">কাজ</span></th></tr></thead><tbody>
+    ${list.map(r => `<tr><td><b style="font-weight:600">${esc(r.title)}</b>${r.seed ? "" : '<span class="mine">আপনার upload</span>'}<br><small style="color:var(--muted)">${esc(gname(r.group))}${r.views ? ` · ${bn(r.views.toLocaleString("en-US"))} বার দেখা` : ""}</small></td>
+      <td class="mono hide-m">${esc(bn(r.dur || "—"))}</td><td class="hide-m">${r.hasEbook || r.seed ? "✅ PDF" : r.ebook ? "📝" : "—"}</td><td class="hide-m">${r.seed || (r.obj && r.obj.length) ? "✅" : "—"}</td>
+      <td><span class="st" style="--c:${r.free ? "#15803D" : "#7C3AED"}">${r.free ? "ফ্রি" : "Pro"}</span></td><td><span class="st" style="--c:${r.status === "pub" ? "#1D4ED8" : "#6B7280"}">${r.status === "pub" ? "প্রকাশিত" : "লুকানো"}</span></td>
+      <td class="act"><button class="btn btn-l btn-sm" type="button" data-lbt="${r.id}">${r.status === "pub" ? "লুকান" : "প্রকাশ"}</button><button class="btn btn-l btn-sm" type="button" data-lbf="${r.id}">${r.free ? "Pro করুন" : "ফ্রি করুন"}</button>${r.seed ? `<a class="btn btn-l btn-sm" href="${LB.page(r)}" target="_blank" rel="noopener" aria-label="Website-এ দেখুন: ${esc(r.title)}">↗</a>` : `<a class="btn btn-l btn-sm" href="${LB.upPage}#${r.id}" target="_blank" rel="noopener" aria-label="Website-এ দেখুন: ${esc(r.title)}">↗</a><button class="btn btn-l btn-sm" type="button" data-lbd="${r.id}" aria-label="মুছুন: ${esc(r.title)}">🗑</button>`}</td></tr>`).join("") || `<tr><td colspan="7" class="empty">কিছু পাওয়া যায়নি</td></tr>`}
+    </tbody></table></div><p class="note">Upload করা ভিডিও আর ebook এই browser-এর IndexedDB-তে থাকে (demo) — আসল website-এ server/cloud storage-এ যাবে। "↗" দিলে website-এ কেমন দেখায় খুলে দেখা যায়।</p>`;
+  }
+  function lbForm(){
+    openDlg("নতুন ভিডিও upload", "রেকর্ড করা ভিডিও + ebook + learning guideline — save করলেই website-এ দেখা যাবে", `
+      <div><label for="lb-t">ভিডিওর নাম</label><input id="lb-t" placeholder="যেমন: VLOOKUP দিয়ে তথ্য খোঁজা"></div>
+      <div class="f2"><div><label for="lb-g">কোর্স</label><select id="lb-g">${LB.groups.map(g => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div><div><label for="lb-fr">কারা দেখতে পারবে</label><select id="lb-fr"><option value="0">Pro সদস্য</option><option value="1">সবাই (ফ্রি)</option></select></div></div>
+      <div><label for="lb-v">ভিডিও file (MP4/WebM)</label><input id="lb-v" type="file" accept="video/*"><small class="hint">অথবা নিচে YouTube/MP4 link দিন</small></div>
+      <div><label for="lb-u">ভিডিওর link (ঐচ্ছিক)</label><input id="lb-u" type="url" placeholder="https://…"></div>
+      <div class="f2"><div><label for="lb-e">Ebook (PDF)</label><input id="lb-e" type="file" accept="application/pdf"></div><div><label for="lb-d">সময় (মিনিট:সেকেন্ড)</label><input id="lb-d" placeholder="ভিডিও দিলে নিজে বসে যাবে"></div></div>
+      <div><label for="lb-s">সারাংশ</label><textarea id="lb-s" placeholder="২ লাইনে — এই ভিডিওতে কী শিখবেন"></textarea></div>
+      <div><label for="lb-o">গাইডলাইন: শেখার লক্ষ্য (প্রতি লাইনে একটা)</label><textarea id="lb-o" placeholder="VLOOKUP কখন লাগে বোঝা&#10;দুটো টেবিল মিলিয়ে তথ্য আনা"></textarea></div>
+      <div><label for="lb-p">গাইডলাইন: ধাপ (প্রতি লাইনে একটা)</label><textarea id="lb-p" placeholder="ভিডিওটা একবার পুরো দেখুন&#10;নিজের file-এ চেষ্টা করুন"></textarea></div>
+      <div><label for="lb-k">Practice task</label><input id="lb-k" placeholder="যেমন: ১০ জন কর্মীর বেতন খুঁজে বের করুন"></div>
+      <p class="err" id="lb-err" hidden>নাম দিন, আর ভিডিও file বা link — যেকোনো একটা দিন।</p><p class="note" id="lb-msg" hidden></p>
+      <div class="row2"><button class="btn btn-a" type="button" id="lb-save">Upload ও প্রকাশ করুন</button><button class="btn btn-l" type="button" data-close>বাতিল</button></div>`);
+    $("lb-v").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => { const s = Math.round(v.duration || 0); if (s) $("lb-d").value = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); URL.revokeObjectURL(v.src); }; v.src = URL.createObjectURL(f); });
+    $("lb-save").addEventListener("click", async () => {
+      const title = $("lb-t").value.trim(), vf = $("lb-v").files[0], url = $("lb-u").value.trim(), ef = $("lb-e").files[0];
+      if (!title || (!vf && !url)) { $("lb-err").hidden = false; return; }
+      const id = "up" + String(Date.now()).slice(-7), lines = el => $(el).value.split("\n").map(s => s.trim()).filter(Boolean);
+      const rec = { id, t: Date.now(), title, group: $("lb-g").value, free: $("lb-fr").value === "1", dur: $("lb-d").value.trim() || "—", url, sum: $("lb-s").value.trim(), obj: lines("lb-o"), steps: lines("lb-p"), task: $("lb-k").value.trim(), hasVideo: !!vf, hasEbook: !!ef, ebook: ef ? ef.name : "", vname: vf ? vf.name : "", views: 0, status: "pub" };
+      $("lb-save").disabled = true; $("lb-msg").hidden = false; $("lb-msg").textContent = "Upload হচ্ছে…";
+      try { if (vf) await lbPut(id + ":video", vf); if (ef) await lbPut(id + ":ebook", ef); }
+      catch (err) { $("lb-msg").textContent = "এই browser-এ file রাখা গেল না — link দিয়ে চেষ্টা করুন।"; $("lb-save").disabled = false; return; }
+      jput(LB.key, lbMine().concat([rec])); lbWriteLive(); $("det").close(); lbg = "all"; q = ""; render(); toast(`"${title}" প্রকাশিত — website-এ দেখা যাবে ✓`);
+    });
+    $("lb-t").focus();
+  }
+  function lbToggle(id, field){
+    const m = lbMine(), x = m.find(r => r.id === id);
+    if (x) { if (field === "status") x.status = x.status === "pub" ? "hid" : "pub"; else x.free = !x.free; jput(LB.key, m); }
+    else { const S = lbState(), r = lbRows().find(r => r.id === id), cur = S[id] || {}; if (field === "status") cur.status = r.status === "pub" ? "hid" : "pub"; else cur.free = !r.free; S[id] = cur; jput(LB.key + ":state", S); }
+    lbWriteLive(); render(); const r = lbRows().find(r => r.id === id); toast(field === "status" ? (r.status === "pub" ? "Website-এ আবার দেখা যাবে ✓" : "Website থেকে লুকানো হয়েছে") : (r.free ? "এখন সবাই ফ্রি দেখতে পারবে" : "এখন শুধু Pro সদস্যরা দেখবে"));
+  }
+  function lbRemove(id){
+    const x = lbMine().find(r => r.id === id); if (!x) return;
+    openDlg("ভিডিও মুছে ফেলবেন?", x.title, `<p>ভিডিও, ebook আর গাইডলাইন website থেকে মুছে যাবে — ফেরত আনা যাবে না।</p><div class="row2"><button class="btn btn-a" type="button" id="lb-del">হ্যাঁ, মুছুন</button><button class="btn btn-l" type="button" data-close>না</button></div>`);
+    $("lb-del").addEventListener("click", () => { jput(LB.key, lbMine().filter(r => r.id !== id)); lbDel(id + ":video"); lbDel(id + ":ebook"); lbWriteLive(); $("det").close(); render(); toast("মুছে ফেলা হয়েছে"); });
+  }
+
   function render(focusQ){
     if (ST.live && view !== "stk") writeLive(stockRows());
     nav();
     const s = A.sections.find(x => x.id === view);
-    $("main").innerHTML = s ? section(s) : view === "cus" ? cus() : view === "stk" && A.stock ? stk() : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
+    $("main").innerHTML = s ? section(s) : LB && view === LB.id ? lib() : view === "cus" ? cus() : view === "stk" && A.stock ? stk() : view === "pay" ? pays() : view === "exp" ? exps() : view === "pl" ? pl() : view === "rep" ? rep() : dash();
     const qi = $("q"); if (qi) { qi.addEventListener("input", e => { q = e.target.value; page = 1; render(true); }); if (focusQ) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
   }
   const go = v => { view = v; filter = "all"; q = ""; page = 1; dr = "all"; cseg = "all"; sf = "all"; mvf = "all"; render(); window.scrollTo(0, 0); };
@@ -906,6 +979,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     if (c("[data-close]") || T === $("det")) { $("det").close(); return; }
     if (c("dialog")) return;
     const v = c("[data-v]"); if (v) return go(v.dataset.v);
+    const lg = c("[data-lbg]"); if (lg) { lbg = lg.dataset.lbg; return render(); }
+    const lt = c("[data-lbt]"); if (lt) return lbToggle(lt.dataset.lbt, "status");
+    const lf = c("[data-lbf]"); if (lf) return lbToggle(lf.dataset.lbf, "free");
+    const ld = c("[data-lbd]"); if (ld) return lbRemove(ld.dataset.lbd);
     const f = c("[data-f]"); if (f) { filter = f.dataset.f; return render(); }
     const drb = c("[data-dr]"); if (drb) { dr = drb.dataset.dr; return render(); }
     const cs = c("[data-cseg]"); if (cs) { cseg = cs.dataset.cseg; return render(); }
@@ -930,6 +1007,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     const id = T.closest("button") && T.closest("button").id;
     if (id === "addPay") return form("pay"); if (id === "addExp") return form("exp"); if (id === "tgtBtn") return target();
     if (id === "morePay" || id === "moreExp" || id === "moreMv") { page++; return render(); }
+    if (id === "lbAdd") return lbForm(); if (id === "lbCsv") return download("videos", [["ভিডিও", "কোর্স", "সময়", "ফ্রি/Pro", "Status", "দেখা"]].concat(lbRows().map(r => [r.title, gname(r.group), r.dur, r.free ? "ফ্রি" : "Pro", r.status === "pub" ? "প্রকাশিত" : "লুকানো", r.views || 0])));
     if (id === "newProd") return newProd(); if (id === "reorder") return reorderList();
     if (id === "csvStk") return download("stock", [["পণ্য", "ধরন", "সাইজ/সেট", "বিক্রয়মূল্য", "কেনা দাম", "শুরু", "নতুন মাল/সমন্বয়", "বিক্রি", "বাকি", "একক", "Status", "Website-এ লুকানো"]].concat(stockRows().flatMap(r => r.vars ? r.vrows.map(z => [r.name, r.cat, z.v, r.price, r.cost, z.start, z.added, z.sold, z.left, r.unit, STS[r.st][0], r.hidden ? "হ্যাঁ" : ""]) : [[r.name, r.cat, "", r.price, r.cost, r.start, r.added, r.sold, r.left, r.unit, STS[r.st][0], r.hidden ? "হ্যাঁ" : ""]])).concat(matRows().map(m => [m.name, ST.matLabel || "কাঁচামাল", "", "", m.cost, m.start, m.added, m.used, m.left, m.unit, STS[m.st][0], ""])));
     if (id === "csvMv") return download("stock-moves", [["তারিখ", "পণ্য / উপকরণ", "সাইজ", "ধরন", "পরিমাণ", "নোট", "Supplier", "খরচ"]].concat(moves().map(m => [iso(m.t), m.name, m.v, (MVT[m.type] || [m.type])[0], n1(m.q), m.note, m.sup, m.cost])));
@@ -958,6 +1036,6 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   $("lgo").addEventListener("click", enter);
   let ok = false; try { ok = sessionStorage.getItem("adm:" + A.prefix) === "1"; } catch (e) {}
   const h = location.hash.slice(1);
-  if (ok || h === "demo" || /^(dash|pay|exp|pl|rep|cus|stk)$/.test(h) || A.sections.some(s => s.id === h)) { if (/^(pay|exp|pl|rep)$/.test(h) && F) view = h; if (h === "cus" || (h === "stk" && A.stock) || A.sections.some(s => s.id === h)) view = h; enter(); }
+  if (ok || h === "demo" || /^(dash|pay|exp|pl|rep|cus|stk)$/.test(h) || (A.content && h === A.content.id) || A.sections.some(s => s.id === h)) { if (/^(pay|exp|pl|rep)$/.test(h) && F) view = h; if (h === "cus" || (h === "stk" && A.stock) || (A.content && h === A.content.id) || A.sections.some(s => s.id === h)) view = h; enter(); }
 })();
 </script>
