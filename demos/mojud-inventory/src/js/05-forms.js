@@ -203,6 +203,7 @@ document.addEventListener("click", e => {
   if ((x = c("[data-form]"))) { e.preventDefault(); const f = x.dataset.form; if (f === "ret") return FORMS.ret(x.dataset.id); if (f === "party") return FORMS.party(x.dataset.id); if (f === "count" && x.dataset.id) return FORMS.count(x.dataset.id); return FORMS[f](x.dataset.id); }
   if ((x = c("[data-open]"))) return productCard(x.dataset.open);
   if ((x = c("[data-doc]"))) return viewDoc(x.dataset.doc);
+  if ((x = c("[data-pv]"))) { S.pv = x.dataset.pv; localStorage.setItem("mojud-pv", S.pv); return route(); }
   if ((x = c("[data-range]"))) { S.range = +x.dataset.range; return route(); }
   if ((x = c("[data-rt]"))) { S.q.rt = x.dataset.rt; return route(); }
   if ((x = c("[data-csv]"))) return exportCsv(x.dataset.csv);
@@ -214,6 +215,7 @@ document.addEventListener("click", e => {
   if ((x = c("[data-label]"))) { S.q.lab = { [x.dataset.label]: 10 }; closeDlg(); location.hash = "barcode"; return; }
   if ((x = c("[data-su]"))) { S.user = DB.users.find(u => u.id === x.dataset.su); localStorage.setItem(SKEY, S.user.id); act(t("User বদলেছেন", "Switched user")); save(); rerender(); return toast(t(`এখন ${uname(S.user)} (${ROLES[S.user.role][0]})`, `Now ${uname(S.user)} (${ROLES[S.user.role][1]})`)); }
   if (c("#logout")) { localStorage.removeItem(SKEY); S.user = null; location.hash = ""; return login(); }
+  if (c("#theme")) { localStorage.setItem("mojud-theme", THEME() === "dark" ? "light" : "dark"); applyTheme(); return rerender(); }
   if (c("#lang")) { S.lang = S.lang === "en" ? "bn" : "en"; localStorage.setItem(LKEY, S.lang); return rerender(); }
   if (c("#sopen")) return palette();
   if (c("#burger")) { const o = !document.body.classList.contains("drawer"); document.body.classList.toggle("drawer", o); $("#scrim").hidden = !o; $("#burger").setAttribute("aria-expanded", o); return; }
