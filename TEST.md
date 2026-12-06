@@ -31,6 +31,7 @@
 | Mobile 390px | analytics, renewal, coupon — overflow নেই ✅ |
 | Regression | আগের flow test সব pass; English-এ বাংলা বাকি শুধু "বাংলায় দেখুন"; contrast সব theme-এ ০; Lighthouse Accessibility ১০০ ✅ |
 | প্রথম চেষ্টায় যা ভাঙা ছিল | dashboard-এর alert-এ বন্ধনী → syntax error, admin খুলছিল না ❌ → ঠিক; coupon ফলাফল EN-এ অনুবাদ হচ্ছিল না (rx ক্রম) ❌ → ঠিক |
+| User review | ক্লাসঘর Admin LMS — "perfect" ✅ (2026-12-06) |
 
 ### 2026-12-06 — ক্লাসঘর (Video learning, ৩৮ page + Admin)
 
