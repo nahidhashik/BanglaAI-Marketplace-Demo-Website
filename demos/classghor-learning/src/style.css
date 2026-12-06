@@ -444,6 +444,14 @@ legend{font-weight:700;margin-bottom:8px;font-size:15px}
 .atabs button{min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:700;cursor:pointer;color:var(--muted)}
 .atabs [aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--sh)}
 
+/* admin নোটিশ banner, coupon */
+.nban{display:flex;align-items:center;gap:12px;margin-top:16px;background:linear-gradient(90deg,#F3ECFF,#FDEBE2);border:1px solid #E4D8FD;border-radius:16px;padding:12px 14px 12px 16px}
+.nban>span{font-size:22px}.nban p{margin:0;flex:1;font-size:15px}.nban b{margin-right:4px}
+.nbx{width:36px;height:36px;border-radius:10px;border:0;background:transparent;cursor:pointer;color:var(--muted);flex:none}.nbx:hover{background:rgba(0,0,0,.06)}
+.cprow{display:flex;gap:8px}.cprow .inp{text-transform:uppercase}.cprow .btn{flex:none}
+.cpr{margin:6px 0 0;font-size:14px;font-weight:600;min-height:1em}.cpr.good{color:var(--ok)}.cpr.bad{color:#B42318}
+#sd-p s{color:var(--muted);margin-right:4px}
+@media (max-width:760px){.nban{flex-wrap:wrap}.nban p{min-width:60%}}
 /* ---------- footer, tabbar, toast ---------- */
 .ft{margin-top:40px;background:var(--night);color:#D6D7EE}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px;padding:40px 0 28px}

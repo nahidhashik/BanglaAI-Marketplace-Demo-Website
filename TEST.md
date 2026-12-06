@@ -20,6 +20,18 @@
 
 ## Test result
 
+### 2026-12-06 — ক্লাসঘর Admin: LMS module
+
+| Test | Result |
+|---|---|
+| Website, admin না খুলে | banner + 🔔-এ demo নোটিশ; NEW20 → Pro ৳২৯৯ থেকে ৳২৩৯; YEAR500 মাসিক plan-এ বাতিল ("শুধু Pro বার্ষিক-এ চলে"); subscription-এ coupon + আসল দাম জমা ✅ |
+| Certificate | ৩টা ভিডিও শেষ → certificate খুললে admin-এর Certificate-এ ১টা (একবারই) ✅ |
+| Admin views | ড্যাশবোর্ডে renewal সতর্কতা, শেখার analytics (আপনার দেখা ভিডিওতে "আপনি দেখেছেন"), Renewal (৩ জন ৫ দিনের মধ্যে, ১ জন মেয়াদ শেষ, WhatsApp link), নোটিশ, Coupon (NEW20 ব্যবহার ৪৭), Certificate — JS error ০ ✅ |
+| Admin → website | নতুন নোটিশ (banner) সাথে সাথে site-এ; পুরনো banner বন্ধ করলে সরে যায়; নতুন coupon EID30 → বার্ষিক ৳১,৭৪৩ ✅ |
+| Mobile 390px | analytics, renewal, coupon — overflow নেই ✅ |
+| Regression | আগের flow test সব pass; English-এ বাংলা বাকি শুধু "বাংলায় দেখুন"; contrast সব theme-এ ০; Lighthouse Accessibility ১০০ ✅ |
+| প্রথম চেষ্টায় যা ভাঙা ছিল | dashboard-এর alert-এ বন্ধনী → syntax error, admin খুলছিল না ❌ → ঠিক; coupon ফলাফল EN-এ অনুবাদ হচ্ছিল না (rx ক্রম) ❌ → ঠিক |
+
 ### 2026-12-06 — ক্লাসঘর (Video learning, ৩৮ page + Admin)
 
 | Test | Result |

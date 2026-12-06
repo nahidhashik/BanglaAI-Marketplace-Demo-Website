@@ -178,7 +178,14 @@ def shell(cur, body):
 
 LJS = {l["id"]: {"c": l["c"]["id"], "n": l["num"], "t": l["t"][0], "d": l["dur"], "f": l["free"]} for l in ALL}
 CJS = {c["id"]: {"t": c["t"][0], "color": c["color"], "img": c["img"], "n": [l["id"] for l in c["lessons"]]} for c in COURSES}
-DATA_JS = "window.CG_DATA=" + json.dumps({"L": LJS, "C": CJS, "NEW": NEW_IDS, "PFX": PFX}, ensure_ascii=False) + ";"
+# admin একবারও না খুললে website যেন demo নোটিশ আর coupon পায় (admin.config.js-এর seed-এর সাথে মিলিয়ে)
+NT0 = [{"id": "NT-100", "title": "নতুন কোর্স আসছে: Google Sheets", "msg": "আগামী সপ্তাহে ৫টা নতুন ভিডিও — Pro সদস্যরা আগে পাবেন।", "link": "courses.html", "banner": False, "ago": 180},
+       {"id": "NT-101", "title": "বিজয় দিবসের ছাড় — বার্ষিক Pro-তে ৳৫০০ কম", "msg": "Code BIJOY500 — ১৬ ডিসেম্বর পর্যন্ত।", "link": "plans.html", "banner": True, "ago": 30}]
+CP0 = [{"code": "NEW20", "type": "pct", "val": 20, "plan": "pro", "until": 0, "limit": 0, "on": True, "used": 46},
+       {"code": "BIJOY500", "type": "tk", "val": 500, "plan": "year", "until": "dec16", "limit": 200, "on": True, "used": 7},
+       {"code": "YEAR500", "type": "tk", "val": 500, "plan": "year", "until": 0, "limit": 0, "on": True, "used": 18},
+       {"code": "BACK20", "type": "pct", "val": 20, "plan": "all", "until": 0, "limit": 0, "on": True, "used": 12}]
+DATA_JS = "window.CG_DATA=" + json.dumps({"L": LJS, "C": CJS, "NEW": NEW_IDS, "PFX": PFX, "NT0": NT0, "CP0": CP0}, ensure_ascii=False) + ";"
 
 def page(fname, title, desc, body, js=""):
     return f'''<!doctype html>
@@ -444,6 +451,7 @@ PAGES["plans.html"] = ("Plan ও দাম", "ক্লাসঘরের plan �
   <fieldset class="pm"><legend>কীভাবে দিচ্ছেন</legend><label><input type="radio" name="pm" value="bKash" checked> <img src="img/pay-bkash.webp" alt="" width="60" height="27"> bKash</label><label><input type="radio" name="pm" value="Nagad"> <img src="img/pay-nagad.webp" alt="" width="60" height="27"> Nagad</label></fieldset>
   <p class="note">01XXX-XXXXXX নম্বরে Send Money করে Transaction ID দিন (demo)।</p>
   <div><label for="s-trx">Transaction ID</label><input class="inp" id="s-trx" required placeholder="যেমন 8N7A2KQ9" autocomplete="off"></div>
+  <div><label for="cp-in">Coupon code (থাকলে)</label><div class="cprow"><input class="inp" id="cp-in" placeholder="যেমন NEW20" autocomplete="off" autocapitalize="characters"><button class="btn btn-line" type="button" id="cp-go">প্রয়োগ</button></div><p class="cpr" id="cp-r" role="status"></p></div>
   <p class="err" id="s-err" hidden>নাম, ১১ অঙ্কের মোবাইল আর Transaction ID দিন।</p>
   <div class="hbtn"><button class="btn btn-acc" type="submit">জমা দিন</button><button class="btn btn-line" type="button" data-dclose>বাতিল</button></div></form>
   <div id="s-ok" hidden><h2>ধন্যবাদ! 🎉</h2><p>আপনার অনুরোধ নম্বর <b id="s-id"></b>। যাচাইয়ের পর Pro চালু হবে — demo-তে এখনই চালু করে দেওয়া হলো।</p><div class="hbtn"><a class="btn btn-acc" href="courses.html">ভিডিও দেখুন</a></div></div></dialog>''', "CG.plansPage();")
@@ -518,6 +526,7 @@ DICT = {k: v for k, v in json.loads(DP.read_text(encoding="utf-8")).items() if v
 for k, v in AUTO.items(): DICT.setdefault(k, v)
 BLOCKS = json.loads(BP.read_text(encoding="utf-8")) if BP.exists() else {}
 RX = [
+ [r"^✓ (\S+)% ছাড় — এখন দিতে হবে (.+)$", "✓ $1% off — you now pay $2"], [r"^✓ (\S+) ছাড় — এখন দিতে হবে (.+)$", "✓ $1 off — you now pay $2"],
   [r"^(.+) \| ক্লাসঘর \(Demo\)$", "$1 | Classghor (Demo)"],
   [r"^পর্ব (\S+)$", "Episode $1"], [r"^পর্ব (\S+)/(\S+)$", "Episode $1/$2"], [r"^পর্ব (\S+) · (.+)$", "Episode $1 · $2"],
   [r"^(\S+)টা ভিডিও$", "$1 videos"], [r"^(\S+)টা ebook$", "$1 ebooks"], [r"^(\S+) মিনিট$", "$1 min"],

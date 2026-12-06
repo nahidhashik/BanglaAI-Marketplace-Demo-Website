@@ -148,6 +148,7 @@
     const done = Object.entries(D.C).filter(([cid, c]) => c.n.every(i => (p[i] || {}).done));
     $("certs").innerHTML = done.length ? done.map(([cid, c]) => `<div class="certc" style="--cc:${c.color}"><span aria-hidden="true">🏅</span><b>${esc(c.t)}</b><button class="btn btn-acc btn-sm" type="button" data-cert="${cid}">Certificate দেখুন</button></div>`).join("") : `<p class="note">এখনও কোনো কোর্স পুরো শেষ হয়নি। একটা কোর্সের ৩টা ভিডিও শেষ করলে এখানে certificate আসবে।</p>`;
     document.addEventListener("click", e => { const b = e.target.closest("[data-cert]"); if (!b) return; const c = D.C[b.dataset.cert];
+      const sent = get("certSent", []); if (!sent.includes(b.dataset.cert)) { C.adminSave(D.PFX + "-admin:certs", { id: "CT-" + String(Date.now()).slice(-5), name: u ? u.name : "শিক্ষার্থী", phone: u ? u.phone : "", course: c.t }); put("certSent", sent.concat([b.dataset.cert])); }
       $("certbox").innerHTML = `<small>ক্লাসঘর · Certificate of completion (demo)</small><h2 id="cd-t">${esc(u ? u.name : "শিক্ষার্থী")}</h2><p>সফলভাবে শেষ করেছেন</p><b>${esc(c.t)}</b><p class="cdate">${new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })}</p>`;
       $("cdlg").showModal(); });
     $("cprint").addEventListener("click", () => window.print());
@@ -158,11 +159,24 @@
   // ---------- Plan ----------
   C.plansPage = function(){
     const d = $("sdlg"), PL = { pro: ["Pro মাসিক", 299], year: ["Pro বার্ষিক", 2490] }; let cur = "pro";
-    qa("[data-sub]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.sub; $("sd-t").textContent = PL[cur][0] + " নিন"; $("sd-p").textContent = PL[cur][0] + " — ৳" + bn(PL[cur][1].toLocaleString("en-US")); $("sform").hidden = false; $("s-ok").hidden = true; const u = C.user(); if (u) { $("s-name").value = u.name; $("s-phone").value = /^\d/.test(u.phone) ? u.phone : ""; } d.showModal(); $("s-name").focus(); }));
+    // coupon: admin-এর তালিকা থেকে যাচাই
+    let cpn = null; const tkf = v => "৳" + bn(Math.round(v).toLocaleString("en-US"));
+    const price = () => { const b = PL[cur][1]; if (!cpn) return b; return Math.max(0, Math.round(cpn.type === "pct" ? b * (1 - cpn.val / 100) : b - cpn.val)); };
+    const showP = () => { $("sd-p").innerHTML = PL[cur][0] + " — " + (cpn ? `<s>${tkf(PL[cur][1])}</s> <b>${tkf(price())}</b>` : tkf(PL[cur][1])); };
+    $("cp-go").addEventListener("click", () => { const code = $("cp-in").value.trim().toUpperCase(), r = $("cp-r"), L = C.aget(D.PFX + "-admin:coupons-live", null) || (D.CP0 || []).map(z => Object.assign({}, z, { until: z.until === "dec16" ? new Date(new Date().getFullYear(), 11, 16, 23, 59).getTime() : z.until })), x = L.find(z => z.code === code);
+      cpn = null; r.className = "cpr";
+      if (!code) r.textContent = "";
+      else if (!x || !x.on) { r.textContent = "এই code চালু নেই"; r.classList.add("bad"); }
+      else if (x.until && x.until < Date.now()) { r.textContent = "এই code-এর মেয়াদ শেষ"; r.classList.add("bad"); }
+      else if (x.limit && x.used >= x.limit) { r.textContent = "এই code-এর সীমা শেষ"; r.classList.add("bad"); }
+      else if (x.plan !== "all" && x.plan !== cur) { r.textContent = "এই code শুধু " + (x.plan === "pro" ? "Pro মাসিক" : "Pro বার্ষিক") + "-এ চলে"; r.classList.add("bad"); }
+      else { cpn = x; r.textContent = "✓ " + (x.type === "pct" ? bn(x.val) + "% ছাড়" : tkf(x.val) + " ছাড়") + " — এখন দিতে হবে " + tkf(price()); r.classList.add("good"); }
+      showP(); });
+    qa("[data-sub]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.sub; cpn = null; $("cp-in").value = ""; $("cp-r").textContent = ""; $("sd-t").textContent = PL[cur][0] + " নিন"; showP(); $("sform").hidden = false; $("s-ok").hidden = true; const u = C.user(); if (u) { $("s-name").value = u.name; $("s-phone").value = /^\d/.test(u.phone) ? u.phone : ""; } d.showModal(); $("s-name").focus(); }));
     $("sform").addEventListener("submit", e => { e.preventDefault(); const nm = $("s-name").value.trim(), ph = $("s-phone").value.replace(/\D/g, ""), trx = $("s-trx").value.trim();
       if (!nm || !/^01\d{9}$/.test(ph) || trx.length < 6) { $("s-err").hidden = false; return; } $("s-err").hidden = true;
       const id = "CG-" + String(Date.now()).slice(-5), m = (document.querySelector('[name="pm"]:checked') || {}).value || "bKash";
-      C.adminSave(D.PFX + "-admin:subs", { id, name: nm, phone: ph, plan: PL[cur][0], amount: PL[cur][1], method: m, trx });
+      C.adminSave(D.PFX + "-admin:subs", { id, name: nm, phone: ph, plan: PL[cur][0], list: PL[cur][1], amount: price(), coupon: cpn ? cpn.code : "—", method: m, trx });
       C.setPro(true); if (!C.user()) put("user", { name: nm, phone: ph });
       $("s-id").textContent = id; $("sform").hidden = true; $("s-ok").hidden = false; });
   };
