@@ -66,6 +66,7 @@
 | English + dark mode | সব ২৩টা page + ৭টা report tab, JS error ০ ✅ |
 | Responsive | ৭ width × ২৩ page + ৬ dialog: overflow ০ (৩২০-এ topbar ❌ → ঠিক; ১২৮০-এ WhatsApp card ❌ → ঠিক) ✅ |
 | Quality | Lighthouse: Performance ৮৫, Accessibility ১০০, Best Practices ৯৬ (ছবি এখনো নেই), SEO ১০০; contrast ০ ✅ |
+| ছবি (Gemini) | একটা ছবিতে ৩টা: দোকানের illustration (নকল checkerboard background → rembg cutout + hole fill), login ছবি (দেয়ালের package label ও সাইনবোর্ড blur), ১২টা পণ্য (4×3 grid কেটে ৪২০px webp, memory card-এর ভাঙা লেখা মুছে) — console error ০ ✅ |
 | User review | বাকি |
 
 ### 2026-12-06 — মজুদ responsive test
