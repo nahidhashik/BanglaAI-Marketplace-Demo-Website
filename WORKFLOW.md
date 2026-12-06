@@ -72,7 +72,7 @@ flowchart TD
       I --> I2[ThemeKit v2: themeify.py দিয়ে রঙ variable-এ,<br/>config — ৬ preset + নিজের রঙ + brand নাম,<br/>add_themekit.py — ribbon + আপনার brand সহ]
       I2 -.->|Business website হলে| I2b[src/build.py — একই header/footer-এ<br/>সব page; footer-এর প্রতিটা লিংক = আলাদা page]
       I2b -.-> I3
-      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে — রঙিলা, নকশিঘর: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN, search বাংলা/Banglish/English<br/>Video learning হলে — ক্লাসঘর: ভিডিও লাইব্রেরি, video + ebook + guideline upload → IndexedDB → website-এ live, subscription<br/>LMS: শেখার analytics, renewal + WhatsApp, নোটিশ → website banner, coupon → Plans page, certificate<br/>Software হলে — software ফোল্ডারে রাখা — মজুদ: একটা single-page app, login, role, FEFO batch, GRN, POS, transfer, count, PO, barcode, report<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
+      I2 -->|সব demo-তে বাধ্যতামূলক| I2c[build_admin.py — Admin panel admin.html<br/>অর্ডার/lead live + গ্রাহক<br/>Shop হলে স্টক v4: পণ্য যোগ, সাইজ, কাঁচামাল, চলাচল → website-এ live<br/>F-commerce হলে — রঙিলা, নকশিঘর: ঝুঁকিপূর্ণ গ্রাহক, manual অর্ডার, courier + CN, search বাংলা/Banglish/English<br/>Video learning হলে — ক্লাসঘর: ভিডিও লাইব্রেরি, video + ebook + guideline upload → IndexedDB → website-এ live, subscription<br/>LMS: শেখার analytics, renewal + WhatsApp, নোটিশ → website banner, coupon → Plans page, certificate<br/>Software হলে — software ফোল্ডারে রাখা — মজুদ: একটা single-page app, login, role, FEFO batch, GRN, POS, transfer, count, PO, barcode, report<br/>উদ্যোগ Business OS: POS billing, WhatsApp অর্ডার board, digital invoice ও বাকি, খরচ, আসল লাভ, Starter/Pro subscription<br/>পেমেন্ট + খরচ + লাভ-ক্ষতি + মাসিক/বাৎসরিক]
       I2c -.-> I3
       I2b -.->|E-commerce shop হলে| I2e[আগের shop-এর build.py কপি → data + home + style বদল<br/>shop · product · cart · wishlist · checkout + coupon<br/>order track · bespoke/custom form · localStorage → Admin অর্ডার + স্টক]
       I2e -.-> I2c
@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v4.7 | 2026-12-06 | **উদ্যোগ Business OS** — দ্বিতীয় software `software/udyog-business-os/`: মজুদের engine + `06-biz.js` (POS, WhatsApp board, invoice ও বাকি, খরচ, ক্রেতা, subscription, সাহায্য), start আলাদা `09-start.js`-এ; reference-এর maroon/amber রং। |
 | v4.6 | 2026-12-06 | **`software/` folder** — software project (inventory, POS, CRM…) আর root-এ না: dev-tools-এ `software/<নাম>/src`, main-এ `software/<নাম>/` → `demos.banglaai.io/software/<নাম>/`। `build-manifest.mjs` `software/`-ও scan করে (`folder: "software"`), পুরনো URL-এর জন্য `_redirects` 301। মজুদ সরানো হলো; responsive fix (phone-এ পণ্যের line card, dialog bar static, tablet grid)। |
 | v4.5 | 2026-12-06 | **মজুদ নতুন design** — vivid indigo/violet gradient, SVG icon set + `iconize()` (emoji → icon), dark mode, পণ্যের grid view, dashboard-এ donut/সেরা ৫/গুদাম ring; software demo-তে emoji icon না ব্যবহার করা |
 | v4.4 | 2026-12-06 | **Software demo ধরন** — মজুদ: website-এর বদলে single-page app (`src/js/*` → `build.py` → এক `index.html`), login + role, data localStorage, `t(bn,en)` দিয়ে দুই ভাষা, seed RNG দিয়ে ৯০ দিনের ইতিহাস |

@@ -51,6 +51,23 @@
 | Quality | Lighthouse: Performance ৯২, Accessibility ১০০, SEO ১০০; contrast ০ ✅ |
 | User review | **"perfect"** ✅ (responsive fix-এর পর) |
 
+### 2026-12-06 — উদ্যোগ Business OS (v1)
+
+| Test | Result |
+|---|---|
+| Seed | ৯০ দিন: ১,৬৭৬ বিক্রি, ৩৪৮ WhatsApp অর্ডার, ৪২৭ খরচ, ২৪৬ ক্রেতা; কোনো পণ্যের স্টক মাইনাস না; প্রতিটা ক্রেতার বাকি = invoice-এর বাকির যোগফল ✅ |
+| POS | ৩ পণ্য (একটা scan), ছাড়, নগদে ফেরত হিসাব, F9 → বিক্রি + receipt, স্টক কমে; নগদ ক্রেতায় বাকি বন্ধ; বিল hold/recall; পরিচিত ক্রেতায় বাকি বাড়ে ✅ |
+| Invoice ও বাকি | নতুন invoice (পাইকারি দাম ১৪% কম, শেষ তারিখ +১৫ দিন), টাকা আদায় ঠিক invoice-এ বসে ✅ |
+| WhatsApp | message paste → ২টা পণ্য + qty + ফোন + এলাকা; কনফার্ম → invoice + স্টক −২; প্যাক → কুরিয়ার → ডেলিভারি → পুরো টাকা আদায় + কুরিয়ার খরচ; বাতিলে স্টক ফেরে ✅ |
+| খরচ | মাসিক বিল এক click-এ, নতুন খরচ ✅ |
+| ক্রেতা | নতুন ক্রেতা, profile dialog ✅ |
+| Subscription | Advanced report Starter-এ blur → Pro upgrade → খুলে যায়, বিল ইতিহাসে ১টা ✅ |
+| Role | ক্যাশিয়ার report/খরচ খুলতে পারে না, লাভ দেখে না ✅ |
+| English + dark mode | সব ২৩টা page + ৭টা report tab, JS error ০ ✅ |
+| Responsive | ৭ width × ২৩ page + ৬ dialog: overflow ০ (৩২০-এ topbar ❌ → ঠিক; ১২৮০-এ WhatsApp card ❌ → ঠিক) ✅ |
+| Quality | Lighthouse: Performance ৮৫, Accessibility ১০০, Best Practices ৯৬ (ছবি এখনো নেই), SEO ১০০; contrast ০ ✅ |
+| User review | বাকি |
+
 ### 2026-12-06 — মজুদ responsive test
 
 ৭টা width (৩২০, ৩৭৫, ৩৯০, ৭৬৮, ১০২৪, ১২৮০, ১৪৪০px) × ১৮টা page + ৫টা dialog + stock card, Playwright দিয়ে।
