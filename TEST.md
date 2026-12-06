@@ -81,6 +81,19 @@
 | ❌ → ঠিক | POS card কেটে যাচ্ছিল (grid row container-এর উচ্চতায় চেপে গিয়েছিল) → `grid-auto-rows:max-content`; login-এ পুরনো `main` padding → `padding:0`; mobile login-এ glass card headline-এর ওপর → নিচে সরানো |
 | Flow test | ৩৭/৩৮ (বাকিটা test-এর হিসাব, software ঠিক), JS error ০ ✅ |
 | Responsive | ৭ width × ২৩ page — overflow ০ ✅ |
+| User: "color sense is very bad, make a colour by yourself" | নিজের palette — নিচে v3 |
+
+### 2026-12-06 — উদ্যোগ v3 — Emerald palette
+
+| Test | Result |
+|---|---|
+| Palette | Sidebar গাঢ় forest (#0B2A23), মূল রং emerald (#059669), সতর্কতা ও Pro শুধু amber (#F59E0B), background ঠান্ডা ধূসর-সাদা (#F4F7F6), card সাদা; maroon/cream/রংধনু বাদ ✅ |
+| KPI | সাদা card, বাঁয়ে রঙিন দাগ + হালকা icon chip (emerald, sky, violet, amber) ✅ |
+| Quick action | প্রথমটা (নতুন বিক্রি) গাঢ় emerald, বাকি ৫টা হালকা রঙের ✅ |
+| দোকানের ছবি | Awning-এর maroon → emerald (region mask দিয়ে hue বদল; টব, দরজা অক্ষত) ✅ |
+| সব page-এর KPI icon | আগে ৪ রঙের gradient → এখন এক রঙের হালকা chip ✅ |
+| Dark mode | search, date, seg, POS, WhatsApp কলাম — সাদা অংশ ঠিক ✅ |
+| Flow / responsive | ৩৭/৩৮ (বাকিটা test-এর হিসাব), overflow ০, JS error ০ ✅ |
 | User review | বাকি |
 
 ### 2026-12-06 — মজুদ responsive test
