@@ -680,3 +680,8 @@ html.dark .sbox,html.dark .psw,html.dark .drange{background:var(--card);border-c
 html.dark .seg{background:var(--line2)}html.dark .seg button[aria-pressed="true"]{background:var(--card)!important;color:var(--ink)!important}
 html.dark .col{background:var(--card)}html.dark .posr,html.dark .pt,html.dark .ptb,html.dark .ptim{background:var(--card)}
 html.dark .pms button,html.dark .pact .big,html.dark .rcv{background:var(--bg2)}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}.notes label{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:700;font-size:13px}.notes input{text-align:center}
+.sm2d{padding:6px 12px}.sm2d input{border:0;min-height:32px;background:none;padding:0 4px}
+.ptsr .chk{margin:0;font-size:13px;color:var(--ink)}
+.pmx label{flex-wrap:wrap}.pmx small{flex-basis:100%;margin-left:26px;font-size:12px}
+@media (max-width:720px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}

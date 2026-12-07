@@ -83,6 +83,22 @@
 | Responsive | ৭ width × ২৩ page — overflow ০ ✅ |
 | User: "color sense is very bad, make a colour by yourself" | নিজের palette — নিচে v3 |
 
+### 2026-12-07 — Feature review (দুটো software) + মজুদের নতুন রং
+
+| Test | Result |
+|---|---|
+| মজুদ রং | Navy sidebar, blue মূল রং (#2563EB), amber শুধু Pro/সতর্কতা, সাদা KPI card + রঙিন দাগ, hero হালকা নীল, favicon/logo নীল; dark mode-এ hero বোতামের লেখা ঠিক ✅ |
+| উদ্যোগ — দিন শেষ | নোট গুনে মোট, "মিলে গেছে / কম / বেশি", ব্যাংকে জমা, পরের দিনের শুরু; আগের ৭ দিনের demo ✅ |
+| উদ্যোগ — পয়েন্ট | POS-এ পয়েন্ট ব্যবহার → ছাড়, পয়েন্ট কাটে, receipt-এ আলাদা লাইন ✅ |
+| উদ্যোগ — Warranty | Invoice/ফোন দিয়ে খোঁজা, কত দিন বাকি, এখনই বদলে দেওয়া (স্টক −১) → supplier → সমাধান (স্টক ফেরত) ✅ |
+| উদ্যোগ — অফার | Starter-এ Pro lock, Pro-তে দল বেছে নামসহ WhatsApp তালিকা ✅ |
+| উদ্যোগ — কর্মী report | Report → বিক্রি বিশ্লেষণে "কে কত বিক্রি করেছেন" ✅ |
+| মজুদ — Supplier দাম তুলনা | ৩০% কেনা অন্য supplier থেকে (seed); stock card-এ শেষ দাম, গড়, সবচেয়ে কম, "সবচেয়ে সস্তা" + সাশ্রয়ের টিপ ✅ |
+| মজুদ — দাম আপডেট | Category/% /৳/margin, রাউন্ড, preview, ক্রয় দামের নিচে গেলে সতর্কতা, দামের ইতিহাস ✅ |
+| মজুদ — কম স্টক WhatsApp | ড্যাশবোর্ড ও পণ্য পাতা থেকে তালিকা পাঠানো ✅ |
+| Test | উদ্যোগ পুরনো ৩৮/৩৮ + নতুন ১৫/১৫; মজুদ পুরনো ২৮/৩০ (আগের ২টা test-এর নিজের) + নতুন ৭/৭; JS error ০; responsive overflow ০ ✅ |
+| User review | বাকি |
+
 ### 2026-12-06 — উদ্যোগ v3 — Emerald palette
 
 | Test | Result |
@@ -94,7 +110,7 @@
 | সব page-এর KPI icon | আগে ৪ রঙের gradient → এখন এক রঙের হালকা chip ✅ |
 | Dark mode | search, date, seg, POS, WhatsApp কলাম — সাদা অংশ ঠিক ✅ |
 | Flow / responsive | ৩৭/৩৮ (বাকিটা test-এর হিসাব), overflow ০, JS error ০ ✅ |
-| User review | বাকি |
+| User review | **"perfect"** ✅ (২০২৬-১২-০৭) |
 
 ### 2026-12-06 — মজুদ responsive test
 

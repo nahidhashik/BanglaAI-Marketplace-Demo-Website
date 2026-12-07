@@ -99,7 +99,7 @@ const overLimit = k => usage()[k] >= PLAN().lim[k];
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
 const WA_ST = ["new", "confirmed", "packed", "shipped", "delivered", "cancelled"];
 function seed() {
-  DB = { v: 1, seq: 0, products: [], batches: [], moves: [], sales: [], grns: [], pos: [], adjs: [], trfs: [], counts: [], rets: [], pays: [], activity: [], exps: [], wa: [], holds: [], tickets: [],
+  DB = { v: 1, seq: 0, products: [], batches: [], moves: [], sales: [], grns: [], pos: [], adjs: [], trfs: [], counts: [], rets: [], pays: [], activity: [], exps: [], wa: [], holds: [], tickets: [], closes: [], claims: [], campaigns: [],
     warehouses: CAT.warehouses.map(w => Object.assign({}, w)), cats: CAT.cats.map(c => Object.assign({}, c)), units: CAT.units.map(u => Object.assign({}, u)), expCats: CAT.expCats.map(c => Object.assign({}, c)),
     suppliers: CAT.suppliers.map(s => ({ id: s.id, bn: s.bn, en: s.en, phone: s.phone, lead: s.lead, due: 0 })),
     customers: CAT.customers.map(([id, bn, en, phone, type]) => ({ id, bn, en, phone, type, walk: type === "walk", due: 0, pts: 0, limit: type === "reseller" ? 80000 : type === "walk" ? 0 : 5000, addr: type === "reseller" ? t("ঢাকা (demo)", "Dhaka (demo)") : "", since: 0, last: 0 })),
@@ -189,6 +189,7 @@ function seed() {
   DB.customers.forEach(c => { if (c.due < 0.5) c.due = 0; });
   [["সুমাইয়া আক্তার", "WhatsApp অর্ডার কনফার্ম করেছেন", 0.08], ["তানভীর হাসান", "POS-এ বিক্রি করেছেন", 0.02], ["রফিক আহমেদ", "PO দিয়েছেন — সাউন্ডওয়েভ গ্যাজেট হোলসেল", 1]].forEach(([u, m, dd]) => DB.activity.push({ t: now() - dd * DAY, user: u, msg: m }));
   DB.activity.sort((a, b) => b.t - a.t);
+  if (typeof seedExtra === "function") seedExtra(R);
   return DB;
 }
 function waMsg(ls, area) { const it = ls.map(l => `${bnd(l.qty)}টা ${P(l.pid).bn}`).join(" আর "); return `আসসালামু আলাইকুম ভাই, ${it} লাগবে। ঠিকানা: ${area}। ক্যাশ অন ডেলিভারি দিবেন প্লিজ।`; }
