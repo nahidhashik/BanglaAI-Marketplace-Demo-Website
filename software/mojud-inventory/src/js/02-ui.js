@@ -60,7 +60,7 @@ const NAV = [
   ["সেটআপ|Setup", [["setup", "🏬", "গুদাম ও category", "Warehouses & categories"], ["settings", "⚙️", "Settings", "Settings"], ["activity", "🕘", "Activity log", "Activity log"]]]
 ];
 const PERM = { adjust: "adjust", count: "count", po: "po", reports: "reports", settings: "settings", activity: "activity" };
-const NAVC = ["#A78BFA", "#34D399", "#60A5FA", "#FBBF24", "#F472B6"];
+const NAVC = ["#C7D2E5", "#C7D2E5", "#C7D2E5", "#C7D2E5", "#C7D2E5"];
 function shell() {
   const al = alerts(), lowN = lowList().length, dark = THEME() === "dark";
   $("#app").innerHTML = `<a class="skip" href="#main">${t("মূল অংশে যান", "Skip to content")}</a>
@@ -99,7 +99,7 @@ function login() {
   const v = Math.round(totalVal()), low = lowList().length;
   $("#app").innerHTML = `<main class="login"><section class="lh"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="blob b1"></div><div class="blob b2"></div>
     <div class="lht"><span class="chip">${I("spark", 14)} ${t("বাংলায় Stock & Inventory software", "Stock & inventory software in Bangla")}</span><h1>${t("স্টকের হিসাব,", "Your stock,")} <span class="grad">${t("এখন হাতের মুঠোয়", "fully under control")}</span></h1><p>${t("পণ্য, গুদাম, batch-মেয়াদ, ক্রয়-বিক্রি, ফেরত আর report — এক জায়গায়। স্টক শেষ হওয়ার বা মেয়াদ পেরোনোর আগেই সতর্ক করে।", "Products, warehouses, batches and expiry, buying, selling, returns and reports — with alerts before you run out.")}</p>
-    <div class="floats"><div class="fl f1"><span class="fi" style="--c:#7C3AED">${I("coins", 18)}</span><span><small>${t("স্টকের মূল্য", "Stock value")}</small><b>${TK(v)}</b></span></div><div class="fl f2"><span class="fi" style="--c:#E11D48">${I("alert", 18)}</span><span><small>${t("কম স্টক", "Low stock")}</small><b>${N(low)} ${t("টা পণ্য", "items")}</b></span></div><div class="fl f3"><span class="fi" style="--c:#059669">${I("check", 18)}</span><span><small>FEFO</small><b>${t("আগে মেয়াদ, আগে বিক্রি", "Earliest expiry first")}</b></span></div></div>
+    <div class="floats"><div class="fl f1"><span class="fi" style="--c:#2563EB">${I("coins", 18)}</span><span><small>${t("স্টকের মূল্য", "Stock value")}</small><b>${TK(v)}</b></span></div><div class="fl f2"><span class="fi" style="--c:#E11D48">${I("alert", 18)}</span><span><small>${t("কম স্টক", "Low stock")}</small><b>${N(low)} ${t("টা পণ্য", "items")}</b></span></div><div class="fl f3"><span class="fi" style="--c:#059669">${I("check", 18)}</span><span><small>FEFO</small><b>${t("আগে মেয়াদ, আগে বিক্রি", "Earliest expiry first")}</b></span></div></div>
     <ul class="feat"><li>${I("building", 16)} ${t("একাধিক গুদাম ও শাখা", "Multiple warehouses")}</li><li>${I("barcode", 16)} ${t("Barcode ও POS", "Barcode & POS")}</li><li>${I("chart", 16)} ${t("ABC, dead stock, লাভ", "ABC, dead stock, profit")}</li></ul></div></section>
     <section class="lf"><form id="lform" class="card"><div class="brand dark"><span class="mk" aria-hidden="true">${I("box", 24)}</span><span><b>${t("মজুদ", "Mojud")}</b><small>Stock Manager</small></span></div><h2>${t("আবার স্বাগতম 👋", "Welcome back 👋")}</h2><p class="muted">${t("Demo — যেকোনো user বেছে ঢুকুন, password লাগবে না।", "Demo — pick any user, no password needed.")}</p>
     <label for="lu">${t("কে ঢুকছেন", "Who is logging in")}</label>${sel("lu", DB.users.map(u => [u.id, uname(u) + " — " + t(...ROLES[u.role])]), "u1")}

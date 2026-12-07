@@ -11,7 +11,7 @@ html = f'''<!doctype html>
 <title>মজুদ — Stock & Inventory Manager (Demo)</title>
 <meta name="description" content="মজুদ — পণ্য, গুদাম, batch-মেয়াদ, ক্রয়-বিক্রি, transfer, physical count, purchase order, barcode আর report — এক জায়গায় stock ও inventory management software (demo)।">
 <meta property="og:title" content="মজুদ — Stock & Inventory Manager (Demo)"><meta property="og:description" content="Stock in/out, FEFO batch ও মেয়াদ, একাধিক গুদাম, PO, barcode, ABC report — বাংলা/English।"><meta property="og:image" content="og.jpg"><meta property="og:type" content="website">
-<meta name="theme-color" content="#4A2410">
+<meta name="theme-color" content="#0B1530">
 <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">

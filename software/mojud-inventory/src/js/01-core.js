@@ -51,13 +51,13 @@ function take(pid, wh, qty) {
 const partsCost = parts => DB.settings.costing === "avg" ? null : parts.reduce((a, x) => a + x.qty * x.cost, 0);
 function mv(o) { DB.moves.push(Object.assign({ id: uid("M"), t: now(), user: S.user ? S.user.name : "System" }, o)); }
 function act(msg, ts) { DB.activity.unshift({ t: ts || now(), user: S.user ? S.user.name : "System", msg }); if (DB.activity.length > 400) DB.activity.length = 400; }
-const MT = { in: ["Stock In", "Stock in", "#15803D"], out: ["বিক্রি", "Sale", "#B91C1C"], adj: ["Adjustment", "Adjustment", "#B45309"], tin: ["Transfer আসা", "Transfer in", "#1D4ED8"], tout: ["Transfer যাওয়া", "Transfer out", "#6D28D9"], rin: ["বিক্রি ফেরত", "Sales return", "#0E7490"], rout: ["ক্রয় ফেরত", "Purchase return", "#9D174D"], count: ["Count ঠিক করা", "Count fix", "#4B5563"], open: ["শুরুর স্টক", "Opening", "#374151"] };
+const MT = { in: ["Stock In", "Stock in", "#15803D"], out: ["বিক্রি", "Sale", "#B91C1C"], adj: ["Adjustment", "Adjustment", "#B45309"], tin: ["Transfer আসা", "Transfer in", "#1D4ED8"], tout: ["Transfer যাওয়া", "Transfer out", "#1D4ED8"], rin: ["বিক্রি ফেরত", "Sales return", "#0E7490"], rout: ["ক্রয় ফেরত", "Purchase return", "#9D174D"], count: ["Count ঠিক করা", "Count fix", "#4B5563"], open: ["শুরুর স্টক", "Opening", "#374151"] };
 const mtl = k => { const x = MT[k] || [k, k, "#666"]; return `<span class="pill" style="--c:${x[2]}">${t(x[0], x[1])}</span>`; };
 
 // ---------- 90 দিনের demo ইতিহাস ----------
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
 function seed() {
-  DB = { v: 1, seq: 0, products: [], batches: [], moves: [], sales: [], grns: [], pos: [], adjs: [], trfs: [], counts: [], rets: [], pays: [], activity: [],
+  DB = { v: 1, seq: 0, products: [], batches: [], moves: [], sales: [], grns: [], pos: [], adjs: [], trfs: [], counts: [], rets: [], pays: [], activity: [], priceLog: [],
     warehouses: CAT.warehouses.map(w => Object.assign({}, w)), cats: CAT.cats.map(c => Object.assign({}, c)), units: CAT.units.map(u => Object.assign({}, u)),
     suppliers: CAT.suppliers.map(s => ({ id: s.id, bn: s.bn, en: s.en, phone: s.phone, lead: s.lead, due: 0 })), customers: CAT.customers.map(c => ({ id: c.id, bn: c.bn, en: c.en, phone: c.phone, walk: !!c.walk, due: 0, limit: c.walk ? 0 : 50000 })),
     users: [{ id: "u1", name: "রফিক আহমেদ", nameEn: "Rafiq Ahmed", role: "admin", phone: "01700000001" }, { id: "u2", name: "নাসরিন সুলতানা", nameEn: "Nasrin Sultana", role: "manager", phone: "01700000002" }, { id: "u3", name: "জুয়েল মিয়া", nameEn: "Jewel Mia", role: "staff", phone: "01700000003" }],
@@ -93,7 +93,7 @@ function seed() {
     if (wk === 6) { const cur = T0 + d * DAY; DB.batches.filter(b => b.exp && b.exp < cur).forEach(b => { const id = no("ADJ"), q = b.qty; DB.batches = DB.batches.filter(x => x !== b); mv({ t: cur + 18 * 36e5, type: "adj", pid: b.pid, wh: b.wh, qty: -q, cost: b.cost, ref: id, note: "expired", user: "নাসরিন সুলতানা" }); DB.adjs.push({ id, t: cur + 18 * 36e5, wh: b.wh, pid: b.pid, qty: -q, why: "expired", value: q * b.cost, note: "মেয়াদ শেষ batch সরানো", user: "নাসরিন সুলতানা" }); }); }
     // কেনাকাটা (কম হলে)
     const bySup = {};
-    DB.products.forEach(p => { const tot = stock(p.id), sk = starve.includes(p.id) && d > 68; if (!sk && tot < p.reorder * 3.2 && (!lastBuy[p.id] || d - lastBuy[p.id] > 4)) { (bySup[p.sup] = bySup[p.sup] || []).push({ pid: p.id, qty: Math.round(p.reorder * (3 + R() * 2)), cost: Math.round(p.cost * (0.96 + R() * 0.08)) }); lastBuy[p.id] = d; } });
+    DB.products.forEach(p => { const tot = stock(p.id), sk = starve.includes(p.id) && d > 68; if (!sk && tot < p.reorder * 3.2 && (!lastBuy[p.id] || d - lastBuy[p.id] > 4)) { const alt = DB.suppliers.filter(x => x.id !== p.sup), sid = R() < 0.3 && alt.length ? alt[Math.floor(R() * alt.length)].id : p.sup; (bySup[sid] = bySup[sid] || []).push({ pid: p.id, qty: Math.round(p.reorder * (3 + R() * 2)), cost: Math.round(p.cost * (sid === p.sup ? 0.96 + R() * 0.08 : 0.92 + R() * 0.16)) }); lastBuy[p.id] = d; } });
     Object.keys(bySup).forEach(s => { const ts = Math.min(hr(d, 7), now() - 36e5), id = no("GRN"), lines = bySup[s]; let tot = 0;
       lines.forEach(l => { const p = P(l.pid); let e = exp(p, ts); if (["MLK-1L", "EGG-30", "BTR-200"].includes(p.sku) && d > 80) e = now() + (4 + Math.floor(R() * 10)) * DAY; addBatch(l.pid, "W1", l.qty, l.cost, e, id, ts); l.exp = e; tot += l.qty * l.cost; mv({ t: ts, type: "in", pid: l.pid, wh: "W1", qty: l.qty, cost: l.cost, ref: id, user: "রফিক আহমেদ" }); });
       const paid = R() < 0.6 ? tot : Math.round(tot * 0.5 / 100) * 100; DB.grns.push({ id, t: ts, sup: s, wh: "W1", lines, total: tot, paid, inv: "SI-" + (4000 + cnt.GRN), user: "রফিক আহমেদ" }); SUP(s).due += tot - paid; });
@@ -112,6 +112,7 @@ function seed() {
   DB.counts.push({ id: "CNT-0001", t: now() - 9 * DAY, wh: "W2", cat: "", status: "done", lines: [], diffVal: -1840, items: 40, diffN: 3, user: "নাসরিন সুলতানা" });
   DB.seqDoc = cnt; DB.moves.sort((a, b) => a.t - b.t); DB.sales.sort((a, b) => a.t - b.t); DB.adjs.sort((a, b) => a.t - b.t);
   [["নাসরিন সুলতানা", "W1 → শোরুম transfer করেছেন", 0.3], ["জুয়েল মিয়া", "বিক্রি করেছেন — Invoice", 0.1], ["রফিক আহমেদ", "PO তৈরি করেছেন (আলম রাইস মিল)", 2]].forEach(([u, m, dd]) => DB.activity.push({ t: now() - dd * DAY, user: u, msg: m }));
+  [["OIL-1L", 0.94, 40, "সয়াবিন তেলের দাম বেড়েছে"], ["OIL-5L", 0.95, 40, "সয়াবিন তেলের দাম বেড়েছে"], ["SUG-1K", 1.05, 22, "চিনির পাইকারি দাম কমেছে"], ["DAL-MUG", 0.96, 9, "Supplier দাম বাড়িয়েছে"]].forEach(([sku, f, dd, why]) => { const p = DB.products.find(x => x.sku === sku); if (p) DB.priceLog.push({ t: now() - dd * DAY, pid: p.id, old: Math.round(p.price * f / 5) * 5, nw: p.price, why, user: "রফিক আহমেদ" }); });
   DB.activity.sort((a, b) => b.t - a.t);
   return DB;
 }

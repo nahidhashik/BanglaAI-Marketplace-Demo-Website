@@ -62,7 +62,7 @@ function alerts() {
 const NAV = [["dash", "🏠", "ড্যাশবোর্ড", "Dashboard"], ["sale", "🛒", "বিক্রি", "Sales"], ["in", "🛍️", "কেনাকাটা", "Purchases"], ["products", "📦", "ইনভেন্টরি", "Inventory"], ["customers", "👥", "ক্রেতা", "Customers"], ["invoices", "🧾", "Invoice ও বাকি", "Invoices & dues"], ["expenses", "💸", "খরচ", "Expenses"], ["reports", "📊", "Report ও লাভ", "Reports & profit"], ["pos", "🖥️", "POS", "POS"], ["wa", "💬", "WhatsApp অর্ডার", "WhatsApp orders"]];
 const NAV2 = [["settings", "⚙️", "Settings", "Settings"], ["help", "❓", "সাহায্য ও Support", "Help & support"]];
 const SUB = {
-  sale: [["sale", "বিক্রির তালিকা", "All sales"], ["returns", "ফেরত", "Returns"]],
+  sale: [["sale", "বিক্রির তালিকা", "All sales"], ["close", "দিন শেষের হিসাব", "Day close"], ["warranty", "Warranty", "Warranty"], ["returns", "ফেরত", "Returns"]],
   in: [["in", "মাল কেনা", "Purchases"], ["suppliers", "Supplier", "Suppliers"], ["po", "Purchase order", "Purchase orders"]],
   products: [["products", "পণ্য ও স্টক", "Products & stock"], ["adjust", "Adjustment", "Adjustments"], ["transfer", "Transfer", "Transfers"], ["count", "Stock count", "Stock count"], ["moves", "Movement খাতা", "Movement ledger"], ["barcode", "Barcode", "Barcode labels"], ["setup", "Category", "Categories"]],
   settings: [["settings", "Settings", "Settings"], ["plans", "Subscription", "Subscription"], ["activity", "Activity log", "Activity log"]]
