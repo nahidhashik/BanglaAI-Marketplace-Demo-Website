@@ -771,6 +771,15 @@ html.dark .pms button,html.dark .pact .big,html.dark .rcv{background:var(--bg2)}
 @media (max-width:980px){.g2b{grid-template-columns:minmax(0,1fr)}}
 .ib.sm{min-width:32px;min-height:32px}.orgm button{min-width:32px;min-height:32px;display:inline-grid;place-items:center}.drange input{min-height:30px}
 .etop .ra,.dbar,.sl .ra{flex-wrap:wrap}.ech{min-width:0}
+/* login: navy + blue (green leftover বাদ), ছবিতে মুখ ঢাকা যাবে না */
+.lgt{background:radial-gradient(500px 260px at 90% 0,rgba(59,130,246,.35),transparent 70%),linear-gradient(160deg,#16306B,#0B1530)}.lgt p{color:#BFD3F5}
+.lgp::after{background:linear-gradient(180deg,rgba(11,21,48,.55),transparent 28%,transparent 62%,rgba(8,16,36,.88))}
+.lgp img{object-position:50% 60%}.lgf .soc a{background:#1E3A8A}
+.lgs{top:auto;bottom:96px;right:4%;width:min(230px,36%);gap:10px}.lgs>div{padding:10px 14px}
+@media (max-width:900px){.lgs{display:none}.lgp{min-height:440px}.lgp img{object-position:50% 45%}}
+.lgs{top:18px;bottom:auto;left:4%;right:4%;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lgs>div{padding:9px 12px}.lgs b{font-size:clamp(16px,1.5vw,21px)}.lgs small{font-size:12px}
+@media (max-width:900px){.lgs{display:none}}
+.lgs b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1059,7 +1068,7 @@ function rerender() { const sy = scrollY; shell(); route(); scrollTo(0, sy); }
 // ---------- login ----------
 function login() { const T = day0(now()), rows = attDay(T), pres = rows.filter(r => r[3] !== 2 && r[3] !== 3).length;
   $("#app").innerHTML = `<main class="lg2"><section class="lgl"><div class="lgt"><h1>${t("কর্মী, হাজিরা, ছুটি আর বেতন — এক জায়গায়", "People, attendance, leave and payroll — in one place")}</h1><p>${t("বাংলাদেশের অফিসের জন্য বানানো HR software: বাংলাদেশি বেতন কাঠামো, ঈদ বোনাস, PF, ছুটির নিয়ম আর কর্মীর নিজের portal।", "HR software made for Bangladeshi offices: local salary structure, festival bonus, PF, leave rules and an employee self-service portal.")}</p></div>
-    <div class="lgp"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="lgs"><div><span><small>${t("মোট কর্মী", "Employees")}</small><b>${N(actives().length)}</b></span>${I("users", 26)}</div><div><span><small>${t("আজ উপস্থিত", "Present today")}</small><b>${N(pres)}</b></span>${I("clock", 26)}</div><div><span><small>${t("বেতন", "Payroll")}</small><b>${t("এক click-এ", "One click")}</b></span>${I("cash", 26)}</div></div>
+    <div class="lgp"><img src="img/login.webp" alt="" onerror="this.remove()"><div class="lgs"><div><span><small>${t("মোট কর্মী", "Employees")}</small><b>${N(actives().length)}</b></span>${I("users", 26)}</div><div><span><small>${t("আজ উপস্থিত", "Present today")}</small><b>${N(pres)}</b></span>${I("clock", 26)}</div><div><span><small>${t("বেতন", "Payroll")}</small><b>${t("১ click", "1 click")}</b></span>${I("cash", 26)}</div></div>
     <ul class="lgc"><li>${t("হাজিরা", "Attendance")}</li><li>${t("ছুটি", "Leave")}</li><li>${t("বেতন ও payslip", "Payroll & payslips")}</li><li>${t("নিয়োগ", "Recruitment")}</li><li>${t("পারফরম্যান্স", "Performance")}</li></ul></div></section>
     <section class="lgr"><div class="lgw"><form id="lform" class="lgcard"><div class="lgb"><span aria-hidden="true">${LOGO}</span><b>${t("কর্মী", "Kormi")}</b></div><h2>${t("আবার স্বাগতম 👋", "Welcome back 👋")}</h2><p class="muted sm">${t("Demo — যেকোনো role বেছে ঢুকুন", "Demo — pick any role to enter")}</p>
     <label for="lu" class="sr-only">${t("কে ঢুকছেন", "Who is logging in")}</label>${sel("lu", DB.users.map(u => [u.id, uname(u) + " — " + t(...ROLES[u.role])]), "u1")}
