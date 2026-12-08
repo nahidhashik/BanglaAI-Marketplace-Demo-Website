@@ -71,8 +71,9 @@ function calcPay(e, mon) { const m0 = fromIso(mon + "-01") - 12 * 36e5, m1 = mon
   const unpaid = DB.leaves.filter(l => l.emp === e.id && l.type === "UL" && l.status === "approved").reduce((a, l) => { let n = 0; for (let d = fromIso(l.from); d <= fromIso(l.to); d += DAY) if (d >= m0 && d < m1 && workday(d)) n++; return a + n; }, 0);
   const perDay = g / 30, lateDays = Math.floor(late / DB.settings.lateRule), absentDed = Math.round((absent + unpaid) * perDay), lateDed = Math.round(lateDays * perDay), otPay = e.ot ? Math.round(ot / 60 * sp.basic / 208 * DB.settings.otRate) : 0;
   const ln = DB.loans.find(x => x.emp === e.id && x.status === "active"), loan = ln ? Math.min(ln.inst, ln.amount - ln.paid) : 0, pf = e.type === "permanent" ? Math.round(sp.basic * DB.settings.pf / 100) : 0, tax = taxM(g);
-  const earn = g + otPay, ded = absentDed + lateDed + pf + tax + loan;
-  return { emp: e.id, gross: g, basic: sp.basic, hra: sp.hra, med: sp.med, conv: sp.conv, ot: otPay, otH: Math.round(ot / 6) / 10, bonus: 0, absent: absent + unpaid, late, absentDed, lateDed, pf, tax, loan, net: Math.round(earn - ded), dept: e.dept, bank: e.bank };
+  const claims = (DB.claims || []).filter(c => c.emp === e.id && c.status === "approved" && !c.run), claim = claims.reduce((a, c) => a + c.amt, 0);
+  const earn = g + otPay + claim, ded = absentDed + lateDed + pf + tax + loan;
+  return { emp: e.id, gross: g, basic: sp.basic, hra: sp.hra, med: sp.med, conv: sp.conv, ot: otPay, otH: Math.round(ot / 6) / 10, bonus: 0, claim, claimIds: claims.map(c => c.id), absent: absent + unpaid, late, absentDed, lateDed, pf, tax, loan, net: Math.round(earn - ded), dept: e.dept, bank: e.bank };
 }
 const runTot = r => r.lines.reduce((a, l) => a + l.net, 0);
 const monName = mon => dstr(fromIso(mon + "-01"), { month: "long", year: "numeric" });
@@ -86,7 +87,7 @@ function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let
 // ---------- ৬০ দিনের demo ইতিহাস ----------
 function seed() {
   const R = rng(20261208), pick = a => a[Math.floor(R() * a.length)], T = day0(now());
-  DB = { v: 1, seq: 0, emps: [], att: {}, leaves: [], runs: [], loans: [], reviews: [], jobs: [], cands: [], onb: [], exits: [], assets: [], notices: [], activity: [], letters: [], seqDoc: {},
+  DB = { v: 2, seq: 0, emps: [], att: {}, leaves: [], runs: [], loans: [], reviews: [], jobs: [], cands: [], onb: [], exits: [], assets: [], notices: [], activity: [], letters: [], seqDoc: {},
     depts: CAT.depts.map(([id, bn, en, c, desig]) => ({ id, bn, en, c, desig, head: "" })),
     leaveTypes: CAT.leaveTypes.map(([id, bn, en, days, c, paid]) => ({ id, bn, en, days, c, paid })),
     holidays: CAT.holidays.map(([d, bn, en]) => ({ d, bn, en })),
@@ -163,5 +164,6 @@ function seed() {
   const hrm = E(D("HR").head), hre = DB.emps.find(e => e.dept === "HR" && e.id !== hrm.id && e.status !== "left"), engm = E(D("ENG").head), emp = DB.emps.find(e => e.dept === "ENG" && e.mgr === engm.id && e.status === "active" && e.type === "permanent");
   DB.users = [["u1", hrm, "admin"], ["u2", hre, "hr"], ["u3", engm, "mgr"], ["u4", emp, "emp"]].map(([id, e, role]) => ({ id, emp: e.id, name: e.bn, nameEn: e.en, role }));
   [[0.1, hre, "৩টা ছুটির আবেদন অনুমোদন করেছেন"], [0.4, hrm, "নভেম্বরের বেতন পরিশোধ করেছেন"], [1.2, hre, "নতুন কর্মীর onboarding শুরু"]].forEach(([dd, e, m]) => DB.activity.push({ t: now() - dd * DAY, user: e.bn, msg: m }));
+  seedRemote();
   return DB;
 }

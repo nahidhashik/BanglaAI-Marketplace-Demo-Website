@@ -768,3 +768,14 @@ html.dark .pms button,html.dark .pact .big,html.dark .rcv{background:var(--bg2)}
 .lgs{top:18px;bottom:auto;left:4%;right:4%;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lgs>div{padding:9px 12px}.lgs b{font-size:clamp(16px,1.5vw,21px)}.lgs small{font-size:12px}
 @media (max-width:900px){.lgs{display:none}}
 .lgs b{white-space:nowrap}
+/* remote / WFH */
+.pb2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rsteps{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:12px}.rsteps li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.rsteps li.ok{border-color:#86EFAC;background:color-mix(in srgb,#059669 6%,var(--card))}
+.selbox{position:relative;display:flex;justify-content:center;align-items:center;min-height:110px;background:var(--bg2);border-radius:12px;overflow:hidden}.selbox video,.selbox canvas{width:240px;max-width:100%;border-radius:10px}.selbox #rsph{display:flex;flex-direction:column;align-items:center;gap:6px}.selok{font-style:normal;font-weight:700;color:#059669;font-size:13px}
+.rst{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.rst span{padding:6px 10px;border-radius:10px;background:var(--bg2);font-size:13.5px;font-weight:600}
+.ping{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#FFFBEB;border:1px solid #FDE68A;margin-bottom:10px}html.dark .ping{background:#33270f;border-color:#6b5420}.ping .btn{align-self:flex-start}
+.pdots{display:inline-flex;gap:4px}.pdots i{width:10px;height:10px;border-radius:50%;display:block}.pdots .y{background:#059669}.pdots .n{background:#E11D48}
+.rmap{width:100%;height:auto;display:block}.mbg{fill:#EEF3FA}html.dark .mbg{fill:#141d33}.mriv{fill:none;stroke:#BFDBFE;stroke-width:14;stroke-linecap:round}html.dark .mriv{stroke:#1e3a6a}.mrd{stroke:#fff;stroke-width:5}html.dark .mrd{stroke:#25304a}.mpl{font-size:11.5px;fill:#64748B;font-weight:600}.mpin{cursor:pointer}.mpin:hover circle,.mpin:focus circle{stroke:#0B1530}
+.rpol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rpol>div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px}.rpol b{font-weight:600}
+.rtl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.rtl li{display:grid;grid-template-columns:70px 24px 1fr;gap:6px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.rrow{display:grid;grid-template-columns:1fr 170px 80px;gap:8px;margin-bottom:8px}
+@media (max-width:720px){.rpol{grid-template-columns:1fr}.rrow{grid-template-columns:1fr 1fr}.rrow input:first-child{grid-column:1/-1}.pb2{grid-template-columns:1fr}}

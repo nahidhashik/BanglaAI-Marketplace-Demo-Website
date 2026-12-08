@@ -41,13 +41,13 @@ const NAV = [["dash", "🏠", "ড্যাশবোর্ড", "Dashboard", ""]
 const NAV2 = [["settings", "⚙️", "Settings", "Settings", "settings"]];
 const SUB = {
   emps: [["emps", "কর্মী তালিকা", "Employees"], ["org", "Org chart", "Org chart"], ["depts", "বিভাগ ও পদ", "Departments"], ["onboard", "যোগদান ও বিদায়", "Joining & exits"], ["assets", "অফিসের জিনিস", "Assets"], ["letters", "চিঠি ও কাগজপত্র", "Letters & documents"]],
-  att: [["att", "আজকের হাজিরা", "Today"], ["register", "মাসিক রেজিস্টার", "Monthly register"]],
+  att: [["att", "আজকের হাজিরা", "Today"], ["register", "মাসিক রেজিস্টার", "Monthly register"], ["remote", "বাসা থেকে কাজ", "Remote work"]],
   leave: [["leave", "ছুটির আবেদন", "Leave requests"], ["balance", "ছুটির ব্যালান্স", "Balances"], ["holidays", "ছুটির ক্যালেন্ডার", "Holiday calendar"]],
-  pay: [["pay", "বেতন", "Payroll runs"], ["structure", "বেতন কাঠামো", "Salary structure"], ["loans", "ঋণ ও অগ্রিম", "Loans & advances"]],
+  pay: [["pay", "বেতন", "Payroll runs"], ["structure", "বেতন কাঠামো", "Salary structure"], ["loans", "ঋণ ও অগ্রিম", "Loans & advances"], ["claims", "খরচ ফেরত", "Expense claims"]],
   settings: [["settings", "Settings", "Settings"], ["activity", "Activity log", "Activity log"]]
 };
 const PARENT = {}; Object.keys(SUB).forEach(k => SUB[k].forEach(s => PARENT[s[0]] = k));
-const PERM = { emps: "emps", org: "emps", depts: "emps", onboard: "emps", assets: "assets", letters: "letters", att: "att", register: "att", leave: "leave", balance: "leave", pay: "pay", structure: "pay", loans: "pay", perf: "perf", rec: "rec", reports: "reports", settings: "settings", activity: "settings" };
+const PERM = { emps: "emps", org: "emps", depts: "emps", onboard: "emps", assets: "assets", letters: "letters", att: "att", register: "att", remote: "att", claims: "pay", leave: "leave", balance: "leave", pay: "pay", structure: "pay", loans: "pay", perf: "perf", rec: "rec", reports: "reports", settings: "settings", activity: "settings" };
 const allowed = v => !PERM[v] || can(PERM[v]);
 function subnav() { const g = PARENT[S.view]; if (!g) return ""; const it = SUB[g].filter(i => allowed(i[0])); if (it.length < 2) return ""; return `<nav class="subnav" aria-label="${t("এই অংশের পাতা", "Section pages")}">${it.map(i => `<a href="#${i[0]}"${S.view === i[0] ? ' aria-current="page"' : ""}>${t(i[1], i[2])}</a>`).join("")}</nav>`; }
 function navLink(i) { const k = i[0], b = k === "leave" && can("approve") ? pendingLeaves().length : k === "rec" ? DB.cands.filter(c => c.stage === "applied").length : 0;
