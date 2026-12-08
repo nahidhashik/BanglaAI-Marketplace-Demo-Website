@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v4.10 | 2026-12-08 | কর্মী HR-এ **বাসা থেকে কাজ ট্র্যাকিং** (WFH আবেদন, GPS দূরত্ব, selfie, presence check, দিনের report, মানচিত্র মনিটর) আর **খরচ ফেরত** (বেতনের সাথে) — `07-remote.js`, DB v2। |
 | v4.9 | 2026-12-08 | **কর্মী HR** — তৃতীয় software `software/kormi-hr/`: উদ্যোগের engine + HR module (হাজিরা, ছুটি, বাংলাদেশি payroll, নিয়োগ, রিভিউ, onboarding/exit, চিঠি, রিপোর্ট, self-service portal)। Test diagram-এ নতুন ধাপ: software হলে Playwright flow test (সব role × সব page)। |
 | v4.8 | 2026-12-07 | **রঙের নিয়ম** (উদ্যোগ-এ user "perfect"): এক মূল রং + এক accent (amber, শুধু Pro/সতর্কতা) + শান্ত background + সাদা card; এক জায়গায় একটাই solid বোতাম। মজুদ → navy + blue। **Feature review:** উদ্যোগ-এ দিন শেষের ক্যাশ, warranty, পয়েন্ট ব্যবহার, অফার (Pro), কর্মীভিত্তিক বিক্রি; মজুদ-এ supplier দাম তুলনা, একসাথে দাম আপডেট, কম স্টক WhatsApp-এ। |
 | v4.7 | 2026-12-06 | **উদ্যোগ Business OS** — দ্বিতীয় software `software/udyog-business-os/`: মজুদের engine + `06-biz.js` (POS, WhatsApp board, invoice ও বাকি, খরচ, ক্রেতা, subscription, সাহায্য), start আলাদা `09-start.js`-এ; reference-এর maroon/amber রং। |

@@ -69,7 +69,7 @@ const OVERRIDES = {
     features: ['৩ গুদাম, FEFO batch ও মেয়াদ', 'POS বিক্রি, GRN, transfer, count', 'PO + নিজে থেকে reorder পরামর্শ', 'ABC, dead stock, turnover, লাভ report'] },
   'kormi-hr':  { type: 'business', title: 'কর্মী — HR Management Software', icon: '👥', old_price: 60000,
     description: 'অফিসের পুরো HR এক software-এ — কর্মীর profile, হাজিরা ও দেরি, ছুটি অনুমোদন, বাংলাদেশি বেতন (PF, আয়কর) ও payslip, নিয়োগ, রিভিউ, চিঠি আর রিপোর্ট।',
-    features: ['হাজিরা, দেরি, OT + মাসিক রেজিস্টার', 'ছুটি আবেদন → অনুমোদন → ব্যালান্স', 'বেতন, PF, আয়কর, payslip, ব্যাংক CSV', 'নিয়োগ, রিভিউ, চিঠি, কর্মীর portal'] },
+    features: ['হাজিরা, দেরি, OT + মাসিক রেজিস্টার', 'ছুটি আবেদন → অনুমোদন → ব্যালান্স', 'বেতন, PF, আয়কর, payslip, ব্যাংক CSV', 'বাসা থেকে কাজ: GPS + selfie + presence check', 'নিয়োগ, রিভিউ, চিঠি, খরচ ফেরত'] },
   'classghor-learning':  { type: 'business', title: 'ক্লাসঘর — রেকর্ড করা ভিডিও ক্লাস + ebook (৩৯ পেজ)', icon: '🎬', old_price: 25000,
     description: 'ভিডিও লার্নিং website — প্রতিটা ভিডিওর সাথে ebook PDF আর learning guideline, নোট, quiz, ফ্রি/Pro subscription + Admin থেকে ভিডিও upload।',
     features: ['৩৯ পেজ, ৬ কোর্স, ১৮ ভিডিও', 'ভিডিও + ebook + গাইডলাইন', 'নোট, quiz, progress, certificate', 'Admin-এ ভিডিও upload + subscription হিসাব'] },

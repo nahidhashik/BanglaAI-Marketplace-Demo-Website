@@ -83,6 +83,14 @@
 | Responsive | ৭ width × ২৩ page — overflow ০ ✅ |
 | User: "color sense is very bad, make a colour by yourself" | নিজের palette — নিচে v3 |
 
+### 2026-12-08 — কর্মী HR: বাসা থেকে কাজ ট্র্যাকিং + খরচ ফেরত
+
+| Test | Result |
+|---|---|
+| Remote flow | ১৪/১৪ ✅ — কর্মীর "বাসা থেকে check-in" (location + selfie), presence check, report ছাড়া check-out আটকায়, report দিয়ে check-out, WFH আবেদন, খরচের দাবি; HR: WFH অনুমোদন, বিস্তারিত/মানচিত্রের pin, flag filter, দাবি অনুমোদন → বেতনে যোগ → পরিশোধে "paid", remote settings |
+| পুরনো flow | ১৬/১৬ ✅, smoke ৩ role × ২ ভাষা × ২৫ page — error ০ |
+| Responsive | ৭ width × ২৫ page — overflow ০ ✅ |
+
 ### 2026-12-08 — কর্মী HR (HR Management software)
 
 | Test | Result |

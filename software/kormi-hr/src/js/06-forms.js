@@ -106,6 +106,7 @@ function exportCsv(k) { const T = day0(now());
   if (k.startsWith("bank:")) { const r = DB.runs.find(x => x.id === k.slice(5)); return csv("bank-sheet-" + r.mon, [["Employee ID", "Name", "Account", "Amount (BDT)"]].concat(r.lines.map(l => [l.emp, E(l.emp).en, l.bank, l.net])).concat([["", "", "Total", runTot(r)]])); }
   if (k.startsWith("perf:")) return csv("reviews", [["ID", "Name", "Cycle", "Rating"].concat(KPIS.map(x => x[1]))].concat(DB.reviews.filter(r => r.cycle === k.slice(5)).map(r => [r.emp, E(r.emp).en, r.cycle, r.rating].concat(r.kpis.map(x => x.s)))));
   if (k === "assets") return csv("assets", [["Tag", "Type", "Serial", "Assigned to", "Date", "Condition"]].concat(DB.assets.map(a => [a.id, CAT.assets.find(x => x[0] === a.type)[2], a.serial, a.emp ? E(a.emp).en : "Store", iso(a.t), a.cond])));
+  if (k === "remote") { const d = (S.q.rm && S.q.rm.d) || T, rr = DB.rmt[iso(d)] || {}; return csv("remote-" + iso(d), [["ID", "Name", "In", "Out", "Distance from home (m)", "Selfie", "Pings replied", "Pings sent", "Report hours"]].concat(Object.keys(rr).map(id => { const r = rr[id], a = attOf(id, d) || []; return [id, E(id).en, a[1] ? hm(a[1]) : "", a[2] ? hm(a[2]) : "", r.dist, r.sel ? "yes" : "no", r.pings.filter(p => p[1]).length, r.pings.length, r.rep ? r.rep.items.reduce((s, x) => s + x[2], 0) : ""]; }))); }
   if (k === "report") { const A = actives(); return csv("hr-summary", [["Department", "Headcount", "Women", "Monthly gross"]].concat(DB.depts.map(d => { const m = A.filter(e => e.dept === d.id); return [d.en, m.length, m.filter(e => e.g === "f").length, m.reduce((a, e) => a + e.gross, 0)]; }))); } }
 
 // ---------- clicks ----------
@@ -154,5 +155,5 @@ document.addEventListener("change", e => { if (!S.user) return; const x = e.targ
 document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && S.user) { e.preventDefault(); palette(); }
   if (e.key === "Enter" && e.target.matches("tr[data-emp],tr[data-run],li[data-emp]")) e.target.click(); if (e.key === "Escape") $$(".npan").forEach(n => n.hidden = true); });
 window.addEventListener("hashchange", () => { if (S.user) route(); });
-function load() { try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; } if (!DB || DB.v !== 1) { seed(); save(); } }
+function load() { try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; } if (!DB || DB.v !== 2) { seed(); save(); } }
 function start() { shell(); route(); }
