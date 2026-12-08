@@ -87,7 +87,7 @@ flowchart TD
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
       K --> K2[quality_check.py --themes<br/>Lighthouse + সব রঙে contrast 0]
-      K2 --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
+      K2 --> K3[Software হলে: Playwright flow test<br/>সব role × সব page, JS error 0] --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
       L -->|সমস্যা| F
     end
 
@@ -341,6 +341,7 @@ no text, no logo, no brand names, no watermark.
 
 | Version | তারিখ | কী বদলালো |
 |---|---|---|
+| v4.9 | 2026-12-08 | **কর্মী HR** — তৃতীয় software `software/kormi-hr/`: উদ্যোগের engine + HR module (হাজিরা, ছুটি, বাংলাদেশি payroll, নিয়োগ, রিভিউ, onboarding/exit, চিঠি, রিপোর্ট, self-service portal)। Test diagram-এ নতুন ধাপ: software হলে Playwright flow test (সব role × সব page)। |
 | v4.8 | 2026-12-07 | **রঙের নিয়ম** (উদ্যোগ-এ user "perfect"): এক মূল রং + এক accent (amber, শুধু Pro/সতর্কতা) + শান্ত background + সাদা card; এক জায়গায় একটাই solid বোতাম। মজুদ → navy + blue। **Feature review:** উদ্যোগ-এ দিন শেষের ক্যাশ, warranty, পয়েন্ট ব্যবহার, অফার (Pro), কর্মীভিত্তিক বিক্রি; মজুদ-এ supplier দাম তুলনা, একসাথে দাম আপডেট, কম স্টক WhatsApp-এ। |
 | v4.7 | 2026-12-06 | **উদ্যোগ Business OS** — দ্বিতীয় software `software/udyog-business-os/`: মজুদের engine + `06-biz.js` (POS, WhatsApp board, invoice ও বাকি, খরচ, ক্রেতা, subscription, সাহায্য), start আলাদা `09-start.js`-এ; reference-এর maroon/amber রং। |
 | v4.6 | 2026-12-06 | **`software/` folder** — software project (inventory, POS, CRM…) আর root-এ না: dev-tools-এ `software/<নাম>/src`, main-এ `software/<নাম>/` → `demos.banglaai.io/software/<নাম>/`। `build-manifest.mjs` `software/`-ও scan করে (`folder: "software"`), পুরনো URL-এর জন্য `_redirects` 301। মজুদ সরানো হলো; responsive fix (phone-এ পণ্যের line card, dialog bar static, tablet grid)। |
