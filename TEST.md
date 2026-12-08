@@ -83,6 +83,15 @@
 | Responsive | ৭ width × ২৩ page — overflow ০ ✅ |
 | User: "color sense is very bad, make a colour by yourself" | নিজের palette — নিচে v3 |
 
+### 2026-12-08 — কর্মী HR (HR Management software)
+
+| Test | Result |
+|---|---|
+| Smoke | ৩ role (HR Manager, ম্যানেজার, কর্মী) × ২ ভাষা × ২৩ page — JS error ০ ✅ |
+| Flow test | ১৬/১৬ ✅ — login, কর্মী যোগ, profile ৬ tab, ছুটি অনুমোদন, বেতন draft → অনুমোদন → পরিশোধ, payslip, ব্যাংক CSV, উৎসব বোনাস, অভিজ্ঞতার সনদ, Q4 রিভিউ, আবেদনকারী hire → নতুন কর্মী, নোটিশ, পদত্যাগ + চূড়ান্ত পাওনা, settings, কর্মীর check-in + ছুটির আবেদন |
+| Responsive | ৭ width × ২৩ page + ৬ dialog — overflow ০ ✅ (বাকি শুধু ৩০px-এর ছোট icon বোতাম আর label-সহ checkbox) |
+| ❌ → ঠিক | ছুটির পাতায় "এই সপ্তাহে কে ছুটিতে" undefined crash → guard; mobile-এ ছুটি/হাজিরা পাতা ৬১২px চওড়া → `minmax(0,1fr)`; profile dialog-এর বোতাম সারি wrap হচ্ছিল না; তারা আর user avatar class clash |
+
 ### 2026-12-07 — Feature review (দুটো software) + মজুদের নতুন রং
 
 | Test | Result |

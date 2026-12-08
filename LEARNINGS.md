@@ -48,7 +48,7 @@ flowchart TD
     subgraph TEST["৩. Test"]
       J[responsive_check.py<br/>৯টা width — overflow 0] --> K[Sandbox iframe-এ<br/>popup/calculator click test]
       K --> K2[quality_check.py --themes<br/>Lighthouse + সব রঙে contrast 0]
-      K2 --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
+      K2 --> K3[Software হলে: Playwright flow test<br/>সব role × সব page, JS error 0] --> L[Screenshot 1366 / 768 / 390<br/>+ আসল ফোনে একবার দেখা]
       L -->|সমস্যা| F
     end
 
@@ -303,6 +303,13 @@ python3 tools/themeify.py demos/<নাম>/index.html --vars=...               
 - **Font (user-এর নির্দেশ):** বাংলা লেখা সব **Noto Sans Bengali**, display/serif heading **Cormorant Garamond**, English UI **Plus Jakarta Sans** — `--font: 'Plus Jakarta Sans','Noto Sans Bengali'` আর `--serif: 'Cormorant Garamond','Noto Sans Bengali'`; Latin font-এ বাংলা glyph নেই, তাই বাংলা অক্ষর নিজে থেকেই Noto Sans Bengali-তে যায়। Screenshot-এর জন্য `npm i @fontsource/noto-sans-bengali @fontsource/cormorant-garamond`।
 - **ছবি:** ১০টা product ছবি আলাদা + lifestyle ছবি একটা contact sheet-এ (নম্বর লেখা tile) — সাদা gutter খুঁজে tile কাটা (প্রতি সারির সাদা কলাম), কোণের নম্বর `cv2.inpaint` দিয়ে মোছা; laptop ব্যাগের emblem, চাবির রিঙের খোদাই আর দেয়ালের poster feathered blur (প্রথমে চৌকো blur দেখা যাচ্ছিল ❌ → gaussian mask ✅)। Duffel আর Hobo-র ছবি আসেনি — placeholder।
 - **শেখা:** (১) override-এ `.hero .wrap>*{position:relative}` দিলে watermark-এর `position:absolute`-ও মুছে যায় → `>*:not(.wm)`। (২) override নিচে লিখলে আগের media query হেরে যায় (mobile-এ hero ২ column থেকে যায়) → override-এর জন্য নিজের media query। (৩) মাপ অনুযায়ী দাম আগে "দামের ৪৫% × ধাপ" ছিল (crockery সেটের জন্য) — বেল্টের মাপে ভুল দাম হতো → পণ্যপ্রতি `sa` (প্রতি ধাপে কত টাকা বাড়ে)। (৪) Watermark-এর ছোট font ৩২০px-এ বাইরে যায় → `clamp(60px,…)`।
+
+## 0.21 কর্মী HR — HR Management Software (তৃতীয় software)
+- User: SARBS HR dashboard screenshot + "make hr management software, you must add every necessary feature"। Reference-এর layout রাখা: navy sidebar, blue active, welcome + তারিখ chip, ৪টা KPI card + sparkline, কর্মীর সংখ্যার line chart (মোট বনাম নতুন), বিভাগ donut, সামনের ঘটনা, সাম্প্রতিক কর্মী table।
+- **Engine:** উদ্যোগের src কপি → `software/kormi-hr/src/` — `data.js` (Nilsagar Technologies (demo), ৮ বিভাগ ও পদ-গ্রেড, ছুটির ধরন, ছুটির দিন, ৫টা পদ) + `01-core` (seed: ১২০ কর্মী, ৬০ দিনের হাজিরা, ছুটি, ঋণ, ৩ মাসের বেতন, রিভিউ, আবেদনকারী; `calcPay` = বাংলাদেশি বেতন) + `02-ui` (role, nav) + `03-pages` (dashboard, কর্মী, profile, org, বিভাগ) + `04-hr` (হাজিরা, রেজিস্টার, ছুটি, বেতন, payslip) + `05-more` (portal, রিভিউ, নিয়োগ, onboarding/exit, জিনিস, চিঠি, রিপোর্ট, নোটিশ, settings) + `06-forms` (১৫টা form, click/change event, CSV)।
+- **HR নিয়ম যা code-এ:** grace ১৫ মিনিট, ৩ বার দেরি = ১ দিনের বেতন কাটা, অনুপস্থিত = gross÷৩০, OT = basic÷২০৮×২, PF = basic-এর ১০% (স্থায়ী কর্মী), আয়কর slab (সহজ করা), মাতৃত্বকালীন ছুটি শুধু নারী, পিতৃত্বকালীন শুধু পুরুষ, অর্জিত ছুটি ১ বছর পর, উৎসব বোনাস ৬ মাস চাকরি হলে, চূড়ান্ত পাওনা = শেষ মাসের বেতন + EL টাকা + PF − ঋণ − নোটিশ কম।
+- **৪ role:** HR Manager (সব), HR Executive, বিভাগীয় ম্যানেজার (শুধু নিজের দল, অনুমোদন, রিভিউ), কর্মী (শুধু নিজের portal: check-in/out, ছুটির আবেদন, payslip, নোটিশ)।
+- **শেখা:** (১) উদ্যোগের CSS-এ `.st` (status pill) আগে থেকে ছিল — তারার class `.st` দিলে প্রতিটা তারা pill হয়ে যায় → `.sr`। (২) `.uc2>span{flex:1}` avatar-এর span-কেও টেনে চওড়া করে → `:not(.av)`। (৩) `grid-template-columns:1fr` মানে `minmax(auto,1fr)` — table-এর min-content page চওড়া করে; mobile-এ `minmax(0,1fr)`। (৪) responsive script কপি করলে path বদলাতে ভুলে গেলে অন্য software test হয় — প্রথম লাইন দেখে নিন।
 
 ## 0.20 উদ্যোগ — Business OS (দ্বিতীয় software, `software/` folder)
 - User: BusinessOS dashboard screenshot (maroon sidebar, amber active, cream) + "make this software … need all necessary feature": inventory, বিক্রি-কেনা-খরচ, লাভ, digital invoice ও বাকি, POS, WhatsApp অর্ডার, ক্রেতা, subscription upgrade। কাল্পনিক brand **উদ্যোগ — Business OS**, ভেতরের demo দোকান "আহমেদ গ্যাজেট হাউস" (মোবাইল অ্যাক্সেসরিজ, WhatsApp অর্ডার বেশি আসে)।

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T09:26:32.246Z",
-  "count": 23,
+  "generated_at": "2026-12-08T08:23:19.913Z",
+  "count": 24,
   "demos": [
     {
       "name": "arogya-clinic",
@@ -442,6 +442,27 @@
       "thumbnail": "https://demos.banglaai.io/tripnest-travel/preview.jpg",
       "url": "https://demos.banglaai.io/tripnest-travel/",
       "folder": "root"
+    },
+    {
+      "name": "kormi-hr",
+      "title": "কর্মী — HR Management Software",
+      "type": "business",
+      "price": 10000,
+      "old_price": 60000,
+      "tag": "বিজনেস",
+      "icon": "👥",
+      "description": "অফিসের পুরো HR এক software-এ — কর্মীর profile, হাজিরা ও দেরি, ছুটি অনুমোদন, বাংলাদেশি বেতন (PF, আয়কর) ও payslip, নিয়োগ, রিভিউ, চিঠি আর রিপোর্ট।",
+      "features": [
+        "হাজিরা, দেরি, OT + মাসিক রেজিস্টার",
+        "ছুটি আবেদন → অনুমোদন → ব্যালান্স",
+        "বেতন, PF, আয়কর, payslip, ব্যাংক CSV",
+        "নিয়োগ, রিভিউ, চিঠি, কর্মীর portal",
+        "২৪/৭ কাস্টমার সার্ভিস",
+        "৭২ ঘণ্টায় ডেলিভারি"
+      ],
+      "thumbnail": "https://demos.banglaai.io/software/kormi-hr/preview.jpg",
+      "url": "https://demos.banglaai.io/software/kormi-hr/",
+      "folder": "software"
     },
     {
       "name": "mojud-inventory",
